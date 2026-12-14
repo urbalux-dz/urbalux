@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URBALUX · Éclairage public & énergie solaire en Algérie</title>
+<meta name="description" content="URBALUX, votre partenaire en éclairage public et énergie solaire : luminaires LED et solaires, projecteurs, kits solaires, pompage. Étude, fourniture, installation et service après-vente partout en Algérie.">
+<meta property="og:title" content="URBALUX · Éclairage public & énergie solaire">
+<meta property="og:description" content="Luminaires LED et solaires, projecteurs, kits solaires et pompage. Devis rapide partout en Algérie.">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0B45C8;--blue-d:#0A2E85;--navy:#071A3F;--navy-2:#0C2554;
+  --green:#14A83C;--green-l:#2DD45E;--ink:#1F2933;--muted:#5B6B7F;
+  --bg:#F4F6FA;--line:#E3E8F0;--white:#fff;--r:16px;
+  --shadow:0 10px 30px rgba(7,26,63,.08);
+  --font:'Poppins',system-ui,sans-serif;
+}
+[dir=rtl]{--font:'Cairo','Poppins',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.85em 1.5em;border-radius:999px;font-weight:600;font-size:.98rem;border:2px solid transparent;cursor:pointer;transition:.2s;font-family:inherit}
+.btn svg{width:1.15em;height:1.15em}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#0F8F32;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d)}
+.eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--green)}
+[dir=rtl] .eyebrow{letter-spacing:0}
+h2.title{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;font-weight:800;color:var(--navy);margin:.4em 0 .35em}
+.lead{color:var(--muted);max-width:640px}
+section{padding:88px 0}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+/* top bar */
+.topbar{background:var(--navy);color:#C9D5EA;font-size:.83rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem 0;flex-wrap:wrap}
+.topbar a:hover{color:#fff}
+.tb-l,.tb-r{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.tb-l span,.tb-l a{display:inline-flex;gap:.4em;align-items:center}
+.tb-l svg{width:15px;height:15px;color:var(--green-l)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:#C9D5EA;padding:.2em .8em;font:600 .78rem var(--font);cursor:pointer}
+.lang button.on{background:var(--green);color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:1rem}
+.logo img{height:46px;width:auto}
+nav ul{display:flex;gap:1.7rem;list-style:none}
+nav a{font-weight:500;font-size:.95rem;color:var(--ink);position:relative;padding:.3em 0}
+nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:-2px;height:2px;width:0;background:var(--green);transition:.25s}
+nav a:hover::after,nav a.active::after{width:100%}
+.h-cta{display:flex;gap:.6rem;align-items:center}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:12px;color:var(--navy)}
+.burger svg{width:28px;height:28px}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 80% 10%,#123B91 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;overflow:hidden;padding:80px 0 120px}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:#fff;clip-path:polygon(0 100%,100% 30%,100% 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;font-weight:800;margin:.5rem 0 1rem}
+.hero h1 em{font-style:normal;color:var(--green-l)}
+.hero p.sub{color:#C9D5EA;font-size:1.08rem;max-width:540px}
+.hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 2.4rem}
+.badges{display:flex;gap:1.6rem;flex-wrap:wrap}
+.badge{display:flex;gap:.65rem;align-items:center;font-size:.9rem;color:#DCE5F5}
+.badge i{width:38px;height:38px;border-radius:11px;background:rgba(45,212,94,.14);display:grid;place-items:center;color:var(--green-l)}
+.badge svg{width:20px;height:20px}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.glow{animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.6rem}
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.5rem 1.3rem;transition:.25s;position:relative;overflow:hidden;cursor:pointer;text-align:start;font-family:inherit;color:inherit}
+.cat:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+.cat::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--blue),var(--green));transform:scaleX(0);transform-origin:left;transition:.3s}
+.cat:hover::before{transform:scaleX(1)}
+.cat .ic{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#E8EFFE,#E6F7EB);display:grid;place-items:center;color:var(--blue);margin-bottom:1rem}
+.cat .ic svg{width:30px;height:30px}
+.cat h3{font-size:1.02rem;color:var(--navy);margin-bottom:.25rem}
+.cat p{font-size:.86rem;color:var(--muted)}
+.cat .go svg{width:15px;height:15px}
+[dir=rtl] .cat .go svg,[dir=rtl] .btn svg.flip{transform:scaleX(-1)}
+.cat .go{margin-top:.8rem;font-size:.83rem;font-weight:600;color:var(--green);display:inline-flex;gap:.3em;align-items:center}
+
+/* catalogue */
+.catalog{background:var(--bg)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:2rem 0 2.2rem}
+.filters button{border:1px solid var(--line);background:#fff;padding:.55em 1.15em;border-radius:999px;font:500 .9rem var(--font);color:var(--ink);cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.search{max-width:460px;margin:1.6rem auto 0;position:relative}
+.search input{width:100%;padding:.95em 1.2em;padding-inline-start:3em;border-radius:999px;border:1px solid var(--line);font:400 .95rem var(--font);background:#fff;outline:none}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,69,200,.1)}
+.search svg{position:absolute;inset-inline-start:1.1em;top:50%;transform:translateY(-50%);width:18px;color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.prod{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.25s}
+.prod:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+.prod .ph{aspect-ratio:4/3;background:linear-gradient(150deg,#EAF0FC,#F3FAF5);display:grid;place-items:center;color:var(--blue);position:relative}
+.prod .ph svg{width:30%;height:auto;opacity:.9}
+.prod .ph img{width:100%;height:100%;object-fit:contain;padding:8%}
+.prod .tag{position:absolute;top:.8rem;inset-inline-start:.8rem;background:var(--green);color:#fff;font-size:.7rem;font-weight:700;padding:.25em .7em;border-radius:999px;letter-spacing:.04em}
+.prod .bd{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.prod .cl{font-size:.74rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.prod h3{font-size:.98rem;color:var(--navy);line-height:1.35}
+.prod p{font-size:.84rem;color:var(--muted)}
+.prod .ask{margin-top:auto;padding-top:.7rem;display:flex;gap:.5rem}
+.prod .ask a{flex:1;text-align:center;font-size:.84rem;font-weight:600;padding:.6em;border-radius:10px}
+.prod .ask .w{background:#E6F7EB;color:#0E7A2C}.prod .ask .w:hover{background:var(--green);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:2rem;display:none}
+.pdf-cta{margin-top:2.6rem;background:linear-gradient(120deg,var(--blue),var(--blue-d));color:#fff;border-radius:20px;padding:1.8rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.pdf-cta h3{font-size:1.25rem}.pdf-cta p{color:#D5E0F7;font-size:.92rem}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.6rem;counter-reset:s}
+.svc{padding:2rem 1.5rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);position:relative;counter-increment:s}
+.svc::after{content:"0" counter(s);position:absolute;top:1.2rem;inset-inline-end:1.3rem;font-size:2.4rem;font-weight:800;color:#EEF2F8;line-height:1}
+.svc .ic{width:58px;height:58px;border-radius:16px;background:var(--blue);color:#fff;display:grid;place-items:center;margin-bottom:1.2rem}
+.svc:nth-child(even) .ic{background:var(--green)}
+.svc .ic svg{width:28px;height:28px}
+.svc h3{color:var(--navy);margin-bottom:.4rem;font-size:1.1rem}
+.svc p{color:var(--muted);font-size:.9rem}
+
+/* why */
+.why{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;position:relative;overflow:hidden}
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.why h2.title{color:#fff}.why .lead{color:#C9D5EA}
+.points{display:grid;gap:1rem}
+.pt{display:flex;gap:1rem;padding:1.2rem 1.3rem;border-radius:var(--r);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.pt i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(45,212,94,.15);color:var(--green-l);display:grid;place-items:center}
+.pt svg{width:22px;height:22px}
+.pt h3{font-size:1rem;margin-bottom:.15rem}.pt p{font-size:.88rem;color:#C9D5EA}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem}
+.app{background:rgba(255,255,255,.06);border-radius:14px;padding:1rem;text-align:center;font-size:.86rem;color:#DCE5F5}
+.app svg{display:block;width:28px;height:28px;color:var(--green-l);margin:0 auto .4rem}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
+.proj{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#0C2554,#123B91);color:#fff;display:flex;align-items:flex-end}
+.proj .art{position:absolute;inset:0;display:grid;place-items:center;opacity:.25}
+.proj .art svg{width:45%}
+.proj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj .cap{position:relative;padding:1.2rem 1.3rem;width:100%;background:linear-gradient(transparent,rgba(7,26,63,.92))}
+.proj .cap small{color:var(--green-l);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.proj .cap h3{font-size:1.02rem}
+.note{margin-top:1rem;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* quote */
+.quote{background:var(--bg)}
+.quote .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.contact-list{display:grid;gap:.9rem;margin-top:1.8rem}
+.ci{display:flex;gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.ci i{flex:none;width:46px;height:46px;border-radius:12px;background:#E8EFFE;color:var(--blue);display:grid;place-items:center}
+.ci svg{width:22px;height:22px}
+.ci small{display:block;color:var(--muted);font-size:.78rem}
+.ci b{color:var(--navy);font-size:1rem;direction:ltr;unicode-bidi:embed}
+form{background:#fff;border-radius:20px;padding:2rem;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+form h3{grid-column:1/-1;color:var(--navy);font-size:1.25rem}
+form .full{grid-column:1/-1}
+label{font-size:.82rem;font-weight:600;color:var(--ink);display:grid;gap:.35rem}
+input,select,textarea{font:400 .95rem var(--font);padding:.8em 1em;border:1px solid var(--line);border-radius:12px;background:#FAFBFD;outline:none;width:100%;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(11,69,200,.08)}
+textarea{min-height:110px;resize:vertical}
+form .btn{justify-content:center;width:100%}
+.fnote{grid-column:1/-1;font-size:.78rem;color:var(--muted);text-align:center}
+
+/* footer */
+footer{background:var(--navy);color:#AFC0DA;padding:64px 0 24px;font-size:.9rem}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;margin-bottom:1rem;font-size:1rem}
+footer ul{list-style:none;display:grid;gap:.5rem}
+footer a:hover{color:#fff}
+footer .logo img{height:44px;margin-bottom:1rem}
+.social{display:flex;gap:.6rem;margin-top:1.2rem}
+.social a{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.07);display:grid;place-items:center}
+.social a:hover{background:var(--green)}
+.social svg{width:18px;height:18px;color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.08);margin-top:2.6rem;padding-top:1.4rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem}
+
+/* floating */
+.wa{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(37,211,102,.45);animation:pulse 2.5s infinite}
+.wa svg{width:32px;height:32px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.top{position:fixed;bottom:92px;inset-inline-end:28px;z-index:60;width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;border:0;cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s}
+.top.show{opacity:1;pointer-events:auto}
+.top svg{width:22px}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.wa,.glow{animation:none}}
+
+/* responsive */
+@media (max-width:1024px){
+  .cats,.products{grid-template-columns:repeat(3,1fr)}
+  .services{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  nav{position:fixed;inset:76px 0 auto 0;background:#fff;border-bottom:1px solid var(--line);padding:1rem 4%;display:none;box-shadow:var(--shadow)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0}
+  nav a{display:block;padding:.85rem 0;border-bottom:1px solid var(--line)}
+  .burger{display:grid;place-items:center}
+  .h-cta .btn{display:none}
+  .hero{padding:48px 0 100px}
+  .hero .wrap,.why .wrap,.quote .wrap{grid-template-columns:1fr}
+  .hero-art{max-width:420px;margin:0 auto;order:-1}
+  .cats,.products,.projects{grid-template-columns:repeat(2,1fr)}
+  section{padding:64px 0}
+  .tb-l .hide-m{display:none}
+}
+@media (max-width:520px){
+  .cats,.products,.services,.projects{grid-template-columns:1fr 1fr;gap:.8rem}
+  .services,.projects{grid-template-columns:1fr}
+  .cat{padding:1.1rem}.cat p{display:none}
+  form{grid-template-columns:1fr;padding:1.4rem}
+  .fgrid{grid-template-columns:1fr}
+  .apps{grid-template-columns:repeat(2,1fr)}
+  .logo img{height:38px}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-street" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22V6a3 3 0 0 1 3-3h6"/><path d="M14 3h6l-1 3h-4z"/><path d="M17 8v1.5M14.5 8.8l-.6 1.2M19.5 8.8l.6 1.2"/><path d="M4 22h6"/></symbol>
+    <symbol id="i-solar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2.5-8h13L21 15z"/><path d="M4.2 11h15.6M9.5 7L8.7 15M14.5 7l.8 8"/><path d="M12 15v5M8 20h8"/></symbol>
+    <symbol id="i-flood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="10" rx="2"/><path d="M6 8h7M6 11h7"/><path d="M9.5 15v3M6 21h7"/><path d="M19 7l2-1M19 10h2.5M19 13l2 1"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-lamp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4z"/><path d="M8 9h5a4 4 0 0 1 4 4v0H8"/><path d="M13 17l-.5 2M17 16l1.5 1.5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="16" height="12" rx="2"/><path d="M7 7V5M15 7V5"/><path d="M11.5 10l-2 3.5h3l-2 3.5"/><path d="M21 11v4"/></symbol>
+    <symbol id="i-pump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5 5.5 5 9a5 5 0 0 1-10 0c0-3.5 5-9 5-9z"/><path d="M10 14a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-inverter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7" y="6" width="10" height="5" rx="1"/><path d="M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></symbol>
+    <symbol id="i-study" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19l8-8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3L4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/></symbol>
+    <symbol id="i-park" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-6"/><path d="M12 2l6 9h-3l4 5H5l4-5H6z"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V4h5v17z"/><path d="M7 18h2M12 18h2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-stadium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15" rx="9" ry="4"/><path d="M3 15V9M21 15V9"/><path d="M2 6h3v3H2zM19 6h3v3h-3z"/></symbol>
+    <symbol id="i-farm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M5 21V11l5-4 5 4v10"/><path d="M8 21v-5h4v5"/><path d="M17 21v-9h4v9M17 12a2 2 0 0 1 4 0"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.2-1.1 1.2-1.1H17V2h-2.6C11.5 2 10.6 3.8 10.6 6.3V8H8.5v3.3h2.1V22H14V11.3h2.6L17 8z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.3 1.7 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3v6.3A6 6 0 1 1 10.5 9v3.3a2.8 2.8 0 1 0 2.8 2.8V3z"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-l">
+      <a href="tel:+213696602460"><svg><use href="#i-phone"/></svg><span dir="ltr">0696 60 24 60</span></a>
+      <a href="tel:+213561391230" class="hide-m"><svg><use href="#i-phone"/></svg><span dir="ltr">0561 39 12 30</span></a>
+      <a href="mailto:Urbalux.dz@gmail.com" class="hide-m"><svg><use href="#i-mail"/></svg>Urbalux.dz@gmail.com</a>
+    </div>
+    <div class="tb-r">
+      <div class="lang" role="group" aria-label="Langue">
+        <button data-lang="fr" class="on">FR</button>
+        <button data-lang="ar">العربية</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#accueil" class="logo" aria-label="URBALUX"><img src="img/logo.png" alt="URBALUX – Éclairage public"></a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#accueil" data-i="nav_home">Accueil</a></li>
+        <li><a href="#produits" data-i="nav_products">Produits</a></li>
+        <li><a href="#services" data-i="nav_services">Services</a></li>
+        <li><a href="#realisations" data-i="nav_projects">Réalisations</a></li>
+        <li><a href="#pourquoi" data-i="nav_about">À propos</a></li>
+        <li><a href="#contact" data-i="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="h-cta">
+      <a href="#contact" class="btn btn-blue" data-i="cta_quote">Demander un devis</a>
+      <button class="burger" id="burger" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i="hero_eyebrow">Éclairage public · Énergie solaire</span>
+      <h1 data-i="hero_title" data-html>Éclairez vos villes,<br><em>sans facture d'électricité.</em></h1>
+      <p class="sub" data-i="hero_sub">URBALUX, votre partenaire en éclairage public et énergie solaire : luminaires LED et solaires, projecteurs, kits solaires et pompage, de l'étude à l'installation, partout en Algérie.</p>
+      <div class="ctas">
+        <a href="#contact" class="btn btn-green"><span data-i="cta_quote">Demander un devis</span><svg class="flip"><use href="#i-arrow"/></svg></a>
+        <a href="#produits" class="btn btn-ghost" data-i="cta_catalog">Voir le catalogue</a>
+      </div>
+      <div class="badges">
+        <div class="badge"><i><svg><use href="#i-solar"/></svg></i><span data-i="b1">100 % solaire</span></div>
+        <div class="badge"><i><svg><use href="#i-truck"/></svg></i><span data-i="b2">Livraison 58 wilayas</span></div>
+        <div class="badge"><i><svg><use href="#i-shield"/></svg></i><span data-i="b3">Conseil &amp; SAV</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 440">
+        <defs>
+          <radialGradient id="lg" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".9"/><stop offset=".5" stop-color="#FFE27A" stop-opacity=".25"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pn" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1D5BEA"/><stop offset="1" stop-color="#0A2E85"/></linearGradient>
+          <linearGradient id="pole" x1="0" x2="1"><stop offset="0" stop-color="#C9D3E3"/><stop offset=".5" stop-color="#F4F7FB"/><stop offset="1" stop-color="#9FAEC6"/></linearGradient>
+        </defs>
+        <circle cx="400" cy="70" r="34" fill="#F5F8FF" opacity=".9"/><circle cx="388" cy="62" r="30" fill="#0C2554"/>
+        <g fill="#fff" opacity=".7"><circle cx="60" cy="50" r="1.6"/><circle cx="130" cy="30" r="1.2"/><circle cx="300" cy="40" r="1.4"/><circle cx="460" cy="150" r="1.2"/><circle cx="30" cy="140" r="1"/><circle cx="210" cy="20" r="1"/></g>
+        <path d="M0 360 L60 330 L120 345 L180 315 L250 340 L320 320 L390 342 L480 318 V440 H0z" fill="#0A1E47"/>
+        <rect x="0" y="380" width="480" height="60" fill="#06132E"/>
+        <path d="M0 405 H480" stroke="#2DD45E" stroke-width="3" stroke-dasharray="26 18" opacity=".55"/>
+        <polygon class="glow" points="255,170 120,395 400,395" fill="url(#lg)"/>
+        <ellipse class="glow" cx="262" cy="392" rx="140" ry="14" fill="#FFE27A" opacity=".35"/>
+        <rect x="196" y="100" width="14" height="290" rx="4" fill="url(#pole)"/>
+        <rect x="186" y="382" width="34" height="10" rx="3" fill="#9FAEC6"/>
+        <path d="M207 140 Q230 140 250 160" stroke="#E5EBF5" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <rect x="236" y="152" width="58" height="16" rx="6" fill="#E9EEF6" transform="rotate(12 265 160)"/>
+        <rect x="244" y="164" width="44" height="5" rx="2" fill="#FFF3B0" transform="rotate(12 265 160)"/>
+        <g transform="rotate(-18 150 95)">
+          <rect x="88" y="70" width="140" height="62" rx="5" fill="url(#pn)" stroke="#E5EBF5" stroke-width="4"/>
+          <path d="M123 72v58M158 72v58M193 72v58M90 101h136" stroke="#5E8BF0" stroke-width="2"/>
+        </g>
+        <path d="M203 116 L172 104" stroke="#E5EBF5" stroke-width="6" stroke-linecap="round"/>
+        <g transform="translate(330 250)">
+          <rect x="-2" y="0" width="7" height="140" rx="2" fill="#7E8FAD"/>
+          <rect x="-26" y="-8" width="58" height="26" rx="3" fill="url(#pn)" stroke="#C9D3E3" stroke-width="2" transform="rotate(-15 3 5)"/>
+          <circle cx="16" cy="30" r="5" fill="#FFF3B0" class="glow"/>
+        </g>
+        <g transform="translate(70 290)">
+          <rect x="-2" y="0" width="6" height="100" rx="2" fill="#6F81A1"/>
+          <rect x="-20" y="-6" width="44" height="20" rx="3" fill="url(#pn)" stroke="#C9D3E3" stroke-width="2" transform="rotate(-15 2 4)"/>
+          <circle cx="14" cy="22" r="4" fill="#FFF3B0" class="glow"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="gammes">
+  <div class="wrap center">
+    <span class="eyebrow" data-i="cat_eyebrow">Nos gammes</span>
+    <h2 class="title" data-i="cat_title">Tout pour l'éclairage et l'énergie solaire</h2>
+    <p class="lead" data-i="cat_lead">Des produits sélectionnés pour les collectivités, les entreprises, les agriculteurs et les particuliers.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<!-- CATALOGUE -->
+<section class="catalog" id="produits">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-i="prod_eyebrow">Catalogue</span>
+      <h2 class="title" data-i="prod_title">Nos produits</h2>
+      <p class="lead" data-i="prod_lead">Demandez le prix et la disponibilité directement sur WhatsApp, réponse rapide.</p>
+      <div class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" data-ph="search_ph" placeholder="Rechercher un produit… (ex : projecteur 200W)"></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="products" id="products"></div>
+    <p class="empty" id="empty" data-i="empty">Aucun produit trouvé. Contactez-nous, nous l'avons peut-être en stock.</p>
+    <div class="pdf-cta reveal">
+      <div>
+        <h3 data-i="pdf_title">Liste de prix complète</h3>
+        <p data-i="pdf_sub">Recevez notre tarif à jour (prix TTC) en PDF sur WhatsApp.</p>
+      </div>
+      <a class="btn btn-green" id="pdfBtn" href="#"><svg><use href="#i-doc"/></svg><span data-i="pdf_btn">Recevoir le tarif</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap center">
+    <span class="eyebrow" data-i="svc_eyebrow">Nos services</span>
+    <h2 class="title" data-i="svc_title">De l'étude à la mise en service</h2>
+    <p class="lead" data-i="svc_lead">Un seul interlocuteur pour tout votre projet d'éclairage ou d'énergie solaire.</p>
+    <div class="services" style="text-align:start">
+      <div class="svc reveal"><div class="ic"><svg><use href="#i-study"/></svg></div><h3 data-i="s1t">Étude</h3><p data-i="s1p">Dimensionnement de votre installation : éclairage public, kits solaires, pompage. Nous choisissons la bonne puissance pour votre besoin.</p></div>
+      <div class="svc reveal"><div class="ic"><svg><use href="#i-truck"/></svg></div><h3 data-i="s2t">Fourniture</h3><p data-i="s2p">Un large stock de luminaires, projecteurs, panneaux, batteries et accessoires, avec le meilleur rapport qualité-prix.</p></div>
+      <div class="svc reveal"><div class="ic"><svg><use href="#i-wrench"/></svg></div><h3 data-i="s3t">Installation</h3><p data-i="s3p">Notre équipe installe et met en service vos systèmes, dans le respect des normes et des délais.</p></div>
+      <div class="svc reveal"><div class="ic"><svg><use href="#i-shield"/></svg></div><h3 data-i="s4t">Service après-vente</h3><p data-i="s4p">Conseil, garantie et suivi après l'achat : nous restons à vos côtés.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="pourquoi">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i="why_eyebrow">Pourquoi URBALUX ?</span>
+      <h2 class="title" data-i="why_title">La lumière qui dure, l'énergie qui ne coûte rien</h2>
+      <p class="lead" data-i="why_lead">URBALUX accompagne les communes, les entreprises, les agriculteurs et les particuliers avec des solutions d'éclairage et d'énergie solaire fiables, économiques et respectueuses de l'environnement.</p>
+      <div class="apps">
+        <div class="app"><svg><use href="#i-road"/></svg><span data-i="a1">Rues &amp; routes</span></div>
+        <div class="app"><svg><use href="#i-park"/></svg><span data-i="a2">Parcs &amp; jardins</span></div>
+        <div class="app"><svg><use href="#i-stadium"/></svg><span data-i="a3">Stades</span></div>
+        <div class="app"><svg><use href="#i-factory"/></svg><span data-i="a4">Usines &amp; dépôts</span></div>
+        <div class="app"><svg><use href="#i-farm"/></svg><span data-i="a5">Fermes &amp; forages</span></div>
+        <div class="app"><svg><use href="#i-home"/></svg><span data-i="a6">Maisons</span></div>
+      </div>
+    </div>
+    <div class="points">
+      <div class="pt reveal"><i><svg><use href="#i-award"/></svg></i><div><h3 data-i="w1t">Qualité contrôlée</h3><p data-i="w1p">Des produits choisis pour leur robustesse et leur rendement, adaptés au climat algérien.</p></div></div>
+      <div class="pt reveal"><i><svg><use href="#i-leaf"/></svg></i><div><h3 data-i="w2t">Économies d'énergie</h3><p data-i="w2p">LED et solaire : moins de consommation, zéro facture pour l'éclairage solaire.</p></div></div>
+      <div class="pt reveal"><i><svg><use href="#i-users"/></svg></i><div><h3 data-i="w3t">Conseil personnalisé</h3><p data-i="w3p">Nous vous aidons à choisir la bonne solution, au bon prix, sans surdimensionner.</p></div></div>
+      <div class="pt reveal"><i><svg><use href="#i-truck"/></svg></i><div><h3 data-i="w4t">Stock &amp; livraison</h3><p data-i="w4p">Disponibilité permanente et livraison rapide vers toutes les wilayas.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="realisations">
+  <div class="wrap center">
+    <span class="eyebrow" data-i="proj_eyebrow">Réalisations</span>
+    <h2 class="title" data-i="proj_title">Nos projets sur le terrain</h2>
+    <p class="lead" data-i="proj_lead">Éclairage public solaire, projecteurs, kits domestiques et pompage : quelques installations réalisées par nos équipes.</p>
+    <div class="filters" id="pfilters"></div>
+    <div class="projects" id="projects" style="text-align:start"></div>
+  </div>
+</section>
+
+<!-- QUOTE / CONTACT -->
+<section class="quote" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i="ct_eyebrow">Contact &amp; devis</span>
+      <h2 class="title" data-i="ct_title">Parlez-nous de votre projet</h2>
+      <p class="lead" data-i="ct_lead">Remplissez le formulaire : votre demande arrive directement sur notre WhatsApp et nous vous répondons rapidement avec une offre.</p>
+      <div class="contact-list">
+        <a class="ci" href="tel:+213696602460"><i><svg><use href="#i-phone"/></svg></i><div><small data-i="ct_phone">Téléphone</small><b>0696 60 24 60</b></div></a>
+        <a class="ci" href="tel:+213561391230"><i><svg><use href="#i-phone"/></svg></i><div><small data-i="ct_phone">Téléphone</small><b>0561 39 12 30</b></div></a>
+        <a class="ci" href="mailto:Urbalux.dz@gmail.com"><i><svg><use href="#i-mail"/></svg></i><div><small>Email</small><b>Urbalux.dz@gmail.com</b></div></a>
+      </div>
+    </div>
+    <form id="quote" class="reveal">
+      <h3 data-i="f_title">Demande de devis gratuite</h3>
+      <label><span data-i="f_name">Nom / Société</span><input name="name" required></label>
+      <label><span data-i="f_phone">Téléphone</span><input name="phone" type="tel" required dir="ltr" placeholder="05 / 06 / 07 …"></label>
+      <label><span data-i="f_wilaya">Wilaya</span><select name="wilaya" id="wilaya" required></select></label>
+      <label><span data-i="f_type">Type de projet</span>
+        <select name="type" id="ptype" required></select>
+      </label>
+      <label class="full"><span data-i="f_msg">Votre besoin (quantité, puissance, lieu…)</span><textarea name="msg"></textarea></label>
+      <div class="full"><button class="btn btn-green" type="submit"><svg><use href="#i-wa"/></svg><span data-i="f_send">Envoyer sur WhatsApp</span></button></div>
+      <p class="fnote" data-i="f_note">Gratuit et sans engagement.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#accueil" class="logo"><img src="img/logo-white.png" alt="URBALUX"></a>
+        <p data-i="f_about">URBALUX, votre partenaire en éclairage public et énergie solaire en Algérie.</p>
+        <div class="social">
+          <a href="#" aria-label="Facebook" id="fbLink"><svg><use href="#i-fb"/></svg></a>
+          <a href="#" aria-label="Instagram" id="igLink"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" aria-label="TikTok" id="ttLink"><svg><use href="#i-tt"/></svg></a>
+          <a href="#" aria-label="WhatsApp" class="waLink"><svg><use href="#i-wa"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4 data-i="ft_links">Liens</h4>
+        <ul>
+          <li><a href="#produits" data-i="nav_products">Produits</a></li>
+          <li><a href="#services" data-i="nav_services">Services</a></li>
+          <li><a href="#realisations" data-i="nav_projects">Réalisations</a></li>
+          <li><a href="#contact" data-i="nav_contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i="ft_ranges">Gammes</h4>
+        <ul id="fcats"></ul>
+      </div>
+      <div>
+        <h4 data-i="nav_contact">Contact</h4>
+        <ul>
+          <li><a href="tel:+213696602460" dir="ltr">0696 60 24 60</a></li>
+          <li><a href="tel:+213561391230" dir="ltr">0561 39 12 30</a></li>
+          <li><a href="mailto:Urbalux.dz@gmail.com">Urbalux.dz@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> URBALUX. <span data-i="rights">Tous droits réservés.</span></span><span data-i="made">Éclairage public &amp; énergie solaire · Algérie</span></div>
+  </div>
+</footer>
+
+<a class="wa waLink" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<button class="top" id="top" aria-label="Haut de page"><svg><use href="#i-up"/></svg></button>
+
+<script>
+/* ===================== CONFIGURATION (modifier ici) ===================== */
+const CONFIG = {
+  whatsapp: "213696602460",          // numéro WhatsApp au format international, sans + ni espaces
+  facebook: "",                      // lien de la page Facebook
+  instagram: "",
+  tiktok: ""
+};
+
+/* Gammes : id, icône, nom FR / AR, description FR / AR */
+const CATS = [
+  {id:"sol-pub", ic:"i-street",  fr:["Éclairage public solaire","Luminaires solaires tout-en-un et all-in-two pour rues et routes."], ar:["الإنارة العمومية بالطاقة الشمسية","أعمدة وكشافات شمسية للشوارع والطرقات."]},
+  {id:"led",     ic:"i-bulb",    fr:["Luminaires LED & COB","Luminaires routiers LED pour réseau électrique."], ar:["مصابيح LED وCOB للطرقات","مصابيح الطرقات LED على الكهرباء."]},
+  {id:"proj-sol",ic:"i-solar",   fr:["Projecteurs solaires","Projecteurs autonomes avec panneau et télécommande."], ar:["كشافات شمسية","كشافات مستقلة بلوحة شمسية وريموت."]},
+  {id:"proj",    ic:"i-flood",   fr:["Projecteurs LED, COB & SMD","Pour stades, façades, dépôts et chantiers."], ar:["كشافات LED وCOB وSMD الكهربائية","للملاعب والواجهات والمخازن والورشات."]},
+  {id:"deco",    ic:"i-lamp",    fr:["Appliques & lampes","Appliques décoratives, hublots, lampes et halogènes."], ar:["أباليك ومصابيح","أباليك ديكور، هبلو، مصابيح وهالوجين."]},
+  {id:"energie", ic:"i-inverter",fr:["Kits solaires & onduleurs","Kits domestiques, onduleurs, régulateurs, convertisseurs."], ar:["كيتات شمسية وأوندولور","كيتات للدار، أوندولور، منظمات ومحولات."]},
+  {id:"pompage", ic:"i-pump",    fr:["Pompage solaire","Pompes et variateurs solaires pour forages et irrigation."], ar:["الضخ بالطاقة الشمسية","مضخات ومغيرات سرعة للآبار والسقي."]},
+  {id:"batt",    ic:"i-battery", fr:["Batteries & accessoires","Batteries, câbles, protections et accessoires."], ar:["بطاريات ولوازم","بطاريات، كوابل، حمايات ولوازم."]}
+];
+
+/* Produits : ajoutez vos produits ici (img = chemin de la photo, optionnel) */
+const PRODUCTS = [
+  {cat:"sol-pub", tag:"TOP", fr:["Lampadaire solaire All-in-Two","Panneau séparé orientable, allumage automatique la nuit."], ar:["عمود All-in-Two شمسي","لوحة منفصلة قابلة للتوجيه، يشعل وحدو في الليل."]},
+  {cat:"sol-pub", fr:["Luminaire solaire All-in-One","Tout intégré : panneau, batterie et LED dans un seul bloc."], ar:["مصباح All-in-One شمسي","كلش مدمج: اللوحة والبطارية والضو في قطعة وحدة."]},
+  {cat:"sol-pub", fr:["Luminaire rond solaire","Pour jardins, parcs et allées piétonnes."], ar:["مصباح شمسي دائري","للحدائق والمنتزهات وممرات الراجلين."]},
+  {cat:"led",     fr:["Luminaire routier LED","Éclairage puissant et économique pour l'éclairage public."], ar:["مصباح LED للطرقات","ضو قوي واقتصادي للإنارة العمومية."]},
+  {cat:"led",     fr:["Luminaire COB","Flux lumineux concentré, boîtier robuste."], ar:["مصباح COB قوي","ضو مركّز وهيكل متين."]},
+  {cat:"proj-sol",tag:"NOUVEAU", fr:["Projecteur solaire","Avec panneau, télécommande et allumage automatique."], ar:["كشاف شمسي","باللوحة والريموت ويشعل وحدو."]},
+  {cat:"proj",    fr:["Projecteur LED SMD","Pour façades, parkings et dépôts."], ar:["كشاف SMD كهربائي","للواجهات والباركينغ والمخازن."]},
+  {cat:"proj",    fr:["Projecteur COB","Haute puissance pour stades et grands espaces."], ar:["كشاف COB قوي","قوة عالية للملاعب والمساحات الكبيرة."]},
+  {cat:"deco",    fr:["Applique murale décorative","Éclairage d'ambiance intérieur et extérieur."], ar:["أباليك حائطي ديكور","إنارة ديكور داخلية وخارجية."]},
+  {cat:"deco",    fr:["Hublot LED","Étanche, pour couloirs, escaliers et extérieurs."], ar:["هبلو LED مقاوم للماء","مقاوم للماء، للممرات والدروج والخارج."]},
+  {cat:"energie", fr:["Kit solaire domestique","Électricité solaire pour maison, ferme ou chalet."], ar:["كيت شمسي للدار","كهرباء شمسية للدار، الفيرمة ولا الشالي."]},
+  {cat:"energie", fr:["Onduleur solaire","Convertit l'énergie solaire pour vos appareils."], ar:["أوندولور شمسي","يحوّل الطاقة الشمسية لأجهزتك."]},
+  {cat:"pompage", fr:["Pompe solaire immergée","Pour forages et irrigation, sans gasoil ni électricité."], ar:["مضخة شمسية غاطسة","للآبار والسقي، بلا مازوت بلا كهرباء."]},
+  {cat:"pompage", fr:["Variateur de pompage solaire","Pilote la pompe directement depuis les panneaux."], ar:["مغيّر سرعة للضخ الشمسي","يشغّل المضخة مباشرة من اللوحات."]},
+  {cat:"batt",    fr:["Batterie solaire","Stockage d'énergie pour vos installations solaires."], ar:["بطارية شمسية","تخزين الطاقة لمنشآتك الشمسية."]},
+  {cat:"batt",    fr:["Câbles & protections","Câbles solaires, disjoncteurs, parafoudres."], ar:["كوابل وحمايات","كوابل شمسية، ديسجونكتور، مانعات الصواعق."]}
+];
+
+/* Réalisations : remplacez par vos photos (img) et lieux */
+const PROJECTS = [
+  {cat:"sol-pub", img:"", fr:["Éclairage public solaire","Wilaya de …"], ar:["إنارة عمومية شمسية","ولاية …"]},
+  {cat:"proj",    img:"", fr:["Éclairage d'un stade","Wilaya de …"], ar:["إنارة ملعب","ولاية …"]},
+  {cat:"pompage", img:"", fr:["Pompage solaire agricole","Wilaya de …"], ar:["ضخ شمسي فلاحي","ولاية …"]},
+  {cat:"energie", img:"", fr:["Kit solaire domestique","Wilaya de …"], ar:["كيت شمسي للدار","ولاية …"]},
+  {cat:"sol-pub", img:"", fr:["Lampadaires All-in-Two","Wilaya de …"], ar:["أعمدة All-in-Two الشمسية","ولاية …"]},
+  {cat:"proj-sol",img:"", fr:["Projecteurs solaires","Wilaya de …"], ar:["كشافات شمسية","ولاية …"]}
+];
+
+const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"];
+
+/* ===================== TEXTES FR / AR ===================== */
+const T = {
+ fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", proj_add:"Photo à ajouter", choose:"Choisir…" },
+ ar:{
+  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", proj_add:"زيد الصورة", choose:"اختر…",
+  nav_home:"الرئيسية", nav_products:"المنتجات", nav_services:"الخدمات", nav_projects:"إنجازاتنا", nav_about:"من نحن", nav_contact:"اتصل بنا",
+  cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
+  hero_eyebrow:"الإنارة العمومية · الطاقة الشمسية",
+  hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
+  hero_sub:"URBALUX، شريكك في الإنارة العمومية والطاقة الشمسية: مصابيح LED وشمسية، كشافات، كيتات شمسية وضخ المياه، من الدراسة حتى التركيب، في كامل الجزائر.",
+  b1:"طاقة شمسية 100%", b2:"توصيل لـ 58 ولاية", b3:"نصيحة وخدمة ما بعد البيع",
+  cat_eyebrow:"تشكيلتنا", cat_title:"كلش للإنارة والطاقة الشمسية", cat_lead:"منتجات مختارة للبلديات، الشركات، الفلاحين والخواص.",
+  prod_eyebrow:"الكتالوج", prod_title:"منتجاتنا", prod_lead:"اطلب السعر والتوفر مباشرة على الواتساب، نردّو عليك بسرعة.",
+  search_ph:"ابحث على منتج… (مثلاً: كشاف 200W)", empty:"ما لقيناش هاد المنتج. اتصل بنا، يمكن راهو عندنا في المخزن.",
+  pdf_title:"قائمة الأسعار الكاملة", pdf_sub:"استقبل قائمة أسعارنا المحدّثة (TTC) بصيغة PDF على الواتساب.", pdf_btn:"استقبل الأسعار",
+  svc_eyebrow:"خدماتنا", svc_title:"من الدراسة حتى التشغيل", svc_lead:"طرف واحد لمشروعك كامل في الإنارة ولا الطاقة الشمسية.",
+  s1t:"الدراسة", s1p:"نحسبو منشأتك: إنارة عمومية، كيتات شمسية، ضخ المياه. نختارو القوة المناسبة لحاجتك.",
+  s2t:"التوريد", s2p:"مخزون كبير من المصابيح، الكشافات، اللوحات، البطاريات واللوازم، بأحسن جودة مقابل السعر.",
+  s3t:"التركيب", s3p:"فريقنا يركّب ويشغّل منشآتك، مع احترام المعايير والآجال.",
+  s4t:"خدمة ما بعد البيع", s4p:"نصيحة، ضمان ومتابعة بعد الشراء: نبقاو معاك.",
+  why_eyebrow:"علاش URBALUX؟", why_title:"ضو يدوم، وطاقة ما تكلفكش", why_lead:"URBALUX ترافق البلديات، الشركات، الفلاحين والخواص بحلول إنارة وطاقة شمسية موثوقة، اقتصادية وصديقة للبيئة.",
+  a1:"الشوارع والطرقات", a2:"الحدائق والمنتزهات", a3:"الملاعب", a4:"المصانع والمخازن", a5:"المزارع والآبار", a6:"الديار",
+  w1t:"جودة مضمونة", w1p:"منتجات مختارة على متانتها ومردودها، مناسبة لمناخ الجزائر.",
+  w2t:"اقتصاد في الطاقة", w2p:"LED وطاقة شمسية: استهلاك أقل، وصفر فاتورة للإنارة الشمسية.",
+  w3t:"نصيحة على حسابك", w3p:"نعاونوك تختار الحل المناسب بالسعر المناسب، بلا ما تخلّص زايد.",
+  w4t:"مخزون وتوصيل", w4p:"السلعة ديما متوفرة وتوصيل سريع لكل الولايات.",
+  proj_eyebrow:"إنجازاتنا", proj_title:"مشاريعنا في الميدان", proj_lead:"إنارة عمومية شمسية، كشافات، كيتات للديار وضخ المياه: بعض المنشآت اللي ركّبتها فرقنا.",
+  ct_eyebrow:"اتصال وعرض سعر", ct_title:"حكيلنا على مشروعك", ct_lead:"عمّر الاستمارة: طلبك يوصل مباشرة للواتساب تاعنا ونردّو عليك بسرعة بعرض سعر.", ct_phone:"الهاتف",
+  f_title:"طلب عرض سعر مجاني", f_name:"الاسم / الشركة", f_phone:"الهاتف", f_wilaya:"الولاية", f_type:"نوع المشروع", f_msg:"واش تحتاج (الكمية، القوة، المكان…)", f_send:"ابعث على الواتساب", f_note:"مجاني وبلا التزام.",
+  f_about:"URBALUX، شريكك في الإنارة العمومية والطاقة الشمسية في الجزائر.", ft_links:"روابط", ft_ranges:"التشكيلة", rights:"جميع الحقوق محفوظة.", made:"الإنارة العمومية والطاقة الشمسية · الجزائر"
+ }
+};
+/* store the French originals from the HTML */
+document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(!(k in T.fr))T.fr[k]=el.dataset.html!==undefined?el.innerHTML:el.textContent});
+document.querySelectorAll("[data-ph]").forEach(el=>{T.fr[el.dataset.ph]=el.placeholder});
+
+let lang = localStorage.getItem("ux_lang") || "fr";
+let curCat = "all", curProj = "all";
+const t = k => (T[lang][k] ?? T.fr[k] ?? k);
+const L = o => o[lang] || o.fr;
+const wa = txt => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
+const icon = id => `<svg><use href="#${id}"/></svg>`;
+const catOf = id => CATS.find(c=>c.id===id);
+
+function render(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const v=t(el.dataset.i); if(el.dataset.html!==undefined) el.innerHTML=v; else el.textContent=v;
+  });
+  document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+
+  document.getElementById("cats").innerHTML = CATS.map(c=>`
+    <button class="cat reveal" data-go="${c.id}">
+      <div class="ic">${icon(c.ic)}</div><h3>${L(c)[0]}</h3><p>${L(c)[1]}</p>
+      <span class="go">${t("more")} ${icon("i-arrow")}</span>
+    </button>`).join("");
+  document.getElementById("fcats").innerHTML = CATS.slice(0,6).map(c=>`<li><a href="#produits" data-go="${c.id}">${L(c)[0]}</a></li>`).join("");
+
+  const filt = (id,cur,used)=>`<button data-f="all" class="${cur==="all"?"on":""}">${t("all")}</button>`+
+    CATS.filter(c=>used.has(c.id)).map(c=>`<button data-f="${c.id}" class="${cur===c.id?"on":""}">${L(c)[0]}</button>`).join("");
+  document.getElementById("filters").innerHTML = filt("filters",curCat,new Set(PRODUCTS.map(p=>p.cat)));
+  document.getElementById("pfilters").innerHTML = filt("pfilters",curProj,new Set(PROJECTS.map(p=>p.cat)));
+
+  const sel=document.getElementById("ptype");
+  sel.innerHTML=`<option value="">${t("choose")}</option>`+CATS.map(c=>`<option>${L(c)[0]}</option>`).join("");
+  const w=document.getElementById("wilaya");
+  if(!w.options.length) w.innerHTML=`<option value="">…</option>`+WILAYAS.map((n,i)=>`<option>${String(i+1).padStart(2,"0")} - ${n}</option>`).join("");
+  w.options[0].textContent=t("choose");
+
+  document.querySelectorAll(".waLink").forEach(a=>a.href=wa(t("wa_hello")));
+  document.getElementById("pdfBtn").href = wa(t("wa_hello")+t("wa_pdf"));
+  [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
+    const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
+  });
+  renderProducts(); renderProjects(); observe();
+}
+
+function renderProducts(){
+  const q=(document.getElementById("q").value||"").toLowerCase().trim();
+  const list=PRODUCTS.filter(p=>(curCat==="all"||p.cat===curCat) &&
+    (!q || (p.fr.join(" ")+" "+p.ar.join(" ")+" "+catOf(p.cat).fr[0]).toLowerCase().includes(q)));
+  document.getElementById("products").innerHTML = list.map(p=>{
+    const c=catOf(p.cat);
+    return `<article class="prod">
+      <div class="ph">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.img?`<img src="${p.img}" alt="${L(p)[0]}" loading="lazy">`:icon(c.ic)}</div>
+      <div class="bd"><span class="cl">${L(c)[0]}</span><h3>${L(p)[0]}</h3><p>${L(p)[1]}</p>
+        <div class="ask"><a class="w" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.fr[0])}">${t("ask")}</a></div>
+      </div></article>`}).join("");
+  document.getElementById("empty").style.display = list.length?"none":"block";
+}
+
+function renderProjects(){
+  const list=PROJECTS.filter(p=>curProj==="all"||p.cat===curProj);
+  document.getElementById("projects").innerHTML = list.map(p=>`
+    <div class="proj reveal">${p.img?`<img src="${p.img}" alt="${L(p)[0]}" loading="lazy">`:`<div class="art">${icon(catOf(p.cat).ic)}</div>`}
+      <div class="cap"><small>${L(p)[1]}</small><h3>${L(p)[0]}</h3></div></div>`).join("");
+}
+
+let io;
+function observe(){
+  io && io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".reveal:not(.in)").forEach(el=>io.observe(el));
+}
+
+/* events */
+document.addEventListener("click",e=>{
+  const lb=e.target.closest(".lang button"); if(lb){lang=lb.dataset.lang;localStorage.setItem("ux_lang",lang);render();return}
+  const go=e.target.closest("[data-go]"); if(go){curCat=go.dataset.go;render();document.getElementById("produits").scrollIntoView();return}
+  const f=e.target.closest("#filters [data-f]"); if(f){curCat=f.dataset.f;render();return}
+  const pf=e.target.closest("#pfilters [data-f]"); if(pf){curProj=pf.dataset.f;render();return}
+  if(e.target.closest("#nav a")) document.getElementById("nav").classList.remove("open");
+});
+document.getElementById("q").addEventListener("input",renderProducts);
+document.getElementById("burger").onclick=()=>document.getElementById("nav").classList.toggle("open");
+const topBtn=document.getElementById("top");
+topBtn.onclick=()=>scrollTo({top:0});
+addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>600),{passive:true});
+
+/* active menu link */
+const secs=[...document.querySelectorAll("section[id]")];
+addEventListener("scroll",()=>{
+  let cur=secs[0].id; secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur));
+},{passive:true});
+
+document.getElementById("quote").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const lines = lang==="ar"
+    ? [`طلب عرض سعر – موقع URBALUX`,`الاسم: ${d.name}`,`الهاتف: ${d.phone}`,`الولاية: ${d.wilaya}`,`المشروع: ${d.type}`,d.msg?`التفاصيل: ${d.msg}`:""]
+    : [`Demande de devis – site URBALUX`,`Nom : ${d.name}`,`Téléphone : ${d.phone}`,`Wilaya : ${d.wilaya}`,`Projet : ${d.type}`,d.msg?`Détails : ${d.msg}`:""];
+  window.open(wa(lines.filter(Boolean).join("\n")),"_blank");
+});
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
