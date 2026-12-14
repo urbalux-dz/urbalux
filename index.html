@@ -64,9 +64,11 @@ nav a:hover::after,nav a.active::after{width:100%}
 .burger svg{width:28px;height:28px}
 
 /* hero */
-.hero{position:relative;background:radial-gradient(1200px 600px at 80% 10%,#123B91 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;overflow:hidden;padding:80px 0 120px}
+.hero{position:relative;background:linear-gradient(90deg,rgba(7,26,63,.96) 0%,rgba(7,26,63,.82) 42%,rgba(7,26,63,.25) 75%,rgba(7,26,63,.1) 100%),url(img/hero-route.jpg) center/cover no-repeat,var(--navy);color:#fff;overflow:hidden;padding:110px 0 150px;min-height:600px}
+[dir=rtl] .hero{background:linear-gradient(270deg,rgba(7,26,63,.96) 0%,rgba(7,26,63,.82) 42%,rgba(7,26,63,.25) 75%,rgba(7,26,63,.1) 100%),url(img/hero-route.jpg) center/cover no-repeat,var(--navy)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:#fff;clip-path:polygon(0 100%,100% 30%,100% 100%)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.hero .wrap{position:relative;z-index:1}
+.hero .wrap>div{max-width:620px}
 .hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;font-weight:800;margin:.5rem 0 1rem}
 .hero h1 em{font-style:normal;color:var(--green-l)}
 .hero p.sub{color:#C9D5EA;font-size:1.08rem;max-width:540px}
@@ -126,7 +128,8 @@ nav a:hover::after,nav a.active::after{width:100%}
 .prod:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
 .prod .ph{aspect-ratio:4/3;background:linear-gradient(150deg,#EAF0FC,#F3FAF5);display:grid;place-items:center;color:var(--blue);position:relative}
 .prod .ph svg{width:30%;height:auto;opacity:.9}
-.prod .ph img{width:100%;height:100%;object-fit:contain;padding:8%}
+.prod .ph img{width:100%;height:100%;object-fit:contain;padding:4%}
+.prod .ph.has-img{background:#fff;border-bottom:1px solid var(--line)}
 .prod .tag{position:absolute;top:.8rem;inset-inline-start:.8rem;background:var(--green);color:#fff;font-size:.7rem;font-weight:700;padding:.25em .7em;border-radius:999px;letter-spacing:.04em}
 .prod .bd{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
 .prod .cl{font-size:.74rem;color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
@@ -232,7 +235,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .hero{padding:48px 0 100px}
   .hero .wrap,.why .wrap,.quote .wrap,.pillars{grid-template-columns:1fr}
   .pillars{margin-top:-30px}
-  .hero-art{max-width:420px;margin:0 auto;order:-1}
+  .hero,[dir=rtl] .hero{background:linear-gradient(180deg,rgba(7,26,63,.55) 0%,rgba(7,26,63,.85) 45%,rgba(7,26,63,.97) 100%),url(img/hero-route.jpg) 30% center/cover no-repeat,var(--navy);min-height:0}
   .cats,.products,.projects{grid-template-columns:repeat(2,1fr)}
   section{padding:64px 0}
   .tb-l .hide-m{display:none}
@@ -353,42 +356,6 @@ footer .logo img{height:44px;margin-bottom:1rem}
         <div class="badge"><i><svg><use href="#i-truck"/></svg></i><span data-i="b2">Livraison 58 wilayas</span></div>
         <div class="badge"><i><svg><use href="#i-shield"/></svg></i><span data-i="b3">Conseil &amp; SAV</span></div>
       </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 480 440">
-        <defs>
-          <radialGradient id="lg" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#FFF6C9" stop-opacity=".9"/><stop offset=".5" stop-color="#FFE27A" stop-opacity=".25"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
-          <linearGradient id="pn" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#1D5BEA"/><stop offset="1" stop-color="#0A2E85"/></linearGradient>
-          <linearGradient id="pole" x1="0" x2="1"><stop offset="0" stop-color="#C9D3E3"/><stop offset=".5" stop-color="#F4F7FB"/><stop offset="1" stop-color="#9FAEC6"/></linearGradient>
-        </defs>
-        <circle cx="400" cy="70" r="34" fill="#F5F8FF" opacity=".9"/><circle cx="388" cy="62" r="30" fill="#0C2554"/>
-        <g fill="#fff" opacity=".7"><circle cx="60" cy="50" r="1.6"/><circle cx="130" cy="30" r="1.2"/><circle cx="300" cy="40" r="1.4"/><circle cx="460" cy="150" r="1.2"/><circle cx="30" cy="140" r="1"/><circle cx="210" cy="20" r="1"/></g>
-        <path d="M0 360 L60 330 L120 345 L180 315 L250 340 L320 320 L390 342 L480 318 V440 H0z" fill="#0A1E47"/>
-        <rect x="0" y="380" width="480" height="60" fill="#06132E"/>
-        <path d="M0 405 H480" stroke="#2DD45E" stroke-width="3" stroke-dasharray="26 18" opacity=".55"/>
-        <polygon class="glow" points="255,170 120,395 400,395" fill="url(#lg)"/>
-        <ellipse class="glow" cx="262" cy="392" rx="140" ry="14" fill="#FFE27A" opacity=".35"/>
-        <rect x="196" y="100" width="14" height="290" rx="4" fill="url(#pole)"/>
-        <rect x="186" y="382" width="34" height="10" rx="3" fill="#9FAEC6"/>
-        <path d="M207 140 Q230 140 250 160" stroke="#E5EBF5" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <rect x="236" y="152" width="58" height="16" rx="6" fill="#E9EEF6" transform="rotate(12 265 160)"/>
-        <rect x="244" y="164" width="44" height="5" rx="2" fill="#FFF3B0" transform="rotate(12 265 160)"/>
-        <g transform="rotate(-18 150 95)">
-          <rect x="88" y="70" width="140" height="62" rx="5" fill="url(#pn)" stroke="#E5EBF5" stroke-width="4"/>
-          <path d="M123 72v58M158 72v58M193 72v58M90 101h136" stroke="#5E8BF0" stroke-width="2"/>
-        </g>
-        <path d="M203 116 L172 104" stroke="#E5EBF5" stroke-width="6" stroke-linecap="round"/>
-        <g transform="translate(330 250)">
-          <rect x="-2" y="0" width="7" height="140" rx="2" fill="#7E8FAD"/>
-          <rect x="-26" y="-8" width="58" height="26" rx="3" fill="url(#pn)" stroke="#C9D3E3" stroke-width="2" transform="rotate(-15 3 5)"/>
-          <circle cx="16" cy="30" r="5" fill="#FFF3B0" class="glow"/>
-        </g>
-        <g transform="translate(70 290)">
-          <rect x="-2" y="0" width="6" height="100" rx="2" fill="#6F81A1"/>
-          <rect x="-20" y="-6" width="44" height="20" rx="3" fill="url(#pn)" stroke="#C9D3E3" stroke-width="2" transform="rotate(-15 2 4)"/>
-          <circle cx="14" cy="22" r="4" fill="#FFF3B0" class="glow"/>
-        </g>
-      </svg>
     </div>
   </div>
 </section>
@@ -579,25 +546,27 @@ const CATS = [
 /* Produits : nom (FR), description FR, nom AR, description AR. Ajoutez img:"img/products/xxx.jpg" pour la photo */
 const P = (cat,ic,name,fr,arName,ar,extra={}) => ({cat,ic,fr:[name,fr],ar:[arName,ar],...extra});
 const PRODUCTS = [
-  P("energie","i-home","Domestique solaire","Système solaire pour alimenter votre maison, ferme ou chalet.","نظام شمسي للدار","كهرباء شمسية للدار، الفيرمة ولا الشالي.",{tag:"TOP"}),
-  P("energie","i-pump","Pompage solaire","Pompes et variateurs solaires pour forages et irrigation, sans gasoil.","الضخ الشمسي","مضخات ومغيرات شمسية للآبار والسقي، بلا مازوت."),
-  P("energie","i-solar","Panneau solaire","Panneaux photovoltaïques pour toutes vos installations solaires.","لوح شمسي","ألواح فوطوفولطية لكل المنشآت الشمسية."),
-  P("energie","i-battery","Batterie solaire GEL","Batteries GEL pour le stockage de l'énergie solaire.","بطارية شمسية GEL","بطاريات جال لتخزين الطاقة الشمسية."),
-  P("energie","i-regul","Régulateur de charge","Protège vos batteries et optimise leur charge.","منظم الشحن","يحمي البطاريات ويحسّن الشحن."),
-  P("energie","i-inverter","Onduleur Off Grid","Pour les installations autonomes, avec batteries.","أوندولور Off Grid","للمنشآت المستقلة بالبطاريات."),
+  P("energie","i-home","Domestique solaire","Système solaire pour alimenter votre maison, ferme ou chalet.","نظام شمسي للدار","كهرباء شمسية للدار، الفيرمة ولا الشالي.",{tag:"TOP",img:"img/products/domestique-solaire.jpg"}),
+  P("energie","i-pump","Pompage solaire","Pompes et variateurs solaires pour forages et irrigation, sans gasoil.","الضخ الشمسي","مضخات ومغيرات شمسية للآبار والسقي، بلا مازوت.",{img:"img/products/pompage-solaire.jpg"}),
+  P("energie","i-solar","Panneau solaire","Panneaux photovoltaïques pour toutes vos installations solaires.","لوح شمسي","ألواح فوطوفولطية لكل المنشآت الشمسية.",{img:"img/products/panneau-solaire.jpg"}),
+  P("energie","i-battery","Batterie solaire GEL","Batteries GEL pour le stockage de l'énergie solaire.","بطارية شمسية GEL","بطاريات جال لتخزين الطاقة الشمسية.",{img:"img/products/batterie-solaire-gel.jpg"}),
+  P("energie","i-regul","Régulateur de charge","Protège vos batteries et optimise leur charge.","منظم الشحن","يحمي البطاريات ويحسّن الشحن.",{img:"img/products/regulateur-de-charge.jpg"}),
+  P("energie","i-inverter","Onduleur Off Grid","Pour les installations autonomes, avec batteries.","أوندولور Off Grid","للمنشآت المستقلة بالبطاريات.",{img:"img/products/onduleur-off-grid.jpg"}),
   P("energie","i-grid","Onduleur On Grid","Raccordé au réseau, pour réduire votre facture.","أوندولور On Grid","مربوط بالشبكة، باش تنقص الفاتورة."),
-  P("energie","i-converter","Convertisseur DC/AC","Transforme le courant continu en courant alternatif.","محوّل DC/AC","يحوّل التيار المستمر لتيار متناوب."),
-  P("energie","i-portable","Kits nomade solaire","Énergie solaire portable : camping, chantier, élevage.","كيت شمسي متنقل","طاقة شمسية تتنقل معاك: كامبينغ، ورشة، رعي."),
-  P("energie","i-cable","Accessoires DC","Câbles solaires, connecteurs, protections et fixations.","لوازم DC","كوابل شمسية، كونيكتور، حمايات وتثبيت."),
+  P("energie","i-converter","Convertisseur DC/AC","Transforme le courant continu en courant alternatif.","محوّل DC/AC","يحوّل التيار المستمر لتيار متناوب.",{img:"img/products/convertisseur-dc-ac.jpg"}),
+  P("energie","i-portable","Kits nomade solaire","Énergie solaire portable : camping, chantier, élevage.","كيت شمسي متنقل","طاقة شمسية تتنقل معاك: كامبينغ، ورشة، رعي.",{img:"img/products/kit-nomade-solaire.jpg"}),
+  P("energie","i-cable","Accessoires DC","Câbles solaires, connecteurs, protections et fixations.","لوازم DC","كوابل شمسية، كونيكتور، حمايات وتثبيت.",{img:"img/products/accessoires-dc.jpg"}),
   P("eclairage","i-street","Luminaire LED 220V COB / SMD","Luminaires routiers LED sur réseau électrique.","مصباح LED 220V","مصابيح طرقات LED على الكهرباء.",{tag:"TOP"}),
-  P("eclairage","i-street","Luminaire solaire","Éclairage public autonome, sans câblage ni facture.","مصباح شمسي","إنارة عمومية مستقلة، بلا كوابل بلا فاتورة."),
-  P("eclairage","i-flood","Projecteur LED","Pour stades, façades, parkings et dépôts.","كشاف LED","للملاعب، الواجهات، الباركينغ والمخازن."),
-  P("eclairage","i-flood","Projecteur solaire","Projecteur autonome avec panneau et télécommande.","كشاف شمسي","كشاف مستقل باللوحة والريموت."),
+  P("eclairage","i-street","Luminaire solaire All-in-One","Panneau, batterie et LED intégrés : sans câblage ni facture.","مصباح شمسي All-in-One","اللوحة والبطارية والضو في قطعة وحدة: بلا كوابل بلا فاتورة.",{tag:"TOP",img:"img/products/luminaire-solaire-all-in-one.jpg"}),
+  P("eclairage","i-street","Luminaire solaire All-in-Two","Panneau séparé et orientable, pour rues et routes.","مصباح شمسي All-in-Two","لوحة منفصلة وقابلة للتوجيه، للشوارع والطرقات.",{img:"img/products/luminaire-solaire-all-in-two.jpg"}),
+  P("eclairage","i-flood","Projecteur LED","Pour stades, façades, parkings et dépôts.","كشاف LED","للملاعب، الواجهات، الباركينغ والمخازن.",{img:"img/products/projecteur-led.jpg"}),
+  P("eclairage","i-flood","Projecteur solaire","Projecteur autonome avec panneau et télécommande.","كشاف شمسي","كشاف مستقل باللوحة والريموت.",{img:"img/products/projecteur-solaire.jpg"}),
   P("eclairage","i-reflector","Réflecteur LED","Éclairage puissant et ciblé.","ريفلكتور LED","ضو قوي وموجّه."),
   P("eclairage","i-ceiling","Plafonnier LED","Éclairage intérieur économique.","بلافونيي LED","إنارة داخلية اقتصادية."),
   P("eclairage","i-lamp","Applique solaire","Applique murale autonome pour extérieurs.","أبليك شمسي","أبليك حائطي مستقل للخارج."),
+  P("eclairage","i-park","Borne solaire de jardin","Pour jardins, allées, parcs et résidences.","عمود حديقة شمسي","للحدائق، الممرات، المنتزهات والإقامات.",{img:"img/products/borne-solaire.jpg"}),
   P("eclairage","i-bulb","Lampe LED","Ampoules LED basse consommation.","لامبة LED","لامبات LED اقتصادية."),
-  P("eclairage","i-tube","Tube LED","Pour bureaux, ateliers, commerces et dépôts.","تيب LED","للمكاتب، الورشات، الحوانت والمخازن."),
+  P("eclairage","i-tube","Tube LED","Pour bureaux, ateliers, commerces et dépôts.","تيب LED","للمكاتب، الورشات، الحوانت والمخازن.",{img:"img/products/tube-led.jpg"}),
   P("eclairage","i-diffuser","Diffuseur LED","Dalles et diffuseurs LED pour faux plafond.","ديفيزور LED","بلاطات وديفيزور LED للفو بلافون.")
 ];
 
@@ -672,7 +641,7 @@ function render(){
     el.innerHTML = PRODUCTS.filter(p=>p.cat===el.dataset.dom).map(p=>`<button data-prod="${p.fr[0]}" data-dom="${p.cat}">${p.fr[0]}</button>`).join("");
   });
   document.getElementById("fcats").innerHTML = CATS.map(c=>`<li><a href="#produits" data-go="${c.id}">${L(c)[0]}</a></li>`).join("")+
-    ["Luminaire solaire","Projecteur solaire","Panneau solaire","Pompage solaire"].map(n=>`<li><a href="#produits" data-prod="${n}">${n}</a></li>`).join("");
+    ["Luminaire solaire All-in-One","Projecteur solaire","Panneau solaire","Pompage solaire"].map(n=>`<li><a href="#produits" data-prod="${n}">${n}</a></li>`).join("");
 
   const filt = (id,cur,used)=>`<button data-f="all" class="${cur==="all"?"on":""}">${t("all")}</button>`+
     CATS.filter(c=>used.has(c.id)).map(c=>`<button data-f="${c.id}" class="${cur===c.id?"on":""}">${L(c)[0]}</button>`).join("");
@@ -700,7 +669,7 @@ function renderProducts(){
   document.getElementById("products").innerHTML = list.map(p=>{
     const c=catOf(p.cat);
     return `<article class="prod">
-      <div class="ph">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.img?`<img src="${p.img}" alt="${p.fr[0]}" loading="lazy">`:icon(p.ic)}</div>
+      <div class="ph${p.img?" has-img":""}">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.img?`<img src="${p.img}" alt="${p.fr[0]}" loading="lazy">`:icon(p.ic)}</div>
       <div class="bd"><span class="cl">${L(c)[0]}</span><h3>${p.fr[0]}</h3>${lang==="ar"?`<span class="arn">${p.ar[0]}</span>`:""}<p>${L(p)[1]}</p>
         <div class="ask"><a class="w" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.fr[0])}">${t("ask")}</a></div>
       </div></article>`}).join("");
