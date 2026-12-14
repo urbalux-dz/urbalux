@@ -95,9 +95,9 @@ nav a:hover::after,nav a.active::after{width:100%}
 [dir=rtl] .pillar li::before{transform:rotate(45deg)}
 
 .plist{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
-.plist button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.4em .9em;font:500 .82rem 'Poppins',sans-serif;color:var(--navy);cursor:pointer;transition:.2s;direction:ltr}
-.plist button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-.pillar .pic.g + div .plist button:hover{background:var(--green);border-color:var(--green)}
+.plist .chip{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.4em .9em;font:500 .82rem 'Poppins',sans-serif;color:var(--navy);cursor:pointer;transition:.2s;unicode-bidi:plaintext}
+.plist .chip:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.pillar .pic.g + div .plist .chip:hover{background:var(--green);border-color:var(--green)}
 .prod h3{direction:ltr;unicode-bidi:plaintext}
 .prod .arn{font-size:.82rem;font-weight:600;color:var(--blue)}
 /* categories */
@@ -142,6 +142,77 @@ nav a:hover::after,nav a.active::after{width:100%}
 .pdf-cta{margin-top:2.6rem;background:linear-gradient(120deg,var(--blue),var(--blue-d));color:#fff;border-radius:20px;padding:1.8rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 .pdf-cta h3{font-size:1.25rem}.pdf-cta p{color:#D5E0F7;font-size:.92rem}
 
+/* gammes */
+.dtabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1.6rem 0 2rem}
+.dtabs button{border:1px solid var(--line);background:#fff;padding:.6em 1.3em;border-radius:999px;font:600 .9rem var(--font);color:var(--ink);cursor:pointer;transition:.2s;display:inline-flex;gap:.5em;align-items:center}
+.dtabs button svg{width:18px;height:18px}
+.dtabs button.on,.dtabs button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.grp{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s;color:inherit}
+.grp:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
+.grp .cv{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.grp .cv img{width:100%;height:100%;object-fit:contain;padding:6%;transition:.4s}
+.grp:hover .cv img{transform:scale(1.06)}
+.grp .dom{position:absolute;top:.7rem;inset-inline-start:.7rem;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.3em .75em;border-radius:999px;background:#E8EFFE;color:var(--blue)}
+.grp .dom.e{background:#E6F7EB;color:#0E7A2C}
+.grp .gb{padding:1rem 1.1rem 1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex:1}
+.grp h3{font-size:1rem;color:var(--navy);line-height:1.3}
+.grp small{color:var(--muted);font-size:.8rem}
+.grp .go2{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center;color:var(--blue);transition:.2s}
+.grp:hover .go2{background:var(--blue);color:#fff}
+.grp .go2 svg{width:18px;height:18px}
+[dir=rtl] .grp .go2 svg{transform:scaleX(-1)}
+
+/* page gamme */
+#gamme-view{display:none;background:var(--bg);padding:0 0 70px}
+body.in-gamme #gamme-view{display:block}
+body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #pourquoi,body.in-gamme #realisations{display:none}
+.g-head{background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,#123B91);color:#fff;padding:34px 0 40px}
+.crumbs{font-size:.84rem;color:#AFC0DA;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.crumbs a:hover{color:#fff}.crumbs b{color:#fff;font-weight:600}
+.g-head h1{font-size:clamp(1.6rem,3.5vw,2.4rem);margin:.5rem 0 .2rem;font-weight:800}
+.g-head p{color:#C9D5EA;font-size:.95rem}
+.g-tools{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1.3rem}
+.g-tools .search{margin:0;flex:1;min-width:220px;max-width:420px}
+.back{display:inline-flex;align-items:center;gap:.4em;color:#fff;font-weight:600;font-size:.9rem;border:1px solid rgba(255,255,255,.3);padding:.65em 1.1em;border-radius:999px}
+.back:hover{background:rgba(255,255,255,.1)}
+.back svg{width:16px;height:16px;transform:scaleX(-1)}
+[dir=rtl] .back svg{transform:none}
+.g-body{display:grid;grid-template-columns:260px 1fr;gap:1.6rem;margin-top:1.6rem;align-items:start}
+.g-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.8rem;position:sticky;top:92px}
+.g-side h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);padding:.7rem .6rem .3rem}
+.g-side a{display:flex;justify-content:space-between;gap:.5rem;padding:.55rem .7rem;border-radius:10px;font-size:.88rem;color:var(--ink)}
+.g-side a span{color:var(--muted);font-size:.78rem}
+.g-side a:hover{background:var(--bg)}
+.g-side a.on{background:var(--blue);color:#fff}.g-side a.on span{color:#D5E0F7}
+.pw{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.pw button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35em .9em;font:600 .8rem 'Poppins',sans-serif;color:var(--navy);cursor:pointer;direction:ltr}
+.pw button.on,.pw button:hover{background:var(--green);border-color:var(--green);color:#fff}
+.pw .lbl{font-size:.82rem;color:var(--muted);align-self:center;margin-inline-end:.3rem;font-weight:600}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.item:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.item .im{aspect-ratio:4/3;background:#fff;border-bottom:1px solid var(--line)}
+.item .im img{width:100%;height:100%;object-fit:contain;padding:5%}
+.item .ib{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.item h3{font-size:.93rem;color:var(--navy);line-height:1.35;unicode-bidi:plaintext;text-align:start}
+.item .ib a{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:.45em;background:#E6F7EB;color:#0E7A2C;font-size:.84rem;font-weight:600;padding:.6em;border-radius:10px}
+.item .ib a:hover{background:var(--green);color:#fff}
+.item .ib a svg{width:16px;height:16px}
+.g-count{font-size:.85rem;color:var(--muted);margin-bottom:.8rem}
+#g-empty{display:none}
+.g-chips{display:none}
+@media (max-width:1024px){.groups{grid-template-columns:repeat(3,1fr)}.items{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .g-body{grid-template-columns:1fr;margin-top:1rem}.g-side{display:none}
+  .g-chips{display:flex;gap:.5rem;overflow-x:auto;padding:1rem 0 .2rem;scrollbar-width:none}
+  .g-chips a{flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45em 1em;font-size:.84rem;font-weight:500;white-space:nowrap}
+  .g-chips a.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .groups{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){.pw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:.2rem}.pw button,.pw .lbl{flex:none}}
+@media (max-width:520px){.groups,.items{grid-template-columns:1fr 1fr;gap:.7rem}.grp .gb{padding:.8rem}.grp h3{font-size:.88rem}.grp .go2{display:none}.item h3{font-size:.84rem}.item .ib{padding:.7rem}.grp .dom{font-size:.6rem}}
+
 /* services */
 .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.6rem;counter-reset:s}
 .svc{padding:2rem 1.5rem;border-radius:var(--r);background:#fff;border:1px solid var(--line);position:relative;counter-increment:s}
@@ -185,14 +256,14 @@ nav a:hover::after,nav a.active::after{width:100%}
 .ci svg{width:22px;height:22px}
 .ci small{display:block;color:var(--muted);font-size:.78rem}
 .ci b{color:var(--navy);font-size:1rem;direction:ltr;unicode-bidi:embed}
-form{background:#fff;border-radius:20px;padding:2rem;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-form h3{grid-column:1/-1;color:var(--navy);font-size:1.25rem}
-form .full{grid-column:1/-1}
+#quote{background:#fff;border-radius:20px;padding:2rem;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+#quote h3{grid-column:1/-1;color:var(--navy);font-size:1.25rem}
+#quote .full{grid-column:1/-1}
 label{font-size:.82rem;font-weight:600;color:var(--ink);display:grid;gap:.35rem}
 input,select,textarea{font:400 .95rem var(--font);padding:.8em 1em;border:1px solid var(--line);border-radius:12px;background:#FAFBFD;outline:none;width:100%;color:var(--ink)}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(11,69,200,.08)}
 textarea{min-height:110px;resize:vertical}
-form .btn{justify-content:center;width:100%}
+#quote .btn{justify-content:center;width:100%}
 .fnote{grid-column:1/-1;font-size:.78rem;color:var(--muted);text-align:center}
 
 /* footer */
@@ -244,7 +315,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .cats,.products,.services,.projects{grid-template-columns:1fr 1fr;gap:.8rem}
   .services,.projects{grid-template-columns:1fr}
   .cat{padding:1.1rem}.cat p{display:none}
-  form{grid-template-columns:1fr;padding:1.4rem}
+  #quote{grid-template-columns:1fr;padding:1.4rem}
   .fgrid{grid-template-columns:1fr}
   .apps{grid-template-columns:repeat(2,1fr)}
   .logo img{height:38px}
@@ -340,6 +411,33 @@ footer .logo img{height:44px;margin-bottom:1rem}
   </div>
 </header>
 
+<!-- PAGE GAMME (affichée à la place de l'accueil quand on ouvre une gamme) -->
+<section id="gamme-view">
+  <div class="g-head">
+    <div class="wrap">
+      <div class="crumbs"><a href="#accueil" data-i="nav_home">Accueil</a><span>›</span><a href="#produits" data-i="nav_products">Produits</a><span>›</span><b id="g-crumb"></b></div>
+      <h1 id="g-title"></h1>
+      <p id="g-sub"></p>
+      <div class="g-tools">
+        <a class="back" href="#produits"><svg><use href="#i-arrow"/></svg><span data-i="all_ranges">Toutes les gammes</span></a>
+        <div class="search"><svg><use href="#i-search"/></svg><input id="gq" type="search" data-ph="search_in" placeholder="Rechercher dans cette gamme…"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="g-chips" id="g-chips"></div>
+    <div class="g-body">
+      <aside class="g-side" id="g-side"></aside>
+      <div>
+        <div class="pw" id="g-pw"></div>
+        <div class="g-count" id="g-count"></div>
+        <div class="items" id="g-items"></div>
+        <p class="empty" id="g-empty" data-i="empty">Aucun produit trouvé. Contactez-nous, nous l'avons peut-être en stock.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- HERO -->
 <section class="hero" id="accueil">
   <div class="wrap">
@@ -385,24 +483,23 @@ footer .logo img{height:44px;margin-bottom:1rem}
   </div>
 </section>
 
-<!-- CATALOGUE -->
+<!-- CATALOGUE : gammes -->
 <section class="catalog" id="produits">
   <div class="wrap">
     <div class="center">
       <span class="eyebrow" data-i="prod_eyebrow">Catalogue</span>
-      <h2 class="title" data-i="prod_title">Nos produits</h2>
-      <p class="lead" data-i="prod_lead">Demandez le prix et la disponibilité directement sur WhatsApp, réponse rapide.</p>
-      <div class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" data-ph="search_ph" placeholder="Rechercher un produit… (ex : projecteur 200W)"></div>
+      <h2 class="title" data-i="prod_title">Nos gammes de produits</h2>
+      <p class="lead" data-i="prod_lead">Choisissez une gamme pour voir tous ses produits, puis demandez le prix sur WhatsApp.</p>
+      <form class="search" id="gsearch"><svg><use href="#i-search"/></svg><input id="q" type="search" data-ph="search_ph" placeholder="Rechercher un produit… (ex : projecteur 200W)"></form>
+      <div class="dtabs" id="dtabs"></div>
     </div>
-    <div class="filters" id="filters"></div>
-    <div class="products" id="products"></div>
-    <p class="empty" id="empty" data-i="empty">Aucun produit trouvé. Contactez-nous, nous l'avons peut-être en stock.</p>
+    <div class="groups" id="groups"></div>
     <div class="pdf-cta reveal">
       <div>
         <h3 data-i="pdf_title">Liste de prix complète</h3>
-        <p data-i="pdf_sub">Recevez notre tarif à jour (prix TTC) en PDF sur WhatsApp.</p>
+        <p data-i="pdf_sub">Recevez notre tarif à jour en PDF sur WhatsApp.</p>
       </div>
-      <a class="btn btn-green" id="pdfBtn" href="#"><svg><use href="#i-doc"/></svg><span data-i="pdf_btn">Recevoir le tarif</span></a>
+      <a class="btn btn-green" id="pdfBtn" href="#" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg><span data-i="pdf_btn">Recevoir le tarif</span></a>
     </div>
   </div>
 </section>
@@ -528,6 +625,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
 <a class="wa waLink" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <button class="top" id="top" aria-label="Haut de page"><svg><use href="#i-up"/></svg></button>
 
+<script src="catalogue.js"></script>
 <script>
 /* ===================== CONFIGURATION (modifier ici) ===================== */
 const CONFIG = {
@@ -541,33 +639,6 @@ const CONFIG = {
 const CATS = [
   {id:"energie",   ic:"i-solar",  fr:["Énergie solaire"], ar:["الطاقة الشمسية"]},
   {id:"eclairage", ic:"i-street", fr:["Éclairage public"], ar:["الإنارة العمومية"]}
-];
-
-/* Produits : nom (FR), description FR, nom AR, description AR. Ajoutez img:"img/products/xxx.jpg" pour la photo */
-const P = (cat,ic,name,fr,arName,ar,extra={}) => ({cat,ic,fr:[name,fr],ar:[arName,ar],...extra});
-const PRODUCTS = [
-  P("energie","i-home","Domestique solaire","Système solaire pour alimenter votre maison, ferme ou chalet.","نظام شمسي للدار","كهرباء شمسية للدار، الفيرمة ولا الشالي.",{tag:"TOP",img:"img/products/domestique-solaire.jpg"}),
-  P("energie","i-pump","Pompage solaire","Pompes et variateurs solaires pour forages et irrigation, sans gasoil.","الضخ الشمسي","مضخات ومغيرات شمسية للآبار والسقي، بلا مازوت.",{img:"img/products/pompage-solaire.jpg"}),
-  P("energie","i-solar","Panneau solaire","Panneaux photovoltaïques pour toutes vos installations solaires.","لوح شمسي","ألواح فوطوفولطية لكل المنشآت الشمسية.",{img:"img/products/panneau-solaire.jpg"}),
-  P("energie","i-battery","Batterie solaire GEL","Batteries GEL pour le stockage de l'énergie solaire.","بطارية شمسية GEL","بطاريات جال لتخزين الطاقة الشمسية.",{img:"img/products/batterie-solaire-gel.jpg"}),
-  P("energie","i-regul","Régulateur de charge","Protège vos batteries et optimise leur charge.","منظم الشحن","يحمي البطاريات ويحسّن الشحن.",{img:"img/products/regulateur-de-charge.jpg"}),
-  P("energie","i-inverter","Onduleur Off Grid","Pour les installations autonomes, avec batteries.","أوندولور Off Grid","للمنشآت المستقلة بالبطاريات.",{img:"img/products/onduleur-off-grid.jpg"}),
-  P("energie","i-grid","Onduleur On Grid","Raccordé au réseau, pour réduire votre facture.","أوندولور On Grid","مربوط بالشبكة، باش تنقص الفاتورة."),
-  P("energie","i-converter","Convertisseur DC/AC","Transforme le courant continu en courant alternatif.","محوّل DC/AC","يحوّل التيار المستمر لتيار متناوب.",{img:"img/products/convertisseur-dc-ac.jpg"}),
-  P("energie","i-portable","Kits nomade solaire","Énergie solaire portable : camping, chantier, élevage.","كيت شمسي متنقل","طاقة شمسية تتنقل معاك: كامبينغ، ورشة، رعي.",{img:"img/products/kit-nomade-solaire.jpg"}),
-  P("energie","i-cable","Accessoires DC","Câbles solaires, connecteurs, protections et fixations.","لوازم DC","كوابل شمسية، كونيكتور، حمايات وتثبيت.",{img:"img/products/accessoires-dc.jpg"}),
-  P("eclairage","i-street","Luminaire LED 220V COB / SMD","Luminaires routiers LED sur réseau électrique.","مصباح LED 220V","مصابيح طرقات LED على الكهرباء.",{tag:"TOP"}),
-  P("eclairage","i-street","Luminaire solaire All-in-One","Panneau, batterie et LED intégrés : sans câblage ni facture.","مصباح شمسي All-in-One","اللوحة والبطارية والضو في قطعة وحدة: بلا كوابل بلا فاتورة.",{tag:"TOP",img:"img/products/luminaire-solaire-all-in-one.jpg"}),
-  P("eclairage","i-street","Luminaire solaire All-in-Two","Panneau séparé et orientable, pour rues et routes.","مصباح شمسي All-in-Two","لوحة منفصلة وقابلة للتوجيه، للشوارع والطرقات.",{img:"img/products/luminaire-solaire-all-in-two.jpg"}),
-  P("eclairage","i-flood","Projecteur LED","Pour stades, façades, parkings et dépôts.","كشاف LED","للملاعب، الواجهات، الباركينغ والمخازن.",{img:"img/products/projecteur-led.jpg"}),
-  P("eclairage","i-flood","Projecteur solaire","Projecteur autonome avec panneau et télécommande.","كشاف شمسي","كشاف مستقل باللوحة والريموت.",{img:"img/products/projecteur-solaire.jpg"}),
-  P("eclairage","i-reflector","Réflecteur LED","Éclairage puissant et ciblé.","ريفلكتور LED","ضو قوي وموجّه."),
-  P("eclairage","i-ceiling","Plafonnier LED","Éclairage intérieur économique.","بلافونيي LED","إنارة داخلية اقتصادية."),
-  P("eclairage","i-lamp","Applique solaire","Applique murale autonome pour extérieurs.","أبليك شمسي","أبليك حائطي مستقل للخارج."),
-  P("eclairage","i-park","Borne solaire de jardin","Pour jardins, allées, parcs et résidences.","عمود حديقة شمسي","للحدائق، الممرات، المنتزهات والإقامات.",{img:"img/products/borne-solaire.jpg"}),
-  P("eclairage","i-bulb","Lampe LED","Ampoules LED basse consommation.","لامبة LED","لامبات LED اقتصادية."),
-  P("eclairage","i-tube","Tube LED","Pour bureaux, ateliers, commerces et dépôts.","تيب LED","للمكاتب، الورشات، الحوانت والمخازن.",{img:"img/products/tube-led.jpg"}),
-  P("eclairage","i-diffuser","Diffuseur LED","Dalles et diffuseurs LED pour faux plafond.","ديفيزور LED","بلاطات وديفيزور LED للفو بلافون.")
 ];
 
 /* Réalisations : remplacez par vos photos (img) et lieux */
@@ -584,9 +655,9 @@ const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa",
 
 /* ===================== TEXTES FR / AR ===================== */
 const T = {
- fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", other:"Autre / plusieurs produits", proj_add:"Photo à ajouter", choose:"Choisir…" },
+ fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", products:"produits", power:"Puissance", results:"Résultats", all_ranges:"Toutes les gammes", search_in:"Rechercher dans cette gamme…", other:"Autre / plusieurs produits", proj_add:"Photo à ajouter", choose:"Choisir…" },
  ar:{
-  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", other:"آخر / بزاف منتجات", proj_add:"زيد الصورة", choose:"اختر…",
+  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", products:"منتوج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هاد المجموعة…", other:"آخر / بزاف منتجات", proj_add:"زيد الصورة", choose:"اختر…",
   nav_home:"الرئيسية", nav_products:"المنتجات", nav_services:"الخدمات", nav_projects:"إنجازاتنا", nav_about:"من نحن", nav_contact:"اتصل بنا",
   cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
   hero_eyebrow:"الطاقة الشمسية · الإنارة العمومية",
@@ -596,9 +667,9 @@ const T = {
   p1t:"الطاقة الشمسية", p1p:"ألواح، بطاريات، أوندولور Off Grid و On Grid، كيتات للديار وكيتات متنقلة، ضخ شمسي: أنتج الكهرباء تاعك بنفسك.", p1a:"كيتات شمسية للديار", p1b:"ضخ شمسي فلاحي", p1c:"ألواح، أوندولور وبطاريات",
   p2t:"الإنارة العمومية", p2p:"مصابيح LED وشمسية للطرقات، كشافات، ريفلكتور وإنارة داخلية LED: حلول تدوم للبلديات، الشركات والخواص.", p2a:"أعمدة شمسية All-in-One / All-in-Two", p2b:"مصابيح LED للطرقات", p2c:"كشافات للملاعب والباركينغ",
   cat_eyebrow:"تشكيلتنا", cat_title:"كلش للطاقة الشمسية والإنارة العمومية", cat_lead:"منتجات مختارة للبلديات، الشركات، الفلاحين والخواص.",
-  prod_eyebrow:"الكتالوج", prod_title:"منتجاتنا", prod_lead:"اطلب السعر والتوفر مباشرة على الواتساب، نردّو عليك بسرعة.",
+  prod_eyebrow:"الكتالوج", prod_title:"تشكيلة منتجاتنا", prod_lead:"اختار مجموعة باش تشوف كل المنتجات تاعها، ومن بعد اطلب السعر على الواتساب.",
   search_ph:"ابحث على منتج… (مثلاً: كشاف 200W)", empty:"ما لقيناش هاد المنتج. اتصل بنا، يمكن راهو عندنا في المخزن.",
-  pdf_title:"قائمة الأسعار الكاملة", pdf_sub:"استقبل قائمة أسعارنا المحدّثة (TTC) بصيغة PDF على الواتساب.", pdf_btn:"استقبل الأسعار",
+  pdf_title:"قائمة الأسعار الكاملة", pdf_sub:"استقبل قائمة أسعارنا المحدّثة بصيغة PDF على الواتساب.", pdf_btn:"استقبل الأسعار",
   svc_eyebrow:"خدماتنا", svc_title:"من الدراسة حتى التشغيل", svc_lead:"طرف واحد لمشروعك كامل في الإنارة ولا الطاقة الشمسية.",
   s1t:"الدراسة", s1p:"نحسبو منشأتك: إنارة عمومية، كيتات شمسية، ضخ المياه. نختارو القوة المناسبة لحاجتك.",
   s2t:"التوريد", s2p:"مخزون كبير من المصابيح، الكشافات، اللوحات، البطاريات واللوازم، بأحسن جودة مقابل السعر.",
@@ -638,18 +709,16 @@ function render(){
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
 
   document.querySelectorAll(".plist").forEach(el=>{
-    el.innerHTML = PRODUCTS.filter(p=>p.cat===el.dataset.dom).map(p=>`<button data-prod="${p.fr[0]}" data-dom="${p.cat}">${p.fr[0]}</button>`).join("");
+    el.innerHTML = GROUPS.filter(g=>g.d===el.dataset.dom).map(g=>`<a class="chip" href="#gamme/${g.id}">${GN(g)}</a>`).join("");
   });
-  document.getElementById("fcats").innerHTML = CATS.map(c=>`<li><a href="#produits" data-go="${c.id}">${L(c)[0]}</a></li>`).join("")+
-    ["Luminaire solaire All-in-One","Projecteur solaire","Panneau solaire","Pompage solaire"].map(n=>`<li><a href="#produits" data-prod="${n}">${n}</a></li>`).join("");
+  document.getElementById("fcats").innerHTML = ["kits","pompage","onduleurs","lum-sol","lum-led","proj-sol","proj-smd"].map(id=>GROUPS.find(g=>g.id===id)).map(g=>`<li><a href="#gamme/${g.id}">${GN(g)}</a></li>`).join("");
 
   const filt = (id,cur,used)=>`<button data-f="all" class="${cur==="all"?"on":""}">${t("all")}</button>`+
     CATS.filter(c=>used.has(c.id)).map(c=>`<button data-f="${c.id}" class="${cur===c.id?"on":""}">${L(c)[0]}</button>`).join("");
-  document.getElementById("filters").innerHTML = filt("filters",curCat,new Set(PRODUCTS.map(p=>p.cat)));
   document.getElementById("pfilters").innerHTML = filt("pfilters",curProj,new Set(PROJECTS.map(p=>p.cat)));
 
   const sel=document.getElementById("ptype");
-  sel.innerHTML=`<option value="">${t("choose")}</option>`+CATS.map(c=>`<optgroup label="${L(c)[0]}">`+PRODUCTS.filter(p=>p.cat===c.id).map(p=>`<option>${p.fr[0]}</option>`).join("")+`</optgroup>`).join("")+`<option>${t("other")}</option>`;
+  sel.innerHTML=`<option value="">${t("choose")}</option>`+CATS.map(c=>`<optgroup label="${L(c)[0]}">`+GROUPS.filter(g=>g.d===c.id).map(g=>`<option>${g.fr}</option>`).join("")+`</optgroup>`).join("")+`<option>${t("other")}</option>`;
   const w=document.getElementById("wilaya");
   if(!w.options.length) w.innerHTML=`<option value="">…</option>`+WILAYAS.map((n,i)=>`<option>${String(i+1).padStart(2,"0")} - ${n}</option>`).join("");
   w.options[0].textContent=t("choose");
@@ -659,22 +728,66 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderProducts(); renderProjects(); observe();
+  renderGroups(); renderProjects(); route(false); observe();
 }
 
-function renderProducts(){
-  const q=(document.getElementById("q").value||"").toLowerCase().trim();
-  const list=PRODUCTS.filter(p=>(curCat==="all"||p.cat===curCat) &&
-    (!q || (p.fr.join(" ")+" "+p.ar.join(" ")+" "+catOf(p.cat).fr[0]).toLowerCase().includes(q)));
-  document.getElementById("products").innerHTML = list.map(p=>{
-    const c=catOf(p.cat);
-    return `<article class="prod">
-      <div class="ph${p.img?" has-img":""}">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.img?`<img src="${p.img}" alt="${p.fr[0]}" loading="lazy">`:icon(p.ic)}</div>
-      <div class="bd"><span class="cl">${L(c)[0]}</span><h3>${p.fr[0]}</h3>${lang==="ar"?`<span class="arn">${p.ar[0]}</span>`:""}<p>${L(p)[1]}</p>
-        <div class="ask"><a class="w" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.fr[0])}">${t("ask")}</a></div>
-      </div></article>`}).join("");
-  document.getElementById("empty").style.display = list.length?"none":"block";
+const GN = g => lang==="ar" ? g.ar : g.fr;
+const IMG = f => "img/catalogue/"+f;
+const countOf = id => CATALOG.filter(p=>p.g===id).length;
+let curDom="all", curPw="";
+function renderGroups(){
+  const tabs=[["all",t("all"),""],...CATS.map(c=>[c.id,L(c)[0],c.ic])];
+  document.getElementById("dtabs").innerHTML=tabs.map(([id,n,ic])=>`<button data-dom="${id}" class="${curDom===id?"on":""}">${ic?icon(ic):""}${n}</button>`).join("");
+  document.getElementById("groups").innerHTML=GROUPS.filter(g=>curDom==="all"||g.d===curDom).map(g=>`
+    <a class="grp" href="#gamme/${g.id}">
+      <div class="cv"><span class="dom ${g.d==="energie"?"e":""}">${L(catOf(g.d))[0]}</span><img src="${IMG(g.cover)}" alt="${g.fr}" loading="lazy"></div>
+      <div class="gb"><div><h3>${GN(g)}</h3><small>${countOf(g.id)} ${t("products")}</small></div><span class="go2">${icon("i-arrow")}</span></div>
+    </a>`).join("");
 }
+const norm = x => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const has = (name,q) => norm(q||"").split(/\s+/).filter(Boolean).every(w => new RegExp("(^|[^0-9a-z])"+esc(w)).test(norm(name)));
+const powerOf = n => { const m=n.match(/(\d+(?:[.,]\d+)?)\s?(KW|W|AH)\b/i); if(!m) return ""; const u=m[2].toUpperCase(); return m[1]+(u==="AH"?"Ah":u); };
+const pwVal = v => { const m=v.match(/([\d.]+)(KW|W|Ah)/); return m ? parseFloat(m[1])*(m[2]==="KW"?1000:1) : 0; };
+function renderGamme(gid, query){
+  const g=GROUPS.find(x=>x.id===gid);
+  const search=!g;
+  const base = search ? CATALOG.filter(p=>has(p.n,query)) : CATALOG.filter(p=>p.g===gid);
+  const gq=document.getElementById("gq").value||"";
+  const pws=[...new Set(base.map(p=>powerOf(p.n)).filter(Boolean))].sort((a,b)=>pwVal(a)-pwVal(b));
+  if(curPw && !pws.includes(curPw)) curPw="";
+  const list=base.filter(p=>has(p.n,gq) && (!curPw||powerOf(p.n)===curPw));
+  document.getElementById("g-crumb").textContent = search ? t("results") : GN(g);
+  document.getElementById("g-title").textContent = search ? `${t("results")} : « ${query} »` : GN(g);
+  document.getElementById("g-sub").textContent = search ? `${base.length} ${t("products")}` : `${L(catOf(g.d))[0]} · ${base.length} ${t("products")}`;
+  const side = d => GROUPS.filter(x=>x.d===d).map(x=>`<a href="#gamme/${x.id}" class="${x.id===gid?"on":""}">${GN(x)}<span>${countOf(x.id)}</span></a>`).join("");
+  document.getElementById("g-side").innerHTML = CATS.map(c=>`<h4>${L(c)[0]}</h4>`+side(c.id)).join("");
+  document.getElementById("g-chips").innerHTML = GROUPS.map(x=>`<a href="#gamme/${x.id}" class="${x.id===gid?"on":""}">${GN(x)}</a>`).join("");
+  document.getElementById("g-pw").innerHTML = pws.length>1 ? `<span class="lbl">${t("power")} :</span><button data-pw="" class="${!curPw?"on":""}">${t("all")}</button>`+pws.map(v=>`<button data-pw="${v}" class="${curPw===v?"on":""}">${v}</button>`).join("") : "";
+  document.getElementById("g-count").textContent = `${list.length} ${t("products")}`;
+  document.getElementById("g-items").innerHTML = list.map(p=>`
+    <article class="item"><div class="im"><img src="${IMG(p.i)}" alt="${p.n}" loading="lazy"></div>
+      <div class="ib"><h3>${p.n}</h3><a target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.n)}">${icon("i-wa")}${t("ask")}</a></div></article>`).join("");
+  document.getElementById("g-empty").style.display = list.length?"none":"block";
+}
+let lastRoute="";
+function route(scroll=true){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const m=h.match(/^(gamme|recherche)\/(.+)$/);
+  if(m){
+    if(h!==lastRoute){ document.getElementById("gq").value=""; curPw=""; }
+    document.body.classList.add("in-gamme");
+    renderGamme(m[1]==="gamme"?m[2]:null, m[1]==="recherche"?m[2]:"");
+    if(scroll && h!==lastRoute) scrollTo({top:0});
+    lastRoute=h;
+  } else {
+    const was=document.body.classList.contains("in-gamme");
+    document.body.classList.remove("in-gamme"); lastRoute="";
+    if(scroll && h){ const el=document.getElementById(h); if(el) el.scrollIntoView(); }
+    else if(scroll && was) scrollTo({top:0});
+  }
+}
+addEventListener("hashchange",()=>route(true));
 
 function renderProjects(){
   const list=PROJECTS.filter(p=>curProj==="all"||p.cat===curProj);
@@ -693,13 +806,14 @@ function observe(){
 /* events */
 document.addEventListener("click",e=>{
   const lb=e.target.closest(".lang button"); if(lb){lang=lb.dataset.lang;localStorage.setItem("ux_lang",lang);render();return}
-  const go=e.target.closest("[data-go]"); if(go){curCat=go.dataset.go;document.getElementById("q").value="";render();document.getElementById("produits").scrollIntoView();return}
-  const pr=e.target.closest("[data-prod]"); if(pr){e.preventDefault();curCat="all";document.getElementById("q").value=pr.dataset.prod;render();document.getElementById("produits").scrollIntoView();return}
-  const f=e.target.closest("#filters [data-f]"); if(f){curCat=f.dataset.f;render();return}
+  const dt=e.target.closest("#dtabs [data-dom]"); if(dt){curDom=dt.dataset.dom;renderGroups();return}
+  const pw=e.target.closest("#g-pw [data-pw]"); if(pw){curPw=pw.dataset.pw;route(false);return}
+  const ha=e.target.closest('a[href^="#"]'); if(ha && ha.getAttribute("href")===location.hash && !location.hash.startsWith("#gamme")){e.preventDefault();route(true)}
   const pf=e.target.closest("#pfilters [data-f]"); if(pf){curProj=pf.dataset.f;render();return}
   if(e.target.closest("#nav a")) document.getElementById("nav").classList.remove("open");
 });
-document.getElementById("q").addEventListener("input",renderProducts);
+document.getElementById("gsearch").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("q").value.trim();if(v)location.hash="recherche/"+encodeURIComponent(v)});
+document.getElementById("gq").addEventListener("input",()=>route(false));
 document.getElementById("burger").onclick=()=>document.getElementById("nav").classList.toggle("open");
 const topBtn=document.getElementById("top");
 topBtn.onclick=()=>scrollTo({top:0});
