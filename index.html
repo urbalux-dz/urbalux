@@ -92,6 +92,12 @@ nav a:hover::after,nav a.active::after{width:100%}
 .pillar li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:.8em;height:.45em;border-inline-start:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
 [dir=rtl] .pillar li::before{transform:rotate(45deg)}
 
+.plist{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.plist button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:.4em .9em;font:500 .82rem 'Poppins',sans-serif;color:var(--navy);cursor:pointer;transition:.2s;direction:ltr}
+.plist button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.pillar .pic.g + div .plist button:hover{background:var(--green);border-color:var(--green)}
+.prod h3{direction:ltr;unicode-bidi:plaintext}
+.prod .arn{font-size:.82rem;font-weight:600;color:var(--blue)}
 /* categories */
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.6rem}
 .cat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.5rem 1.3rem;transition:.25s;position:relative;overflow:hidden;cursor:pointer;text-align:start;font-family:inherit;color:inherit}
@@ -270,6 +276,15 @@ footer .logo img{height:44px;margin-bottom:1rem}
     <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
     <symbol id="i-stadium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15" rx="9" ry="4"/><path d="M3 15V9M21 15V9"/><path d="M2 6h3v3H2zM19 6h3v3h-3z"/></symbol>
     <symbol id="i-farm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M5 21V11l5-4 5 4v10"/><path d="M8 21v-5h4v5"/><path d="M17 21v-9h4v9M17 12a2 2 0 0 1 4 0"/></symbol>
+    <symbol id="i-ceiling" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18"/><path d="M12 5v3"/><path d="M4 14a8 6 0 0 1 16 0z"/><path d="M8 18l-1 2M12 18v2.5M16 18l1 2"/></symbol>
+    <symbol id="i-tube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3"/><path d="M1 12h2M21 12h2M8 18l-1 2M12 18v2.5M16 18l1 2"/></symbol>
+    <symbol id="i-reflector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l6 4v8l-6 4z"/><path d="M10 8h3v8h-3"/><path d="M16 9l5-2M16 12h5.5M16 15l5 2"/></symbol>
+    <symbol id="i-diffuser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M7 12h10M12 7v10"/></symbol>
+    <symbol id="i-portable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3"/><path d="M12.5 11l-2 3.5h3l-2 3.5"/></symbol>
+    <symbol id="i-regul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10"/><circle cx="8" cy="15" r="1.5"/><circle cx="16" cy="15" r="1.5"/><path d="M12 13v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L7 22M12 2l5 20M8.5 14h7M9.8 9h4.4"/><path d="M4 6h16"/></symbol>
+    <symbol id="i-converter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h4M6 13h4"/><path d="M14 12c1-2 2-2 3 0s2 2 3 0"/></symbol>
+    <symbol id="i-cable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4v4z"/><path d="M5 5V3M7 5V3"/><path d="M6 9v4a5 5 0 0 0 10 0V9"/><path d="M15 9h3V5h-3z"/><path d="M16.5 5V3"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
@@ -328,7 +343,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
     <div>
       <span class="eyebrow" data-i="hero_eyebrow">Énergie solaire · Éclairage public</span>
       <h1 data-i="hero_title" data-html>Éclairez vos villes,<br><em>sans facture d'électricité.</em></h1>
-      <p class="sub" data-i="hero_sub">URBALUX, spécialiste de l'énergie solaire et de l'éclairage public : lampadaires solaires et LED, projecteurs, panneaux, kits solaires et pompage, de l'étude à l'installation, partout en Algérie.</p>
+      <p class="sub" data-i="hero_sub">URBALUX, spécialiste de l'énergie solaire et de l'éclairage public : panneaux, batteries, onduleurs, pompage, luminaires LED et solaires, projecteurs, de l'étude à l'installation, partout en Algérie.</p>
       <div class="ctas">
         <a href="#contact" class="btn btn-green"><span data-i="cta_quote">Demander un devis</span><svg class="flip"><use href="#i-arrow"/></svg></a>
         <a href="#produits" class="btn btn-ghost" data-i="cta_catalog">Voir le catalogue</a>
@@ -387,29 +402,19 @@ footer .logo img{height:44px;margin-bottom:1rem}
         <div class="pic"><svg><use href="#i-solar"/></svg></div>
         <div>
           <h3 data-i="p1t">Énergie solaire</h3>
-          <p data-i="p1p">Kits solaires domestiques, panneaux, onduleurs, batteries et pompage solaire pour fermes et forages : produisez votre propre électricité.</p>
-          <ul><li data-i="p1a">Kits solaires domestiques</li><li data-i="p1b">Pompage solaire agricole</li><li data-i="p1c">Panneaux, onduleurs & batteries</li></ul>
+          <p data-i="p1p">Panneaux, batteries, onduleurs Off Grid et On Grid, kits domestiques et nomades, pompage solaire : produisez votre propre électricité.</p>
+          <div class="plist" data-dom="energie"></div>
         </div>
       </div>
       <div class="pillar reveal">
         <div class="pic g"><svg><use href="#i-street"/></svg></div>
         <div>
           <h3 data-i="p2t">Éclairage public</h3>
-          <p data-i="p2p">Lampadaires solaires et LED, projecteurs pour stades et grands espaces : des solutions durables pour les communes, les entreprises et les promoteurs.</p>
-          <ul><li data-i="p2a">Lampadaires solaires All-in-One / All-in-Two</li><li data-i="p2b">Luminaires routiers LED</li><li data-i="p2c">Projecteurs pour stades & parkings</li></ul>
+          <p data-i="p2p">Luminaires LED et solaires, projecteurs, réflecteurs et éclairage intérieur LED : des solutions durables pour les communes, les entreprises et les particuliers.</p>
+          <div class="plist" data-dom="eclairage"></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- CATEGORIES -->
-<section id="gammes">
-  <div class="wrap center">
-    <span class="eyebrow" data-i="cat_eyebrow">Nos gammes</span>
-    <h2 class="title" data-i="cat_title">Tout pour l'énergie solaire et l'éclairage public</h2>
-    <p class="lead" data-i="cat_lead">Des produits sélectionnés pour les collectivités, les entreprises, les agriculteurs et les particuliers.</p>
-    <div class="cats" id="cats"></div>
   </div>
 </section>
 
@@ -565,64 +570,62 @@ const CONFIG = {
   tiktok: ""
 };
 
-/* Gammes : id, icône, nom FR / AR, description FR / AR */
+/* Domaines */
 const CATS = [
-  {id:"sol-pub", ic:"i-street",  fr:["Éclairage public solaire","Luminaires solaires tout-en-un et all-in-two pour rues et routes."], ar:["الإنارة العمومية بالطاقة الشمسية","أعمدة وكشافات شمسية للشوارع والطرقات."]},
-  {id:"led",     ic:"i-bulb",    fr:["Luminaires LED & COB","Luminaires routiers LED pour réseau électrique."], ar:["مصابيح LED وCOB للطرقات","مصابيح الطرقات LED على الكهرباء."]},
-  {id:"proj-sol",ic:"i-flood",   fr:["Projecteurs solaires","Projecteurs autonomes avec panneau et télécommande."], ar:["كشافات شمسية","كشافات مستقلة بلوحة شمسية وريموت."]},
-  {id:"proj",    ic:"i-flood",   fr:["Projecteurs LED, COB & SMD","Pour stades, façades, dépôts et chantiers."], ar:["كشافات LED وCOB وSMD الكهربائية","للملاعب والواجهات والمخازن والورشات."]},
-  {id:"panneaux",ic:"i-solar",  fr:["Panneaux solaires","Panneaux photovoltaïques, structures et supports de fixation."], ar:["الألواح الشمسية","ألواح فوطوفولطية، هياكل وحوامل التثبيت."]},
-  {id:"energie", ic:"i-inverter",fr:["Kits solaires & onduleurs","Kits domestiques, onduleurs, régulateurs, convertisseurs."], ar:["كيتات شمسية وأوندولور","كيتات للدار، أوندولور، منظمات ومحولات."]},
-  {id:"pompage", ic:"i-pump",    fr:["Pompage solaire","Pompes et variateurs solaires pour forages et irrigation."], ar:["الضخ بالطاقة الشمسية","مضخات ومغيرات سرعة للآبار والسقي."]},
-  {id:"batt",    ic:"i-battery", fr:["Batteries & protections","Batteries solaires, régulateurs, câbles et protections."], ar:["البطاريات والحمايات","بطاريات شمسية، منظمات، كوابل وحمايات."]}
+  {id:"energie",   ic:"i-solar",  fr:["Énergie solaire"], ar:["الطاقة الشمسية"]},
+  {id:"eclairage", ic:"i-street", fr:["Éclairage public"], ar:["الإنارة العمومية"]}
 ];
 
-/* Produits : ajoutez vos produits ici (img = chemin de la photo, optionnel) */
+/* Produits : nom (FR), description FR, nom AR, description AR. Ajoutez img:"img/products/xxx.jpg" pour la photo */
+const P = (cat,ic,name,fr,arName,ar,extra={}) => ({cat,ic,fr:[name,fr],ar:[arName,ar],...extra});
 const PRODUCTS = [
-  {cat:"sol-pub", tag:"TOP", fr:["Lampadaire solaire All-in-Two","Panneau séparé orientable, allumage automatique la nuit."], ar:["عمود All-in-Two شمسي","لوحة منفصلة قابلة للتوجيه، يشعل وحدو في الليل."]},
-  {cat:"sol-pub", fr:["Luminaire solaire All-in-One","Tout intégré : panneau, batterie et LED dans un seul bloc."], ar:["مصباح All-in-One شمسي","كلش مدمج: اللوحة والبطارية والضو في قطعة وحدة."]},
-  {cat:"sol-pub", fr:["Luminaire rond solaire","Pour jardins, parcs et allées piétonnes."], ar:["مصباح شمسي دائري","للحدائق والمنتزهات وممرات الراجلين."]},
-  {cat:"led",     fr:["Luminaire routier LED","Éclairage puissant et économique pour l'éclairage public."], ar:["مصباح LED للطرقات","ضو قوي واقتصادي للإنارة العمومية."]},
-  {cat:"led",     fr:["Luminaire COB","Flux lumineux concentré, boîtier robuste."], ar:["مصباح COB قوي","ضو مركّز وهيكل متين."]},
-  {cat:"proj-sol",tag:"NOUVEAU", fr:["Projecteur solaire","Avec panneau, télécommande et allumage automatique."], ar:["كشاف شمسي","باللوحة والريموت ويشعل وحدو."]},
-  {cat:"proj",    fr:["Projecteur LED SMD","Pour façades, parkings et dépôts."], ar:["كشاف SMD كهربائي","للواجهات والباركينغ والمخازن."]},
-  {cat:"proj",    fr:["Projecteur COB","Haute puissance pour stades et grands espaces."], ar:["كشاف COB قوي","قوة عالية للملاعب والمساحات الكبيرة."]},
-  {cat:"panneaux", tag:"TOP", fr:["Panneau solaire monocristallin","Haut rendement, pour kits, pompage et éclairage."], ar:["لوح شمسي مونوكريستالين","مردود عالي، للكيتات والضخ والإنارة."]},
-  {cat:"panneaux", fr:["Structure de fixation","Supports au sol ou en toiture pour panneaux solaires."], ar:["هيكل التثبيت","حوامل على الأرض ولا على السطح للألواح الشمسية."]},
-  {cat:"energie", fr:["Kit solaire domestique","Électricité solaire pour maison, ferme ou chalet."], ar:["كيت شمسي للدار","كهرباء شمسية للدار، الفيرمة ولا الشالي."]},
-  {cat:"energie", fr:["Onduleur solaire","Convertit l'énergie solaire pour vos appareils."], ar:["أوندولور شمسي","يحوّل الطاقة الشمسية لأجهزتك."]},
-  {cat:"pompage", fr:["Pompe solaire immergée","Pour forages et irrigation, sans gasoil ni électricité."], ar:["مضخة شمسية غاطسة","للآبار والسقي، بلا مازوت بلا كهرباء."]},
-  {cat:"pompage", fr:["Variateur de pompage solaire","Pilote la pompe directement depuis les panneaux."], ar:["مغيّر سرعة للضخ الشمسي","يشغّل المضخة مباشرة من اللوحات."]},
-  {cat:"batt",    fr:["Batterie solaire","Stockage d'énergie pour vos installations solaires."], ar:["بطارية شمسية","تخزين الطاقة لمنشآتك الشمسية."]},
-  {cat:"batt",    fr:["Régulateur solaire","Protège et optimise la charge de vos batteries."], ar:["منظم شحن شمسي","يحمي ويحسّن شحن البطاريات."]},
-  {cat:"batt",    fr:["Câbles & protections","Câbles solaires, disjoncteurs, parafoudres."], ar:["كوابل وحمايات","كوابل شمسية، ديسجونكتور، مانعات الصواعق."]}
+  P("energie","i-home","Domestique solaire","Système solaire pour alimenter votre maison, ferme ou chalet.","نظام شمسي للدار","كهرباء شمسية للدار، الفيرمة ولا الشالي.",{tag:"TOP"}),
+  P("energie","i-pump","Pompage solaire","Pompes et variateurs solaires pour forages et irrigation, sans gasoil.","الضخ الشمسي","مضخات ومغيرات شمسية للآبار والسقي، بلا مازوت."),
+  P("energie","i-solar","Panneau solaire","Panneaux photovoltaïques pour toutes vos installations solaires.","لوح شمسي","ألواح فوطوفولطية لكل المنشآت الشمسية."),
+  P("energie","i-battery","Batterie solaire GEL","Batteries GEL pour le stockage de l'énergie solaire.","بطارية شمسية GEL","بطاريات جال لتخزين الطاقة الشمسية."),
+  P("energie","i-regul","Régulateur de charge","Protège vos batteries et optimise leur charge.","منظم الشحن","يحمي البطاريات ويحسّن الشحن."),
+  P("energie","i-inverter","Onduleur Off Grid","Pour les installations autonomes, avec batteries.","أوندولور Off Grid","للمنشآت المستقلة بالبطاريات."),
+  P("energie","i-grid","Onduleur On Grid","Raccordé au réseau, pour réduire votre facture.","أوندولور On Grid","مربوط بالشبكة، باش تنقص الفاتورة."),
+  P("energie","i-converter","Convertisseur DC/AC","Transforme le courant continu en courant alternatif.","محوّل DC/AC","يحوّل التيار المستمر لتيار متناوب."),
+  P("energie","i-portable","Kits nomade solaire","Énergie solaire portable : camping, chantier, élevage.","كيت شمسي متنقل","طاقة شمسية تتنقل معاك: كامبينغ، ورشة، رعي."),
+  P("energie","i-cable","Accessoires DC","Câbles solaires, connecteurs, protections et fixations.","لوازم DC","كوابل شمسية، كونيكتور، حمايات وتثبيت."),
+  P("eclairage","i-street","Luminaire LED 220V COB / SMD","Luminaires routiers LED sur réseau électrique.","مصباح LED 220V","مصابيح طرقات LED على الكهرباء.",{tag:"TOP"}),
+  P("eclairage","i-street","Luminaire solaire","Éclairage public autonome, sans câblage ni facture.","مصباح شمسي","إنارة عمومية مستقلة، بلا كوابل بلا فاتورة."),
+  P("eclairage","i-flood","Projecteur LED","Pour stades, façades, parkings et dépôts.","كشاف LED","للملاعب، الواجهات، الباركينغ والمخازن."),
+  P("eclairage","i-flood","Projecteur solaire","Projecteur autonome avec panneau et télécommande.","كشاف شمسي","كشاف مستقل باللوحة والريموت."),
+  P("eclairage","i-reflector","Réflecteur LED","Éclairage puissant et ciblé.","ريفلكتور LED","ضو قوي وموجّه."),
+  P("eclairage","i-ceiling","Plafonnier LED","Éclairage intérieur économique.","بلافونيي LED","إنارة داخلية اقتصادية."),
+  P("eclairage","i-lamp","Applique solaire","Applique murale autonome pour extérieurs.","أبليك شمسي","أبليك حائطي مستقل للخارج."),
+  P("eclairage","i-bulb","Lampe LED","Ampoules LED basse consommation.","لامبة LED","لامبات LED اقتصادية."),
+  P("eclairage","i-tube","Tube LED","Pour bureaux, ateliers, commerces et dépôts.","تيب LED","للمكاتب، الورشات، الحوانت والمخازن."),
+  P("eclairage","i-diffuser","Diffuseur LED","Dalles et diffuseurs LED pour faux plafond.","ديفيزور LED","بلاطات وديفيزور LED للفو بلافون.")
 ];
 
 /* Réalisations : remplacez par vos photos (img) et lieux */
 const PROJECTS = [
-  {cat:"sol-pub", img:"", fr:["Éclairage public solaire","Wilaya de …"], ar:["إنارة عمومية شمسية","ولاية …"]},
-  {cat:"proj",    img:"", fr:["Éclairage d'un stade","Wilaya de …"], ar:["إنارة ملعب","ولاية …"]},
-  {cat:"pompage", img:"", fr:["Pompage solaire agricole","Wilaya de …"], ar:["ضخ شمسي فلاحي","ولاية …"]},
-  {cat:"energie", img:"", fr:["Kit solaire domestique","Wilaya de …"], ar:["كيت شمسي للدار","ولاية …"]},
-  {cat:"sol-pub", img:"", fr:["Lampadaires All-in-Two","Wilaya de …"], ar:["أعمدة All-in-Two الشمسية","ولاية …"]},
-  {cat:"proj-sol",img:"", fr:["Projecteurs solaires","Wilaya de …"], ar:["كشافات شمسية","ولاية …"]}
+  {cat:"eclairage", ic:"i-street", img:"", fr:["Éclairage public solaire","Wilaya de …"], ar:["إنارة عمومية شمسية","ولاية …"]},
+  {cat:"energie",   ic:"i-pump",   img:"", fr:["Pompage solaire agricole","Wilaya de …"], ar:["ضخ شمسي فلاحي","ولاية …"]},
+  {cat:"eclairage", ic:"i-flood",  img:"", fr:["Éclairage d'un stade","Wilaya de …"], ar:["إنارة ملعب","ولاية …"]},
+  {cat:"energie",   ic:"i-home",   img:"", fr:["Installation solaire domestique","Wilaya de …"], ar:["منشأة شمسية لدار","ولاية …"]},
+  {cat:"energie",   ic:"i-grid",   img:"", fr:["Centrale On Grid","Wilaya de …"], ar:["محطة On Grid","ولاية …"]},
+  {cat:"eclairage", ic:"i-street", img:"", fr:["Luminaires LED routiers","Wilaya de …"], ar:["مصابيح طرقات LED","ولاية …"]}
 ];
 
 const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"];
 
 /* ===================== TEXTES FR / AR ===================== */
 const T = {
- fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", proj_add:"Photo à ajouter", choose:"Choisir…" },
+ fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", other:"Autre / plusieurs produits", proj_add:"Photo à ajouter", choose:"Choisir…" },
  ar:{
-  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", proj_add:"زيد الصورة", choose:"اختر…",
+  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", other:"آخر / بزاف منتجات", proj_add:"زيد الصورة", choose:"اختر…",
   nav_home:"الرئيسية", nav_products:"المنتجات", nav_services:"الخدمات", nav_projects:"إنجازاتنا", nav_about:"من نحن", nav_contact:"اتصل بنا",
   cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
   hero_eyebrow:"الطاقة الشمسية · الإنارة العمومية",
   hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
   hero_sub:"URBALUX، مختصة في الطاقة الشمسية والإنارة العمومية: أعمدة إنارة شمسية و LED، كشافات، ألواح، كيتات شمسية وضخ المياه، من الدراسة حتى التركيب، في كامل الجزائر.",
   b1:"طاقة شمسية 100%", b2:"توصيل لـ 58 ولاية", b3:"نصيحة وخدمة ما بعد البيع",
-  p1t:"الطاقة الشمسية", p1p:"كيتات شمسية للديار، ألواح، أوندولور، بطاريات وضخ شمسي للمزارع والآبار: أنتج الكهرباء تاعك بنفسك.", p1a:"كيتات شمسية للديار", p1b:"ضخ شمسي فلاحي", p1c:"ألواح، أوندولور وبطاريات",
-  p2t:"الإنارة العمومية", p2p:"أعمدة إنارة شمسية و LED، كشافات للملاعب والمساحات الكبيرة: حلول تدوم للبلديات، الشركات والمرقّين العقاريين.", p2a:"أعمدة شمسية All-in-One / All-in-Two", p2b:"مصابيح LED للطرقات", p2c:"كشافات للملاعب والباركينغ",
+  p1t:"الطاقة الشمسية", p1p:"ألواح، بطاريات، أوندولور Off Grid و On Grid، كيتات للديار وكيتات متنقلة، ضخ شمسي: أنتج الكهرباء تاعك بنفسك.", p1a:"كيتات شمسية للديار", p1b:"ضخ شمسي فلاحي", p1c:"ألواح، أوندولور وبطاريات",
+  p2t:"الإنارة العمومية", p2p:"مصابيح LED وشمسية للطرقات، كشافات، ريفلكتور وإنارة داخلية LED: حلول تدوم للبلديات، الشركات والخواص.", p2a:"أعمدة شمسية All-in-One / All-in-Two", p2b:"مصابيح LED للطرقات", p2c:"كشافات للملاعب والباركينغ",
   cat_eyebrow:"تشكيلتنا", cat_title:"كلش للطاقة الشمسية والإنارة العمومية", cat_lead:"منتجات مختارة للبلديات، الشركات، الفلاحين والخواص.",
   prod_eyebrow:"الكتالوج", prod_title:"منتجاتنا", prod_lead:"اطلب السعر والتوفر مباشرة على الواتساب، نردّو عليك بسرعة.",
   search_ph:"ابحث على منتج… (مثلاً: كشاف 200W)", empty:"ما لقيناش هاد المنتج. اتصل بنا، يمكن راهو عندنا في المخزن.",
@@ -665,12 +668,11 @@ function render(){
   document.querySelectorAll("[data-ph]").forEach(el=>el.placeholder=t(el.dataset.ph));
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
 
-  document.getElementById("cats").innerHTML = CATS.map(c=>`
-    <button class="cat reveal" data-go="${c.id}">
-      <div class="ic">${icon(c.ic)}</div><h3>${L(c)[0]}</h3><p>${L(c)[1]}</p>
-      <span class="go">${t("more")} ${icon("i-arrow")}</span>
-    </button>`).join("");
-  document.getElementById("fcats").innerHTML = CATS.slice(0,6).map(c=>`<li><a href="#produits" data-go="${c.id}">${L(c)[0]}</a></li>`).join("");
+  document.querySelectorAll(".plist").forEach(el=>{
+    el.innerHTML = PRODUCTS.filter(p=>p.cat===el.dataset.dom).map(p=>`<button data-prod="${p.fr[0]}" data-dom="${p.cat}">${p.fr[0]}</button>`).join("");
+  });
+  document.getElementById("fcats").innerHTML = CATS.map(c=>`<li><a href="#produits" data-go="${c.id}">${L(c)[0]}</a></li>`).join("")+
+    ["Luminaire solaire","Projecteur solaire","Panneau solaire","Pompage solaire"].map(n=>`<li><a href="#produits" data-prod="${n}">${n}</a></li>`).join("");
 
   const filt = (id,cur,used)=>`<button data-f="all" class="${cur==="all"?"on":""}">${t("all")}</button>`+
     CATS.filter(c=>used.has(c.id)).map(c=>`<button data-f="${c.id}" class="${cur===c.id?"on":""}">${L(c)[0]}</button>`).join("");
@@ -678,7 +680,7 @@ function render(){
   document.getElementById("pfilters").innerHTML = filt("pfilters",curProj,new Set(PROJECTS.map(p=>p.cat)));
 
   const sel=document.getElementById("ptype");
-  sel.innerHTML=`<option value="">${t("choose")}</option>`+CATS.map(c=>`<option>${L(c)[0]}</option>`).join("");
+  sel.innerHTML=`<option value="">${t("choose")}</option>`+CATS.map(c=>`<optgroup label="${L(c)[0]}">`+PRODUCTS.filter(p=>p.cat===c.id).map(p=>`<option>${p.fr[0]}</option>`).join("")+`</optgroup>`).join("")+`<option>${t("other")}</option>`;
   const w=document.getElementById("wilaya");
   if(!w.options.length) w.innerHTML=`<option value="">…</option>`+WILAYAS.map((n,i)=>`<option>${String(i+1).padStart(2,"0")} - ${n}</option>`).join("");
   w.options[0].textContent=t("choose");
@@ -698,8 +700,8 @@ function renderProducts(){
   document.getElementById("products").innerHTML = list.map(p=>{
     const c=catOf(p.cat);
     return `<article class="prod">
-      <div class="ph">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.img?`<img src="${p.img}" alt="${L(p)[0]}" loading="lazy">`:icon(c.ic)}</div>
-      <div class="bd"><span class="cl">${L(c)[0]}</span><h3>${L(p)[0]}</h3><p>${L(p)[1]}</p>
+      <div class="ph">${p.tag?`<span class="tag">${p.tag}</span>`:""}${p.img?`<img src="${p.img}" alt="${p.fr[0]}" loading="lazy">`:icon(p.ic)}</div>
+      <div class="bd"><span class="cl">${L(c)[0]}</span><h3>${p.fr[0]}</h3>${lang==="ar"?`<span class="arn">${p.ar[0]}</span>`:""}<p>${L(p)[1]}</p>
         <div class="ask"><a class="w" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.fr[0])}">${t("ask")}</a></div>
       </div></article>`}).join("");
   document.getElementById("empty").style.display = list.length?"none":"block";
@@ -708,7 +710,7 @@ function renderProducts(){
 function renderProjects(){
   const list=PROJECTS.filter(p=>curProj==="all"||p.cat===curProj);
   document.getElementById("projects").innerHTML = list.map(p=>`
-    <div class="proj reveal">${p.img?`<img src="${p.img}" alt="${L(p)[0]}" loading="lazy">`:`<div class="art">${icon(catOf(p.cat).ic)}</div>`}
+    <div class="proj reveal">${p.img?`<img src="${p.img}" alt="${L(p)[0]}" loading="lazy">`:`<div class="art">${icon(p.ic)}</div>`}
       <div class="cap"><small>${L(p)[1]}</small><h3>${L(p)[0]}</h3></div></div>`).join("");
 }
 
@@ -722,7 +724,8 @@ function observe(){
 /* events */
 document.addEventListener("click",e=>{
   const lb=e.target.closest(".lang button"); if(lb){lang=lb.dataset.lang;localStorage.setItem("ux_lang",lang);render();return}
-  const go=e.target.closest("[data-go]"); if(go){curCat=go.dataset.go;render();document.getElementById("produits").scrollIntoView();return}
+  const go=e.target.closest("[data-go]"); if(go){curCat=go.dataset.go;document.getElementById("q").value="";render();document.getElementById("produits").scrollIntoView();return}
+  const pr=e.target.closest("[data-prod]"); if(pr){e.preventDefault();curCat="all";document.getElementById("q").value=pr.dataset.prod;render();document.getElementById("produits").scrollIntoView();return}
   const f=e.target.closest("#filters [data-f]"); if(f){curCat=f.dataset.f;render();return}
   const pf=e.target.closest("#pfilters [data-f]"); if(pf){curProj=pf.dataset.f;render();return}
   if(e.target.closest("#nav a")) document.getElementById("nav").classList.remove("open");
