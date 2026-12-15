@@ -65,7 +65,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;gap:1rem}
 .logo img{height:62px;width:auto}
 nav ul{display:flex;gap:1.7rem;list-style:none}
-nav a{font-weight:500;font-size:.95rem;color:var(--ink);position:relative;padding:.3em 0}
+nav a{font-weight:500;font-size:.95rem;color:var(--ink);position:relative;padding:.3em 0;white-space:nowrap}
+.h-cta .btn{white-space:nowrap}
+@media (max-width:1180px) and (min-width:861px){nav ul{gap:1.1rem}nav a{font-size:.88rem}.logo img{height:54px}}
+@media (max-width:1020px) and (min-width:861px){.h-cta .btn{display:none}}
 nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:-2px;height:2px;width:0;background:var(--green);transition:.25s}
 nav a:hover::after,nav a.active::after{width:100%}
 .h-cta{display:flex;gap:.6rem;align-items:center}
@@ -200,8 +203,14 @@ nav a:hover::after,nav a.active::after{width:100%}
 .grp{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:.25s;color:inherit}
 .grp:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:transparent}
 .grp .cv{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.grp .cv img{width:100%;height:100%;object-fit:contain;padding:6%;transition:.4s}
-.grp:hover .cv img{transform:scale(1.06)}
+.grp .cv{display:grid;grid-template-columns:1.75fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:2.4rem .6rem .6rem}
+.grp .cv img{width:100%;height:100%;min-height:0;object-fit:contain;transition:.4s;mix-blend-mode:multiply}
+.grp .cv .m{grid-row:1/3}
+.grp .cv .s{position:relative;background:#F4F7FC;border-radius:10px;overflow:hidden;min-height:0;display:grid}
+.grp .cv .s img{padding:8%}
+.grp .cv .more{position:absolute;bottom:5px;inset-inline-end:5px;background:var(--blue);color:#fff;font-weight:700;font-size:.74rem;line-height:1;padding:.32em .55em;border-radius:999px;box-shadow:0 2px 6px rgba(7,26,63,.25)}
+.grp:hover .cv .m{transform:scale(1.05)}
+.grp .tg{display:block;color:var(--blue);font-size:.76rem;font-weight:600;line-height:1.35;margin:.3rem 0 .2rem}
 .grp .dom{position:absolute;top:.7rem;inset-inline-start:.7rem;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.3em .75em;border-radius:999px;background:#E8EFFE;color:var(--blue)}
 .grp .dom.e{background:#E6F7EB;color:#0E7A2C}
 .grp .gb{padding:1rem 1.1rem 1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex:1}
@@ -260,7 +269,7 @@ body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme
   .groups{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:860px){.pw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:.2rem}.pw button,.pw .lbl{flex:none}}
-@media (max-width:520px){.groups,.items{grid-template-columns:1fr 1fr;gap:.7rem}.grp .gb{padding:.8rem}.grp h3{font-size:.88rem}.grp .go2{display:none}.item h3{font-size:.84rem}.item .ib{padding:.7rem}.grp .dom{font-size:.6rem}}
+@media (max-width:520px){.groups,.items{grid-template-columns:1fr 1fr;gap:.7rem}.grp .gb{padding:.8rem}.grp h3{font-size:.88rem}.grp .go2{display:none}.grp .cv{padding:2rem .4rem .4rem;gap:4px}.grp .cv .more{font-size:.64rem;bottom:3px}.grp .tg{font-size:.68rem}.item h3{font-size:.84rem}.item .ib{padding:.7rem}.grp .dom{font-size:.6rem}}
 
 /* services */
 .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.6rem;counter-reset:s}
@@ -875,13 +884,42 @@ const GN = g => lang==="ar" ? g.ar : g.fr;
 const IMG = f => "img/catalogue/"+f;
 const countOf = id => CATALOG.filter(p=>p.g===id).length;
 let curDom="all", curPw="";
+/* Cartes de gammes : 1 grande photo + 2 petites, et un résumé de ce qu'il y a dedans */
+const GINFO = {
+ "panneaux":{p:["panneaux-03.jpg","panneaux-04.jpg"],fr:"Mono · Bifacial · Poly · Portable",ar:"Mono · Bifacial · Poly · محمول"},
+ "onduleurs":{p:["equipement-02.jpg","equipement-03.jpg"],fr:"Hybride · On / Off Grid · Convertisseur DC/AC",ar:"Hybride · On / Off Grid · Convertisseur DC/AC"},
+ "regulateurs":{p:["equipement-05.jpg","equipement-06.jpg"],fr:"PWM · MPPT · LCD + USB",ar:"PWM · MPPT · LCD + USB"},
+ "batteries":{p:["equipement-16.jpg","equipement-23.jpg"],fr:"GEL · 6 V / 12 V · 4.5 → 200 Ah",ar:"GEL · 6 V / 12 V · 4.5 → 200 Ah"},
+ "pompage":{p:["equipement-09.jpg","equipement-12.jpg"],fr:"Pompes · Contrôleurs · Variateurs jusqu'à 11 kW",ar:"بومبات · كونترولور · فارياتور حتى 11 kW"},
+ "accessoires":{p:["equipement-24.jpg","accessoires-08.jpg"],fr:"Câbles · MC4 · Fusibles · Disjoncteurs · Parafoudres",ar:"كوابل · MC4 · فيزيبل · ديجونكتور · بارافودر"},
+ "lum-sol":{p:["lum-sol-06.jpg","lum-sol-22.jpg"],fr:"All-in-One · All-in-Two · 40 → 400 W",ar:"All-in-One · All-in-Two · 40 → 400 W"},
+ "lum-led":{p:["lum-led-09.jpg","lum-led-04.jpg"],fr:"SMD · COB · 20 → 250 W",ar:"SMD · COB · 20 → 250 W"},
+ "candelabres":{p:["candelabres-01.jpg","candelabres-04.jpg"],fr:"Tubulaire · Conique · Simple / double crosse",ar:"أسطواني · مخروطي · ذراع واحد / زوج"},
+ "proj-cob":{p:["proj-cob-01.jpg","proj-cob-22.jpg"],fr:"100 → 1000 W · 1 → 20 modules",ar:"100 → 1000 W · من 1 حتى 20 موديل"},
+ "proj-smd":{p:["proj-smd-11.jpg","proj-smd-07.jpg"],fr:"30 → 400 W · Blanc / Noir · IP66",ar:"30 → 400 W · أبيض / أكحل · IP66"},
+ "proj-sol":{p:["proj-sol-03.jpg","proj-sol-05.jpg"],fr:"60 → 500 W · Avec panneau · Rechargeables",ar:"60 → 500 W · باللوح · يتشارجاو"},
+ "reflecteurs":{p:["reflecteurs-05.jpg","reflecteurs-08.jpg"],fr:"High Bay · UFO · 100 → 600 W",ar:"High Bay · UFO · 100 → 600 W"},
+ "appliques":{p:["appliques-24.jpg","appliques-16.jpg"],fr:"Appliques · Bornes de jardin · Kits · Power bank",ar:"أبليك · أعمدة جردة · كيتات · Power bank"},
+ "lampes":{p:["lampes-05.jpg","lampes-16.jpg"],fr:"E14 · E27 · E40 · Tubes T8 · Dalles 60x60",ar:"E14 · E27 · E40 · نيون T8 · بلاكة 60x60"},
+ "autres":{p:["autres-06.jpg","autres-16.jpg"],fr:"Hublots · Détecteurs · Crosses · Compteurs",ar:"هيبلو · ديتكتور · ذراع العمود · كونتور"}
+};
+const gTag = v => lang!=="ar" ? v : v.split(" · ").map(seg=>/[\u0600-\u06FF]/.test(seg)
+  ? seg.replace(/[0-9A-Za-z][0-9A-Za-z .,/→+\-]*[0-9A-Za-z]|[0-9A-Za-z]/g, m=>"\u2066"+m+"\u2069")
+  : "\u2066"+seg+"\u2069").join(" · ");
+function grpPics(g){
+  const inG=CATALOG.filter(p=>p.g===g.id).map(p=>p.i);
+  let pics=[...new Set([g.cover,...((GINFO[g.id]||{}).p||[]),...inG])].filter(i=>i===g.cover||inG.includes(i)).slice(0,3);
+  const more=countOf(g.id)-pics.length;
+  return pics.map((i,k)=>k===0?`<img class="m" src="${IMG(i)}" alt="${g.fr}" loading="lazy">`
+    :`<div class="s"><img src="${IMG(i)}" alt="" loading="lazy">${k===2&&more>0?`<span class="more">+${more}</span>`:""}</div>`).join("");
+}
 function renderGroups(){
   const tabs=[["all",t("all"),""],...CATS.map(c=>[c.id,L(c)[0],c.ic])];
   document.getElementById("dtabs").innerHTML=tabs.map(([id,n,ic])=>`<button data-dom="${id}" class="${curDom===id?"on":""}">${ic?icon(ic):""}${n}</button>`).join("");
   document.getElementById("groups").innerHTML=GROUPS.filter(g=>curDom==="all"||g.d===curDom).map(g=>`
     <a class="grp" href="#gamme/${g.id}">
-      <div class="cv"><span class="dom ${g.d==="energie"?"e":""}">${L(catOf(g.d))[0]}</span><img src="${IMG(g.cover)}" alt="${g.fr}" loading="lazy"></div>
-      <div class="gb"><div><h3>${GN(g)}</h3><small>${countOf(g.id)} ${t("products")}</small></div><span class="go2">${icon("i-arrow")}</span></div>
+      <div class="cv"><span class="dom ${g.d==="energie"?"e":""}">${L(catOf(g.d))[0]}</span>${grpPics(g)}</div>
+      <div class="gb"><div><h3>${GN(g)}</h3>${GINFO[g.id]?`<span class="tg">${gTag(L(GINFO[g.id]))}</span>`:""}<small>${countOf(g.id)} ${t("products")}</small></div><span class="go2">${icon("i-arrow")}</span></div>
     </a>`).join("");
 }
 const norm = x => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
