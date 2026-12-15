@@ -623,6 +623,26 @@ body.pm-open{overflow:hidden}
 .lr-m p{font-size:.84rem;color:var(--muted);line-height:1.5}
 .lr-cta{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.8rem}
 .lr-pnote{display:none}
+/* schémas */
+#lr-wire{margin-top:1.6rem}
+.wd-head h3,.wd-full h3{font-size:1.2rem;color:var(--navy)}
+.wd-head p{color:var(--muted);font-size:.92rem;margin:.3rem 0 1rem}
+.wd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.wd{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0;display:flex;flex-direction:column}
+.wd-svg svg{display:block;width:100%;height:auto}
+.wd figcaption{padding:.9rem 1rem 1rem;border-top:1px solid var(--line)}
+.wd figcaption b{display:block;color:var(--navy);font-size:.95rem;margin-bottom:.25rem}
+.wd figcaption span{display:block;color:var(--muted);font-size:.83rem;line-height:1.55}
+.wd-full{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.3rem;margin-top:1.2rem}
+.wd-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 1rem}
+.wd-chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.4em .9em;font-size:.84rem;color:var(--muted)}
+.wd-chips b{color:var(--navy);unicode-bidi:isolate}
+.wd-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+.wd-scroll svg{display:block;width:100%;min-width:760px;height:auto}
+.wd-note{font-size:.8rem;color:var(--muted);margin-top:.7rem}
+@media (max-width:980px){.wd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.wd-grid{grid-template-columns:minmax(0,1fr)}.wd-full{padding:.9rem}}
+@media print{body.print-learn .wd,body.print-learn .wd-full{break-inside:avoid}body.print-learn .wd-scroll svg{min-width:0}}
 /* faq */
 #faq{background:#fff}
 #faq-list{max-width:860px;margin:2rem auto 0}
@@ -1957,6 +1977,7 @@ function renderLearn(){
       <label><span>${lt("V")}</span><select data-o="V">${opt("V",[["auto",lt("auto")],[12,"12 V"],[24,"24 V"],[48,"48 V"]])}</select></label>
     </div></div>
   <div id="lr-steps"></div>
+  <div id="lr-wire"></div>
   <div class="lr-mis"><h3>${lt("mtitle")}</h3><div class="lr-mg">${[1,2,3,4,5,6].map(i=>`<div class="lr-m"><i>!</i><div><b>${lt("m"+i)}</b><p>${lt("m"+i+"p")}</p></div></div>`).join("")}</div></div>
   <div class="lr-cta"><button type="button" class="btn btn-green" id="lr-go"><svg><use href="#i-solar"/></svg>${lt("go")}</button><button type="button" class="btn btn-ghost-d" id="lr-print"><svg><use href="#i-doc"/></svg>${lt("print")}</button></div>
   <p class="lr-pnote">${lt("pnote")}</p>`;
@@ -1988,6 +2009,7 @@ function renderLearnSteps(){
            + (R.integ?`<p class="lr-r">${lt("integ")}</p>`:ln(lt("res"),`${R.nr>1?R.nr+" × ":""}MPPT ${R.reg} A – ${R.V} V`,"lr-r"));
   box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4)+step(5,"s5",s5)+step(6,"s6",s6)
     + `<p class="lr-leg">${lt("legend")}</p>`;
+  renderWiring();
 }
 
 function renderFaq(){
@@ -2013,6 +2035,243 @@ lrEl.addEventListener("click",e=>{
   }
 });
 window.addEventListener("afterprint",()=>document.body.classList.remove("print-learn"));
+
+
+/* ===== SCHÉMAS DE BRANCHEMENT (SVG) ===== */
+const WT = {
+ fr:{ title:"Schémas de branchement", lead:"Comment relier les panneaux et les batteries, et le schéma complet de l'installation de votre exemple (il se met à jour avec les valeurs ci-dessus).",
+   p_s:"Panneaux en série", p_s_r:"Les tensions s'additionnent, le courant reste le même. On relie le − d'un panneau au + du suivant.",
+   p_p:"Panneaux en parallèle", p_p_r:"La tension reste la même, les courants s'additionnent. On relie tous les + ensemble et tous les − ensemble.",
+   p_sp:"Panneaux en série-parallèle (2 chaînes de 2)", p_sp_r:"Chaque chaîne est en série, puis les chaînes sont reliées en parallèle. Toutes les chaînes doivent avoir le même nombre de panneaux.",
+   b_s:"Batteries en série", b_s_r:"Pour augmenter la tension : 2 × 12 V = 24 V. La capacité (Ah) reste la même.",
+   b_p:"Batteries en parallèle", b_p_r:"Pour augmenter la capacité : 200 + 200 = 400 Ah à 12 V. Sortie en diagonale (le + de la première, le − de la dernière) pour bien équilibrer la charge.",
+   b_sp:"Batteries en série-parallèle (2S2P)", b_sp_r:"2 rangées de 2 batteries en série, reliées en parallèle : 24 V et 400 Ah. Utilisez des batteries identiques, de même âge.",
+   full:"Schéma complet de votre exemple", grid:"Réseau Sonelgaz", house:"Maison", earth:"Terre", pv:"Champ solaire", bank:"Parc de batteries",
+   brk_pv:"Disjoncteur DC panneaux", brk_bat:"Disjoncteur DC batteries", brk_out:"Disjoncteur AC sortie", brk_in:"Disjoncteur AC entrée",
+   inv_h:"Onduleur hybride", inv_o:"Onduleur", mppt:"MPPT intégré", reg:"Régulateur MPPT", strg:"chaîne", strgs:"chaînes", of:"de", ser:"en série", par:"en parallèle",
+   leg_p:"+ (positif) / phase", leg_n:"− (négatif) / neutre", leg_e:"Terre", leg_l:"Liaison série",
+   note:"Calibres indicatifs, calculés à partir de l'exemple. L'installation doit être réalisée et vérifiée par un électricien qualifié." },
+ ar:{ title:"مخططات الربط", lead:"كيف نربط الألواح والبطاريات، والمخطط الكامل لمنظومة مثالك (يتحدّث تلقائياً مع القيم في الأعلى).",
+   p_s:"ألواح على التسلسل", p_s_r:"الجهود تُجمع والتيار يبقى نفسه. نربط سالب اللوح بموجب اللوح الذي يليه.",
+   p_p:"ألواح على التوازي", p_p_r:"الجهد يبقى نفسه والتيارات تُجمع. نربط كل الموجبات معاً وكل السوالب معاً.",
+   p_sp:"ألواح تسلسل-توازي (سلسلتان من لوحين)", p_sp_r:"كل سلسلة على التسلسل، ثم نربط السلاسل على التوازي. يجب أن يكون عدد الألواح متساوياً في كل السلاسل.",
+   b_s:"بطاريات على التسلسل", b_s_r:"لرفع الجهد: 2 × 12 فولط = 24 فولط. السعة (أمبير ساعي) تبقى نفسها.",
+   b_p:"بطاريات على التوازي", b_p_r:"لزيادة السعة: 200 + 200 = 400 أمبير ساعي بـ 12 فولط. نأخذ المخرج قطرياً (موجب الأولى وسالب الأخيرة) لتوزيع الشحن بالتساوي.",
+   b_sp:"بطاريات تسلسل-توازي (⁦2S2P⁩)", b_sp_r:"صفّان من بطاريتين على التسلسل، مربوطان على التوازي: 24 فولط و400 أمبير ساعي. استعمل بطاريات متماثلة ومن نفس العمر.",
+   full:"المخطط الكامل لمثالك", grid:"شبكة سونلغاز", house:"المنزل", earth:"الأرضي", pv:"حقل الألواح", bank:"مجموعة البطاريات",
+   brk_pv:"قاطع DC للألواح", brk_bat:"قاطع DC للبطاريات", brk_out:"قاطع AC للخروج", brk_in:"قاطع AC للدخول",
+   inv_h:"محوّل هجين", inv_o:"محوّل", mppt:"MPPT مدمج", reg:"منظّم MPPT", strg:"سلسلة", strgs:"سلاسل", of:"من", ser:"على التسلسل", par:"على التوازي",
+   leg_p:"+ موجب / طور", leg_n:"− سالب / حيادي", leg_e:"الأرضي", leg_l:"ربط تسلسلي",
+   note:"العيارات تقريبية ومحسوبة من المثال. يجب أن ينجز التركيب ويراقبه كهربائي مؤهّل." }
+};
+const wt = k => (WT[lang] && WT[lang][k]) ?? WT.fr[k];
+const WC = {p:"#D93025", n:"#1A56DB", e:"#16A34A", l:"#64748B", ink:"#0B1F44", mute:"#5B6B7F"};
+
+/* --- primitives --- */
+const wire=(pts,c,hop)=>{const d="M"+pts.map(p=>p.join(",")).join(" L");return (hop?`<path d="${d}" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>`:"")+`<path d="${d}" fill="none" stroke="${c}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`;};
+const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="${c}"/>`;
+const txt=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||13}" font-weight="${o.fw||600}" fill="${o.c||WC.ink}" text-anchor="${o.a||"middle"}"${o.dir?` direction="${o.dir}"`:""}>${s}</text>`;
+function panel(x,y,w=80,h=104){
+  const cw=(w-10)/4, ch=(h-10)/6; let g="";
+  for(let i=0;i<4;i++)for(let j=0;j<6;j++) g+=`<rect x="${x+5+i*cw+.8}" y="${y+5+j*ch+.8}" width="${cw-1.6}" height="${ch-1.6}" rx="1.5" fill="url(#cell)"/>`;
+  return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#0E2A5C" stroke="#94A3B8" stroke-width="2"/>${g}
+    <rect x="${x+w*.25-6}" y="${y+h}" width="12" height="8" rx="2" fill="${WC.p}"/><rect x="${x+w*.75-6}" y="${y+h}" width="12" height="8" rx="2" fill="${WC.n}"/>
+    <rect x="${x+w*.25-8}" y="${y+h-17}" width="16" height="13" rx="3" fill="#fff"/><rect x="${x+w*.75-8}" y="${y+h-17}" width="16" height="13" rx="3" fill="#fff"/>
+    ${txt(x+w*.25,y+h-6.5,"+",{c:WC.p,fs:13,fw:800})}${txt(x+w*.75,y+h-6,"−",{c:WC.n,fs:14,fw:800})}</g>`;
+}
+const pP=(x,y,w=80,h=104)=>[x+w*.25,y+h+8], pN=(x,y,w=80,h=104)=>[x+w*.75,y+h+8];
+function batt(x,y,w=120,h=70,lab="12 V 200 Ah"){
+  return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#bat)" stroke="#94A3B8" stroke-width="2"/>
+    <rect x="${x+8}" y="${y+8}" width="${w-16}" height="6" rx="3" fill="#CBD5E1"/>
+    <rect x="${x+w*.22-8}" y="${y-9}" width="16" height="10" rx="3" fill="${WC.p}"/><rect x="${x+w*.78-8}" y="${y-9}" width="16" height="10" rx="3" fill="${WC.n}"/>
+    ${txt(x+w*.22,y+30,"+",{c:WC.p,fs:16,fw:800})}${txt(x+w*.78,y+30,"−",{c:WC.n,fs:18,fw:800})}
+    ${txt(x+w/2,y+h-14,lab,{fs:w<100?11:13,fw:700})}</g>`;
+}
+const bP=(x,y,w=120)=>[x+w*.22,y-9], bN=(x,y,w=120)=>[x+w*.78,y-9];
+const pill=(x,y,s,c=WC.ink)=>`<g><rect x="${x-110}" y="${y-17}" width="220" height="30" rx="15" fill="${c}"/>${txt(x,y+3,s,{c:"#fff",fs:13.5,fw:700})}</g>`;
+const term=(x,y,s,c)=>`${dot(x,y,c)}${txt(x,y-9,s,{c,fs:14,fw:800})}`;
+const DEFS=`<defs><linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+  <linearGradient id="bat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#E2E8F0"/></linearGradient>
+  <linearGradient id="invg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EEF8"/></linearGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#E2E8F0"/></pattern></defs>`;
+const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, Tajawal, sans-serif" direction="ltr" role="img">${DEFS}<rect width="${w}" height="${h}" fill="url(#dots)"/>${body}</svg>`;
+
+/* --- 6 schémas de principe --- */
+function wSmall(kind){
+  const V=SOLAR.panels[0].voc, I=SOLAR.panels[0].imp;
+  if(kind==="p_s"){ const xs=[45,170,295]; let b=xs.map(x=>panel(x,20)).join("");
+    for(let i=0;i<2;i++){const a=pN(xs[i],20),c=pP(xs[i+1],20); b+=wire([a,[a[0],150],[c[0],150],c],WC.l);}
+    const p=pP(xs[0],20), n=pN(xs[2],20); b+=wire([p,[p[0],205]],WC.p)+wire([n,[n[0],205]],WC.n)+term(p[0],213,"+",WC.p)+term(n[0],213,"−",WC.n);
+    return svg(440,260,b+pill(220,240,`${3*V} V · ${I} A`)); }
+  if(kind==="p_p"){ const xs=[45,170,295]; let b=xs.map(x=>panel(x,20)).join("");
+    b+=wire([pP(xs[0],20),[pP(xs[0],20)[0],160],[pP(xs[2],20)[0],160],pP(xs[2],20)],WC.p);
+    b+=wire([pP(xs[1],20),[pP(xs[1],20)[0],160]],WC.p);
+    b+=xs.map(x=>dot(pP(x,20)[0],160,WC.p)).join("");
+    const n0=pN(xs[0],20);
+    b+=wire([n0,[n0[0],180],[pN(xs[2],20)[0],180],pN(xs[2],20)],WC.n,1)+wire([pN(xs[1],20),[pN(xs[1],20)[0],180]],WC.n);
+    b+=xs.map(x=>dot(pN(x,20)[0],180,WC.n)).join("");
+    b+=wire([[pP(xs[0],20)[0],160],[pP(xs[0],20)[0],205]],WC.p)+wire([[pN(xs[2],20)[0],180],[pN(xs[2],20)[0],205]],WC.n);
+    b+=term(pP(xs[0],20)[0],213,"+",WC.p)+term(pN(xs[2],20)[0],213,"−",WC.n);
+    return svg(440,260,b+pill(220,240,`${V} V · ${3*I} A`)); }
+  if(kind==="p_sp"){ const xs=[25,120,235,330], w=70,h=92; let b=xs.map(x=>panel(x,20,w,h)).join("");
+    const P=x=>pP(x,20,w,h), N=x=>pN(x,20,w,h);
+    b+=wire([N(xs[0]),[N(xs[0])[0],134],[P(xs[1])[0],134],P(xs[1])],WC.l)+wire([N(xs[2]),[N(xs[2])[0],134],[P(xs[3])[0],134],P(xs[3])],WC.l);
+    b+=wire([P(xs[0]),[P(xs[0])[0],160],[P(xs[2])[0],160],P(xs[2])],WC.p,1)+dot(P(xs[0])[0],160,WC.p)+dot(P(xs[2])[0],160,WC.p);
+    b+=wire([N(xs[1]),[N(xs[1])[0],178],[N(xs[3])[0],178],N(xs[3])],WC.n,1)+dot(N(xs[1])[0],178,WC.n)+dot(N(xs[3])[0],178,WC.n);
+    b+=wire([[P(xs[0])[0],160],[P(xs[0])[0],205]],WC.p)+wire([[N(xs[3])[0],178],[N(xs[3])[0],205]],WC.n)+term(P(xs[0])[0],213,"+",WC.p)+term(N(xs[3])[0],213,"−",WC.n);
+    return svg(440,260,b+pill(220,240,`${2*V} V · ${2*I} A`)); }
+  if(kind==="b_s"){ const xs=[60,260]; let b=xs.map(x=>batt(x,95)).join("");
+    b+=wire([bN(xs[0],95),[bN(xs[0],95)[0],60],[bP(xs[1],95)[0],60],bP(xs[1],95)],WC.l);
+    const p=bP(xs[0],95), n=bN(xs[1],95); b+=wire([p,[p[0],32]],WC.p)+wire([n,[n[0],32]],WC.n)+term(p[0],32,"+",WC.p)+term(n[0],32,"−",WC.n);
+    return svg(440,260,b+pill(220,222,"24 V · 200 Ah · 4,8 kWh")); }
+  if(kind==="b_p"){ const xs=[60,260]; let b=xs.map(x=>batt(x,95)).join("");
+    b+=wire([bP(xs[0],95),[bP(xs[0],95)[0],62],[bP(xs[1],95)[0],62],bP(xs[1],95)],WC.p)+dot(bP(xs[0],95)[0],62,WC.p);
+    b+=wire([bN(xs[0],95),[bN(xs[0],95)[0],45],[bN(xs[1],95)[0],45],bN(xs[1],95)],WC.n,1)+dot(bN(xs[1],95)[0],45,WC.n);
+    const p=bP(xs[0],95), n=bN(xs[1],95); b+=wire([[p[0],62],[p[0],22]],WC.p)+wire([[n[0],45],[n[0],22]],WC.n)+term(p[0],22,"+",WC.p)+term(n[0],22,"−",WC.n);
+    return svg(440,260,b+pill(220,222,"12 V · 400 Ah · 4,8 kWh")); }
+  if(kind==="b_sp"){ const xs=[70,250], w=110,h=52, ys=[82,170]; let b="";
+    ys.forEach(y=>{b+=xs.map(x=>batt(x,y,w,h)).join("")+wire([bN(xs[0],y,w),[bN(xs[0],y,w)[0],y-20],[bP(xs[1],y,w)[0],y-20],bP(xs[1],y,w)],WC.l);});
+    const px=bP(xs[0],0,w)[0], nx=bN(xs[1],0,w)[0];
+    b+=wire([[px,ys[1]-9],[px,ys[1]-28],[30,ys[1]-28],[30,48],[px,48],[px,ys[0]-9]],WC.p,1)+dot(px,48,WC.p);
+    b+=wire([[nx,ys[1]-9],[nx,ys[1]-28],[410,ys[1]-28],[410,40],[nx,40],[nx,ys[0]-9]],WC.n,1)+dot(nx,40,WC.n);
+    b+=wire([[px,48],[px,18]],WC.p)+wire([[nx,40],[nx,18]],WC.n)+term(px,18,"+",WC.p)+term(nx,18,"−",WC.n);
+    return svg(440,280,b+pill(220,262,"24 V · 400 Ah · 9,6 kWh")); }
+}
+
+/* --- schéma complet, calculé à partir de l'exemple --- */
+const STD = (v,arr)=>arr.find(a=>a>=v) ?? arr[arr.length-1];
+function wFull(R){
+  const integ=!!R.integ, invW=R.inv||5000, V=R.V, PNL=SOLAR.panels[0];
+  // chaînes : tension max d'entrée PV ≈ 450 V (onduleur hybride) ou 150 V (régulateur MPPT)
+  const maxS=Math.max(1,Math.floor((integ?450:150)/(PNL.voc*1.15)));
+  let s=1; for(let k=Math.min(R.np,maxS);k>=1;k--) if(R.np%k===0){s=k;break}
+  const np=R.np, nstr=np/s;
+  const ipv=nstr*PNL.imp, vpv=s*PNL.voc;
+  const brkPV=STD(ipv*1.1*1.25,[10,16,20,25,32,40,50,63,80,100,125]), vPV=STD(vpv*1.15,[250,500,1000]);
+  const brkB=STD(invW/(V*0.9)*1.25,[32,40,63,80,100,125,160,200,250,300,400]);
+  const brkO=STD(invW/230*1.25,[6,10,16,20,25,32,40,50]), brkI=STD(invW/230*1.6,[10,16,20,25,32,40,50,63]);
+  let b="";
+  const label=(x,y,l1,l2,c=WC.p)=>`<g><rect x="${x}" y="${y}" width="190" height="46" rx="10" fill="#fff" stroke="${c}" stroke-width="1.6"/>${txt(x+95,y+19,l1,{fs:12,fw:600,c:WC.mute,dir:lang==="ar"?"rtl":""})}${txt(x+95,y+37,l2,{fs:14,fw:800})}</g>`;
+  const breaker=(x,y,name)=>`<g><rect x="${x}" y="${y}" width="74" height="70" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="2"/><rect x="${x+14}" y="${y+30}" width="20" height="18" rx="3" fill="#1A56DB"/><rect x="${x+40}" y="${y+30}" width="20" height="18" rx="3" fill="#1A56DB"/>${txt(x+37,y+22,name,{fs:12,fw:800})}</g>`;
+  /* champ PV : chaînes côte à côte (max 6 panneaux par rangée) */
+  const pw=72, ph=94, gx=20, sg=34, rowH=150, cols=Math.min(s,6);
+  const perRow=Math.max(1,Math.floor(6/cols)), rowsN=Math.ceil(nstr/perRow), rows=Math.min(rowsN,2);
+  const PB=830, NB=870;    // barres + / −
+  const rowW=k=>k*cols*(pw+gx)-gx+(k-1)*sg;
+  for(let r=0;r<rows;r++){
+    const k=Math.min(perRow,nstr-r*perRow), y=40+r*rowH, x0=Math.max(40,(PB-60-rowW(k))/2+40);
+    let pl="",nl="",ls="",firstP=null,firstN=null;
+    for(let j=0;j<k;j++){
+      const xs=[...Array(cols)].map((_,i)=>x0+j*(cols*(pw+gx)-gx+sg)+i*(pw+gx));
+      b+=xs.map(x=>panel(x,y,pw,ph)).join("");
+      for(let i=0;i<cols-1;i++){const a2=pN(xs[i],y,pw,ph),c=pP(xs[i+1],y,pw,ph); ls+=wire([a2,[a2[0],y+ph+30],[c[0],y+ph+30],c],WC.l,1);}
+      if(s>cols) b+=txt(xs[cols-1]+pw+10,y+ph/2,"…",{fs:22,c:WC.mute});
+      const p2=pP(xs[0],y,pw,ph), n2=pN(xs[cols-1],y,pw,ph);
+      if(firstP===null){firstP=p2[0];firstN=n2[0];}
+      pl+=wire([p2,[p2[0],y+ph+44]],WC.p)+dot(p2[0],y+ph+44,WC.p);
+      nl+=wire([n2,[n2[0],y+ph+18]],WC.n)+dot(n2[0],y+ph+18,WC.n);
+    }
+    b+=wire([[firstP,y+ph+44],[PB,y+ph+44]],WC.p)+pl+dot(PB,y+ph+44,WC.p);
+    b+=wire([[firstN,y+ph+18],[NB,y+ph+18]],WC.n,1)+nl+dot(NB,y+ph+18,WC.n)+ls;
+  }
+  const arrW=rowW(Math.min(perRow,nstr)), x0=Math.max(40,(PB-60-arrW)/2+40);
+  if(rowsN>rows) b+=txt(x0+arrW/2,40+rows*rowH-4,`⋮  ${nstr} ${wt("strgs")}`,{fs:15,c:WC.mute});
+  const pvTop=40+ph+18, pvBotY=40+(rows-1)*rowH+ph+44;
+  const brY=Math.max(330,pvBotY+40);
+  b+=wire([[PB,pvTop+26],[PB,brY]],WC.p)+wire([[NB,pvTop],[NB,brY]],WC.n);
+  b+=txt(x0+arrW/2,26,`${wt("pv")} : ${ltr(`${np} × ${PNL.w} W = ${nf(np*PNL.w)} W`)}`,{fs:15,fw:800,dir:lang==="ar"?"rtl":"ltr"});
+  const conf = s===1 ? `${nstr} ${wt("par")}` : nstr>1 ? `${nstr} ${wt("strgs")} ${wt("of")} ${s} ${wt("ser")}` : `${s} ${wt("ser")}`;
+  /* disjoncteur PV */
+  b+=breaker(PB-17,brY,"DC");
+  b+=label(PB-17-205,brY+12,wt("brk_pv"),`${brkPV} A · ${vPV} V DC`);
+  const by=brY+70;  // sortie disjoncteur PV
+  /* onduleur */
+  const ix=360, iy=Math.max(400,by-20,integ?pvBotY+150:0), iw=290, ih=190;
+  b+=`<g><rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="18" fill="url(#invg)" stroke="#94A3B8" stroke-width="2.4"/>
+     <rect x="${ix+iw/2-58}" y="${iy+70}" width="116" height="48" rx="8" fill="#0B1F44"/><rect x="${ix+iw/2-50}" y="${iy+77}" width="100" height="34" rx="5" fill="#38BDF8" opacity=".85"/>
+     ${txt(ix+iw/2,iy+30,integ?wt("inv_h"):wt("inv_o"),{fs:16,fw:800})}${txt(ix+iw/2,iy+52,`${nf(invW)} W · ${V} V${integ?" · "+wt("mppt"):""}`,{fs:13,fw:600,c:WC.mute})}</g>`;
+  const ty=iy+ih, T={inL:ix+30,inN:ix+52,outL:ix+92,outN:ix+114,ge:ix+145,bP:ix+176,bN:ix+198,pvP:ix+238,pvN:ix+260};
+  const tm=(x,c,s2)=>`<rect x="${x-8}" y="${ty-14}" width="16" height="14" rx="3" fill="${c}"/>${txt(x,ty-20,s2,{fs:10,fw:700,c:WC.mute})}`;
+  if(integ) b+=tm(T.inL,WC.p,"L")+tm(T.inN,WC.n,"N")+txt((T.inL+T.inN)/2,ty-36,"AC IN",{fs:10,fw:800,c:WC.mute});
+  b+=tm(T.outL,WC.p,"L")+tm(T.outN,WC.n,"N")+txt((T.outL+T.outN)/2,ty-36,"AC OUT",{fs:10,fw:800,c:WC.mute});
+  b+=tm(T.bP,WC.p,"+")+tm(T.bN,WC.n,"−")+txt((T.bP+T.bN)/2,ty-36,"BAT",{fs:10,fw:800,c:WC.mute});
+  if(integ) b+=tm(T.pvP,WC.p,"+")+tm(T.pvN,WC.n,"−")+txt((T.pvP+T.pvN)/2,ty-36,"PV",{fs:10,fw:800,c:WC.mute});
+  /* bus batterie */
+  const bbY=ty+120;             // haut du disjoncteur batteries
+  const BX=770;
+  b+=wire([[T.bP,ty],[T.bP,ty+64],[BX,ty+64],[BX,bbY]],WC.p);
+  b+=wire([[T.bN,ty],[T.bN,ty+50],[BX+30,ty+50],[BX+30,bbY]],WC.n,1);
+  if(integ){
+    b+=wire([[PB,by],[PB,ty+34],[T.pvP,ty+34],[T.pvP,ty]],WC.p,1);
+    b+=wire([[NB,by],[NB,ty+22],[T.pvN,ty+22],[T.pvN,ty]],WC.n,1);
+  } else {
+    const rx=PB-35, ry=by+40;
+    b+=wire([[PB,by],[PB,ry]],WC.p)+wire([[NB,by],[NB,ry]],WC.n);
+    b+=`<g><rect x="${rx}" y="${ry}" width="110" height="96" rx="12" fill="url(#invg)" stroke="#94A3B8" stroke-width="2"/>${txt(rx+55,ry+26,wt("reg"),{fs:12,fw:800})}${txt(rx+55,ry+46,`${R.nr>1?R.nr+" × ":""}${R.reg} A · ${V} V`,{fs:12,fw:600,c:WC.mute})}
+      <rect x="${rx+18}" y="${ry+58}" width="74" height="22" rx="4" fill="#0B1F44"/><rect x="${rx+23}" y="${ry+62}" width="64" height="14" rx="3" fill="#38BDF8" opacity=".85"/></g>`;
+    const ox=rx+30, oy=ry+96;
+    b+=wire([[ox,oy],[ox,bbY-26],[BX,bbY-26]],WC.p,1)+dot(BX,bbY-26,WC.p);
+    b+=wire([[ox+50,oy],[ox+50,bbY-14],[BX+30,bbY-14]],WC.n,1)+dot(BX+30,bbY-14,WC.n);
+  }
+  b+=breaker(BX-22,bbY,"DC")+label(BX-22-205,bbY+12,wt("brk_bat"),`${brkB} A · ${V} V DC`);
+  /* parc batteries */
+  const bs=R.s, bpar=R.p, brow=Math.min(bpar,3), bcol=Math.min(bs,4), bw=96, bh=58, bgx=30;
+  const bankW=bcol*(bw+bgx)-bgx, bx0=Math.min(960-bankW, Math.max(560, BX+15-bankW/2)), by0=bbY+150;
+  const plusX=bx0-22, minusX=bx0+bankW+22;
+  b+=wire([[BX,bbY+70],[BX,bbY+96],[plusX,bbY+96],[plusX,by0+(brow-1)*96-30]],WC.p);
+  b+=wire([[BX+30,bbY+70],[BX+30,bbY+110],[minusX,bbY+110],[minusX,by0+(brow-1)*96-30]],WC.n,1);
+  for(let r=0;r<brow;r++){
+    const y=by0+r*96, xs=[...Array(bcol)].map((_,i)=>bx0+i*(bw+bgx));
+    b+=xs.map(x=>batt(x,y,bw,bh,"12 V 200 Ah")).join("");
+    for(let i=0;i<bcol-1;i++){const a=bN(xs[i],y,bw),c=bP(xs[i+1],y,bw); b+=wire([a,[a[0],y-20],[c[0],y-20],c],WC.l);}
+    const p=bP(xs[0],y,bw), n=bN(xs[bcol-1],y,bw);
+    b+=wire([p,[p[0],y-30],[plusX,y-30]],WC.p,1)+dot(plusX,y-30,WC.p);
+    b+=wire([n,[n[0],y-30],[minusX,y-30]],WC.n,1)+dot(minusX,y-30,WC.n);
+  }
+  if(bpar>brow) b+=txt(bx0+bankW/2,by0+brow*96-12,`⋮  × ${bpar}`,{fs:16,c:WC.mute});
+  const bankY=by0+brow*96;
+  b+=txt(bx0+bankW/2,bankY+14,`${wt("bank")} : ${ltr(`${bs}S × ${bpar}P = ${V} V · ${bpar*200} Ah · ${nf(V*bpar*200/1000,1)} kWh`)}`,{fs:14,fw:800,dir:lang==="ar"?"rtl":"ltr"});
+  /* sortie AC + maison */
+  const ox=210, obY=ty+150;
+  b+=wire([[T.outL,ty],[T.outL,ty+92],[ox,ty+92],[ox,obY]],WC.p,1);
+  b+=wire([[T.outN,ty],[T.outN,ty+106],[ox+30,ty+106],[ox+30,obY]],WC.n,1);
+  b+=breaker(ox-22,obY,"AC")+label(ox+60,obY+12,wt("brk_out"),`C${brkO} · 230 V AC`);
+  const hy=obY+130;
+  b+=wire([[ox,obY+70],[ox,hy+40]],WC.p)+wire([[ox+30,obY+70],[ox+30,hy+40]],WC.n);
+  b+=`<g><path d="M${ox-90} ${hy+44} L${ox+15} ${hy-30} L${ox+120} ${hy+44}Z" fill="#E4572E"/><rect x="${ox-72}" y="${hy+40}" width="174" height="96" rx="4" fill="#FDF6EC" stroke="#94A3B8" stroke-width="2"/>
+    <rect x="${ox-55}" y="${hy+62}" width="34" height="30" rx="3" fill="#93C5FD" stroke="#475569"/><rect x="${ox+50}" y="${hy+62}" width="34" height="30" rx="3" fill="#93C5FD" stroke="#475569"/><rect x="${ox}" y="${hy+82}" width="30" height="54" rx="3" fill="#B45309"/></g>`;
+  b+=txt(ox+15,hy+160,wt("house"),{fs:14,fw:800});
+  /* terre */
+  const gy=ty+60;
+  b+=wire([[T.ge,ty],[T.ge,gy]],WC.e)+`<path d="M${T.ge-16} ${gy} h32 M${T.ge-10} ${gy+7} h20 M${T.ge-4} ${gy+14} h8" stroke="${WC.e}" stroke-width="3" stroke-linecap="round"/>`+txt(T.ge,gy+34,wt("earth"),{fs:12,fw:700,c:WC.e});
+  b+=`<rect x="${T.ge-8}" y="${ty-14}" width="16" height="14" rx="3" fill="${WC.e}"/>`;
+  /* réseau (onduleur hybride) */
+  if(integ){
+    const gx=46, gT=iy-120, LX=T.inL-90, NX=T.inL-60, iby=iy-50;
+    b+=`<g stroke="#64748B" stroke-linecap="round"><path d="M${gx} ${gT} V${iy+ih-20}" stroke-width="7"/><path d="M${gx-30} ${gT+12} H${gx+30}" stroke-width="6"/></g>`
+      +`<circle cx="${gx-24}" cy="${gT+4}" r="5" fill="#94A3B8"/><circle cx="${gx+24}" cy="${gT+4}" r="5" fill="#94A3B8"/>`+txt(gx+52,gT-16,wt("grid"),{fs:13,fw:800});
+    b+=wire([[gx+24,gT+4],[gx+24,gT+22],[LX,gT+22],[LX,iby]],WC.p,1)+wire([[gx-24,gT+4],[gx-24,gT+38],[NX,gT+38],[NX,iby]],WC.n,1);
+    b+=breaker(LX-22,iby,"AC")+label(LX-22-200,iby+12,wt("brk_in"),`C${brkI} · 230 V AC`,WC.n);
+    b+=wire([[LX,iby+70],[LX,ty+36],[T.inL,ty+36],[T.inL,ty]],WC.p,1);
+    b+=wire([[NX,iby+70],[NX,ty+22],[T.inN,ty+22],[T.inN,ty]],WC.n,1);
+  }
+  /* légende */
+  const H=Math.max(hy+200,bankY+66), ly=H-26;
+  b+=`<g>${[["p",wt("leg_p")],["n",wt("leg_n")],["e",wt("leg_e")],["l",wt("leg_l")]].map(([k,s2],i)=>`<line x1="${40+i*235}" y1="${ly}" x2="${76+i*235}" y2="${ly}" stroke="${WC[k]}" stroke-width="4" stroke-linecap="round"/>${txt(84+i*235,ly+5,s2,{a:lang==="ar"?"end":"start",fs:12.5,fw:600,c:WC.mute,dir:lang==="ar"?"rtl":"ltr"})}`).join("")}</g>`;
+  return {svg:svg(1000,H,b), info:{np,s,nstr,vpv,ipv,brkPV,vPV,brkB,brkO,brkI,conf,integ}};
+}
+
+function renderWiring(){
+  const el=document.getElementById("lr-wire"); if(!el) return;
+  const R=learnCompute(); const F=wFull(R), I=F.info;
+  const card=k=>`<figure class="wd"><div class="wd-svg">${wSmall(k)}</div><figcaption><b>${wt(k)}</b><span>${wt(k+"_r")}</span></figcaption></figure>`;
+  el.innerHTML=`<div class="wd-head"><h3>${wt("title")}</h3><p>${wt("lead")}</p></div>
+    <div class="wd-grid">${["p_s","p_p","p_sp","b_s","b_p","b_sp"].map(card).join("")}</div>
+    <div class="wd-full"><h3>${wt("full")}</h3>
+      <div class="wd-chips"><span>${wt("pv")} : <b dir="ltr">${I.np} × ${SOLAR.panels[0].w} W</b> · ${I.conf} · <b dir="ltr">Voc ≈ ${nf(I.vpv)} V · ${nf(I.ipv)} A</b></span>
+        <span>${wt("bank")} : <b dir="ltr">${R.s}S × ${R.p}P = ${R.V} V ${R.p*200} Ah</b></span></div>
+      <div class="wd-scroll" dir="ltr">${F.svg}</div><p class="wd-note">${wt("note")}</p></div>`;
+}
 
 
 /* ===== CALCUL DES ÉCONOMIES ===== */
