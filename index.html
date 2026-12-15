@@ -711,7 +711,7 @@ function render(){
   document.querySelectorAll(".plist").forEach(el=>{
     el.innerHTML = GROUPS.filter(g=>g.d===el.dataset.dom).map(g=>`<a class="chip" href="#gamme/${g.id}">${GN(g)}</a>`).join("");
   });
-  document.getElementById("fcats").innerHTML = ["panneaux","equipement","accessoires","lum-sol","lum-led","appliques","lampes"].map(id=>GROUPS.find(g=>g.id===id)).map(g=>`<li><a href="#gamme/${g.id}">${GN(g)}</a></li>`).join("");
+  document.getElementById("fcats").innerHTML = ["panneaux","equipement","lum-sol","lum-led","proj-cob","proj-smd","proj-sol"].map(id=>GROUPS.find(g=>g.id===id)).map(g=>`<li><a href="#gamme/${g.id}">${GN(g)}</a></li>`).join("");
 
   const filt = (id,cur,used)=>`<button data-f="all" class="${cur==="all"?"on":""}">${t("all")}</button>`+
     CATS.filter(c=>used.has(c.id)).map(c=>`<button data-f="${c.id}" class="${cur===c.id?"on":""}">${L(c)[0]}</button>`).join("");
