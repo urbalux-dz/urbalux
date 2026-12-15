@@ -1203,7 +1203,8 @@ const SOLAR = {
     {w:3000, v:24, integ:true},
     {w:5000, v:48, integ:true}
   ],
-  maxRegA: 60,        // au-delà (installation en 12 V), on passe en 24 V
+  maxRegA: 60,        // courant max d'un régulateur MPPT
+  maxRegs: 2,         // en 24/48 V : jusqu'à 2 régulateurs avant de monter en tension (en 12 V : 1 seul)
   regulators: [10,20,30,40,50,60]
 };
 const APPS = [
@@ -1263,7 +1264,9 @@ function solarCompute(rows, days){
   // et si le courant de charge dépasse un régulateur de 60 A (sans MPPT intégré)
   const wpNeed = E/(SOLAR.sunHours*SOLAR.pvLoss);
   const wpAt = v => Math.max(wpNeed, Math.ceil(ahFor(v)/SOLAR.batteries[0].ah)*SOLAR.batteries[0].ah*v*SOLAR.chargeC);
-  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && wpAt(x.v)/x.v*1.25>SOLAR.maxRegA);
+  // l'autonomie ne doit pas grossir l'onduleur : trop de panneaux → 2 régulateurs MPPT ;
+  // on ne monte en tension que si les batteries dépassent 4 en parallèle, ou s'il faudrait plus de 2 régulateurs
+  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && wpAt(x.v)/x.v*1.25>SOLAR.maxRegA*(x.v>12?SOLAR.maxRegs:1)*1.1);
   while(i<SOLAR.inverters.length-1 && tooBig(SOLAR.inverters[i])) i++;
   const inv = SOLAR.inverters[i], V = inv.v;
   const bats = SOLAR.batteries.map(b=>{const s=V/b.v, p=Math.max(1,Math.ceil(ahFor(V)/b.ah)); return {...b,s,p,n:s*p}});
