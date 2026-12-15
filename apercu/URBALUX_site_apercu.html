@@ -256,6 +256,7 @@ body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme
 .ci svg{width:22px;height:22px}
 .ci small{display:block;color:var(--muted);font-size:.78rem}
 .ci b{color:var(--navy);font-size:1rem;direction:ltr;unicode-bidi:embed}
+.ci b.addr{font-size:.92rem;font-weight:600;line-height:1.4;display:block}
 #quote{background:#fff;border-radius:20px;padding:2rem;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 #quote h3{grid-column:1/-1;color:var(--navy);font-size:1.25rem}
 #quote .full{grid-column:1/-1}
@@ -554,6 +555,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
         <a class="ci" href="tel:+213696602460"><i><svg><use href="#i-phone"/></svg></i><div><small data-i="ct_phone">Téléphone</small><b>0696 60 24 60</b></div></a>
         <a class="ci" href="tel:+213561391230"><i><svg><use href="#i-phone"/></svg></i><div><small data-i="ct_phone">Téléphone</small><b>0561 39 12 30</b></div></a>
         <a class="ci" href="mailto:Urbalux.dz@gmail.com"><i><svg><use href="#i-mail"/></svg></i><div><small>Email</small><b>Urbalux.dz@gmail.com</b></div></a>
+        <a class="ci" href="https://www.google.com/maps/search/?api=1&amp;query=Cit%C3%A9+les+Rosiers+El+Hamiz+Dar+El+Beida+Alger" target="_blank" rel="noopener"><i><svg><use href="#i-pin"/></svg></i><div><small data-i="ct_addr">Adresse</small><b class="addr">Cité les Rosiers, Grp B N°47, El Hamiz, Dar El Beïda, Alger</b></div></a>
       </div>
     </div>
     <form id="quote" class="reveal">
@@ -602,6 +604,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
           <li><a href="tel:+213696602460" dir="ltr">0696 60 24 60</a></li>
           <li><a href="tel:+213561391230" dir="ltr">0561 39 12 30</a></li>
           <li><a href="mailto:Urbalux.dz@gmail.com">Urbalux.dz@gmail.com</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cit%C3%A9+les+Rosiers+El+Hamiz+Dar+El+Beida+Alger" target="_blank" rel="noopener" dir="ltr">Cité les Rosiers, Grp B N°47, El Hamiz, Dar El Beïda, Alger</a></li>
         </ul>
       </div>
     </div>
@@ -884,7 +887,7 @@ const CATALOG = [
 {"n": "Projecteur LED COB 6 modules (modèle 2)", "g": "proj-cob", "i": "proj-cob-21.jpg"},
 {"n": "Projecteur LED COB 8 modules (3-2-3)", "g": "proj-cob", "i": "proj-cob-22.jpg"},
 {"n": "Projecteur LED COB 8 modules (2x4)", "g": "proj-cob", "i": "proj-cob-23.jpg"},
-{"n": "Projecteur LED COB étanche IP67", "g": "proj-cob", "i": "proj-cob-24.jpg"},
+{"n": "Projecteur LED COB étanche", "g": "proj-cob", "i": "proj-cob-24.jpg"},
 {"n": "Projecteur LED COB 10 modules (4-2-4)", "g": "proj-cob", "i": "proj-cob-25.jpg"},
 {"n": "Projecteur LED COB 10 modules (4-4-2)", "g": "proj-cob", "i": "proj-cob-26.jpg"},
 {"n": "Projecteur LED COB 12 modules", "g": "proj-cob", "i": "proj-cob-27.jpg"},
@@ -918,8 +921,8 @@ const CATALOG = [
 {"n": "Projecteur SMD 400W lumière chaude", "g": "proj-smd", "i": "proj-smd-27.jpg"},
 {"n": "Projecteur SMD 400W noir", "g": "proj-smd", "i": "proj-smd-28.jpg"},
 {"n": "Projecteur LED SMD noir", "g": "proj-smd", "i": "proj-smd-29.jpg"},
-{"n": "Projecteur LED SMD 5054 noir", "g": "proj-smd", "i": "proj-smd-30.jpg"},
-{"n": "Projecteur LED SMD 5054 noir (modèle 2)", "g": "proj-smd", "i": "proj-smd-31.jpg"},
+{"n": "Projecteur LED SMD noir (modèle 2)", "g": "proj-smd", "i": "proj-smd-30.jpg"},
+{"n": "Projecteur LED SMD noir (modèle 3)", "g": "proj-smd", "i": "proj-smd-31.jpg"},
 {"n": "Projecteur LED slim noir", "g": "proj-smd", "i": "proj-smd-32.jpg"},
 {"n": "Projecteur LED SMD blanc grand modèle", "g": "proj-smd", "i": "proj-smd-33.jpg"},
 {"n": "Projecteur LED SMD blanc modèle moyen", "g": "proj-smd", "i": "proj-smd-34.jpg"},
@@ -948,7 +951,7 @@ const CATALOG = [
 /* ===================== CONFIGURATION (modifier ici) ===================== */
 const CONFIG = {
   whatsapp: "213696602460",          // numéro WhatsApp au format international, sans + ni espaces
-  facebook: "",                      // lien de la page Facebook
+  facebook: "https://www.facebook.com/share/1RWPQfucti/",                      // lien de la page Facebook
   instagram: "",
   tiktok: ""
 };
@@ -1000,7 +1003,7 @@ const T = {
   w3t:"نصيحة على حسابك", w3p:"نعاونوك تختار الحل المناسب بالسعر المناسب، بلا ما تخلّص زايد.",
   w4t:"مخزون وتوصيل", w4p:"السلعة ديما متوفرة وتوصيل سريع لكل الولايات.",
   proj_eyebrow:"إنجازاتنا", proj_title:"مشاريعنا في الميدان", proj_lead:"إنارة عمومية شمسية، كشافات، كيتات للديار وضخ المياه: بعض المنشآت اللي ركّبتها فرقنا.",
-  ct_eyebrow:"اتصال وعرض سعر", ct_title:"حكيلنا على مشروعك", ct_lead:"عمّر الاستمارة: طلبك يوصل مباشرة للواتساب تاعنا ونردّو عليك بسرعة بعرض سعر.", ct_phone:"الهاتف",
+  ct_eyebrow:"اتصال وعرض سعر", ct_title:"حكيلنا على مشروعك", ct_lead:"عمّر الاستمارة: طلبك يوصل مباشرة للواتساب تاعنا ونردّو عليك بسرعة بعرض سعر.", ct_addr:"العنوان", ct_phone:"الهاتف",
   f_title:"طلب عرض سعر مجاني", f_name:"الاسم / الشركة", f_phone:"الهاتف", f_wilaya:"الولاية", f_type:"نوع المشروع", f_msg:"واش تحتاج (الكمية، القوة، المكان…)", f_send:"ابعث على الواتساب", f_note:"مجاني وبلا التزام.",
   f_about:"URBALUX، شريكك في الإنارة العمومية والطاقة الشمسية في الجزائر.", ft_links:"روابط", ft_ranges:"التشكيلة", rights:"جميع الحقوق محفوظة.", made:"الإنارة العمومية والطاقة الشمسية · الجزائر"
  }
