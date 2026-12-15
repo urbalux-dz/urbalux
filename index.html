@@ -440,6 +440,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .c-tabs button.on svg{color:var(--green-l)}
 .c-tabs+.calc{margin-top:1.6rem}
+.c-wire{margin-top:1.6rem}.c-wire:empty{display:none}
 @media (max-width:620px){.c-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.c-tabs button{border-radius:14px;justify-content:center;padding:.7em .6em;font-size:.84rem;line-height:1.25;text-align:center}}
 .c-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .c-form label{display:block}
@@ -929,6 +930,7 @@ body.page-guide #learn-head{display:none}
     <div class="c-tabs" id="c-tabs"></div>
     <div id="calc0"></div>
     <div class="calc" id="calc" hidden></div>
+    <div class="c-wire" id="c-wire" hidden></div>
     <div class="calc" id="calc2" hidden></div>
     <div class="calc" id="calc3" hidden></div>
   </div>
@@ -1477,6 +1479,7 @@ function calcResultLines(R){
 function renderCalcResult(){
   const box=document.getElementById("c-res"); if(!box) return;
   const R=solarCompute(calcRows,calcDays);
+  renderCalcWiring(R);
   if(!R){box.innerHTML=`<h3>${ct("res")}</h3><p class="c-empty">${ct("empty")}</p>`;return}
   const L2=calcResultLines(R);
   const item=(ic,lab,main,or,sp)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}${sp?`<span class="sp">${sp}</span>`:""}</div></div>`;
@@ -1640,6 +1643,7 @@ function renderCalcTabs(){
   document.getElementById("calc3").hidden = calcTab!=="save";
   document.getElementById("calc0").hidden = calcTab!=="quick";
   document.getElementById("calc").hidden = calcTab!=="home";
+  document.getElementById("c-wire").hidden = calcTab!=="home";
   document.getElementById("calc2").hidden = calcTab!=="street";
 }
 
@@ -2093,11 +2097,11 @@ const WT = {
    b_s:"Batteries en série", b_s_r:"Pour augmenter la tension : 2 × 12 V = 24 V. La capacité (Ah) reste la même.",
    b_p:"Batteries en parallèle", b_p_r:"Pour augmenter la capacité : 200 + 200 = 400 Ah à 12 V. Sortie en diagonale (le + de la première, le − de la dernière) pour bien équilibrer la charge.",
    b_sp:"Batteries en série-parallèle (2S2P)", b_sp_r:"2 rangées de 2 batteries en série, reliées en parallèle : 24 V et 400 Ah. Utilisez des batteries identiques, de même âge.",
-   full:"Schéma complet de votre exemple", grid:"Réseau Sonelgaz", house:"Maison", earth:"Terre", pv:"Champ solaire", bank:"Parc de batteries",
+   full:"Schéma complet de votre exemple", full_c:"Schéma de branchement de votre installation", grid:"Réseau Sonelgaz", house:"Maison", earth:"Terre", pv:"Champ solaire", bank:"Parc de batteries",
    brk_pv:"Disjoncteur DC panneaux", brk_bat:"Disjoncteur DC batteries", brk_out:"Disjoncteur AC sortie", brk_in:"Disjoncteur AC entrée",
    inv_h:"Onduleur hybride", inv_o:"Onduleur", mppt:"MPPT intégré", reg:"Régulateur MPPT", strg:"chaîne", strgs:"chaînes", of:"de", ser:"en série", par:"en parallèle",
    leg_p:"+ (positif) / phase", leg_n:"− (négatif) / neutre", leg_e:"Terre", leg_l:"Liaison série",
-   note:"Calibres indicatifs, calculés à partir de l'exemple. L'installation doit être réalisée et vérifiée par un électricien qualifié." },
+   note:"Calibres indicatifs, calculés à partir de ces résultats. L'installation doit être réalisée et vérifiée par un électricien qualifié." },
  ar:{ title:"مخططات الربط", lead:"كيف نربط الألواح والبطاريات، والمخطط الكامل لمنظومة مثالك (يتحدّث تلقائياً مع القيم في الأعلى).",
    p_s:"ألواح على التسلسل", p_s_r:"الجهود تُجمع والتيار يبقى نفسه. نربط سالب اللوح بموجب اللوح الذي يليه.",
    p_p:"ألواح على التوازي", p_p_r:"الجهد يبقى نفسه والتيارات تُجمع. نربط كل الموجبات معاً وكل السوالب معاً.",
@@ -2105,11 +2109,11 @@ const WT = {
    b_s:"بطاريات على التسلسل", b_s_r:"لرفع الجهد: 2 × 12 فولط = 24 فولط. السعة (أمبير ساعي) تبقى نفسها.",
    b_p:"بطاريات على التوازي", b_p_r:"لزيادة السعة: 200 + 200 = 400 أمبير ساعي بـ 12 فولط. نأخذ المخرج قطرياً (موجب الأولى وسالب الأخيرة) لتوزيع الشحن بالتساوي.",
    b_sp:"بطاريات تسلسل-توازي (⁦2S2P⁩)", b_sp_r:"صفّان من بطاريتين على التسلسل، مربوطان على التوازي: 24 فولط و400 أمبير ساعي. استعمل بطاريات متماثلة ومن نفس العمر.",
-   full:"المخطط الكامل لمثالك", grid:"شبكة سونلغاز", house:"المنزل", earth:"الأرضي", pv:"حقل الألواح", bank:"مجموعة البطاريات",
+   full:"المخطط الكامل لمثالك", full_c:"مخطط ربط منظومتك", grid:"شبكة سونلغاز", house:"المنزل", earth:"الأرضي", pv:"حقل الألواح", bank:"مجموعة البطاريات",
    brk_pv:"قاطع DC للألواح", brk_bat:"قاطع DC للبطاريات", brk_out:"قاطع AC للخروج", brk_in:"قاطع AC للدخول",
    inv_h:"محوّل هجين", inv_o:"محوّل", mppt:"MPPT مدمج", reg:"منظّم MPPT", strg:"سلسلة", strgs:"سلاسل", of:"من", ser:"على التسلسل", par:"على التوازي",
    leg_p:"+ موجب / طور", leg_n:"− سالب / حيادي", leg_e:"الأرضي", leg_l:"ربط تسلسلي",
-   note:"العيارات تقريبية ومحسوبة من المثال. يجب أن ينجز التركيب ويراقبه كهربائي مؤهّل." }
+   note:"العيارات تقريبية ومحسوبة من هذه النتائج. يجب أن ينجز التركيب ويراقبه كهربائي مؤهّل." }
 };
 const wt = k => (WT[lang] && WT[lang][k]) ?? WT.fr[k];
 const WC = {p:"#D93025", n:"#1A56DB", e:"#16A34A", l:"#64748B", ink:"#0B1F44", mute:"#5B6B7F"};
@@ -2314,14 +2318,25 @@ function wFull(R){
 
 function renderWiring(){
   const el=document.getElementById("lr-wire"); if(!el) return;
-  const R=learnCompute(); const F=wFull(R), I=F.info;
+  const R=learnCompute();
   const card=k=>`<figure class="wd"><div class="wd-svg">${wSmall(k)}</div><figcaption><b>${wt(k)}</b><span>${wt(k+"_r")}</span></figcaption></figure>`;
   el.innerHTML=`<div class="wd-head"><h3>${wt("title")}</h3><p>${wt("lead")}</p></div>
     <div class="wd-grid">${["p_s","p_p","p_sp","b_s","b_p","b_sp"].map(card).join("")}</div>
-    <div class="wd-full"><h3>${wt("full")}</h3>
+    ${wFullCard(R,wt("full"))}`;
+}
+function wFullCard(R,title){
+  const F=wFull(R), I=F.info;
+  return `<div class="wd-full"><h3>${title}</h3>
       <div class="wd-chips"><span>${wt("pv")} : <b dir="ltr">${I.np} × ${SOLAR.panels[0].w} W</b> · ${I.conf} · <b dir="ltr">Voc ≈ ${nf(I.vpv)} V · ${nf(I.ipv)} A</b></span>
         <span>${wt("bank")} : <b dir="ltr">${R.s}S × ${R.p}P = ${R.V} V ${R.p*200} Ah</b></span></div>
       <div class="wd-scroll" dir="ltr">${F.svg}</div><p class="wd-note">${wt("note")}</p></div>`;
+}
+/* schéma pour la calculatrice détaillée : mêmes résultats que solarCompute */
+function renderCalcWiring(C){
+  const el=document.getElementById("c-wire"); if(!el) return;
+  if(!C||C.big){el.innerHTML="";return}
+  const b=C.bats[0], R={np:C.pans[0].n, integ:C.inv.integ, inv:C.inv.w, V:C.inv.v, s:b.s, p:b.p, nr:C.reg?C.reg.n:1, reg:C.reg?C.reg.a:0};
+  el.innerHTML=wFullCard(R,wt("full_c"));
 }
 
 
