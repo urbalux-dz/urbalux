@@ -440,6 +440,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .c-tabs button.on svg{color:var(--green-l)}
 .c-tabs+.calc{margin-top:1.6rem}
+.c-wire{margin-top:1.6rem}.c-wire:empty{display:none}
 @media (max-width:620px){.c-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.c-tabs button{border-radius:14px;justify-content:center;padding:.7em .6em;font-size:.84rem;line-height:1.25;text-align:center}}
 .c-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .c-form label{display:block}
@@ -701,6 +702,37 @@ body.page-guide #learn-head{display:none}
   body.print-learn *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.print-learn .reveal{opacity:1 !important;transform:none !important}
 }
+.cp{display:none}
+.c-print{width:100%;justify-content:center;margin-top:.6rem;background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;font-family:inherit}
+.c-print:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.print-calc>*:not(#calc-print){display:none !important}
+  body.print-calc #calc-print{display:block;color:#0B1F44;font-size:11pt}
+  body.print-calc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cp-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:3px solid var(--green);padding-bottom:.6rem;margin-bottom:.8rem}
+  .cp-head img{height:52px}
+  .cp-head h1{font-size:15pt;color:var(--navy);margin:0;text-align:end}
+  .cp-head p{margin:.2rem 0 0;color:#555;font-size:9.5pt;text-align:end}
+  .cp h2{font-size:12.5pt;color:var(--navy);margin:1rem 0 .45rem}
+  .cp table{width:100%;border-collapse:collapse}
+  .cp-t th,.cp-t td{border:1px solid #CBD5E1;padding:.3rem .5rem;text-align:start;font-size:10pt}
+  .cp-t th:not(:first-child),.cp-t td:not(:first-child){text-align:center}
+  .cp-t thead th{background:#0B1F44;color:#fff}
+  .cp-t tfoot td{background:#EEF4FF;font-weight:700}
+  .cp-aut{margin:.4rem 0 0;font-size:10pt}
+  .cp-r th,.cp-r td{border:1px solid #CBD5E1;padding:.4rem .6rem;text-align:start;vertical-align:top;font-size:10.5pt}
+  .cp-r th{width:32%;background:#F1F5F9;color:#334155;font-weight:600}
+  .cp-r small{display:block;color:#555;font-size:9pt;margin-top:.15rem}
+  .cp-brk{break-before:page}
+  .cp .wd-full{border:0;padding:0;margin:0}
+  .cp .wd-full h3:empty{display:none}
+  .cp .wd-scroll{overflow:visible;border:1px solid #CBD5E1}
+  .cp .wd-scroll svg{min-width:0;width:100%;max-height:205mm}
+  .cp .wd-note{display:none}
+  .cp-note{font-size:8.5pt;color:#555;margin:.6rem 0 0}
+  .cp-foot{margin-top:.8rem;padding-top:.5rem;border-top:1px solid #CBD5E1;font-size:9pt;color:#333;text-align:center}
+}
 @media print{
   body.pm-open>*:not(#pm){display:none !important}
   .pm{position:static;background:none;padding:0;display:block}
@@ -930,6 +962,7 @@ body.page-guide #learn-head{display:none}
     <div class="c-tabs" id="c-tabs"></div>
     <div id="calc0"></div>
     <div class="calc" id="calc" hidden></div>
+    <div class="c-wire" id="c-wire" hidden></div>
     <div class="calc" id="calc2" hidden></div>
     <div class="calc" id="calc3" hidden></div>
   </div>
@@ -1058,6 +1091,7 @@ body.page-guide #learn-head{display:none}
 </footer>
 
 <a class="wa waLink" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div id="calc-print" class="cp"></div>
 <button class="top" id="top" aria-label="Haut de page"><svg><use href="#i-up"/></svg></button>
 
 <div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button class="pm-x" id="pm-x" aria-label="Fermer">×</button><div id="pm-c"></div></div></div>
@@ -1387,7 +1421,10 @@ const CT = {
    big:"Votre besoin dépasse 5 kW : contactez-nous pour une étude sur mesure (plusieurs onduleurs ou système triphasé).",
    empty:"Ajoutez au moins un appareil pour voir le résultat.", send:"Envoyer mon étude sur WhatsApp",
    note:"Estimation indicative : 4,5 h de soleil/jour ; le jour les panneaux alimentent vos appareils et rechargent les batteries, qui couvrent la nuit (décharge max 50 %). Notre équipe vérifie votre étude avant le devis.",
-   wa_title:"Étude solaire – site URBALUX", wa_apps:"Mes appareils :", wa_res:"Résultat du calcul :" },
+   wa_title:"Étude solaire – site URBALUX", wa_apps:"Mes appareils :", wa_res:"Résultat du calcul :",
+   print:"Imprimer / PDF", pr_t:"Étude solaire : installation recommandée", pr_apps:"Vos appareils", pr_e:"Énergie (Wh/jour)", pr_tot:"Total",
+   pr_sch:"Schéma de branchement", pr_date:"Date", pr_alt:"Autre option",
+   pr_foot:"Étude indicative. Notre équipe vérifie votre étude et vous envoie un devis gratuit." },
  ar:{ lamp:"لامبة LED", fridge:"ثلاجة (فريجيدار)", freezer:"كونجيلاتور", tv:"تلفزيون", demo:"ديمو (Démodulateur)", fan:"مروحة (فونتيلاتور)", phone:"شارجور تيليفون", laptop:"لابتوب", modem:"مودام / راوتر", washer:"ماشينة الصابون", pump:"بومبة الماء", clim:"كليماتيزور",
    h_app:"الجهاز", h_q:"العدد", h_w:"الواط", h_h:"ساعات / يوم", add:"+ زيد جهاز", custom:"جهاز آخر", days:"الاستقلالية بلا شمس:", d1:"يوم واحد", d2:"يومين", d3:"3 أيام",
    res:"التركيب اللي يليق لك", cons:"الاستهلاك / يوم", pow:"القوة الكلية", panels:"الألواح الشمسية", batt:"البطاريات", inv:"الأوندولور", reg:"منظم الشحن (ريغولاتور)",
@@ -1397,7 +1434,10 @@ const CT = {
    big:"الاحتياج تاعك فوق 5 كيلوواط: اتصل بينا لدراسة خاصة (بزاف أوندولورات ولا تريفازي).",
    empty:"زيد على الأقل جهاز واحد باش يبان النتيجة.", send:"ابعث الدراسة تاعي في الواتساب",
    note:"حساب تقريبي: 4.5 ساعات شمس في النهار؛ في النهار الألواح تشغّل الأجهزة وتشارجي البطاريات، والبطاريات تغطي الليل (تفرغ حتى 50% برك). الفرقة تاعنا تراجع الدراسة قبل عرض السعر.",
-   wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"الأجهزة تاعي:", wa_res:"نتيجة الحساب:" }
+   wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"الأجهزة تاعي:", wa_res:"نتيجة الحساب:",
+   print:"طباعة / PDF", pr_t:"دراسة شمسية: المنظومة الموصى بها", pr_apps:"أجهزتك", pr_e:"الطاقة (Wh في اليوم)", pr_tot:"المجموع",
+   pr_sch:"مخطط الربط", pr_date:"التاريخ", pr_alt:"خيار آخر",
+   pr_foot:"دراسة تقريبية. فريقنا يراجع دراستك ويرسل لك عرض سعر مجاني." }
 };
 const ct = k => (CT[lang] && CT[lang][k]) ?? CT.fr[k];
 const ltr = v => lang==="ar" ? "\u2066"+v+"\u2069" : v;   // garde « 1.5 kW – 24 V » dans le bon ordre en arabe
@@ -1478,6 +1518,7 @@ function calcResultLines(R){
 function renderCalcResult(){
   const box=document.getElementById("c-res"); if(!box) return;
   const R=solarCompute(calcRows,calcDays);
+  renderCalcWiring(R);
   if(!R){box.innerHTML=`<h3>${ct("res")}</h3><p class="c-empty">${ct("empty")}</p>`;return}
   const L2=calcResultLines(R);
   const item=(ic,lab,main,or,sp)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}${sp?`<span class="sp">${sp}</span>`:""}</div></div>`;
@@ -1489,6 +1530,7 @@ function renderCalcResult(){
     ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
     ${R.big?`<div class="c-warn">${ct("big")}</div>`:""}
     <a class="btn btn-green" id="c-send" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${ct("send")}</a>
+    <button type="button" class="btn c-print" id="c-print"><svg><use href="#i-doc"/></svg>${ct("print")}</button>
     <p class="c-note">${ct("note")}</p>`;
   const apps=calcRows.filter(r=>r.q>0&&r.w>0).map(r=>`- ${r.k?ct(r.k):(r.name||ct("custom"))} : ${r.q} × ${r.w} W, ${r.h} h`);
   const msg=[ct("wa_title"),"",ct("wa_apps"),...apps,`${ct("days")} ${ct("d"+calcDays)}`,"",ct("wa_res"),
@@ -1509,6 +1551,7 @@ document.getElementById("calc").addEventListener("change",e=>{
   if(e.target.id==="c-days"){calcDays=+e.target.value;renderCalcResult();}
 });
 document.getElementById("calc").addEventListener("click",e=>{
+  if(e.target.closest("#c-print")){ printCalc(); return; }
   if(e.target.id==="c-add"){calcRows.push({name:"",w:100,h:2,q:1,ic:"i-plug"});renderCalc();
     const ins=document.querySelectorAll('#c-rows [data-f="name"]'); ins[ins.length-1]?.focus();return}
   const d=e.target.closest("[data-del]"); if(d){calcRows.splice(+d.dataset.del,1);renderCalc();}
@@ -1641,6 +1684,7 @@ function renderCalcTabs(){
   document.getElementById("calc3").hidden = calcTab!=="save";
   document.getElementById("calc0").hidden = calcTab!=="quick";
   document.getElementById("calc").hidden = calcTab!=="home";
+  document.getElementById("c-wire").hidden = calcTab!=="home";
   document.getElementById("calc2").hidden = calcTab!=="street";
 }
 
@@ -2094,11 +2138,11 @@ const WT = {
    b_s:"Batteries en série", b_s_r:"Pour augmenter la tension : 2 × 12 V = 24 V. La capacité (Ah) reste la même.",
    b_p:"Batteries en parallèle", b_p_r:"Pour augmenter la capacité : 200 + 200 = 400 Ah à 12 V. Sortie en diagonale (le + de la première, le − de la dernière) pour bien équilibrer la charge.",
    b_sp:"Batteries en série-parallèle (2S2P)", b_sp_r:"2 rangées de 2 batteries en série, reliées en parallèle : 24 V et 400 Ah. Utilisez des batteries identiques, de même âge.",
-   full:"Schéma complet de votre exemple", grid:"Réseau Sonelgaz", house:"Maison", earth:"Terre", pv:"Champ solaire", bank:"Parc de batteries",
+   full:"Schéma complet de votre exemple", full_c:"Schéma de branchement de votre installation", grid:"Réseau Sonelgaz", house:"Maison", earth:"Terre", pv:"Champ solaire", bank:"Parc de batteries",
    brk_pv:"Disjoncteur DC panneaux", brk_bat:"Disjoncteur DC batteries", brk_out:"Disjoncteur AC sortie", brk_in:"Disjoncteur AC entrée",
    inv_h:"Onduleur hybride", inv_o:"Onduleur", mppt:"MPPT intégré", reg:"Régulateur MPPT", strg:"chaîne", strgs:"chaînes", of:"de", ser:"en série", par:"en parallèle",
    leg_p:"+ (positif) / phase", leg_n:"− (négatif) / neutre", leg_e:"Terre", leg_l:"Liaison série",
-   note:"Calibres indicatifs, calculés à partir de l'exemple. L'installation doit être réalisée et vérifiée par un électricien qualifié." },
+   note:"Calibres indicatifs, calculés à partir de ces résultats. L'installation doit être réalisée et vérifiée par un électricien qualifié." },
  ar:{ title:"مخططات الربط", lead:"كيف نربط الألواح والبطاريات، والمخطط الكامل لمنظومة مثالك (يتحدّث تلقائياً مع القيم في الأعلى).",
    p_s:"ألواح على التسلسل", p_s_r:"الجهود تُجمع والتيار يبقى نفسه. نربط سالب اللوح بموجب اللوح الذي يليه.",
    p_p:"ألواح على التوازي", p_p_r:"الجهد يبقى نفسه والتيارات تُجمع. نربط كل الموجبات معاً وكل السوالب معاً.",
@@ -2106,11 +2150,11 @@ const WT = {
    b_s:"بطاريات على التسلسل", b_s_r:"لرفع الجهد: 2 × 12 فولط = 24 فولط. السعة (أمبير ساعي) تبقى نفسها.",
    b_p:"بطاريات على التوازي", b_p_r:"لزيادة السعة: 200 + 200 = 400 أمبير ساعي بـ 12 فولط. نأخذ المخرج قطرياً (موجب الأولى وسالب الأخيرة) لتوزيع الشحن بالتساوي.",
    b_sp:"بطاريات تسلسل-توازي (⁦2S2P⁩)", b_sp_r:"صفّان من بطاريتين على التسلسل، مربوطان على التوازي: 24 فولط و400 أمبير ساعي. استعمل بطاريات متماثلة ومن نفس العمر.",
-   full:"المخطط الكامل لمثالك", grid:"شبكة سونلغاز", house:"المنزل", earth:"الأرضي", pv:"حقل الألواح", bank:"مجموعة البطاريات",
+   full:"المخطط الكامل لمثالك", full_c:"مخطط ربط منظومتك", grid:"شبكة سونلغاز", house:"المنزل", earth:"الأرضي", pv:"حقل الألواح", bank:"مجموعة البطاريات",
    brk_pv:"قاطع DC للألواح", brk_bat:"قاطع DC للبطاريات", brk_out:"قاطع AC للخروج", brk_in:"قاطع AC للدخول",
    inv_h:"محوّل هجين", inv_o:"محوّل", mppt:"MPPT مدمج", reg:"منظّم MPPT", strg:"سلسلة", strgs:"سلاسل", of:"من", ser:"على التسلسل", par:"على التوازي",
    leg_p:"+ موجب / طور", leg_n:"− سالب / حيادي", leg_e:"الأرضي", leg_l:"ربط تسلسلي",
-   note:"العيارات تقريبية ومحسوبة من المثال. يجب أن ينجز التركيب ويراقبه كهربائي مؤهّل." }
+   note:"العيارات تقريبية ومحسوبة من هذه النتائج. يجب أن ينجز التركيب ويراقبه كهربائي مؤهّل." }
 };
 const wt = k => (WT[lang] && WT[lang][k]) ?? WT.fr[k];
 const WC = {p:"#D93025", n:"#1A56DB", e:"#16A34A", l:"#64748B", ink:"#0B1F44", mute:"#5B6B7F"};
@@ -2315,14 +2359,55 @@ function wFull(R){
 
 function renderWiring(){
   const el=document.getElementById("lr-wire"); if(!el) return;
-  const R=learnCompute(); const F=wFull(R), I=F.info;
+  const R=learnCompute();
   const card=k=>`<figure class="wd"><div class="wd-svg">${wSmall(k)}</div><figcaption><b>${wt(k)}</b><span>${wt(k+"_r")}</span></figcaption></figure>`;
   el.innerHTML=`<div class="wd-head"><h3>${wt("title")}</h3><p>${wt("lead")}</p></div>
     <div class="wd-grid">${["p_s","p_p","p_sp","b_s","b_p","b_sp"].map(card).join("")}</div>
-    <div class="wd-full"><h3>${wt("full")}</h3>
+    ${wFullCard(R,wt("full"))}`;
+}
+function wFullCard(R,title){
+  const F=wFull(R), I=F.info;
+  return `<div class="wd-full"><h3>${title}</h3>
       <div class="wd-chips"><span>${wt("pv")} : <b dir="ltr">${I.np} × ${SOLAR.panels[0].w} W</b> · ${I.conf} · <b dir="ltr">Voc ≈ ${nf(I.vpv)} V · ${nf(I.ipv)} A</b></span>
         <span>${wt("bank")} : <b dir="ltr">${R.s}S × ${R.p}P = ${R.V} V ${R.p*200} Ah</b></span></div>
       <div class="wd-scroll" dir="ltr">${F.svg}</div><p class="wd-note">${wt("note")}</p></div>`;
+}
+/* dossier imprimable de la calculatrice détaillée : appareils + installation recommandée + schéma */
+function printCalc(){
+  const C=solarCompute(calcRows,calcDays); if(!C) return;
+  const L2=calcResultLines(C), used=calcRows.filter(r=>r.q>0&&r.w>0), nm=r=>r.k?ct(r.k):((r.name||"").replace(/[<>&"]/g,"")||ct("custom"));
+  const d=new Date(), date=ltr(`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`);
+  const row=(a,b,c)=>`<tr><th>${a}</th><td><b>${b}</b>${c?`<small>${c}</small>`:""}</td></tr>`;
+  const b=C.bats[0], R={np:C.pans[0].n, integ:C.inv.integ, inv:C.inv.w, V:C.inv.v, s:b.s, p:b.p, nr:C.reg?C.reg.n:1, reg:C.reg?C.reg.a:0};
+  const el=document.getElementById("calc-print");
+  el.innerHTML=`<div class="cp-head"><img src="img/logo.png" alt="URBALUX"><div><h1>${ct("pr_t")}</h1><p>${ct("pr_date")} : ${date}</p></div></div>
+   <h2>1. ${ct("pr_apps")}</h2>
+   <table class="cp-t"><thead><tr><th>${ct("h_app")}</th><th>${ct("h_q")}</th><th>${ct("h_w")}</th><th>${ct("h_h")}</th><th>${ct("pr_e")}</th></tr></thead>
+   <tbody>${used.map(r=>`<tr><td>${nm(r)}</td><td>${r.q}</td><td>${nf(r.w)}</td><td>${nf(r.h,1)}</td><td>${nf(r.q*r.w*r.h)}</td></tr>`).join("")}</tbody>
+   <tfoot><tr><td>${ct("pr_tot")}</td><td></td><td>${L2.P}</td><td></td><td>${L2.E}</td></tr></tfoot></table>
+   <p class="cp-aut">${ct("days")} <b>${ct("d"+calcDays)}</b></p>
+   <h2>2. ${ct("res")}</h2>
+   <table class="cp-r">${row(ct("cons"),L2.E)}${row(ct("pow"),L2.P)}
+     ${row(ct("panels"),L2.pan[0],`${ct("pr_alt")} : ${L2.pan[1]}`)}
+     ${row(ct("batt"),L2.bat[0],`${L2.batW[0]} · ${ct("pr_alt")} : ${L2.bat[1]} (${L2.batW[1]})`)}
+     ${row(ct("inv"),L2.inv)}${row(ct("reg"),L2.reg)}</table>
+   <div class="cp-foot"><b>URBALUX</b> · <span dir="ltr">0696 60 24 60</span> · <span dir="ltr">0561 39 12 30</span> · Urbalux.dz@gmail.com · urbalux.netlify.app<br>${ct("pr_foot")}</div>
+   <h2 class="cp-brk">3. ${ct("pr_sch")}</h2>
+   ${wFullCard(R,"")}
+   <p class="cp-note">${ct("note")}</p>
+`;
+  document.body.classList.add("print-calc");
+  const done=()=>{document.body.classList.remove("print-calc"); el.innerHTML=""; removeEventListener("afterprint",done);};
+  addEventListener("afterprint",done);
+  const img=el.querySelector("img"); const go=()=>window.print();
+  img.complete?go():(img.onload=img.onerror=go);
+}
+/* schéma pour la calculatrice détaillée : mêmes résultats que solarCompute */
+function renderCalcWiring(C){
+  const el=document.getElementById("c-wire"); if(!el) return;
+  if(!C||C.big){el.innerHTML="";return}
+  const b=C.bats[0], R={np:C.pans[0].n, integ:C.inv.integ, inv:C.inv.w, V:C.inv.v, s:b.s, p:b.p, nr:C.reg?C.reg.n:1, reg:C.reg?C.reg.a:0};
+  el.innerHTML=wFullCard(R,wt("full_c"));
 }
 
 
