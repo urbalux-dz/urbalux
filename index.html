@@ -77,7 +77,44 @@ nav a:hover::after,nav a.active::after{width:100%}
 [dir=rtl] .hero{background:linear-gradient(270deg,rgba(7,26,63,.96) 0%,rgba(7,26,63,.82) 42%,rgba(7,26,63,.25) 75%,rgba(7,26,63,.1) 100%),url(img/hero-route.jpg) center/cover no-repeat,var(--navy)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:#fff;clip-path:polygon(0 100%,100% 30%,100% 100%)}
 .hero .wrap{position:relative;z-index:1}
-.hero .wrap>div{max-width:620px}
+.hero .slide-intro{max-width:620px}
+.hero-dim{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 45%,rgba(20,80,200,.35),transparent 60%),linear-gradient(90deg,rgba(7,26,63,.97),rgba(7,26,63,.9));opacity:0;transition:opacity .8s;pointer-events:none}
+.hero.sl-prod .hero-dim{opacity:1}
+.slides{display:grid}
+.slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s linear .6s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .6s}
+.slide-p{display:grid;grid-template-columns:1fr 1.1fr;gap:2.5rem;align-items:center}
+.sl-txt .eyebrow{color:var(--green-l)}.sl-txt .eyebrow::before{background:var(--green-l)}
+.sl-txt h2{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.08;font-weight:800;margin:.6rem 0 1rem}
+.sl-txt h2 em{font-style:normal;color:var(--green-l)}
+.sl-txt p{color:#C9D5EA;font-size:1.08rem;max-width:480px}
+.sl-txt .ctas{margin:2rem 0 0}
+.sl-img{position:relative;height:430px;display:grid;place-items:center}
+.sl-img::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(45,212,94,.22),rgba(45,212,94,0) 68%)}
+.sl-img img{position:relative;max-width:88%;max-height:430px;object-fit:contain;filter:drop-shadow(0 28px 40px rgba(0,0,0,.45))}
+.sl-img img.s2{position:absolute;max-width:40%;max-height:220px;bottom:2%;inset-inline-end:0}
+.sl-img.two img:first-child{max-width:74%;transform:translateX(-8%)}
+[dir=rtl] .sl-img.two img:first-child{transform:translateX(8%)}
+.slide.on .sl-txt>*{animation:slUp .7s both}
+.slide.on .sl-txt>*:nth-child(2){animation-delay:.08s}.slide.on .sl-txt>*:nth-child(3){animation-delay:.16s}.slide.on .sl-txt>*:nth-child(4){animation-delay:.24s}
+.slide.on .sl-img img{animation:slIn .9s cubic-bezier(.2,.8,.2,1) both}
+.slide.on .sl-img img.s2{animation-delay:.2s}
+@keyframes slUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes slIn{from{opacity:0;scale:.86;translate:0 24px}to{opacity:1;scale:1;translate:0 0}}
+.sl-nav{display:flex;align-items:center;gap:1rem;margin-top:2.2rem}
+.sl-arrow{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.2s;flex:none}
+.sl-arrow:hover{background:rgba(255,255,255,.16)}
+.sl-arrow svg{width:18px;height:18px}
+#sl-prev svg{transform:scaleX(-1)}
+[dir=rtl] #sl-prev svg{transform:none}[dir=rtl] #sl-next svg{transform:scaleX(-1)}
+.sl-dots{display:flex;gap:.45rem;flex-wrap:wrap}
+.sl-dots button{width:26px;height:5px;border-radius:5px;border:0;background:rgba(255,255,255,.25);cursor:pointer;padding:0;overflow:hidden;position:relative}
+.sl-dots button.on{width:46px}
+.sl-dots button.on::after{content:"";position:absolute;inset:0;background:var(--green-l);transform-origin:left;animation:slBar var(--sl-t,6s) linear both}
+[dir=rtl] .sl-dots button.on::after{transform-origin:right}
+.slides.paused~.sl-nav .sl-dots button.on::after{animation-play-state:paused}
+@keyframes slBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.slide.on .sl-txt>*,.slide.on .sl-img img{animation:none}}
 .hero h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;font-weight:800;margin:.5rem 0 1rem}
 .hero h1 em{font-style:normal;color:var(--green-l)}
 .hero p.sub{color:#C9D5EA;font-size:1.08rem;max-width:540px}
@@ -320,6 +357,18 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .burger{display:grid;place-items:center}
   .h-cta .btn{display:none}
   .hero{padding:48px 0 100px}
+  .slide-p{grid-template-columns:1fr;gap:1.2rem;align-content:start}
+  .sl-img{height:240px;order:-1}
+  .sl-img img{max-height:240px}
+  .sl-img img.s2{max-height:120px}
+  .sl-nav{justify-content:space-between}
+  .sl-dots{gap:.35rem;flex-wrap:nowrap}
+  .sl-dots button{width:8px;height:8px}
+  .sl-dots button.on{width:22px}
+  .sl-txt h2{font-size:2rem;margin:.4rem 0 .7rem}
+  .sl-txt p{font-size:1rem}
+  .sl-txt .ctas{margin-top:1.4rem}
+  .sl-nav{margin-top:1.6rem}
   .hero .wrap,.why .wrap,.quote .wrap,.pillars{grid-template-columns:1fr}
   .pillars{margin-top:-30px}
   .hero,[dir=rtl] .hero{background:linear-gradient(180deg,rgba(7,26,63,.55) 0%,rgba(7,26,63,.85) 45%,rgba(7,26,63,.97) 100%),url(img/hero-route.jpg) 30% center/cover no-repeat,var(--navy);min-height:0}
@@ -522,8 +571,10 @@ footer .logo img{height:44px;margin-bottom:1rem}
 
 <!-- HERO -->
 <section class="hero" id="accueil">
+  <div class="hero-dim" aria-hidden="true"></div>
   <div class="wrap">
-    <div>
+    <div class="slides" id="slides" aria-roledescription="carousel">
+    <div class="slide slide-intro on">
       <img class="hero-logo" src="img/logo-white.png" alt="URBALUX – Énergie solaire et éclairage public">
       <h1 data-i="hero_title" data-html>Éclairez vos villes,<br><em>sans facture d'électricité.</em></h1>
       <p class="sub" data-i="hero_sub">URBALUX, spécialiste de l'énergie solaire et de l'éclairage public : panneaux, batteries, onduleurs, pompage, luminaires LED et solaires, projecteurs, de l'étude à l'installation, partout en Algérie.</p>
@@ -538,6 +589,12 @@ footer .logo img{height:44px;margin-bottom:1rem}
         <div class="badge"><i><svg><use href="#i-truck"/></svg></i><span data-i="b2">Livraison 58 wilayas</span></div>
         <div class="badge"><i><svg><use href="#i-shield"/></svg></i><span data-i="b3">Conseil &amp; SAV</span></div>
       </div>
+    </div>
+    </div>
+    <div class="sl-nav" id="sl-nav">
+      <button type="button" class="sl-arrow" id="sl-prev" aria-label="Précédent"><svg><use href="#i-arrow"/></svg></button>
+      <div class="sl-dots" id="sl-dots"></div>
+      <button type="button" class="sl-arrow" id="sl-next" aria-label="Suivant"><svg><use href="#i-arrow"/></svg></button>
     </div>
   </div>
 </section>
@@ -738,9 +795,9 @@ const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa",
 
 /* ===================== TEXTES FR / AR ===================== */
 const T = {
- fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", products:"produits", power:"Puissance", results:"Résultats", all_ranges:"Toutes les gammes", search_in:"Rechercher dans cette gamme…", other:"Autre / plusieurs produits", choose:"Choisir…" },
+ fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", products:"produits", power:"Puissance", results:"Résultats", all_ranges:"Toutes les gammes", search_in:"Rechercher dans cette gamme…", other:"Autre / plusieurs produits", choose:"Choisir…", sl_range:"Voir la gamme" },
  ar:{
-  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", products:"منتوج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هاد المجموعة…", other:"آخر / بزاف منتجات", choose:"اختر…",
+  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", products:"منتوج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هاد المجموعة…", other:"آخر / بزاف منتجات", choose:"اختر…", sl_range:"شوف المجموعة",
   nav_home:"الرئيسية", nav_products:"المنتجات", nav_services:"الخدمات", nav_projects:"إنجازاتنا", nav_about:"من نحن", nav_contact:"اتصل بنا",
   cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
   hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
@@ -811,7 +868,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderCalc(); renderStreet(); renderCalcTabs(); route(false); observe();
+  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderCalcTabs(); route(false); observe();
 }
 
 const GN = g => lang==="ar" ? g.ar : g.fr;
@@ -1216,6 +1273,105 @@ document.getElementById("calc2").addEventListener("input",e=>{
   st[k] = (k==="len"||k==="wid") ? Math.max(0,parseFloat(e.target.value)||0) : e.target.value;
   renderStreetResult();
 });
+
+
+/* ===== DIAPORAMA DE LA VITRINE =====
+   Une diapo par produit : images dans img/slides/, g = gamme du catalogue.
+   Pour ajouter une diapo : copiez une ligne et changez les textes. */
+const SLIDE_TIME = 6000;
+const SLIDES = [
+ {img:["allintwo"], g:"lum-sol", d:"eclairage",
+  fr:["Luminaire solaire","All-in-Two","Le panneau et le luminaire séparés : plus de puissance, orienté plein soleil. 80 W et 100 W."],
+  ar:["مصباح شمسي","All-in-Two","اللوح والمصباح مفرّقين: قوة أكثر، واللوح يتوجّه للشمس. 80 W و 100 W."]},
+ {img:["allinone"], g:"lum-sol", d:"eclairage",
+  fr:["Luminaire solaire","All-in-One","Panneau, batterie et LED dans un seul bloc : se pose en quelques minutes, zéro câble."],
+  ar:["مصباح شمسي","All-in-One","اللوح والبطارية والضو في قطعة وحدة: يتركّب في دقائق، بلا كوابل."]},
+ {img:["lumled"], g:"lum-led", d:"eclairage",
+  fr:["Éclairage public","Luminaires LED routiers","Modules LED haute efficacité pour rues, routes et parkings."],
+  ar:["الإنارة العمومية","مصابيح LED للطرقات","موديلات LED قوية للزناقي والطرقات والباركينغ."]},
+ {img:["projcob","projecteur"], g:"proj-cob", d:"eclairage",
+  fr:["Projecteurs","Projecteurs LED COB 400 W","Pour stades, chantiers, usines et grandes surfaces. Étanches IP66."],
+  ar:["الكشافات","كشافات LED COB ‏400 W","للملاعب والورشات والمصانع والمساحات الكبيرة. ضد الماء IP66."]},
+ {img:["projsolaire"], g:"proj-sol", d:"eclairage",
+  fr:["Projecteurs","Projecteurs solaires","Lumière toute la nuit sans électricité, avec télécommande."],
+  ar:["الكشافات","كشافات شمسية","ضو طول الليل بلا كهرباء، مع تيليكوموند."]},
+ {img:["panneaux"], g:"panneaux", d:"energie",
+  fr:["Énergie solaire","Panneaux solaires","Monocristallins et bifaciaux, 400 W et 600 W, pour maisons, fermes et centrales."],
+  ar:["الطاقة الشمسية","الألواح الشمسية","مونوكريستالين وبيفاسيال، 400 W و 600 W، للديار والفيرمات والمحطات."]},
+ {img:["batterie"], g:"batteries", d:"energie",
+  fr:["Énergie solaire","Batteries solaires","Batteries étanches 12 V, de 7 Ah à 200 Ah, pour stocker votre énergie la nuit."],
+  ar:["الطاقة الشمسية","البطاريات الشمسية","بطاريات 12 V من 7 Ah حتى 200 Ah، تخزّن الطاقة لليل."]},
+ {img:["onduleur","convertisseur"], g:"onduleurs", d:"energie",
+  fr:["Énergie solaire","Onduleurs Off Grid / On Grid","De 500 W à 5 kW, avec régulateur MPPT intégré sur les modèles 3 et 5 kW."],
+  ar:["الطاقة الشمسية","الأوندولورات Off Grid / On Grid","من 500 W حتى 5 kW، والـ 3 و 5 kW فيهم ريغولاتور MPPT داخلي."]},
+ {img:["regulateur"], g:"regulateurs", d:"energie",
+  fr:["Énergie solaire","Régulateurs de charge","Protègent vos batteries et optimisent la charge de vos panneaux."],
+  ar:["الطاقة الشمسية","منظمات الشحن","يحميو البطاريات ويشارجيوهم مليح من الألواح."]},
+ {img:["pompe","variateur"], g:"pompage", d:"energie",
+  fr:["Énergie solaire","Pompage solaire","Pompes immergées, contrôleurs et variateurs : l'eau de votre forage sans facture."],
+  ar:["الطاقة الشمسية","الضخ الشمسي","بومبات، كونترولورات وفارياتورات: الماء تاع البير بلا فاتورة."]},
+ {img:["kit"], g:"appliques", d:"energie",
+  fr:["Énergie solaire","Kits solaires portables","Lampes, prises USB et 220 V : l'électricité partout, même sans réseau."],
+  ar:["الطاقة الشمسية","الكيتات الشمسية","لامبات، USB و 220 V: الكهرباء في كل بلاصة، حتى بلا سونلغاز."]},
+ {img:["sectionneur","disjoncteur"], g:"accessoires", d:"energie",
+  fr:["Énergie solaire","Protections DC","Sectionneurs, disjoncteurs, parafoudres : une installation sûre et aux normes."],
+  ar:["الطاقة الشمسية","الحمايات DC","سيكسيونور، ديجونكتور، بارافودر: تركيب آمن وعلى القواعد."]},
+ {img:["lampe-t","lampe"], g:"lampes", d:"eclairage",
+  fr:["Éclairage intérieur","Lampes LED","Ampoules LED économiques pour la maison, le commerce et l'atelier."],
+  ar:["الإنارة الداخلية","لامبات LED","لامبات LED اقتصادية للدار والحانوت والورشة."]}
+];
+let slIdx = 0, slTimer = null, slHover = false;
+const slEls = () => document.querySelectorAll("#slides .slide");
+
+function renderSlides(){
+  const box=document.getElementById("slides"); if(!box) return;
+  box.querySelectorAll(".slide-p").forEach(e=>e.remove());
+  box.insertAdjacentHTML("beforeend", SLIDES.map((sl,i)=>{const [kk,tt,pp]=L(sl); const name=tt;
+    return `<div class="slide slide-p" aria-hidden="true">
+      <div class="sl-txt">
+        <span class="eyebrow">${kk}</span>
+        <h2>${tt}</h2>
+        <p>${pp}</p>
+        <div class="ctas"><a class="btn btn-green" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+sl.fr[1])}"><svg><use href="#i-wa"/></svg>${t("ask")}</a>
+        <a class="btn btn-ghost" href="#gamme/${sl.g}">${t("sl_range")}</a></div>
+      </div>
+      <div class="sl-img${sl.img.length>1?" two":""}">${sl.img.map((m,j)=>`<img src="img/slides/${m}.webp" alt="${name}"${j?' class="s2"':""} loading="${i<2?"eager":"lazy"}" decoding="async">`).join("")}</div>
+    </div>`}).join(""));
+  document.getElementById("sl-dots").innerHTML = slEls().length ? [...slEls()].map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join("") : "";
+  slGo(slIdx,false);
+}
+function slGo(n, user){
+  const els=slEls(); if(!els.length) return;
+  slIdx=(n+els.length)%els.length;
+  els.forEach((e,i)=>{e.classList.toggle("on",i===slIdx); e.setAttribute("aria-hidden",i===slIdx?"false":"true"); e.inert = i!==slIdx;});
+  document.querySelector(".hero").classList.toggle("sl-prod", slIdx>0);
+  document.querySelectorAll("#sl-dots button").forEach((b,i)=>{b.classList.remove("on"); if(i===slIdx){void b.offsetWidth; b.classList.add("on");}});
+  slPlay();
+}
+function slPlay(){
+  clearTimeout(slTimer);
+  const paused = slHover || document.hidden || document.body.classList.contains("in-gamme");
+  document.getElementById("slides").classList.toggle("paused", paused);
+  document.documentElement.style.setProperty("--sl-t", SLIDE_TIME+"ms");
+  if(!paused) slTimer=setTimeout(()=>slGo(slIdx+1), SLIDE_TIME);
+}
+(function(){
+  const hero=document.querySelector(".hero");
+  document.getElementById("sl-prev").onclick=()=>slGo(slIdx-1,true);
+  document.getElementById("sl-next").onclick=()=>slGo(slIdx+1,true);
+  document.getElementById("sl-dots").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) slGo([...b.parentNode.children].indexOf(b),true);});
+  if(matchMedia("(hover:hover)").matches){
+    hero.addEventListener("mouseenter",()=>{slHover=true; slPause();});
+    hero.addEventListener("mouseleave",()=>{slHover=false; slGo(slIdx);});
+  }
+  let x0=null;
+  hero.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  hero.addEventListener("touchend",e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50){ const fwd = (dx<0) !== (document.documentElement.dir==="rtl"); slGo(slIdx+(fwd?1:-1),true);} },{passive:true});
+  document.addEventListener("visibilitychange",()=>document.hidden?slPause():slGo(slIdx));
+  addEventListener("hashchange",()=>setTimeout(()=>slPlay(),50));
+})();
+function slPause(){ clearTimeout(slTimer); document.getElementById("slides").classList.add("paused"); }
 
 document.getElementById("yr").textContent=new Date().getFullYear();
 render();
