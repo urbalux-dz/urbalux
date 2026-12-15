@@ -225,7 +225,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 /* page gamme */
 #gamme-view{display:none;background:var(--bg);padding:0 0 70px}
 body.in-gamme #gamme-view{display:block}
-body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #pourquoi{display:none}
+body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #faq,body.in-gamme #pourquoi{display:none}
 .g-head{background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,#123B91);color:#fff;padding:34px 0 40px}
 .crumbs{font-size:.84rem;color:#AFC0DA;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
 .crumbs a:hover{color:#fff}.crumbs b{color:#fff;font-weight:600}
@@ -440,6 +440,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .c-tabs button.on svg{color:var(--green-l)}
 .c-tabs+.calc{margin-top:1.6rem}
+@media (max-width:620px){.c-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.c-tabs button{border-radius:14px;justify-content:center;padding:.7em .6em;font-size:.84rem;line-height:1.25;text-align:center}}
 .c-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .c-form label{display:block}
 .c-form label span{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:.35rem}
@@ -574,6 +575,85 @@ body.pm-open{overflow:hidden}
   .pm-acts{position:sticky;bottom:0}
   .spec{font-size:.84rem}.spec th,.spec td{padding:.55rem .6rem}
   .spec tr:not(.sec) td:first-child{width:44%}
+}
+/* apprendre */
+#apprendre{background:var(--bg)}
+.lr-flow,.lr-ex,.lr-mis{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.4rem;margin-top:1.6rem}
+.lr-flow h3,.lr-ex h3,.lr-mis h3{font-size:1.1rem;color:var(--navy);margin-bottom:1rem}
+.lr-fl{display:flex;align-items:stretch;gap:.4rem}
+.lr-fn{flex:1;text-align:center;background:var(--bg);border-radius:14px;padding:.9rem .5rem}
+.lr-fn i{width:44px;height:44px;border-radius:12px;background:rgba(20,168,60,.12);color:var(--green);display:grid;place-items:center;margin:0 auto .5rem}
+.lr-fn i svg{width:24px;height:24px}
+.lr-fn b{display:block;color:var(--navy);font-size:.92rem}
+.lr-fn small{display:block;color:var(--muted);font-size:.74rem;margin-top:.2rem;line-height:1.35}
+.lr-ar{display:grid;place-items:center;color:var(--green)}
+.lr-ar svg{width:18px;height:18px}
+.lr-tb{display:grid;gap:.4rem}
+.lr-tr{display:grid;grid-template-columns:1fr 80px 80px 80px;gap:.5rem;align-items:center}
+.lr-tr span{font-weight:600;color:var(--navy);font-size:.9rem}
+.lr-th span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.lr-th span:first-child{text-align:start}
+[dir=rtl] .lr-th span{letter-spacing:0}
+.lr-tr input{text-align:center;font-weight:600;padding:.5em .3em;background:#FAFBFD}
+.lr-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}
+.lr-opts span{display:block;font-size:.8rem;font-weight:600;color:var(--navy);margin-bottom:.3rem}
+.lr-st{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.3rem;margin-top:1rem}
+.lr-n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:1.1rem}
+.lr-c{flex:1;min-width:0}
+.lr-c h3{font-size:1.08rem;color:var(--navy);margin:.45rem 0 .8rem}
+.lr-f,.lr-k{border-radius:12px;padding:.75rem .9rem;margin-bottom:.6rem}
+.lr-f{background:#EEF3FB;border-inline-start:4px solid var(--blue)}
+.lr-k{background:#EFFAF2;border-inline-start:4px solid var(--green)}
+.lr-f small,.lr-k small{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.3rem}
+[dir=rtl] .lr-f small,[dir=rtl] .lr-k small{letter-spacing:0}
+.lr-f p{font-weight:600;color:var(--navy);font-size:.92rem;line-height:1.55}
+.lr-k p{font-size:.9rem;color:var(--ink,#1F2A44);line-height:1.6;font-variant-numeric:tabular-nums}
+.lr-k .lr-r{font-weight:700;color:var(--green);margin-top:.2rem}
+.lr-k .eq{unicode-bidi:isolate;white-space:nowrap}
+[dir=rtl] .lr-k .eq{display:block;text-align:right}
+[dir=rtl] .lr-k p+p{margin-top:.35rem}
+.lr-leg{font-size:.8rem;color:var(--muted);margin-top:.8rem;text-align:center}
+@media (max-width:760px){.lr-k .eq{white-space:normal}}
+.lr-t{font-size:.85rem;color:var(--muted);line-height:1.6}
+.lr-t b{color:var(--navy)}
+.lr-mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem}
+.lr-m{display:flex;gap:.7rem;background:#FFF8E6;border-radius:14px;padding:.9rem}
+.lr-m i{flex:none;width:28px;height:28px;border-radius:50%;background:#F5A623;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+.lr-m b{display:block;color:var(--navy);font-size:.92rem;margin-bottom:.2rem}
+.lr-m p{font-size:.84rem;color:var(--muted);line-height:1.5}
+.lr-cta{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.8rem}
+.lr-pnote{display:none}
+/* faq */
+#faq{background:#fff}
+#faq-list{max-width:860px;margin:2rem auto 0}
+.fq{border:1px solid var(--line);border-radius:16px;margin-bottom:.7rem;background:var(--bg);overflow:hidden}
+.fq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1rem 1.2rem;font-weight:600;color:var(--navy)}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary span{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:1.1rem;color:var(--blue);transition:.2s}
+.fq[open] summary span{transform:rotate(45deg)}
+.fq p{padding:0 1.2rem 1.1rem;color:var(--muted);line-height:1.7;font-size:.93rem}
+@media (max-width:760px){
+  .lr-fl{flex-direction:column}
+  .lr-ar{transform:rotate(90deg)}
+  [dir=rtl] .lr-ar{transform:rotate(90deg)}
+  .lr-fn{display:grid;grid-template-columns:44px 1fr;column-gap:.8rem;text-align:start;align-items:center;padding:.7rem}
+  .lr-fn i{grid-row:span 2;margin:0}
+  .lr-opts{grid-template-columns:1fr}
+  .lr-tr{grid-template-columns:1fr 54px 60px 54px;gap:.35rem}
+  .lr-tr span{font-size:.82rem}
+  .lr-th span{font-size:.6rem}
+  .lr-st{padding:1rem;gap:.7rem}
+  .lr-n{width:32px;height:32px;font-size:.95rem}
+  .lr-c h3{margin-top:.25rem}
+}
+@media print{
+  body.print-learn>*:not(#apprendre){display:none !important}
+  body.print-learn #apprendre{padding:0;background:#fff}
+  body.print-learn .lr-cta{display:none}
+  body.print-learn .lr-pnote{display:block;text-align:center;color:#555;font-size:.8rem;margin-top:1rem}
+  body.print-learn .lr-st,body.print-learn .lr-m,body.print-learn .lr-fn{break-inside:avoid}
+  body.print-learn *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-learn .reveal{opacity:1 !important;transform:none !important}
 }
 @media print{
   body.pm-open>*:not(#pm){display:none !important}
@@ -803,6 +883,15 @@ body.pm-open{overflow:hidden}
     <div id="calc0"></div>
     <div class="calc" id="calc" hidden></div>
     <div class="calc" id="calc2" hidden></div>
+    <div class="calc" id="calc3" hidden></div>
+  </div>
+</section>
+
+<!-- APPRENDRE : le calcul expliqué -->
+<section id="apprendre">
+  <div class="wrap">
+    <div class="center" id="learn-head"></div>
+    <div id="learn"></div>
   </div>
 </section>
 
@@ -832,6 +921,14 @@ body.pm-open{overflow:hidden}
       <div class="pt reveal"><i><svg><use href="#i-users"/></svg></i><div><h3 data-i="w3t">Conseil personnalisé</h3><p data-i="w3p">Nous vous aidons à choisir la bonne solution, au bon prix, sans surdimensionner.</p></div></div>
       <div class="pt reveal"><i><svg><use href="#i-truck"/></svg></i><div><h3 data-i="w4t">Stock &amp; livraison</h3><p data-i="w4p">Disponibilité permanente et livraison rapide vers toutes les wilayas.</p></div></div>
     </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center" id="faq-head"></div>
+    <div id="faq-list"></div>
   </div>
 </section>
 
@@ -883,6 +980,8 @@ body.pm-open{overflow:hidden}
           <li><a href="#produits" data-i="nav_products">Produits</a></li>
           <li><a href="#services" data-i="nav_services">Services</a></li>
           <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
+          <li><a href="#apprendre" data-i="nav_learn">Guide du calcul</a></li>
+          <li><a href="#faq" data-i="nav_faq">Questions fréquentes</a></li>
           <li><a href="#contact" data-i="nav_contact">Contact</a></li>
         </ul>
       </div>
@@ -936,7 +1035,7 @@ const T = {
   cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
   hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
   hero_sub:"URBALUX، مختصة في الطاقة الشمسية والإنارة العمومية: أعمدة إنارة شمسية و LED، كشافات، ألواح، كيتات شمسية وضخ المياه، من الدراسة حتى التركيب، في كامل الجزائر.",
-  nav_study:"الدراسة الشمسية", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب التركيب الشمسي تاعك", et_lead:"جاوب على شوية أسئلة: نقدّرولك التركيب تاعك (دار، فيرمة، شركة ولا إنارة عمومية) وتوصلك عرض السعر في الواتساب.",
+  nav_study:"الدراسة الشمسية", nav_learn:"دليل الحساب", nav_faq:"أسئلة شائعة", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب التركيب الشمسي تاعك", et_lead:"جاوب على شوية أسئلة: نقدّرولك التركيب تاعك (دار، فيرمة، شركة ولا إنارة عمومية) وتوصلك عرض السعر في الواتساب.",
   cta_calc:"دراسة مجانية في 2 دقايق", st1:"عمود إنارة ركّبناه", st2:"ولاية خدمنا فيها",
   hero_sub_m:"الطاقة الشمسية والإنارة العمومية، من الدراسة حتى التركيب، في كامل الجزائر.",
   b1:"طاقة شمسية 100%", b2:"توصيل لـ 58 ولاية", b3:"نصيحة وخدمة ما بعد البيع",
@@ -1004,7 +1103,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderQuiz(); renderCalcTabs(); route(false); observe();
+  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderCalcTabs(); route(false); observe();
 }
 
 const GN = g => lang==="ar" ? g.ar : g.fr;
@@ -1481,7 +1580,8 @@ function drawRoad(R){
 
 function renderCalcTabs(){
   const t=document.getElementById("c-tabs"); if(!t) return;
-  t.innerHTML=[["quick","i-study"],["home","i-home"],["street","i-street"]].map(([k,ic])=>`<button type="button" data-tab="${k}" class="${calcTab===k?"on":""}"><svg><use href="#${ic}"/></svg>${k==="quick"?qt("tab"):c2("tab_"+k)}</button>`).join("");
+  t.innerHTML=[["quick","i-study"],["home","i-home"],["street","i-street"],["save","i-leaf"]].map(([k,ic])=>`<button type="button" data-tab="${k}" class="${calcTab===k?"on":""}"><svg><use href="#${ic}"/></svg>${k==="quick"?qt("tab"):k==="save"?lt("sv_tab"):c2("tab_"+k)}</button>`).join("");
+  document.getElementById("calc3").hidden = calcTab!=="save";
   document.getElementById("calc0").hidden = calcTab!=="quick";
   document.getElementById("calc").hidden = calcTab!=="home";
   document.getElementById("calc2").hidden = calcTab!=="street";
@@ -1729,6 +1829,232 @@ qzEl.addEventListener("input",e=>{
   const nb=document.getElementById("qz-next"); if(nb) nb.disabled=!qValid(Q.step);
 });
 qzEl.addEventListener("change",e=>{ if(e.target.id==="qz-wil"){ Q.wil=e.target.value?+e.target.value:""; const nb=document.getElementById("qz-next"); if(nb) nb.disabled=!qValid(Q.step); } });
+
+
+/* ===== APPRENDRE : le calcul expliqué pas à pas (mêmes règles que la calculatrice) ===== */
+const LRN = {
+  zones: {N:4.5, H:5.0, S:5.8},
+  regSizes: [10,20,30,40,50,60],
+  panelW: 400, batAh: 200
+};
+let LS = {rows:[{k:"lamp",q:6,w:10,h:6},{k:"fridge",q:1,w:150,h:10,m:1},{k:"tv",q:1,w:100,h:5},{k:"fan",q:1,w:60,h:6,m:1}], zone:"N", days:1, V:"auto"};
+const LT = {
+ fr:{ eyebrow:"Guide pratique", title:"Apprenez à calculer une installation solaire", lead:"La méthode utilisée par nos techniciens, expliquée étape par étape avec les formules. Modifiez l'exemple : tous les calculs se mettent à jour.",
+   ex:"L'exemple", app:"Appareil", q:"Nombre", w:"Watts", h:"Heures / jour", zone:"Ensoleillement", zN:"Nord : 4,5 h/jour", zH:"Hauts plateaux : 5 h/jour", zS:"Sud : 5,8 h/jour", days:"Autonomie", d1:"1 nuit", d2:"1 nuit + 1 jour sans soleil", d3:"1 nuit + 2 jours sans soleil", V:"Tension du système", auto:"Automatique",
+   flow:"Comment fonctionne une installation autonome", f1:"Panneaux", f1s:"produisent le courant le jour", f2:"Régulateur", f2s:"protège et charge les batteries", f3:"Batteries", f3s:"stockent pour la nuit", f4:"Onduleur", f4s:"transforme le 12/24/48 V en 220 V", f5:"Appareils", f5s:"lampes, frigo, TV…",
+   formula:"Formule", calc:"Avec l'exemple", tip:"À savoir",
+   s1:"Calculer la consommation par jour", s1f:"Énergie (Wh/jour) = Σ nombre × puissance (W) × heures d'utilisation", s1t:"Lisez la puissance sur l'étiquette de l'appareil. Pour un réfrigérateur, comptez environ 10 h de fonctionnement par jour : le moteur s'arrête et redémarre.",
+   s2:"Choisir la tension du système", s2f:"On part de la tension la plus basse adaptée à l'onduleur, et on monte (12 → 24 → 48 V) si : plus de 4 batteries en parallèle, ou courant de charge > 60 A en 12 V (> 2 × 60 A en 24 V)", s2t:"Ordre de grandeur : jusqu'à ~1 kWh/jour en 12 V, jusqu'à ~4 kWh/jour en 24 V, au-delà en 48 V. Plus la tension est haute, plus le courant est faible : câbles plus fins, moins de pertes et moins d'échauffement.", s2c:"À cette tension", chg:"courant de charge",
+   s3:"Calculer les batteries", s3f:"Capacité (Ah) = Énergie × (part de nuit + jours sans soleil) ÷ (Tension × Décharge max × Rendement)", s3t:"Le jour, les panneaux alimentent directement les appareils : les batteries couvrent la nuit (≈ 60 % de la consommation). On ne décharge une batterie GEL qu'à 50 % pour qu'elle dure longtemps ; le rendement batterie + onduleur ≈ 85 %.",
+   s4:"Calculer les panneaux", s4f:"Puissance (W) = Énergie ÷ (Heures de soleil × 0,75)  ·  et au moins 10 % de la capacité des batteries (en Wh) pour bien les recharger", s4t:"Le coefficient 0,75 tient compte des pertes : chaleur, poussière, câbles, régulateur. Les heures de soleil sont des heures « plein soleil » (1 000 W/m²), pas la durée du jour.",
+   s5:"Choisir l'onduleur", s5f:"Puissance ≥ Puissance totale × 1,25  ·  et ≥ (Puissance totale + 2 × plus gros moteur) ÷ 2", s5t:"Un moteur (frigo, pompe, clim) démarre à environ 3 fois sa puissance pendant 1 à 2 secondes ; un onduleur supporte environ 2 fois sa puissance pendant ce court instant. Sa tension d'entrée doit être la même que celle des batteries : on prend le plus petit modèle disponible dans cette tension.", integ:"Régulateur MPPT intégré à l'onduleur : pas de régulateur à acheter.",
+   s6:"Choisir le régulateur de charge", s6f:"Courant (A) = Puissance des panneaux ÷ Tension des batteries × 1,25", s6t:"Au-delà de 60 A, on prend 2 régulateurs, ou un onduleur avec régulateur MPPT intégré. Un régulateur MPPT récupère jusqu'à 30 % d'énergie en plus qu'un PWM.",
+   total:"Total", res:"Résultat", inday:"par jour", series:"en série", par:"en parallèle", bats12:"batteries 12 V", or:"soit",
+   wiring:"Branchement", legend:"S = batteries en série (pour la tension) · P = rangées en parallèle (pour la capacité) · I = courant de charge.", need_pv:"Pour l'énergie", need_ch:"Pour recharger les batteries", keep:"on retient le plus grand",
+   mtitle:"Les erreurs les plus fréquentes",
+   m1:"Décharger les batteries à 100 %", m1p:"Une batterie GEL vidée chaque nuit perd sa capacité en quelques mois. Calculez avec 50 %.",
+   m2:"Oublier le démarrage des moteurs", m2p:"Le frigo ou la pompe font « sauter » un onduleur trop juste au démarrage.",
+   m3:"Mélanger des batteries différentes", m3p:"Anciennes et neuves, ou capacités différentes : la plus faible fatigue toutes les autres.",
+   m4:"Trop peu de panneaux", m4p:"Les batteries ne se rechargent jamais complètement et vieillissent vite.",
+   m5:"Câbles trop fins", m5p:"En 12 V les courants sont forts : chute de tension et risque d'échauffement.",
+   m6:"Panneaux mal orientés ou à l'ombre", m6p:"En Algérie, orientez plein sud, inclinés d'environ l'angle de la latitude (30 à 35°). Une ombre partielle fait chuter toute la chaîne.",
+   go:"Calculer automatiquement mon installation", print:"Imprimer / PDF", pnote:"Guide URBALUX – www.urbalux.netlify.app – Tél. 0696 60 24 60",
+   faq_e:"Questions fréquentes", faq_t:"Vos questions sur l'énergie solaire",
+   faq:[
+    ["Combien de temps durent les panneaux solaires ?","25 ans et plus. Les fabricants garantissent en général environ 80 % de la puissance après 25 ans. Ils n'ont pas de pièce mobile et demandent très peu d'entretien."],
+    ["Quelle est la durée de vie des batteries ?","Une batterie GEL dure en moyenne 3 à 6 ans selon la profondeur de décharge et la température (d'où la règle des 50 %). Une batterie lithium (LiFePO4) dure 8 à 12 ans et accepte des décharges plus profondes, mais coûte plus cher à l'achat."],
+    ["Les panneaux fonctionnent-ils en hiver ou quand il y a des nuages ?","Oui, mais ils produisent moins : par temps très couvert, la production peut tomber à 10 à 30 %. C'est pour cela qu'on prévoit des jours d'autonomie dans les batteries. Le froid, lui, n'est pas un problème : les panneaux ont même un meilleur rendement quand il fait frais."],
+    ["Batterie GEL ou lithium : laquelle choisir ?","Le GEL est moins cher et convient aux petites et moyennes installations. Le lithium est plus léger, dure plus longtemps et se décharge plus profondément : sur la durée, il revient souvent moins cher pour les installations utilisées tous les jours."],
+    ["Peut-on installer des panneaux sans batteries ?","Oui, avec un onduleur réseau ou hybride : les panneaux alimentent la maison le jour et réduisent la facture. Mais sans batteries, vous n'avez pas de courant pendant les coupures ni la nuit. On peut ajouter des batteries plus tard avec un onduleur hybride."],
+    ["Quelle surface faut-il sur le toit ?","Un panneau de 600 W mesure environ 2,6 m². Sur un toit terrasse, comptez environ 5 m² par panneau avec l'espacement entre les rangées pour éviter l'ombre."],
+    ["Peut-on faire fonctionner un climatiseur avec le solaire ?","Oui, à condition de bien dimensionner l'onduleur et les panneaux. Un climatiseur « inverter » consomme beaucoup moins et démarre en douceur : c'est le meilleur choix en solaire."],
+    ["Quel entretien faut-il prévoir ?","Nettoyer les panneaux quand ils sont couverts de poussière ou de sable (plus souvent dans le Sud), vérifier les serrages des câbles une fois par an, et garder les batteries dans un endroit aéré et à l'abri de la chaleur."],
+    ["Livrez-vous et installez-vous dans toute l'Algérie ?","Oui, nous livrons dans toutes les wilayas et notre équipe peut se déplacer pour l'installation et la mise en service. Contactez-nous sur WhatsApp pour le délai et le devis."]
+   ],
+   sv_tab:"Calculer mes économies", sv_bill:"Votre facture Sonelgaz par trimestre (DA)", sv_cov:"Part de votre consommation couverte par le solaire", c50:"≈ 50 % : sans batteries (le jour)", c80:"≈ 80 % : avec batteries", c100:"≈ 100 % : installation complète", sv_up:"Hausse des tarifs par an", u0:"Aucune", u3:"3 % / an", u5:"5 % / an", sv_cost:"Coût de l'installation (DA, facultatif)", sv_cost_ph:"ex : 600 000",
+   sv_res:"Vos économies estimées", sv_now:"Facture actuelle / an", sv_new:"Nouvelle facture / an", sv_y:"Économie par an", sv_10:"Économie sur 10 ans", sv_25:"Économie sur 25 ans", sv_pb:"Retour sur investissement", sv_years:"ans", sv_co2:"CO₂ évité / an", sv_kg:"kg", sv_da:"DA",
+   sv_send:"Recevoir une étude sur WhatsApp", sv_note:"Estimation à partir d'un tarif Sonelgaz moyen par tranches. Le remplacement éventuel des batteries (tous les 3 à 6 ans en GEL) n'est pas déduit.",
+   sv_wa:"Calcul d'économies – site URBALUX" },
+ ar:{ eyebrow:"دليل عملي", title:"تعلّم كيف تحسب منظومة شمسية", lead:"الطريقة التي يستعملها تقنيّونا، مشروحة خطوة بخطوة مع المعادلات. غيّر قيم المثال وستتغيّر كل الحسابات مباشرة.",
+   ex:"المثال", app:"الجهاز", q:"العدد", w:"الواط", h:"ساعات / يوم", zone:"الإشعاع الشمسي", zN:"الشمال: 4.5 ساعات/يوم", zH:"الهضاب العليا: 5 ساعات/يوم", zS:"الجنوب: 5.8 ساعات/يوم", days:"الاستقلالية", d1:"ليلة واحدة", d2:"ليلة + يوم بلا شمس", d3:"ليلة + يومان بلا شمس", V:"جهد المنظومة", auto:"تلقائي",
+   flow:"كيف تعمل المنظومة المستقلة", f1:"الألواح", f1s:"تنتج الكهرباء في النهار", f2:"المنظّم", f2s:"يشحن البطاريات ويحميها", f3:"البطاريات", f3s:"تخزّن الطاقة لليل", f4:"المحوّل", f4s:"يحوّل 12/24/48 فولط إلى 220 فولط", f5:"الأجهزة", f5s:"مصابيح، ثلاجة، تلفاز…",
+   formula:"المعادلة", calc:"بالمثال", tip:"معلومة مفيدة",
+   s1:"حساب الاستهلاك اليومي", s1f:"الطاقة (واط ساعي/يوم) = مجموع: العدد × الاستطاعة (واط) × ساعات التشغيل", s1t:"اقرأ الاستطاعة على لوحة بيانات الجهاز. بالنسبة للثلاجة، احسب حوالي 10 ساعات تشغيل في اليوم، لأن المحرّك يتوقف ثم يعود للعمل.",
+   s2:"اختيار جهد المنظومة", s2f:"نبدأ بأقل جهد يناسب المحوّل، ونرفع (12 ← 24 ← 48 فولط) إذا: تجاوزنا 4 بطاريات على التوازي، أو تيار الشحن أكبر من 60 أمبير في 12 فولط (أكبر من 2 × 60 أمبير في 24 فولط)", s2t:"كقاعدة تقريبية: حتى ~1 كيلوواط ساعي/يوم بـ 12 فولط، حتى ~4 كيلوواط ساعي/يوم بـ 24 فولط، وأكثر من ذلك بـ 48 فولط. كلما ارتفع الجهد انخفض التيار: كوابل أرق، ضياع أقل، وسخونة أقل.", s2c:"بهذا الجهد", chg:"تيار الشحن",
+   s3:"حساب البطاريات", s3f:"السعة (أمبير ساعي) = الطاقة × (نسبة الليل + أيام بلا شمس) ÷ (الجهد × عمق التفريغ × المردود)", s3t:"في النهار تغذّي الألواح الأجهزة مباشرة، والبطاريات تغطي الليل (حوالي 60% من الاستهلاك). لا نفرّغ بطارية GEL إلا إلى 50% حتى تعيش طويلاً، ومردود البطارية والمحوّل حوالي 85%.",
+   s4:"حساب الألواح", s4f:"الاستطاعة (واط) = الطاقة ÷ (ساعات الشمس × 0.75) · وعلى الأقل 10% من سعة البطاريات (بالواط ساعي) لشحنها جيداً", s4t:"المعامل 0.75 يحسب الضياع: الحرارة، الغبار، الكوابل، المنظّم. ساعات الشمس هي ساعات «الشمس الكاملة» (1000 واط/م²) وليست طول النهار.",
+   s5:"اختيار المحوّل (الأوندولور)", s5f:"الاستطاعة ≥ الاستطاعة الكلية × 1.25 · و ≥ (الاستطاعة الكلية + 2 × أكبر محرّك) ÷ 2", s5t:"المحرّك (ثلاجة، مضخة، مكيّف) يقلع بحوالي 3 أضعاف استطاعته لثانية أو ثانيتين، والمحوّل يتحمّل حوالي ضعف استطاعته خلال هذه اللحظة. يجب أن يكون جهد دخول المحوّل مساوياً لجهد البطاريات، فنأخذ أصغر نموذج متوفر بهذا الجهد.", integ:"منظّم MPPT مدمج في المحوّل: لا حاجة لشراء منظّم.",
+   s6:"اختيار منظّم الشحن", s6f:"التيار (أمبير) = استطاعة الألواح ÷ جهد البطاريات × 1.25", s6t:"فوق 60 أمبير نأخذ منظّمين، أو محوّلاً فيه منظّم MPPT مدمج. منظّم MPPT يستخرج طاقة أكثر بحوالي 30% مقارنة بـ PWM.",
+   total:"المجموع", res:"النتيجة", inday:"في اليوم", series:"على التسلسل", par:"على التوازي", bats12:"بطاريات 12 فولط", or:"أي",
+   wiring:"طريقة الربط", legend:"S = بطاريات على التسلسل (لرفع الجهد) · P = صفوف على التوازي (لزيادة السعة) · I = تيار الشحن.", need_pv:"لتغطية الاستهلاك", need_ch:"لشحن البطاريات", keep:"نأخذ القيمة الأكبر",
+   mtitle:"الأخطاء الأكثر شيوعاً",
+   m1:"تفريغ البطاريات 100%", m1p:"بطارية GEL تُفرَّغ كل ليلة تفقد سعتها في بضعة أشهر. احسب على أساس 50%.",
+   m2:"نسيان تيار إقلاع المحرّكات", m2p:"الثلاجة أو المضخة تُوقف المحوّل الصغير عند الإقلاع.",
+   m3:"خلط بطاريات مختلفة", m3p:"قديمة مع جديدة أو سعات مختلفة: الأضعف يُتعب البقية.",
+   m4:"ألواح غير كافية", m4p:"البطاريات لا تُشحن كاملاً أبداً وتشيخ بسرعة.",
+   m5:"كوابل رقيقة جداً", m5p:"في 12 فولط التيارات كبيرة: هبوط في الجهد وخطر السخونة.",
+   m6:"ألواح موجّهة بشكل خاطئ أو في الظل", m6p:"في الجزائر وجّهها نحو الجنوب تماماً، بميل يقارب خط العرض (30 إلى 35 درجة). ظلّ جزئي يُسقط إنتاج السلسلة كلها.",
+   go:"احسب منظومتي تلقائياً", print:"طباعة / PDF", pnote:"دليل URBALUX – www.urbalux.netlify.app – الهاتف 0696602460",
+   faq_e:"أسئلة شائعة", faq_t:"أسئلتكم حول الطاقة الشمسية",
+   faq:[
+    ["كم تعيش الألواح الشمسية؟","25 سنة وأكثر. يضمن المصنّعون عادةً حوالي 80% من الاستطاعة بعد 25 سنة. ليس فيها قطع متحركة وتحتاج صيانة قليلة جداً."],
+    ["ما هو عمر البطاريات؟","بطارية GEL تعيش في المتوسط من 3 إلى 6 سنوات حسب عمق التفريغ والحرارة (ولهذا قاعدة 50%). بطارية الليثيوم (LiFePO4) تعيش من 8 إلى 12 سنة وتقبل تفريغاً أعمق، لكن سعرها أعلى عند الشراء."],
+    ["هل تعمل الألواح في الشتاء أو عندما يكون الجو غائماً؟","نعم، لكن إنتاجها يقلّ: في الجو الغائم جداً قد ينزل الإنتاج إلى 10 أو 30%. لهذا نحسب أيام استقلالية في البطاريات. أما البرد فليس مشكلة، بل مردود الألواح أحسن في الجو المعتدل."],
+    ["بطارية GEL أم ليثيوم: أيهما أختار؟","GEL أرخص ومناسبة للمنظومات الصغيرة والمتوسطة. الليثيوم أخف، تعيش أطول وتُفرَّغ أعمق: على المدى الطويل تكون غالباً أوفر للمنظومات المستعملة يومياً."],
+    ["هل يمكن تركيب ألواح بدون بطاريات؟","نعم، بمحوّل شبكي أو هجين: الألواح تغذّي المنزل في النهار وتخفّض الفاتورة. لكن بدون بطاريات لا تكون عندك كهرباء أثناء الانقطاعات ولا في الليل. ويمكن إضافة البطاريات لاحقاً مع محوّل هجين."],
+    ["كم مساحة نحتاج فوق السطح؟","لوح 600 واط مساحته حوالي 2.6 م². فوق سطح مسطّح احسب حوالي 5 م² لكل لوح مع المسافة بين الصفوف لتجنّب الظل."],
+    ["هل يمكن تشغيل مكيّف بالطاقة الشمسية؟","نعم، بشرط حساب المحوّل والألواح جيداً. المكيّف من نوع «إنفرتر» يستهلك أقل بكثير ويقلع بهدوء: هو الاختيار الأفضل مع الطاقة الشمسية."],
+    ["ما هي الصيانة اللازمة؟","تنظيف الألواح عندما يغطيها الغبار أو الرمل (أكثر في الجنوب)، فحص شدّ الكوابل مرة في السنة، ووضع البطاريات في مكان مهوّى بعيداً عن الحرارة."],
+    ["هل توصّلون وتركّبون في كل الجزائر؟","نعم، نوصّل إلى كل الولايات وفريقنا يتنقّل للتركيب والتشغيل. راسلونا على الواتساب لمعرفة الآجال والسعر."]
+   ],
+   sv_tab:"احسب ما ستوفّره", sv_bill:"فاتورة سونلغاز في كل ثلاثي (دج)", sv_cov:"نسبة استهلاكك التي تغطيها الطاقة الشمسية", c50:"≈ 50%: بدون بطاريات (في النهار)", c80:"≈ 80%: مع بطاريات", c100:"≈ 100%: منظومة كاملة", sv_up:"ارتفاع الأسعار في السنة", u0:"بدون", u3:"3% في السنة", u5:"5% في السنة", sv_cost:"تكلفة المنظومة (دج، اختياري)", sv_cost_ph:"مثال: 600000",
+   sv_res:"التوفير المتوقع", sv_now:"الفاتورة الحالية / سنة", sv_new:"الفاتورة الجديدة / سنة", sv_y:"التوفير في السنة", sv_10:"التوفير في 10 سنوات", sv_25:"التوفير في 25 سنة", sv_pb:"استرجاع رأس المال", sv_years:"سنوات", sv_co2:"CO₂ الذي تتجنّبه / سنة", sv_kg:"كغ", sv_da:"دج",
+   sv_send:"اطلب دراسة على الواتساب", sv_note:"تقدير على أساس متوسط تسعيرة سونلغاز بالشرائح. لم نخصم تكلفة تغيير البطاريات (كل 3 إلى 6 سنوات بالنسبة لـ GEL).",
+   sv_wa:"حساب التوفير – موقع URBALUX" }
+};
+const lt = k => (LT[lang] && LT[lang][k]) ?? LT.fr[k];
+const nf = (n,d=0) => (Math.round(n*10**d)/10**d).toLocaleString("fr-FR");
+
+function learnCompute(){
+  const rows=LS.rows.filter(r=>r.q>0&&r.w>0);
+  const E=rows.reduce((s,r)=>s+r.q*r.w*r.h,0), P=rows.reduce((s,r)=>s+r.q*r.w,0);
+  const Pm=Math.max(0,...rows.filter(r=>r.m).map(r=>r.w));
+  const sun=LRN.zones[LS.zone];
+  const C = E ? solarCompute(rows,LS.days) : null;            // même choix que la calculatrice
+  const V = LS.V==="auto" ? (C?C.inv.v:12) : +LS.V;
+  const k = SOLAR.nightFrac+(LS.days-1);
+  const Ah = E*k/(V*SOLAR.dod*SOLAR.eff);
+  const s=V/12, p=Math.max(1,Math.ceil(Ah/LRN.batAh)), nb=s*p;
+  const bankWh = p*LRN.batAh*V;
+  const wpE = E/(sun*SOLAR.pvLoss), wpC = bankWh*SOLAR.chargeC, wp=Math.max(wpE,wpC);
+  const np=Math.max(1,Math.ceil(wp/LRN.panelW)), pv=np*LRN.panelW;
+  const n1=P*1.25, n2=(P+2*Pm)/2, need=Math.max(n1,n2);
+  const invO=(LS.V==="auto"&&C)?C.inv:(SOLAR.inverters.find(x=>x.w>=need&&x.v===V)||SOLAR.inverters.find(x=>x.w>=need&&x.v>=V)), inv=invO&&invO.w, integ=invO&&invO.integ;
+  const I=pv/V*1.25; let nr=1; while(I/nr>60*1.1) nr++;
+  const reg=LRN.regSizes.find(a=>a>=I/nr)||60;
+  return {rows,E,P,Pm,sun,V,k,Ah,s,p,nb,bankWh,wpE,wpC,wp,np,pv,n1,n2,need,inv,integ,I,nr,reg};
+}
+
+function renderLearnHead(){
+  const h=document.getElementById("learn-head"); if(!h) return;
+  h.innerHTML=`<span class="eyebrow">${lt("eyebrow")}</span><h2 class="title">${lt("title")}</h2><p class="lead">${lt("lead")}</p>`;
+  const f=document.getElementById("faq-head"); if(f) f.innerHTML=`<span class="eyebrow">${lt("faq_e")}</span><h2 class="title">${lt("faq_t")}</h2>`;
+}
+
+function renderLearn(){
+  const el=document.getElementById("learn"); if(!el) return;
+  renderLearnHead();
+  const opt=(k,vals)=>vals.map(([v,l])=>`<option value="${v}"${String(LS[k])===String(v)?" selected":""}>${l}</option>`).join("");
+  const flow=[["i-solar","f1"],["i-regul","f2"],["i-battery","f3"],["i-inverter","f4"],["i-home","f5"]];
+  el.innerHTML = `
+  <div class="lr-flow"><h3>${lt("flow")}</h3><div class="lr-fl">${flow.map(([ic,k],i)=>`${i?`<span class="lr-ar" aria-hidden="true"><svg class="flip"><use href="#i-arrow"/></svg></span>`:""}<div class="lr-fn"><i><svg><use href="#${ic}"/></svg></i><b>${lt(k)}</b><small>${lt(k+"s")}</small></div>`).join("")}</div></div>
+  <div class="lr-ex"><h3>${lt("ex")}</h3>
+    <div class="lr-tb"><div class="lr-tr lr-th"><span>${lt("app")}</span><span>${lt("q")}</span><span>${lt("w")}</span><span>${lt("h")}</span></div>
+    ${LS.rows.map((r,i)=>`<div class="lr-tr" data-lr="${i}"><span>${ct(r.k)}</span><input type="number" min="0" inputmode="numeric" data-f="q" value="${r.q}"><input type="number" min="0" inputmode="numeric" data-f="w" value="${r.w}"><input type="number" min="0" max="24" step="0.5" inputmode="decimal" data-f="h" value="${r.h}"></div>`).join("")}</div>
+    <div class="lr-opts">
+      <label><span>${lt("zone")}</span><select data-o="zone">${opt("zone",[["N",lt("zN")],["H",lt("zH")],["S",lt("zS")]])}</select></label>
+      <label><span>${lt("days")}</span><select data-o="days">${opt("days",[[1,lt("d1")],[2,lt("d2")],[3,lt("d3")]])}</select></label>
+      <label><span>${lt("V")}</span><select data-o="V">${opt("V",[["auto",lt("auto")],[12,"12 V"],[24,"24 V"],[48,"48 V"]])}</select></label>
+    </div></div>
+  <div id="lr-steps"></div>
+  <div class="lr-mis"><h3>${lt("mtitle")}</h3><div class="lr-mg">${[1,2,3,4,5,6].map(i=>`<div class="lr-m"><i>!</i><div><b>${lt("m"+i)}</b><p>${lt("m"+i+"p")}</p></div></div>`).join("")}</div></div>
+  <div class="lr-cta"><button type="button" class="btn btn-green" id="lr-go"><svg><use href="#i-solar"/></svg>${lt("go")}</button><button type="button" class="btn btn-ghost-d" id="lr-print"><svg><use href="#i-doc"/></svg>${lt("print")}</button></div>
+  <p class="lr-pnote">${lt("pnote")}</p>`;
+  renderLearnSteps();
+}
+
+function renderLearnSteps(){
+  const box=document.getElementById("lr-steps"); if(!box) return;
+  const R=learnCompute();
+  const step=(n,key,calc)=>`<article class="lr-st"><div class="lr-n">${n}</div><div class="lr-c"><h3>${lt(key)}</h3>
+    <div class="lr-f"><small>${lt("formula")}</small><p>${lt(key+"f")}</p></div>
+    <div class="lr-k"><small>${lt("calc")}</small>${calc}</div>
+    <p class="lr-t"><b>${lt("tip")} :</b> ${lt(key+"t")}</p></div></article>`;
+  // libellé (texte) + équation (toujours de gauche à droite, sur sa propre ligne en arabe)
+  const ln=(lab,eq,cls="")=>`<p class="${cls}">${lab?`<span class="lb">${lab} :</span> `:""}<span class="eq" dir="ltr">${eq}</span></p>`;
+  const s1 = R.rows.map(r=>ln(ct(r.k),`${r.q} × ${r.w} W × ${nf(r.h,1)} h = ${nf(r.q*r.w*r.h)} Wh`)).join("")
+           + ln(`${lt("total")} (${lt("inday")})`,`${nf(R.E)} Wh · P = ${nf(R.P)} W`,"lr-r");
+  const s2 = ln(lt("s2c"),`${R.V} V → ${R.p} × ${LRN.batAh} Ah (P) · I ≈ ${nf(R.I)} A`)
+           + ln(lt("res"),`${nf(R.E)} Wh → ${R.V} V`,"lr-r");
+  const s3 = ln("",`${nf(R.E)} × ${nf(R.k,1)} ÷ (${R.V} × 0,5 × 0,85) = ${nf(R.Ah)} Ah`)
+           + ln(lt("wiring"),`${R.s}S × ${R.p}P`)
+           + ln(lt("res"),`${R.nb} × 12 V ${LRN.batAh} Ah`,"lr-r");
+  const s4 = ln(lt("need_pv"),`${nf(R.E)} ÷ (${nf(R.sun,1)} × 0,75) = ${nf(R.wpE)} W`)
+           + ln(lt("need_ch"),`10 % × ${nf(R.bankWh)} Wh = ${nf(R.wpC)} W`)
+           + ln(lt("keep"),`${nf(R.wp)} W → ${R.np} × ${LRN.panelW} W = ${nf(R.pv)} W`,"lr-r");
+  const s5 = ln("",`${nf(R.P)} × 1,25 = ${nf(R.n1)} W`) + ln("",`(${nf(R.P)} + 2 × ${nf(R.Pm)}) ÷ 2 = ${nf(R.n2)} W`)
+           + ln(lt("res"),R.inv?`${nf(R.inv)} W – ${R.V} V`:"> 5 000 W","lr-r");
+  const s6 = ln("",`${nf(R.pv)} ÷ ${R.V} × 1,25 = ${nf(R.I,1)} A`)
+           + (R.integ?`<p class="lr-r">${lt("integ")}</p>`:ln(lt("res"),`${R.nr>1?R.nr+" × ":""}MPPT ${R.reg} A – ${R.V} V`,"lr-r"));
+  box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4)+step(5,"s5",s5)+step(6,"s6",s6)
+    + `<p class="lr-leg">${lt("legend")}</p>`;
+}
+
+function renderFaq(){
+  const el=document.getElementById("faq-list"); if(!el) return;
+  el.innerHTML = lt("faq").map(([q,a],i)=>`<details class="fq"${i===0?" open":""}><summary>${q}<span aria-hidden="true">+</span></summary><p>${a}</p></details>`).join("");
+}
+
+const lrEl=document.getElementById("learn");
+lrEl.addEventListener("input",e=>{
+  const row=e.target.closest("[data-lr]");
+  if(row){ const r=LS.rows[+row.dataset.lr], f=e.target.dataset.f; r[f]=Math.max(0,parseFloat(e.target.value)||0); if(f==="h") r.h=Math.min(24,r.h); renderLearnSteps(); }
+});
+lrEl.addEventListener("change",e=>{ const o=e.target.dataset.o; if(o){ LS[o]= o==="days"?+e.target.value:e.target.value; renderLearnSteps(); } });
+lrEl.addEventListener("click",e=>{
+  if(e.target.closest("#lr-go")){
+    calcRows = APPS.map(a=>{const x=LS.rows.find(r=>r.k===a.k); return x?{...a,q:x.q,w:x.w,h:x.h}:{...a,q:0};});
+    calcDays = LS.days; renderCalc(); calcTab="home"; renderCalcTabs();
+    document.getElementById("etude").scrollIntoView({behavior:"smooth"});
+  }
+  if(e.target.closest("#lr-print")){
+    document.body.classList.add("print-learn"); window.print();
+    setTimeout(()=>document.body.classList.remove("print-learn"),500);
+  }
+});
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-learn"));
+
+
+/* ===== CALCUL DES ÉCONOMIES ===== */
+let SV = {bill:10000, cov:80, up:0, cost:""};
+function savingsCompute(){
+  const b=Math.max(0,+SV.bill||0); if(!b) return null;
+  const kwh=kwhFromBill(b), kwhNew=kwh*(1-SV.cov/100);
+  const newB = SV.cov>=100 ? 0 : billFor(kwhNew);   // 100 % : plus de consommation sur le réseau (hors abonnement)
+  const yr=(b-newB)*4, sum=n=>{let s=0;for(let i=0;i<n;i++) s+=yr*Math.pow(1+SV.up/100,i);return s};
+  const cost=+SV.cost||0; let pb=null;
+  if(cost>0){ let s=0; for(let i=0;i<50;i++){ const y=yr*Math.pow(1+SV.up/100,i); if(s+y>=cost){pb=i+(cost-s)/y;break} s+=y; } }
+  return {now:b*4,newY:newB*4,yr,y10:sum(10),y25:sum(25),pb,co2:(kwh-kwhNew)*4*0.55};
+}
+function renderSavings(){
+  const el=document.getElementById("calc3"); if(!el) return;
+  const opt=(k,vals)=>vals.map(([v,l])=>`<option value="${v}"${String(SV[k])===String(v)?" selected":""}>${l}</option>`).join("");
+  el.innerHTML=`<div class="c-box c-form">
+    <label style="grid-column:1/-1"><span>${lt("sv_bill")}</span><input type="number" inputmode="numeric" min="0" step="500" data-v="bill" value="${SV.bill}"></label>
+    <label style="grid-column:1/-1"><span>${lt("sv_cov")}</span><select data-v="cov">${opt("cov",[[50,lt("c50")],[80,lt("c80")],[100,lt("c100")]])}</select></label>
+    <label><span>${lt("sv_up")}</span><select data-v="up">${opt("up",[[0,lt("u0")],[3,lt("u3")],[5,lt("u5")]])}</select></label>
+    <label><span>${lt("sv_cost")}</span><input type="number" inputmode="numeric" min="0" step="10000" data-v="cost" value="${SV.cost}" placeholder="${lt("sv_cost_ph")}"></label>
+  </div><div class="c-res" id="c-res3"></div>`;
+  renderSavingsResult();
+}
+function renderSavingsResult(){
+  const box=document.getElementById("c-res3"); if(!box) return;
+  const R=savingsCompute(), da=n=>lang==="ar"?ltr(nf(n))+" دج":nf(n)+" DA";
+  if(!R){box.innerHTML=`<h3>${lt("sv_res")}</h3><p class="c-empty">—</p>`;return}
+  const it=(ic,l,v,sub)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${l}</small><b>${v}</b>${sub?`<span class="or">${sub}</span>`:""}</div></div>`;
+  box.innerHTML=`<h3>${lt("sv_res")}</h3>
+    <div class="c-kpis"><div class="c-kpi"><small>${lt("sv_y")}</small><b>${da(R.yr)}</b></div><div class="c-kpi"><small>${lt("sv_25")}</small><b>${da(R.y25)}</b></div></div>
+    ${it("i-doc",lt("sv_now"),da(R.now),`${lt("sv_new")} : ${da(R.newY)}`)}
+    ${it("i-leaf",lt("sv_10"),da(R.y10),`${lt("sv_co2")} : ${ltr("≈ "+nf(R.co2))} ${lt("sv_kg")}`)}
+    ${R.pb!==null?it("i-award",lt("sv_pb"),`${ltr("≈ "+nf(R.pb,1))} ${lt("sv_years")}`):""}
+    <a class="btn btn-green" id="sv-send" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${lt("sv_send")}</a>
+    <p class="c-note">${lt("sv_note")}</p>`;
+  const msg=[lt("sv_wa"),"",`${lt("sv_bill")} : ${ltr(nf(SV.bill))}`,`${lt("sv_cov")} : ${ltr(SV.cov+" %")}`,
+    `${lt("sv_y")} : ${da(R.yr)}`,`${lt("sv_25")} : ${da(R.y25)}`].concat(R.pb!==null?[`${lt("sv_pb")} : ${ltr(nf(R.pb,1))} ${lt("sv_years")}`]:[]).join("\n");
+  document.getElementById("sv-send").href=wa(msg);
+}
+const svEl=document.getElementById("calc3");
+svEl.addEventListener("input",e=>{const k=e.target.dataset.v; if(!k) return; SV[k]= k==="cost"?e.target.value:+e.target.value; renderSavingsResult();});
 
 
 /* ===== DIAPORAMA DE LA VITRINE =====
