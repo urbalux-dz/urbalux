@@ -907,6 +907,8 @@ const SOLAR = {
   sunHours: 4.5,      // heures de plein soleil / jour (moyenne prudente en Algérie)
   pvLoss: 0.75,       // pertes (chaleur, poussière, câbles, régulateur)
   dod: 0.5,           // décharge max des batteries 12V (GEL/AGM) : 50 %
+  nightFrac: 0.6,     // part de la consommation après le coucher du soleil (le jour, les panneaux alimentent directement)
+  chargeC: 0.1,       // panneaux ≥ 10 % de la capacité des batteries (en W) pour bien les recharger
   eff: 0.85,          // rendement onduleur + batteries
   maxParallel: 4,     // au-delà, on passe à une tension plus haute
   panels: [ {w:400, voc:45, imp:11}, {w:600, voc:54, imp:14} ],
@@ -944,7 +946,7 @@ const CT = {
    reg_integ:"Inclus dans l'onduleur (MPPT intégré) : pas de régulateur à acheter.", reg_name:(n,a,v)=>`${n>1?n+" × ":""}Régulateur MPPT ${a} A – ${v} V`,
    big:"Votre besoin dépasse 5 kW : contactez-nous pour une étude sur mesure (plusieurs onduleurs ou système triphasé).",
    empty:"Ajoutez au moins un appareil pour voir le résultat.", send:"Envoyer mon étude sur WhatsApp",
-   note:"Estimation indicative (4,5 h de soleil/jour, batteries déchargées à 50 %). Notre équipe vérifie votre étude avant le devis.",
+   note:"Estimation indicative : 4,5 h de soleil/jour ; le jour les panneaux alimentent vos appareils et rechargent les batteries, qui couvrent la nuit (décharge max 50 %). Notre équipe vérifie votre étude avant le devis.",
    wa_title:"Étude solaire – site URBALUX", wa_apps:"Mes appareils :", wa_res:"Résultat du calcul :" },
  ar:{ lamp:"لامبة LED", fridge:"ثلاجة (فريجيدار)", freezer:"كونجيلاتور", tv:"تلفزيون", demo:"ديمو (Démodulateur)", fan:"مروحة (فونتيلاتور)", phone:"شارجور تيليفون", laptop:"لابتوب", modem:"مودام / راوتر", washer:"ماشينة الصابون", pump:"بومبة الماء", clim:"كليماتيزور",
    h_app:"الجهاز", h_q:"العدد", h_w:"الواط", h_h:"ساعات / يوم", add:"+ زيد جهاز", custom:"جهاز آخر", days:"الاستقلالية بلا شمس:", d1:"يوم واحد", d2:"يومين", d3:"3 أيام",
@@ -954,7 +956,7 @@ const CT = {
    reg_integ:"موجود داخل الأوندولور (MPPT مدمج): ما تحتاجش تشري ريغولاتور.", reg_name:(n,a,v)=>`${n>1?ltr(n+" ×")+" ":""}ريغولاتور ${ltr("MPPT "+a+" A – "+v+" V")}`,
    big:"الاحتياج تاعك فوق 5 كيلوواط: اتصل بينا لدراسة خاصة (بزاف أوندولورات ولا تريفازي).",
    empty:"زيد على الأقل جهاز واحد باش يبان النتيجة.", send:"ابعث الدراسة تاعي في الواتساب",
-   note:"حساب تقريبي (4.5 ساعات شمس في النهار، البطاريات تفرغ حتى 50%). الفرقة تاعنا تراجع الدراسة قبل عرض السعر.",
+   note:"حساب تقريبي: 4.5 ساعات شمس في النهار؛ في النهار الألواح تشغّل الأجهزة وتشارجي البطاريات، والبطاريات تغطي الليل (تفرغ حتى 50% برك). الفرقة تاعنا تراجع الدراسة قبل عرض السعر.",
    wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"الأجهزة تاعي:", wa_res:"نتيجة الحساب:" }
 };
 const ct = k => (CT[lang] && CT[lang][k]) ?? CT.fr[k];
@@ -972,23 +974,26 @@ function solarCompute(rows, days){
   const need = Math.max(P*1.25, (P+2*maxMotor)/2);
   let i = SOLAR.inverters.findIndex(x=>x.w>=need);
   const big = i<0; if(big) i = SOLAR.inverters.length-1;
-  const ahFor = v => E*days/(v*SOLAR.dod*SOLAR.eff);
+  // batteries : la nuit + les jours sans soleil en plus
+  const ahFor = v => E*(SOLAR.nightFrac+(days-1))/(v*SOLAR.dod*SOLAR.eff);
   // passer à une tension plus haute si trop de batteries en parallèle
   // et si le courant de charge dépasse un régulateur de 60 A (sans MPPT intégré)
   const wpNeed = E/(SOLAR.sunHours*SOLAR.pvLoss);
-  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && wpNeed/x.v*1.25>SOLAR.maxRegA);
+  const wpAt = v => Math.max(wpNeed, Math.ceil(ahFor(v)/SOLAR.batteries[0].ah)*SOLAR.batteries[0].ah*v*SOLAR.chargeC);
+  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && wpAt(x.v)/x.v*1.25>SOLAR.maxRegA);
   while(i<SOLAR.inverters.length-1 && tooBig(SOLAR.inverters[i])) i++;
   const inv = SOLAR.inverters[i], V = inv.v;
   const bats = SOLAR.batteries.map(b=>{const s=V/b.v, p=Math.max(1,Math.ceil(ahFor(V)/b.ah)); return {...b,s,p,n:s*p}});
   const bank = bats[0].n*bats[0].ah*12;                 // Wh stockés (option 200Ah)
-  const wp = Math.max(wpNeed, bank*0.07);          // assez de panneaux pour bien recharger les batteries
+  const wp = Math.max(wpNeed, bank*SOLAR.chargeC);  // assez de panneaux pour bien recharger les batteries
   const pans = SOLAR.panels.map(p=>({...p,n:Math.max(1,Math.ceil(wp/p.w))}));
   let reg=null;
   if(!inv.integ){
     const pv = Math.min(...pans.map(p=>p.n*p.w));
     let I = pv/V*1.25, n=1;
-    while(I/n > SOLAR.regulators[SOLAR.regulators.length-1]) n++;
-    reg = {n, a:SOLAR.regulators.find(a=>a>=I/n), v:V};
+    const top = SOLAR.regulators[SOLAR.regulators.length-1];
+    while(I/n > top*1.1) n++;                          // un MPPT accepte un peu plus de panneaux (il limite le courant)
+    reg = {n, a:SOLAR.regulators.find(a=>a>=I/n) ?? top, v:V};
   }
   return {P,E,inv,bats,pans,reg,big: big || bats[0].p>SOLAR.maxParallel};
 }
