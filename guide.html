@@ -421,6 +421,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1rem}
 .c-kpi{background:rgba(255,255,255,.07);border-radius:14px;padding:.8rem .9rem}
 .c-kpi small{display:block;color:#9FB2D3;font-size:.75rem}
+.c-kh{font-size:.78rem;color:#9FB2D3;line-height:1.5;margin:-.3rem 0 .9rem}
 .c-kpi b{font-size:1.25rem;font-variant-numeric:tabular-nums}
 .c-item{display:flex;gap:.8rem;padding:.85rem 0;border-top:1px solid rgba(255,255,255,.1)}
 .c-item i{flex:none;width:38px;height:38px;border-radius:11px;background:rgba(45,212,94,.14);color:var(--green-l);display:grid;place-items:center}
@@ -533,6 +534,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .pm-img{background:#fff;display:grid;place-items:center;padding:1.5rem;border-inline-end:1px solid var(--line);min-height:320px}
 .pm-img img{max-width:100%;max-height:380px;object-fit:contain}
 .pm-top{padding:2rem 2rem 1.6rem;display:flex;flex-direction:column;gap:.75rem}
+.pm-ref{margin:-.2rem 0 .5rem;font-size:.82rem;color:var(--muted,#6b7280);text-align:right}
 .pm-grp{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .pm-top h2{font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.2;color:var(--navy);font-weight:800;padding-inline-end:2.5rem;unicode-bidi:plaintext;text-align:start}
 .pm-sub{color:var(--muted);font-size:.95rem;line-height:1.6}
@@ -585,6 +587,13 @@ body.page-guide>section:not(#apprendre):not(.gh){display:none}
 body.page-guide #apprendre{padding-top:10px}
 body.page-guide #learn-head{display:none}
 #g-principe,#g-exemple,#lr-wire,#g-erreurs{scroll-margin-top:14px}
+/* squelette affiché pendant le chargement de la page guide */
+.sk i{display:block;height:14px;border-radius:8px;margin:.7rem 0;background:linear-gradient(90deg,#E5ECF6 25%,#F3F6FB 50%,#E5ECF6 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+.sk-h i:nth-child(1){width:90px}.sk-h i:nth-child(2){height:34px;width:70%}.sk-h i:nth-child(3){width:50%}
+.sk-c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.4rem;margin-top:1.6rem}
+.sk-c i:nth-child(1){width:40%;height:18px}.sk-c i:nth-child(2){height:70px}.sk-c i:nth-child(4){width:60%}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk i{animation:none}}
 .gt{padding:10px 0 80px}
 .gt-card{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;background:linear-gradient(135deg,var(--navy),#123A7A);color:#fff;border-radius:26px;padding:2.4rem;box-shadow:0 24px 50px rgba(7,26,63,.22);overflow:hidden}
 .gt-card h2{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.25;margin:.6rem 0 .7rem;color:#fff}
@@ -982,13 +991,13 @@ body.page-guide #learn-head{display:none}
 <section class="gt" id="guide-cta"><div class="wrap" id="gt-box"></div></section>
 
 <!-- EN-TÊTE DE LA PAGE GUIDE (visible seulement sur guide.html) -->
-<section class="gh" id="guide-top"><div class="wrap" id="gh-box"></div></section>
+<section class="gh" id="guide-top"><div class="wrap" id="gh-box"><div class="sk sk-h" aria-hidden="true"><i></i><i></i><i></i></div></div></section>
 
 <!-- APPRENDRE : le calcul expliqué (affiché seulement sur guide.html) -->
 <section id="apprendre">
   <div class="wrap">
     <div class="center" id="learn-head"></div>
-    <div id="learn"></div>
+    <div id="learn"><div class="sk sk-c" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="sk sk-c" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
   </div>
 </section>
 
@@ -1129,34 +1138,34 @@ const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa",
 const T = {
  fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", products:"produits", power:"Puissance", results:"Résultats", all_ranges:"Toutes les gammes", search_in:"Rechercher dans cette gamme…", other:"Autre / plusieurs produits", choose:"Choisir…", sl_range:"Voir la gamme", ft:"Fiche technique", ft_see:"Voir la fiche technique", ft_specs:"Caractéristiques techniques", ft_use:"Applications", ft_print:"Imprimer / PDF", ft_req:"Recevoir la fiche technique", ft_none:"La fiche technique détaillée de ce produit est disponible sur demande. Écrivez-nous sur WhatsApp : nous vous l'envoyons avec le prix et la disponibilité.", ft_wa:"je voudrais la fiche technique de : ", ft_src:"Données techniques fournisseur, à titre indicatif. Pour un projet, nous confirmons les valeurs avec vous.", ft_lang:"" },
  ar:{
-  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", products:"منتوج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هاد المجموعة…", other:"آخر / بزاف منتجات", choose:"اختر…", sl_range:"شوف المجموعة", ft:"فيش تقنية", ft_see:"شوف الفيش التقنية", ft_specs:"الخصائص التقنية", ft_use:"الاستعمالات", ft_print:"طباعة / PDF", ft_req:"اطلب الفيش التقنية", ft_none:"الفيش التقنية المفصّلة تاع هاد المنتوج متوفرة عند الطلب. ابعثلنا في واتساب ونبعثوهالك مع السعر والتوفر.", ft_wa:"حاب الفيش التقنية تاع: ", ft_src:"معلومات تقنية من المورّد، للاستئناس. في المشاريع نأكدو معاك القيم.", ft_lang:"الخصائص التقنية مكتوبة بالفرنسية كيما في الفيش الأصلية.",
+  all:"الكل", ask:"اطلب السعر", more:"عرض", wa_hello:"السلام عليكم URBALUX، ", wa_price:"أرغب في معرفة سعر وتوفّر: ", wa_pdf:"أرغب في استلام قائمة الأسعار (PDF).", products:"منتج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هذه المجموعة…", other:"أخرى / عدة منتجات", choose:"اختر…", sl_range:"عرض المجموعة", ft:"بطاقة تقنية", ft_see:"عرض البطاقة التقنية", ft_specs:"الخصائص التقنية", ft_use:"الاستعمالات", ft_print:"طباعة / PDF", ft_req:"اطلب البطاقة التقنية", ft_none:"البطاقة التقنية المفصّلة لهذا المنتج متوفرة عند الطلب. راسلونا عبر الواتساب لنرسلها إليكم مع السعر والتوفّر.", ft_wa:"أرغب في البطاقة التقنية لـ: ", ft_src:"معلومات تقنية من المورّد للاستئناس، ونؤكّد القيم معكم في كل مشروع.", ft_lang:"الخصائص التقنية مكتوبة بالفرنسية كما في البطاقة الأصلية.",
   nav_home:"الرئيسية", nav_products:"المنتجات", nav_services:"الخدمات", nav_projects:"إنجازاتنا", nav_about:"من نحن", nav_contact:"اتصل بنا",
-  cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
-  hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
-  hero_sub:"URBALUX، مختصة في الطاقة الشمسية والإنارة العمومية: أعمدة إنارة شمسية و LED، كشافات، ألواح، كيتات شمسية وضخ المياه، من الدراسة حتى التركيب، في كامل الجزائر.",
-  nav_study:"الدراسة الشمسية", nav_learn:"دليل الحساب", nav_guide:"الدليل", nav_faq:"أسئلة شائعة", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب التركيب الشمسي تاعك", et_lead:"جاوب على شوية أسئلة: نقدّرولك التركيب تاعك (دار، فيرمة، شركة ولا إنارة عمومية) وتوصلك عرض السعر في الواتساب.",
-  cta_calc:"دراسة مجانية في 2 دقايق", st1:"عمود إنارة ركّبناه", st2:"ولاية خدمنا فيها",
-  hero_sub_m:"الطاقة الشمسية والإنارة العمومية، من الدراسة حتى التركيب، في كامل الجزائر.",
-  b1:"طاقة شمسية 100%", b2:"توصيل لـ 58 ولاية", b3:"نصيحة وخدمة ما بعد البيع",
-  p1t:"الطاقة الشمسية", p1p:"ألواح، بطاريات، أوندولور Off Grid و On Grid، كيتات للديار وكيتات متنقلة، ضخ شمسي: أنتج الكهرباء تاعك بنفسك.", p1a:"كيتات شمسية للديار", p1b:"ضخ شمسي فلاحي", p1c:"ألواح، أوندولور وبطاريات",
-  p2t:"الإنارة العمومية", p2p:"مصابيح LED وشمسية للطرقات، كشافات، ريفلكتور وإنارة داخلية LED: حلول تدوم للبلديات، الشركات والخواص.", p2a:"أعمدة شمسية All-in-One / All-in-Two", p2b:"مصابيح LED للطرقات", p2c:"كشافات للملاعب والباركينغ",
-  cat_eyebrow:"تشكيلتنا", cat_title:"كلش للطاقة الشمسية والإنارة العمومية", cat_lead:"منتجات مختارة للبلديات، الشركات، الفلاحين والخواص.",
-  prod_eyebrow:"الكتالوج", prod_title:"تشكيلة منتجاتنا", prod_lead:"اختار مجموعة باش تشوف كل المنتجات تاعها، ومن بعد اطلب السعر على الواتساب.",
-  search_ph:"ابحث على منتج… (مثلاً: batterie 100Ah)", empty:"ما لقيناش هاد المنتج. اتصل بنا، يمكن راهو عندنا في المخزن.",
-  pdf_title:"قائمة الأسعار الكاملة", pdf_sub:"استقبل قائمة أسعارنا المحدّثة بصيغة PDF على الواتساب.", pdf_btn:"استقبل الأسعار",
-  svc_eyebrow:"خدماتنا", svc_title:"من الدراسة حتى التشغيل", svc_lead:"طرف واحد لمشروعك كامل في الإنارة ولا الطاقة الشمسية.",
-  s1t:"الدراسة", s1p:"نحسبو منشأتك: إنارة عمومية، كيتات شمسية، ضخ المياه. نختارو القوة المناسبة لحاجتك.",
-  s2t:"التوريد", s2p:"مخزون كبير من المصابيح، الكشافات، اللوحات، البطاريات واللوازم، بأحسن جودة مقابل السعر.",
-  s3t:"التركيب", s3p:"فريقنا يركّب ويشغّل منشآتك، مع احترام المعايير والآجال.",
-  s4t:"خدمة ما بعد البيع", s4p:"نصيحة، ضمان ومتابعة بعد الشراء: نبقاو معاك.",
-  why_eyebrow:"علاش URBALUX؟", why_title:"ضو يدوم، وطاقة ما تكلفكش", why_lead:"URBALUX ترافق البلديات، الشركات، الفلاحين والخواص بحلول إنارة وطاقة شمسية موثوقة، اقتصادية وصديقة للبيئة.",
-  a1:"الشوارع والطرقات", a2:"الحدائق والمنتزهات", a3:"الملاعب", a4:"المصانع والمخازن", a5:"المزارع والآبار", a6:"الديار",
+  cta_quote:"اطلب عرض سعر", cta_catalog:"تصفّح الكتالوج",
+  hero_title:"أنِر مدينتك،<br><em>دون فاتورة كهرباء.</em>",
+  hero_sub:"URBALUX متخصصة في الطاقة الشمسية والإنارة العمومية: أعمدة إنارة شمسية وLED، كشافات، ألواح، أطقم شمسية وضخ المياه، من الدراسة إلى التركيب، عبر كامل التراب الوطني.",
+  nav_study:"الدراسة الشمسية", nav_learn:"دليل الحساب", nav_guide:"الدليل", nav_faq:"أسئلة شائعة", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب منظومتك الشمسية", et_lead:"أجب عن بضعة أسئلة: نقدّر لك المنظومة المناسبة (منزل، مزرعة، مؤسسة أو إنارة عمومية) ويصلك عرض السعر عبر الواتساب.",
+  cta_calc:"دراسة مجانية في دقيقتين", st1:"عمود إنارة تم تركيبه", st2:"ولاية أنجزنا فيها مشاريع",
+  hero_sub_m:"الطاقة الشمسية والإنارة العمومية، من الدراسة إلى التركيب، عبر كامل الجزائر.",
+  b1:"طاقة شمسية 100%", b2:"توصيل إلى 58 ولاية", b3:"استشارة وخدمة ما بعد البيع",
+  p1t:"الطاقة الشمسية", p1p:"ألواح، بطاريات، محوّلات Off Grid وOn Grid، أطقم منزلية ومتنقلة، ضخ شمسي: أنتجوا كهرباءكم بأنفسكم.", p1a:"أطقم شمسية للمنازل", p1b:"ضخ شمسي فلاحي", p1c:"ألواح، محوّلات وبطاريات",
+  p2t:"الإنارة العمومية", p2p:"مصابيح LED وشمسية للطرقات، كشافات، عاكسات ضوئية وإنارة داخلية LED: حلول تدوم للبلديات والمؤسسات والخواص.", p2a:"أعمدة شمسية All-in-One / All-in-Two", p2b:"مصابيح LED للطرقات", p2c:"كشافات للملاعب ومواقف السيارات",
+  cat_eyebrow:"تشكيلتنا", cat_title:"كل ما تحتاجونه للطاقة الشمسية والإنارة العمومية", cat_lead:"منتجات مختارة للبلديات، الشركات، الفلاحين والخواص.",
+  prod_eyebrow:"الكتالوج", prod_title:"تشكيلة منتجاتنا", prod_lead:"اختر مجموعة لعرض كل منتجاتها، ثم اطلب السعر عبر الواتساب.",
+  search_ph:"ابحث عن منتج… (مثال: بطارية 100Ah)", empty:"لم نعثر على هذا المنتج. اتصلوا بنا، فقد يكون متوفراً في المخزن.",
+  pdf_title:"قائمة الأسعار الكاملة", pdf_sub:"استلموا قائمة أسعارنا المحدّثة بصيغة PDF عبر الواتساب.", pdf_btn:"استلام الأسعار",
+  svc_eyebrow:"خدماتنا", svc_title:"من الدراسة إلى التشغيل", svc_lead:"محاور واحد لمشروعكم كاملاً في الإنارة أو الطاقة الشمسية.",
+  s1t:"الدراسة", s1p:"نُعدّ دراسة منشآتكم: إنارة عمومية، أطقم شمسية، ضخ المياه، ونختار القدرة المناسبة لاحتياجكم.",
+  s2t:"التوريد", s2p:"مخزون كبير من المصابيح والكشافات والألواح والبطاريات واللوازم، بأفضل نسبة بين الجودة والسعر.",
+  s3t:"التركيب", s3p:"يتولّى فريقنا تركيب منشآتكم وتشغيلها مع احترام المعايير والآجال.",
+  s4t:"خدمة ما بعد البيع", s4p:"استشارة وضمان ومتابعة بعد الشراء: نبقى إلى جانبكم.",
+  why_eyebrow:"لماذا URBALUX؟", why_title:"إنارة تدوم، وطاقة بلا تكلفة", why_lead:"URBALUX ترافق البلديات، الشركات، الفلاحين والخواص بحلول إنارة وطاقة شمسية موثوقة، اقتصادية وصديقة للبيئة.",
+  a1:"الشوارع والطرقات", a2:"الحدائق والمنتزهات", a3:"الملاعب", a4:"المصانع والمخازن", a5:"المزارع والآبار", a6:"المنازل",
   w1t:"جودة مضمونة", w1p:"منتجات مختارة على متانتها ومردودها، مناسبة لمناخ الجزائر.",
   w2t:"اقتصاد في الطاقة", w2p:"LED وطاقة شمسية: استهلاك أقل، وصفر فاتورة للإنارة الشمسية.",
-  w3t:"نصيحة على حسابك", w3p:"نعاونوك تختار الحل المناسب بالسعر المناسب، بلا ما تخلّص زايد.",
-  w4t:"مخزون وتوصيل", w4p:"السلعة ديما متوفرة وتوصيل سريع لكل الولايات.",
-  ct_eyebrow:"اتصال وعرض سعر", ct_title:"حكيلنا على مشروعك", ct_lead:"عمّر الاستمارة: طلبك يوصل مباشرة للواتساب تاعنا ونردّو عليك بسرعة بعرض سعر.", ct_addr:"العنوان", ct_phone:"الهاتف",
-  f_title:"طلب عرض سعر مجاني", f_name:"الاسم / الشركة", f_phone:"الهاتف", f_wilaya:"الولاية", f_type:"نوع المشروع", f_msg:"واش تحتاج (الكمية، القوة، المكان…)", f_send:"ابعث على الواتساب", f_note:"مجاني وبلا التزام.",
+  w3t:"استشارة مجانية", w3p:"نساعدكم على اختيار الحل المناسب بالسعر المناسب، دون تكاليف زائدة.",
+  w4t:"مخزون وتوصيل", w4p:"السلع متوفرة دائماً، مع توصيل سريع إلى كل الولايات.",
+  ct_eyebrow:"اتصال وعرض سعر", ct_title:"حدّثونا عن مشروعكم", ct_lead:"املؤوا الاستمارة: يصل طلبكم مباشرة إلى الواتساب ونردّ عليكم بسرعة بعرض سعر.", ct_addr:"العنوان", ct_phone:"الهاتف",
+  f_title:"طلب عرض سعر مجاني", f_name:"الاسم / الشركة", f_phone:"الهاتف", f_wilaya:"الولاية", f_type:"نوع المشروع", f_msg:"ما تحتاجونه (الكمية، القوة، المكان…)", f_send:"إرسال عبر الواتساب", f_note:"مجاني ودون التزام.",
   f_about:"URBALUX، شريكك في الإنارة العمومية والطاقة الشمسية في الجزائر.", ft_links:"روابط", ft_ranges:"التشكيلة", rights:"جميع الحقوق محفوظة.", made:"الإنارة العمومية والطاقة الشمسية · الجزائر"
  }
 };
@@ -1205,28 +1214,29 @@ function render(){
   renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); route(false); observe();
 }
 
+const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
 const GN = g => lang==="ar" ? g.ar : g.fr;
 const IMG = f => "img/catalogue/"+f;
 const countOf = id => CATALOG.filter(p=>p.g===id).length;
 let curDom="all", curPw="";
 /* Cartes de gammes : 1 grande photo + 2 petites, et un résumé de ce qu'il y a dedans */
 const GINFO = {
- "panneaux":{p:["panneaux-03.jpg","panneaux-04.jpg"],fr:"Mono · Bifacial · Poly · Portable",ar:"Mono · Bifacial · Poly · محمول"},
- "onduleurs":{p:["equipement-02.jpg","equipement-03.jpg"],fr:"Hybride · On / Off Grid · Convertisseur DC/AC",ar:"Hybride · On / Off Grid · Convertisseur DC/AC"},
+ "panneaux":{p:["panneaux-03.jpg","panneaux-04.jpg"],fr:"Mono · Bifacial · Poly · Portable",ar:"أحادية التبلور · ثنائية الوجه · متعددة التبلور · محمولة"},
+ "onduleurs":{p:["equipement-02.jpg","equipement-03.jpg"],fr:"Hybride · On / Off Grid · Convertisseur DC/AC",ar:"هجين · On / Off Grid · محوّل DC/AC"},
  "regulateurs":{p:["equipement-05.jpg","equipement-06.jpg"],fr:"PWM · MPPT · LCD + USB",ar:"PWM · MPPT · LCD + USB"},
  "batteries":{p:["equipement-16.jpg","equipement-23.jpg"],fr:"GEL · 6 V / 12 V · 4.5 → 200 Ah",ar:"GEL · 6 V / 12 V · 4.5 → 200 Ah"},
- "pompage":{p:["equipement-09.jpg","equipement-12.jpg"],fr:"Pompes · Contrôleurs · Variateurs jusqu'à 11 kW",ar:"بومبات · كونترولور · فارياتور حتى 11 kW"},
- "accessoires":{p:["equipement-24.jpg","accessoires-08.jpg"],fr:"Câbles · MC4 · Fusibles · Disjoncteurs · Parafoudres",ar:"كوابل · MC4 · فيزيبل · ديجونكتور · بارافودر"},
+ "pompage":{p:["equipement-09.jpg","equipement-12.jpg"],fr:"Pompes · Contrôleurs · Variateurs jusqu'à 11 kW",ar:"مضخات · وحدات تحكّم · مغيّرات سرعة حتى 11 kW"},
+ "accessoires":{p:["equipement-24.jpg","accessoires-08.jpg"],fr:"Câbles · MC4 · Fusibles · Disjoncteurs · Parafoudres",ar:"كوابل · MC4 · صمامات · قواطع · واقيات صواعق"},
  "lum-sol":{p:["lum-sol-06.jpg","lum-sol-22.jpg"],fr:"All-in-One · All-in-Two · 40 → 400 W",ar:"All-in-One · All-in-Two · 40 → 400 W"},
  "lum-led":{p:["lum-led-09.jpg","lum-led-04.jpg"],fr:"SMD · COB · 20 → 250 W",ar:"SMD · COB · 20 → 250 W"},
- "candelabres":{p:["candelabres-01.jpg","candelabres-04.jpg"],fr:"Tubulaire · Conique · Simple / double crosse",ar:"أسطواني · مخروطي · ذراع واحد / زوج"},
- "proj-cob":{p:["proj-cob-01.jpg","proj-cob-22.jpg"],fr:"100 → 1000 W · 1 → 20 modules",ar:"100 → 1000 W · من 1 حتى 20 موديل"},
- "proj-smd":{p:["proj-smd-11.jpg","proj-smd-07.jpg"],fr:"30 → 400 W · Blanc / Noir · IP66",ar:"30 → 400 W · أبيض / أكحل · IP66"},
- "proj-sol":{p:["proj-sol-03.jpg","proj-sol-05.jpg"],fr:"60 → 500 W · Avec panneau · Rechargeables",ar:"60 → 500 W · باللوح · يتشارجاو"},
+ "candelabres":{p:["candelabres-01.jpg","candelabres-04.jpg"],fr:"Tubulaire · Conique · Simple / double crosse",ar:"أسطواني · مخروطي · ذراع واحد / مزدوج"},
+ "proj-cob":{p:["proj-cob-01.jpg","proj-cob-22.jpg"],fr:"100 → 1000 W · 1 → 20 modules",ar:"100 → 1000 W · من 1 إلى 20 وحدة"},
+ "proj-smd":{p:["proj-smd-11.jpg","proj-smd-07.jpg"],fr:"30 → 400 W · Blanc / Noir · IP66",ar:"30 → 400 W · أبيض / أسود · IP66"},
+ "proj-sol":{p:["proj-sol-03.jpg","proj-sol-05.jpg"],fr:"60 → 500 W · Avec panneau · Rechargeables",ar:"60 → 500 W · مع لوح · قابلة للشحن"},
  "reflecteurs":{p:["reflecteurs-05.jpg","reflecteurs-08.jpg"],fr:"High Bay · UFO · 100 → 600 W",ar:"High Bay · UFO · 100 → 600 W"},
- "appliques":{p:["appliques-24.jpg","appliques-16.jpg"],fr:"Appliques · Bornes de jardin · Kits · Power bank",ar:"أبليك · أعمدة جردة · كيتات · Power bank"},
- "lampes":{p:["lampes-05.jpg","lampes-16.jpg"],fr:"E14 · E27 · E40 · Tubes T8 · Dalles 60x60",ar:"E14 · E27 · E40 · نيون T8 · بلاكة 60x60"},
- "autres":{p:["autres-06.jpg","autres-16.jpg"],fr:"Hublots · Détecteurs · Crosses · Compteurs",ar:"هيبلو · ديتكتور · ذراع العمود · كونتور"}
+ "appliques":{p:["appliques-24.jpg","appliques-16.jpg"],fr:"Appliques · Bornes de jardin · Kits · Power bank",ar:"مصابيح جدارية · أعمدة حدائق · أطقم · بطارية متنقلة"},
+ "lampes":{p:["lampes-05.jpg","lampes-16.jpg"],fr:"E14 · E27 · E40 · Tubes T8 · Dalles 60x60",ar:"E14 · E27 · E40 · أنابيب T8 · ألواح 60x60"},
+ "autres":{p:["autres-06.jpg","autres-16.jpg"],fr:"Hublots · Détecteurs · Crosses · Compteurs",ar:"مصابيح سقفية · كواشف · أذرع الأعمدة · عدّادات"}
 };
 const gTag = v => lang!=="ar" ? v : v.split(" · ").map(seg=>/[\u0600-\u06FF]/.test(seg)
   ? seg.replace(/[0-9A-Za-z][0-9A-Za-z .,/→+\-]*[0-9A-Za-z]|[0-9A-Za-z]/g, m=>"\u2066"+m+"\u2069")
@@ -1247,7 +1257,7 @@ function renderGroups(){
       <div class="gb"><div><h3>${GN(g)}</h3>${GINFO[g.id]?`<span class="tg">${gTag(L(GINFO[g.id]))}</span>`:""}<small>${countOf(g.id)} ${t("products")}</small></div><span class="go2">${icon("i-arrow")}</span></div>
     </a>`).join("");
 }
-const norm = x => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm = x => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
 const esc = w => w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const has = (name,q) => norm(q||"").split(/\s+/).filter(Boolean).every(w => new RegExp("(^|[^0-9a-z])"+esc(w)).test(norm(name)));
 const powerOf = n => { const m=n.match(/(\d+(?:[.,]\d+)?)\s?(KW|W|AH)\b/i); if(!m) return ""; const u=m[2].toUpperCase(); return m[1]+(u==="AH"?"Ah":u); };
@@ -1255,11 +1265,11 @@ const pwVal = v => { const m=v.match(/([\d.]+)(KW|W|Ah)/); return m ? parseFloat
 function renderGamme(gid, query){
   const g=GROUPS.find(x=>x.id===gid);
   const search=!g;
-  const base = search ? CATALOG.filter(p=>has(p.n,query)) : CATALOG.filter(p=>p.g===gid);
+  const base = search ? CATALOG.filter(p=>has(p.n,query)||has(p.a||"",query)) : CATALOG.filter(p=>p.g===gid);
   const gq=document.getElementById("gq").value||"";
   const pws=[...new Set(base.map(p=>powerOf(p.n)).filter(Boolean))].sort((a,b)=>pwVal(a)-pwVal(b));
   if(curPw && !pws.includes(curPw)) curPw="";
-  const list=base.filter(p=>has(p.n,gq) && (!curPw||powerOf(p.n)===curPw));
+  const list=base.filter(p=>(has(p.n,gq)||has(p.a||"",gq)) && (!curPw||powerOf(p.n)===curPw));
   document.getElementById("g-crumb").textContent = search ? t("results") : GN(g);
   document.getElementById("g-title").textContent = search ? `${t("results")} : « ${query} »` : GN(g);
   document.getElementById("g-sub").textContent = search ? `${base.length} ${t("products")}` : `${L(catOf(g.d))[0]} · ${base.length} ${t("products")}`;
@@ -1269,8 +1279,8 @@ function renderGamme(gid, query){
   document.getElementById("g-pw").innerHTML = pws.length>1 ? `<span class="lbl">${t("power")} :</span><button data-pw="" class="${!curPw?"on":""}">${t("all")}</button>`+pws.map(v=>`<button data-pw="${v}" class="${curPw===v?"on":""}">${v}</button>`).join("") : "";
   document.getElementById("g-count").textContent = `${list.length} ${t("products")}`;
   document.getElementById("g-items").innerHTML = list.map(p=>`
-    <article class="item" data-p="${CATALOG.indexOf(p)}"><div class="im" data-open>${SPECS[p.n]?`<span class="ft">${t("ft")}</span>`:""}<img src="${IMG(p.i)}" alt="${p.n}" loading="lazy"></div>
-      <div class="ib"><h3 data-open>${p.n}</h3>${SPECS[p.n]?`<button class="det" data-open>${t("ft_see")} →</button>`:""}<a target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.n)}">${icon("i-wa")}${t("ask")}</a></div></article>`).join("");
+    <article class="item" data-p="${CATALOG.indexOf(p)}"><div class="im" data-open>${SPECS[p.n]?`<span class="ft">${t("ft")}</span>`:""}<img src="${IMG(p.i)}" alt="${escH(PN(p))}" loading="lazy"></div>
+      <div class="ib"><h3 data-open>${escH(PN(p))}</h3>${SPECS[p.n]?`<button class="det" data-open>${t("ft_see")} →</button>`:""}<a target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.n)}">${icon("i-wa")}${t("ask")}</a></div></article>`).join("");
   document.getElementById("g-empty").style.display = list.length?"none":"block";
 }
 
@@ -1292,8 +1302,8 @@ function openProduct(idx, push=true){
   const g=GROUPS.find(x=>x.id===p.g), f=SPECS[p.n];
   const ask=wa(t("wa_hello")+t("wa_price")+p.n), req=wa(t("wa_hello")+t("ft_wa")+p.n);
   const fr = lang==="ar" ? ' class="pm-fr" dir="ltr" lang="fr"' : "";
-  let html=`<div class="pm-head"><div class="pm-img"><img src="${IMG(p.i)}" alt="${escH(p.n)}"></div>
-    <div class="pm-top"><span class="pm-grp">${g?GN(g):""}</span><h2 id="pm-t">${escH(p.n)}</h2>
+  let html=`<div class="pm-head"><div class="pm-img"><img src="${IMG(p.i)}" alt="${escH(PN(p))}"></div>
+    <div class="pm-top"><span class="pm-grp">${g?GN(g):""}</span><h2 id="pm-t">${escH(PN(p))}</h2>${lang==="ar"&&p.a?`<p class="pm-ref" dir="ltr" lang="fr">${escH(p.n)}</p>`:""}
     ${f?`<p class="pm-sub"${fr}>${escH(f.sub)}</p><div class="pm-hl"${fr}>${f.hl.map(([k,v])=>`<div><small>${escH(k)}</small><b>${escH(v)}</b></div>`).join("")}</div>`:`<p class="pm-none">${t("ft_none")}</p>`}
     <div class="pm-acts"><a class="btn btn-green" target="_blank" rel="noopener" href="${ask}">${icon("i-wa")}${t("ask")}</a>
     ${f?`<button class="btn btn-ghost-d" id="pm-print">${t("ft_print")}</button>`:`<a class="btn btn-ghost-d" target="_blank" rel="noopener" href="${req}">${t("ft_req")}</a>`}</div></div></div>`;
@@ -1436,16 +1446,16 @@ const CT = {
    print:"Imprimer / PDF", pr_t:"Étude solaire : installation recommandée", pr_apps:"Vos appareils", pr_e:"Énergie (Wh/jour)", pr_tot:"Total",
    pr_sch:"Schéma de branchement", pr_date:"Date", pr_alt:"Autre option",
    pr_foot:"Étude indicative. Notre équipe vérifie votre étude et vous envoie un devis gratuit." },
- ar:{ lamp:"لامبة LED", fridge:"ثلاجة (فريجيدار)", freezer:"كونجيلاتور", tv:"تلفزيون", demo:"ديمو (Démodulateur)", fan:"مروحة (فونتيلاتور)", phone:"شارجور تيليفون", laptop:"لابتوب", modem:"مودام / راوتر", washer:"ماشينة الصابون", pump:"بومبة الماء", clim:"كليماتيزور",
-   h_app:"الجهاز", h_q:"العدد", h_w:"الواط", h_h:"ساعات / يوم", add:"+ زيد جهاز", custom:"جهاز آخر", days:"الاستقلالية بلا شمس:", d1:"يوم واحد", d2:"يومين", d3:"3 أيام",
-   res:"التركيب اللي يليق لك", cons:"الاستهلاك / يوم", pow:"القوة الكلية", panels:"الألواح الشمسية", batt:"البطاريات", inv:"الأوندولور", reg:"منظم الشحن (ريغولاتور)",
-   or:"ولا", n_panel:"ألواح", n_batt:"بطاريات", wired:"مركّبين", series:"على السيري", par:"على البارالال", x:"×",
-   inv_name:(w,v)=>`أوندولور ${ltr((w>=1000?w/1000+" kW":w+" W")+" – "+v+" V")}`, inv_integ:"Off Grid، فيه ريغولاتور MPPT داخلي",
-   reg_integ:"موجود داخل الأوندولور (MPPT مدمج): ما تحتاجش تشري ريغولاتور.", reg_name:(n,a,v)=>`${n>1?ltr(n+" ×")+" ":""}ريغولاتور ${ltr("MPPT "+a+" A – "+v+" V")}`,
-   big:"الاحتياج تاعك فوق 5 كيلوواط: اتصل بينا لدراسة خاصة (بزاف أوندولورات ولا تريفازي).",
-   empty:"زيد على الأقل جهاز واحد باش يبان النتيجة.", send:"ابعث الدراسة تاعي في الواتساب",
-   note:"حساب تقريبي: 4.5 ساعات شمس في النهار؛ في النهار الألواح تشغّل الأجهزة وتشارجي البطاريات، والبطاريات تغطي الليل (تفرغ حتى 50% برك). الفرقة تاعنا تراجع الدراسة قبل عرض السعر.",
-   wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"الأجهزة تاعي:", wa_res:"نتيجة الحساب:",
+ ar:{ lamp:"مصباح LED", fridge:"ثلاجة", freezer:"مجمّد", tv:"تلفاز", demo:"جهاز استقبال (ديمو)", fan:"مروحة", phone:"شاحن هاتف", laptop:"حاسوب محمول", modem:"مودم / راوتر", washer:"غسالة ملابس", pump:"مضخة ماء", clim:"مكيّف هواء",
+   h_app:"الجهاز", h_q:"العدد", h_w:"الواط", h_h:"ساعات / يوم", add:"+ إضافة جهاز", custom:"جهاز آخر", days:"الاستقلالية دون شمس:", d1:"يوم واحد", d2:"يومين", d3:"3 أيام",
+   res:"المنظومة الموصى بها", cons:"الاستهلاك / اليوم", pow:"القوة الكلية", panels:"الألواح الشمسية", batt:"البطاريات", inv:"المحوّل (العاكس)", reg:"منظّم الشحن",
+   or:"أو", n_panel:"ألواح", n_batt:"بطاريات", wired:"موصولة", series:"على التسلسل", par:"على التوازي", x:"×",
+   inv_name:(w,v)=>`محوّل ${ltr((w>=1000?w/1000+" kW":w+" W")+" – "+v+" V")}`, inv_integ:"Off Grid، بمنظّم MPPT مدمج",
+   reg_integ:"مدمج في المحوّل (MPPT مدمج): لا حاجة لشراء منظّم منفصل.", reg_name:(n,a,v)=>`${n>1?ltr(n+" ×")+" ":""}منظّم ${ltr("MPPT "+a+" A – "+v+" V")}`,
+   big:"احتياجك يتجاوز 5 كيلوواط: اتصلوا بنا لدراسة خاصة (عدة محوّلات أو تيار ثلاثي الطور).",
+   empty:"أضف جهازاً واحداً على الأقل لعرض النتيجة.", send:"أرسل دراستي عبر الواتساب",
+   note:"حساب تقريبي: 4.5 ساعات شمس يومياً؛ في النهار تشغّل الألواح الأجهزة وتشحن البطاريات، وتغطي البطاريات الليل (تفريغ حتى 50% فقط). يراجع فريقنا الدراسة قبل عرض السعر.",
+   wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"أجهزتي:", wa_res:"نتيجة الحساب:",
    print:"طباعة / PDF", pr_t:"دراسة شمسية: المنظومة الموصى بها", pr_apps:"أجهزتك", pr_e:"الطاقة (Wh في اليوم)", pr_tot:"المجموع",
    pr_sch:"مخطط الربط", pr_date:"التاريخ", pr_alt:"خيار آخر",
    pr_foot:"دراسة تقريبية. فريقنا يراجع دراستك ويرسل لك عرض سعر مجاني." }
@@ -1601,17 +1611,17 @@ const CT2 = {
    send:"Envoyer mon projet sur WhatsApp", note:"Pré-étude indicative selon les règles usuelles de l'éclairage routier. Notre équipe confirme par une étude photométrique avant le devis.",
    wa_title:"Étude éclairage public – site URBALUX", wa_in:"Mon projet :", wa_res:"Résultat du calcul :", m:"m" },
  ar:{ tab_home:"حساب مفصّل (الأجهزة)", tab_street:"الإنارة العمومية",
-   len:"طول الطريق (م)", wid:"عرض الطريق (م)", road:"نوع الطريق", lay:"كيفاش نركّبو الأعمدة", nrg:"الطاقة",
-   res:"زنقة / حي سكني", main:"طريق رئيسي / شارع", nat:"طريق وطني / بولفار",
-   one:"جيهة وحدة", stag:"الجيهتين بالتناوب (quinconce)", opp:"الجيهتين وجه لوجه", mid:"في الوسط (double crosse)",
-   sol:"شمسية (بلا كهرباء)", led:"كهرباء سونلغاز (LED)",
-   out:"مشروع الإنارة تاعك", poles:"أعمدة الإنارة", lums:"المصابيح", h:"الطول", sp:"المسافة بين الأعمدة", every:"كل",
-   pole_sol1:"عمود للمصباح الشمسي مع حامل اللوح", pole_sol2:"عمود double crosse للمصباح الشمسي مع حامل اللوح",
-   pole_led1:"عمود conique simple crosse", pole_led2:"عمود double crosse",
+   len:"طول الطريق (م)", wid:"عرض الطريق (م)", road:"نوع الطريق", lay:"طريقة تركيب الأعمدة", nrg:"الطاقة",
+   res:"شارع فرعي / حي سكني", main:"طريق رئيسي / شارع", nat:"طريق وطني / جادّة",
+   one:"جهة واحدة", stag:"الجهتان بالتناوب", opp:"الجهتان متقابلتان", mid:"في الوسط (ذراع مزدوج)",
+   sol:"شمسية (دون كهرباء)", led:"كهرباء الشبكة (LED)",
+   out:"مشروع الإنارة الخاص بكم", poles:"أعمدة الإنارة", lums:"المصابيح", h:"الارتفاع", sp:"المسافة بين الأعمدة", every:"كل",
+   pole_sol1:"عمود للمصباح الشمسي مع حامل اللوح", pole_sol2:"عمود بذراع مزدوج للمصباح الشمسي مع حامل اللوح",
+   pole_led1:"عمود مخروطي بذراع واحد", pole_led2:"عمود بذراع مزدوج",
    lum_sol:"مصباح شمسي", lum_led:"مصباح LED", power:"القوة المركّبة", conso:"استهلاك الكهرباء", zero:"0 دج: 100% شمسي",
-   kwh:"kWh في العام (12 ساعة في الليل)", capped:"في الشمسي ما نفوتوش 10 متر في الطول: لهذا قرّبنا الأعمدة لبعضاهم.",
-   send:"ابعث المشروع تاعي في الواتساب", note:"دراسة أولية تقريبية على حساب القواعد المعروفة في إنارة الطرقات. الفرقة تاعنا تأكدها بدراسة ضوئية قبل عرض السعر.",
-   wa_title:"دراسة إنارة عمومية – موقع URBALUX", wa_in:"المشروع تاعي:", wa_res:"نتيجة الحساب:", m:"م" }
+   kwh:"kWh في السنة (12 ساعة ليلاً)", capped:"في الإنارة الشمسية لا يتجاوز ارتفاع العمود 10 أمتار، لذلك قلّصنا المسافة بين الأعمدة.",
+   send:"أرسل مشروعي عبر الواتساب", note:"دراسة أولية تقريبية وفق القواعد المعمول بها في إنارة الطرقات، يؤكّدها فريقنا بدراسة ضوئية قبل عرض السعر.",
+   wa_title:"دراسة إنارة عمومية – موقع URBALUX", wa_in:"مشروعي:", wa_res:"نتيجة الحساب:", m:"م" }
 };
 const c2 = k => (CT2[lang] && CT2[lang][k]) ?? CT2.fr[k];
 let calcTab = "quick";
@@ -1749,7 +1759,7 @@ const QT = {
    q_road:"Quel type de voie ?", res:"Rue / quartier", main:"Route principale / avenue", nat:"Route nationale / boulevard",
    q_len:"Longueur à éclairer ?", m:"m", q_lnrg:"Alimentation des luminaires ?", sol:"Solaire (sans réseau)", led:"Réseau électrique (LED)",
    next:"Suivant", prev:"Précédent",
-   r_title:"Votre estimation", r_kwc:"Puissance solaire", r_cons:"Consommation estimée", r_day:"par jour", r_pan:"Panneaux solaires", r_inv:"Onduleur", r_bat:"Batteries", r_prod:"Production", r_year:"par an", r_cov:"Couverture de votre consommation", r_area:"Surface nécessaire",
+   r_title:"Votre estimation", r_kwc:"Puissance solaire", r_cons:"Consommation estimée", r_day:"par jour", r_pan:"Panneaux solaires", r_inv:"Onduleur", r_bat:"Batteries", r_prod:"Production", r_year:"par an", r_cov:"Couverture annuelle estimée", r_cov_h:"Production des panneaux sur l'année comparée à votre consommation annuelle. Ce n'est pas une autonomie : la nuit et par mauvais temps, les batteries ou le réseau prennent le relais.", bat_aut:"autonomie", bat_aut2:"à consommation moyenne", h:"h", r_area:"Surface nécessaire",
    inv_h:"hybride", inv_off:"Off Grid", inv_on:"réseau (autoconsommation)", mono:"monophasé", tri:"triphasé",
    bat_none:"Aucune (ajoutables plus tard)", bat_opt:"En option", bat_u:"stockage utile", bat_g:"batteries GEL 12 V 200 Ah",
    w_area:"Votre surface limite l'installation : elle couvre environ {c} % de votre consommation.", w_big:"Projet important : nous vous proposerons une étude sur mesure.", w_prof:"Sans montant de facture, nous avons pris un profil moyen pour ce type de site.",
@@ -1759,29 +1769,29 @@ const QT = {
    note:"Estimation indicative à partir de votre facture et de l'ensoleillement de votre wilaya. Le devis final est établi après vérification par notre équipe (et visite si nécessaire).",
    wa_title:"Demande d'étude solaire – site URBALUX", wa_ltitle:"Demande d'étude éclairage public – site URBALUX", wa_ans:"Mes réponses :", wa_est:"Estimation du site :", wa_name:"Nom", wa_note:"Précisions",
    k_wil:"Wilaya", k_cut:"Coupures", k_bill:"Facture Sonelgaz / trimestre", k_need:"Besoin", k_bat:"Batteries", k_area:"Surface disponible", k_roof:"Pose des panneaux", k_road:"Type de voie", k_len:"Longueur", k_nrg:"Alimentation", k_day:"kWh/jour" },
- ar:{ tab:"دراسة سريعة · 2 دقايق",
+ ar:{ tab:"دراسة سريعة · دقيقتان",
    s_site:"الموقع", s_nrg:"الطاقة", s_area:"المساحة", s_res:"النتيجة", s_proj:"المشروع",
-   q_site:"واش هو الموقع اللي حاب تجهزو؟", home:"دار / فيلا", farm:"فيرمة / بير", factory:"مصنع / مستودع", cold:"غرفة تبريد", shop:"محل / مكاتب", public:"فندق، مدرسة، عيادة", light:"إنارة عمومية (طريق، بلدية)", other:"آخر",
-   q_wil:"في أنهي ولاية؟", wil_ph:"اختار الولاية تاعك",
-   q_bill:"شحال تخلص سونلغاز في كل ثلاثي (3 أشهر)؟", b1:"أقل من 5000 دج", b2:"من 5000 إلى 15000 دج", b3:"من 15000 إلى 40000 دج", b4:"من 40000 إلى 100000 دج", b5:"أكثر من 100000 دج", na:"ما نعرفش",
-   q_cut:"الضو يطفى عندكم؟", rare:"نادرًا", summer:"في الصيف خصوصًا", month:"كل شهر", week:"كل سيمانة", iso:"ما كانش الكهرباء (موقع معزول)",
-   q_need:"شحال تحتاج؟", s:"صغير: لامبات، تلفزيون، تيليفون", m:"متوسط: + ثلاجة", l:"كبير: دار كاملة", xl:"كبير بزاف: بومبة، كليما، ورشة",
-   q_bat:"حاب باطاريات؟", yes:"إيه: باش يبقى الضو كي تطفى الكهرباء", no:"لا: غير باش ننقص الفاتورة",
-   q_area:"شحال المساحة اللي عندك؟", area_h:"السطح ولا الأرض: تقريبًا برك يكفي.", m2:"م²",
-   q_roof:"وين نحطو الألواح؟", flat:"دالة / سطح مسطّح", tilt:"قرميد ولا طولة", ground:"في الأرض",
-   q_road:"واش من طريق؟", res:"زنقة / حي", main:"طريق رئيسي / شارع", nat:"طريق وطني / بولفار",
-   q_len:"شحال الطول اللي حاب تضويه؟", m:"م", q_lnrg:"كيفاش يخدمو المصابيح؟", sol:"بالشمس (بلا كهرباء)", led:"بكهرباء سونلغاز (LED)",
+   q_site:"ما نوع الموقع الذي تريد تجهيزه؟", home:"منزل / فيلا", farm:"مزرعة / بئر", factory:"مصنع / مستودع", cold:"غرفة تبريد", shop:"محل / مكاتب", public:"فندق، مدرسة، عيادة", light:"إنارة عمومية (طريق، بلدية)", other:"أخرى",
+   q_wil:"في أي ولاية؟", wil_ph:"اختر ولايتك",
+   q_bill:"كم تدفع لسونلغاز كل ثلاثي (3 أشهر)؟", b1:"أقل من 5000 دج", b2:"من 5000 إلى 15000 دج", b3:"من 15000 إلى 40000 دج", b4:"من 40000 إلى 100000 دج", b5:"أكثر من 100000 دج", na:"لا أعرف",
+   q_cut:"هل تحدث انقطاعات في الكهرباء؟", rare:"نادراً", summer:"خاصة في الصيف", month:"كل شهر", week:"كل أسبوع", iso:"لا توجد كهرباء (موقع معزول)",
+   q_need:"ما حجم احتياجك؟", s:"صغير: مصابيح، تلفاز، هاتف", m:"متوسط: + ثلاجة", l:"كبير: منزل كامل", xl:"كبير جداً: مضخة، مكيّف، ورشة",
+   q_bat:"هل تريد بطاريات؟", yes:"نعم: لتبقى الكهرباء عند الانقطاع", no:"لا: فقط لتخفيض الفاتورة",
+   q_area:"ما المساحة المتوفرة لديك؟", area_h:"السطح أو الأرض: تكفي قيمة تقريبية.", m2:"م²",
+   q_roof:"أين ستُركَّب الألواح؟", flat:"سطح مسطّح", tilt:"سقف قرميد أو صفائح", ground:"على الأرض",
+   q_road:"ما نوع الطريق؟", res:"شارع فرعي / حي", main:"طريق رئيسي / شارع", nat:"طريق وطني / جادّة",
+   q_len:"ما طول المسافة التي تريد إنارتها؟", m:"م", q_lnrg:"كيف تعمل المصابيح؟", sol:"بالطاقة الشمسية (دون كهرباء)", led:"بكهرباء الشبكة (LED)",
    next:"التالي", prev:"السابق",
-   r_title:"التقدير تاعك", r_kwc:"القوة الشمسية", r_cons:"الاستهلاك التقريبي", r_day:"في النهار", r_pan:"الألواح الشمسية", r_inv:"الأوندولور", r_bat:"الباطاريات", r_prod:"الإنتاج", r_year:"في العام", r_cov:"شحال يغطي من الاستهلاك تاعك", r_area:"المساحة اللازمة",
-   inv_h:"هيبريد", inv_off:"Off Grid", inv_on:"على الشبكة (استهلاك ذاتي)", mono:"مونوفازي", tri:"تريفازي",
-   bat_none:"بلا (تقدر تزيدهم من بعد)", bat_opt:"اختياري", bat_u:"تخزين صافي", bat_g:"باطاريات GEL 12 V 200 Ah",
-   w_area:"المساحة تاعك محدودة: التركيب يغطي تقريبًا {c} % من الاستهلاك تاعك.", w_big:"مشروع كبير: نقترحولك دراسة خاصة.", w_prof:"بلا مبلغ الفاتورة، حسبنا على استهلاك متوسط لهاذ النوع من المواقع.",
-   l_poles:"أعمدة الإنارة", l_lums:"المصابيح", l_h:"الطول", l_sp:"المسافة",
-   c_title:"خذ عرض السعر بلاش", c_name:"الاسم", c_name_ph:"الاسم واللقب", c_note:"ملاحظات (اختياري)", c_note_ph:"البلدية، حاجة خاصة…", c_why:"نجاوبوك في الواتساب على الرقم اللي يبعثلنا: ما تحتاجش تكتبو.",
-   send:"ابعث الطلب تاعي في الواتساب", detail:"دير الحساب المفصّل",
-   note:"تقدير تقريبي على حساب الفاتورة والشمس في الولاية تاعك. عرض السعر النهائي يكون من بعد ما تراجعو الفرقة تاعنا (وزيارة إذا لزم).",
-   wa_title:"طلب دراسة شمسية – موقع URBALUX", wa_ltitle:"طلب دراسة إنارة عمومية – موقع URBALUX", wa_ans:"الأجوبة تاعي:", wa_est:"تقدير الموقع:", wa_name:"الاسم", wa_note:"ملاحظات",
-   k_wil:"الولاية", k_cut:"الانقطاعات", k_bill:"فاتورة سونلغاز / ثلاثي", k_need:"الاحتياج", k_bat:"الباطاريات", k_area:"المساحة", k_roof:"وين نحطو الألواح", k_road:"نوع الطريق", k_len:"الطول", k_nrg:"الطاقة", k_day:"kWh/j" }
+   r_title:"تقديرك", r_kwc:"القوة الشمسية", r_cons:"الاستهلاك التقديري", r_day:"في اليوم", r_pan:"الألواح الشمسية", r_inv:"المحوّل", r_bat:"البطاريات", r_prod:"الإنتاج", r_year:"في السنة", r_cov:"التغطية السنوية التقديرية", r_cov_h:"إنتاج الألواح على مدار السنة مقارنة باستهلاكك السنوي. هذه ليست استقلالية: في الليل وفي الطقس السيئ تتكفّل البطاريات أو الشبكة.", bat_aut:"استقلالية", bat_aut2:"بالاستهلاك المتوسط", h:"ساعة", r_area:"المساحة اللازمة",
+   inv_h:"هجين", inv_off:"Off Grid", inv_on:"على الشبكة (استهلاك ذاتي)", mono:"أحادي الطور", tri:"ثلاثي الطور",
+   bat_none:"بدون (يمكن إضافتها لاحقاً)", bat_opt:"اختياري", bat_u:"تخزين صافٍ", bat_g:"بطاريات GEL 12 V 200 Ah",
+   w_area:"مساحتك محدودة: تغطي المنظومة تقريباً {c} % من استهلاكك.", w_big:"مشروع كبير: نقترح عليك دراسة خاصة.", w_prof:"في غياب مبلغ الفاتورة، اعتمدنا على استهلاك متوسط لهذا النوع من المواقع.",
+   l_poles:"أعمدة الإنارة", l_lums:"المصابيح", l_h:"الارتفاع", l_sp:"المسافة",
+   c_title:"اطلب عرض سعر مجاني", c_name:"الاسم", c_name_ph:"الاسم واللقب", c_note:"ملاحظات (اختياري)", c_note_ph:"البلدية، احتياج خاص…", c_why:"نردّ عليك عبر الواتساب على الرقم الذي تراسلنا منه، فلا حاجة لكتابته.",
+   send:"أرسل طلبي عبر الواتساب", detail:"انتقل إلى الحساب المفصّل",
+   note:"تقدير تقريبي بناءً على الفاتورة والإشعاع الشمسي في ولايتك. يُحدَّد عرض السعر النهائي بعد مراجعة فريقنا (وزيارة ميدانية عند الحاجة).",
+   wa_title:"طلب دراسة شمسية – موقع URBALUX", wa_ltitle:"طلب دراسة إنارة عمومية – موقع URBALUX", wa_ans:"إجاباتي:", wa_est:"تقدير الموقع:", wa_name:"الاسم", wa_note:"ملاحظات",
+   k_wil:"الولاية", k_cut:"الانقطاعات", k_bill:"فاتورة سونلغاز / ثلاثي", k_need:"الاحتياج", k_bat:"البطاريات", k_area:"المساحة", k_roof:"مكان الألواح", k_road:"نوع الطريق", k_len:"الطول", k_nrg:"الطاقة", k_day:"kWh/يوم" }
 };
 const qt = k => (QT[lang] && QT[lang][k]) ?? QT.fr[k];
 const QI = {home:"i-home",farm:"i-farm",factory:"i-factory",cold:"i-plug",shop:"i-grid",public:"i-users",light:"i-street",other:"i-plug",
@@ -1817,7 +1827,9 @@ function quizCompute(){
   const V = (invKw||50)<=1?12:(invKw||50)<=3?24:48, s=V/12;
   const nb = Math.ceil(usable/(QZ.bat.dod*QZ.bat.eff)/QZ.bat.kwh/s)*s;
   const batMode = iso||Q.bat==="yes" ? "yes" : Q.bat==="no" ? "no" : "opt";
-  return {sun,daily,prof,n,nNeed,limited,kwc,prod,cov,invKw,iso,usable,nb,batMode,area:nNeed*pm2,
+  const store = nb*QZ.bat.kwh*QZ.bat.dod*QZ.bat.eff;            // stockage réellement utilisable (batteries arrondies)
+  const autH = Math.floor(store/(daily/24));                     // heures tenues à consommation moyenne
+  return {sun,daily,prof,n,nNeed,limited,kwc,prod,cov,invKw,iso,usable,store,autH,nb,batMode,area:nNeed*pm2,
     big: !invKw || kwc>50 || (batMode!=="no" && nb>32)};
 }
 function quizLight(){
@@ -1872,8 +1884,9 @@ function quizResult(){
     const R=quizCompute();
     const inv = R.invKw ? `${ltr(R.invKw+" kW")} ${R.iso?qt("inv_off"):R.batMode==="no"?qt("inv_on"):qt("inv_h")} · ${R.invKw>8?qt("tri"):qt("mono")}` : qt("w_big");
     const bat = R.batMode==="no" ? qt("bat_none") : `≈ ${xn(R.nb)} ${qt("bat_g")}`;
-    const batSub = R.batMode==="no" ? "" : `${R.batMode==="opt"?qt("bat_opt")+" · ":""}${qt("bat_u")} ${ltr("≈ "+fmt1(R.usable)+" kWh")}`;
-    res = `<div class="c-kpis"><div class="c-kpi"><small>${qt("r_kwc")}</small><b>${ltr(fmt1(R.kwc)+" kWc")}</b></div><div class="c-kpi"><small>${qt("r_cov")}</small><b>${ltr(R.cov+" %")}</b></div></div>
+    const batSub = R.batMode==="no" ? "" : `${R.batMode==="opt"?qt("bat_opt")+" · ":""}${qt("bat_u")} ${ltr("≈ "+fmt1(R.store)+" kWh")} · ${qt("bat_aut")} ${ltr("≈ "+R.autH)} ${qt("h")} ${qt("bat_aut2")}`;
+    res = `<div class="c-kpis"><div class="c-kpi"><small>${qt("r_kwc")}</small><b>${ltr(fmt1(R.kwc)+" kWc")}</b></div><div class="c-kpi"><small>${qt("r_cov")}</small><b>${ltr("≈ "+R.cov+" %")}</b></div></div>
+      <p class="c-kh">${qt("r_cov_h")}</p>
       ${it("i-solar",qt("r_pan"),ltr(`${R.n} × ${QZ.panelW} W`),`${qt("r_area")} ${ltr("≈ "+fmt(R.area)+" m²")}`)}
       ${it("i-inverter",qt("r_inv"),inv)}
       ${it("i-battery",qt("r_bat"),bat,batSub)}
@@ -1911,8 +1924,8 @@ function quizSend(){
     L.push(`- ${qt("k_area")} : ${Q.areaNA?qt("na"):ltr(Q.area+" m²")}`,`- ${qt("k_roof")} : ${qt(Q.roof)}`,"",qt("wa_est"),
       `- ${qt("r_kwc")} : ${ltr(fmt1(R.kwc)+" kWc ("+R.n+" × "+QZ.panelW+" W)")}`,
       `- ${qt("r_inv")} : ${R.invKw?ltr(R.invKw+" kW"):qt("w_big")}`,
-      `- ${qt("r_bat")} : ${R.batMode==="no"?qt("bat_none"):`${ltr("≈ "+R.nb+" × GEL 12 V 200 Ah")}${R.batMode==="opt"?" ("+qt("bat_opt")+")":""}`}`,
-      `- ${qt("r_cons")} : ${ltr("≈ "+fmt1(R.daily)+" "+qt("k_day"))} · ${qt("r_cov")} : ${ltr(R.cov+" %")}`);
+      `- ${qt("r_bat")} : ${R.batMode==="no"?qt("bat_none"):`${ltr("≈ "+R.nb+" × GEL 12 V 200 Ah")}${R.batMode==="opt"?" ("+qt("bat_opt")+")":""} · ${qt("bat_aut")} ${ltr("≈ "+R.autH)} ${qt("h")}`}`,
+      `- ${qt("r_cons")} : ${ltr("≈ "+fmt1(R.daily)+" "+qt("k_day"))} · ${qt("r_cov")} : ${ltr("≈ "+R.cov+" %")}`);
   }
   if(Q.note.trim()) L.push("",`${qt("wa_note")} : ${Q.note.trim()}`);
   a.href=wa(L.join("\n"));
@@ -2489,43 +2502,43 @@ const SLIDE_TIME = 4000;
 const SLIDES = [
  {img:["allintwo"], g:"lum-sol", d:"eclairage",
   fr:["Luminaire solaire","All-in-Two","Le panneau et le luminaire séparés : plus de puissance, orienté plein soleil. 80 W et 100 W."],
-  ar:["مصباح شمسي","All-in-Two","اللوح والمصباح مفرّقين: قوة أكثر، واللوح يتوجّه للشمس. 80 W و 100 W."]},
+  ar:["مصباح شمسي","All-in-Two","اللوح منفصل عن المصباح: قدرة أكبر، ويمكن توجيه اللوح نحو الشمس. 80 W و100 W."]},
  {img:["onduleur","convertisseur"], g:"onduleurs", d:"energie",
   fr:["Énergie solaire","Onduleurs Off Grid / On Grid","De 500 W à 5 kW, avec régulateur MPPT intégré sur les modèles 3 et 5 kW."],
-  ar:["الطاقة الشمسية","الأوندولورات Off Grid / On Grid","من 500 W حتى 5 kW، والـ 3 و 5 kW فيهم ريغولاتور MPPT داخلي."]},
+  ar:["الطاقة الشمسية","المحوّلات Off Grid / On Grid","من 500 W إلى 5 kW، وطرازا 3 و5 kW مزوّدان بمنظّم MPPT مدمج."]},
  {img:["pompe"], g:"pompage", d:"energie",
   fr:["Énergie solaire","Pompage solaire","Pompes immergées, contrôleurs et variateurs : l'eau de votre forage sans facture."],
-  ar:["الطاقة الشمسية","الضخ الشمسي","بومبات، كونترولورات وفارياتورات: الماء تاع البير بلا فاتورة."]},
+  ar:["الطاقة الشمسية","الضخ الشمسي","مضخات غاطسة، وحدات تحكّم ومغيّرات سرعة: مياه البئر دون فاتورة كهرباء."]},
  {img:["allinone"], g:"lum-sol", d:"eclairage",
   fr:["Luminaire solaire","All-in-One","Panneau, batterie et LED dans un seul bloc : se pose en quelques minutes, zéro câble."],
-  ar:["مصباح شمسي","All-in-One","اللوح والبطارية والضو في قطعة وحدة: يتركّب في دقائق، بلا كوابل."]},
+  ar:["مصباح شمسي","All-in-One","اللوح والبطارية والمصباح في وحدة واحدة: يُركَّب في دقائق ودون كوابل."]},
  {img:["lumled"], g:"lum-led", d:"eclairage",
   fr:["Éclairage public","Luminaires LED routiers","Modules LED haute efficacité pour rues, routes et parkings."],
-  ar:["الإنارة العمومية","مصابيح LED للطرقات","موديلات LED قوية للزناقي والطرقات والباركينغ."]},
+  ar:["الإنارة العمومية","مصابيح LED للطرقات","وحدات LED عالية الكفاءة للشوارع والطرقات ومواقف السيارات."]},
  {img:["projcob","projecteur"], g:"proj-cob", d:"eclairage",
   fr:["Projecteurs","Projecteurs LED COB 400 W","Pour stades, chantiers, usines et grandes surfaces. Étanches IP66."],
-  ar:["الكشافات","كشافات LED COB ‏400 W","للملاعب والورشات والمصانع والمساحات الكبيرة. ضد الماء IP66."]},
+  ar:["الكشافات","كشافات LED COB ‏400 W","للملاعب والورشات والمصانع والمساحات الكبرى. مقاومة للماء IP66."]},
  {img:["projsolaire"], g:"proj-sol", d:"eclairage",
   fr:["Projecteurs","Projecteurs solaires","Lumière toute la nuit sans électricité, avec télécommande."],
-  ar:["الكشافات","كشافات شمسية","ضو طول الليل بلا كهرباء، مع تيليكوموند."]},
+  ar:["الكشافات","كشافات شمسية","إنارة طوال الليل دون كهرباء، مع جهاز تحكّم عن بُعد."]},
  {img:["panneaux"], g:"panneaux", d:"energie",
   fr:["Énergie solaire","Panneaux solaires","Monocristallins et bifaciaux, 400 W et 600 W, pour maisons, fermes et centrales."],
-  ar:["الطاقة الشمسية","الألواح الشمسية","مونوكريستالين وبيفاسيال، 400 W و 600 W، للديار والفيرمات والمحطات."]},
+  ar:["الطاقة الشمسية","الألواح الشمسية","أحادية التبلور وثنائية الوجه، 400 W و600 W، للمنازل والمزارع والمحطات."]},
  {img:["batterie"], g:"batteries", d:"energie",
   fr:["Énergie solaire","Batteries solaires","Batteries étanches 12 V, de 7 Ah à 200 Ah, pour stocker votre énergie la nuit."],
-  ar:["الطاقة الشمسية","البطاريات الشمسية","بطاريات 12 V من 7 Ah حتى 200 Ah، تخزّن الطاقة لليل."]},
+  ar:["الطاقة الشمسية","البطاريات الشمسية","بطاريات 12 V من 7 Ah إلى 200 Ah، لتخزين الطاقة واستعمالها ليلاً."]},
  {img:["regulateur"], g:"regulateurs", d:"energie",
   fr:["Énergie solaire","Régulateurs de charge","Protègent vos batteries et optimisent la charge de vos panneaux."],
-  ar:["الطاقة الشمسية","منظمات الشحن","يحميو البطاريات ويشارجيوهم مليح من الألواح."]},
+  ar:["الطاقة الشمسية","منظمات الشحن","تحمي البطاريات وتضمن شحنها الأمثل من الألواح."]},
  {img:["kit"], g:"appliques", d:"energie",
   fr:["Énergie solaire","Kits solaires portables","Lampes, prises USB et 220 V : l'électricité partout, même sans réseau."],
-  ar:["الطاقة الشمسية","الكيتات الشمسية","لامبات، USB و 220 V: الكهرباء في كل بلاصة، حتى بلا سونلغاز."]},
+  ar:["الطاقة الشمسية","الأطقم الشمسية المتنقلة","مصابيح ومنافذ USB و220 V: الكهرباء في كل مكان، حتى دون شبكة."]},
  {img:["sectionneur","parafoudre"], g:"accessoires", d:"energie",
   fr:["Énergie solaire","Protections DC","Sectionneurs, disjoncteurs, parafoudres : une installation sûre et aux normes."],
-  ar:["الطاقة الشمسية","الحمايات DC","سيكسيونور، ديجونكتور، بارافودر: تركيب آمن وعلى القواعد."]},
+  ar:["الطاقة الشمسية","الحمايات DC","قواطع فصل، قواطع آلية وواقيات صواعق: تركيب آمن ومطابق للمعايير."]},
  {img:["lampe-t","lampe"], g:"lampes", d:"eclairage",
   fr:["Éclairage intérieur","Lampes LED","Ampoules LED économiques pour la maison, le commerce et l'atelier."],
-  ar:["الإنارة الداخلية","لامبات LED","لامبات LED اقتصادية للدار والحانوت والورشة."]}
+  ar:["الإنارة الداخلية","مصابيح LED","مصابيح LED اقتصادية للمنزل والمحل والورشة."]}
 ];
 let slIdx = 0, slTimer = null, slHover = false;
 const slEls = () => document.querySelectorAll("#slides .slide");
@@ -2542,7 +2555,7 @@ function renderSlides(){
         <div class="ctas"><a class="btn btn-green" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+sl.fr[1])}"><svg><use href="#i-wa"/></svg>${t("ask")}</a>
         <a class="btn btn-ghost" href="#gamme/${sl.g}">${t("sl_range")}</a></div>
       </div>
-      <div class="sl-img${sl.img.length>1?" two":""}">${sl.img.map((m,j)=>`<img src="img/slides/${m}.webp" alt="${name}"${j?' class="s2"':""} loading="${i<2?"eager":"lazy"}" decoding="async">`).join("")}</div>
+      <div class="sl-img${sl.img.length>1?" two":""}">${sl.img.map((m,j)=>`<img ${i<1?"src":"data-src"}="img/slides/${m}.webp" alt="${name}"${j?' class="s2"':""} decoding="async">`).join("")}</div>
     </div>`}).join(""));
   document.getElementById("sl-dots").innerHTML = slEls().length ? [...slEls()].map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join("") : "";
   slGo(slIdx,false);
@@ -2550,6 +2563,8 @@ function renderSlides(){
 function slGo(n, user){
   const els=slEls(); if(!els.length) return;
   slIdx=(n+els.length)%els.length;
+  // images chargées à la demande : la diapo affichée et la suivante seulement
+  [slIdx,(slIdx+1)%els.length].forEach(k=>els[k].querySelectorAll("img[data-src]").forEach(im=>{im.src=im.dataset.src;im.removeAttribute("data-src");}));
   els.forEach((e,i)=>{e.classList.toggle("on",i===slIdx); e.setAttribute("aria-hidden",i===slIdx?"false":"true"); e.inert = i!==slIdx;});
   document.querySelector(".hero").classList.toggle("sl-prod", slIdx>0);
   document.querySelectorAll("#sl-dots button").forEach((b,i)=>{b.classList.remove("on"); if(i===slIdx){void b.offsetWidth; b.classList.add("on");}});
