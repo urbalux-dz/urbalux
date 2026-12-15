@@ -1544,7 +1544,7 @@ const QT = {
    s_site:"الموقع", s_nrg:"الطاقة", s_area:"المساحة", s_res:"النتيجة", s_proj:"المشروع",
    q_site:"واش هو الموقع اللي حاب تجهزو؟", home:"دار / فيلا", farm:"فيرمة / بير", factory:"مصنع / مستودع", cold:"غرفة تبريد", shop:"محل / مكاتب", public:"فندق، مدرسة، عيادة", light:"إنارة عمومية (طريق، بلدية)", other:"آخر",
    q_wil:"في أنهي ولاية؟", wil_ph:"اختار الولاية تاعك",
-   q_bill:"شحال تخلص سونلغاز في كل ثلاثي (3 أشهر)؟", b1:"أقل من 5 000 دج", b2:"من 5 000 إلى 15 000 دج", b3:"من 15 000 إلى 40 000 دج", b4:"من 40 000 إلى 100 000 دج", b5:"أكثر من 100 000 دج", na:"ما نعرفش",
+   q_bill:"شحال تخلص سونلغاز في كل ثلاثي (3 أشهر)؟", b1:"أقل من 5000 دج", b2:"من 5000 إلى 15000 دج", b3:"من 15000 إلى 40000 دج", b4:"من 40000 إلى 100000 دج", b5:"أكثر من 100000 دج", na:"ما نعرفش",
    q_cut:"الضو يطفى عندكم؟", rare:"نادرًا", summer:"في الصيف خصوصًا", month:"كل شهر", week:"كل سيمانة", iso:"ما كانش الكهرباء (موقع معزول)",
    q_need:"شحال تحتاج؟", s:"صغير: لامبات، تلفزيون، تيليفون", m:"متوسط: + ثلاجة", l:"كبير: دار كاملة", xl:"كبير بزاف: بومبة، كليما، ورشة",
    q_bat:"حاب باطاريات؟", yes:"إيه: باش يبقى الضو كي تطفى الكهرباء", no:"لا: غير باش ننقص الفاتورة",
@@ -1562,7 +1562,7 @@ const QT = {
    send:"ابعث الطلب تاعي في الواتساب", detail:"دير الحساب المفصّل",
    note:"تقدير تقريبي على حساب الفاتورة والشمس في الولاية تاعك. عرض السعر النهائي يكون من بعد ما تراجعو الفرقة تاعنا (وزيارة إذا لزم).",
    wa_title:"طلب دراسة شمسية – موقع URBALUX", wa_ltitle:"طلب دراسة إنارة عمومية – موقع URBALUX", wa_ans:"الأجوبة تاعي:", wa_est:"تقدير الموقع:", wa_name:"الاسم", wa_note:"ملاحظات",
-   k_wil:"الولاية", k_cut:"الانقطاعات", k_bill:"فاتورة سونلغاز / ثلاثي", k_need:"الاحتياج", k_bat:"الباطاريات", k_area:"المساحة", k_roof:"وين نحطو الألواح", k_road:"نوع الطريق", k_len:"الطول", k_nrg:"الطاقة", k_day:"kWh/يوم" }
+   k_wil:"الولاية", k_cut:"الانقطاعات", k_bill:"فاتورة سونلغاز / ثلاثي", k_need:"الاحتياج", k_bat:"الباطاريات", k_area:"المساحة", k_roof:"وين نحطو الألواح", k_road:"نوع الطريق", k_len:"الطول", k_nrg:"الطاقة", k_day:"kWh/j" }
 };
 const qt = k => (QT[lang] && QT[lang][k]) ?? QT.fr[k];
 const QI = {home:"i-home",farm:"i-farm",factory:"i-factory",cold:"i-plug",shop:"i-grid",public:"i-users",light:"i-street",other:"i-plug",
@@ -1679,24 +1679,24 @@ function quizSend(){
   const w=WIL[Q.wil-1], L=[];
   L.push(qLight()?qt("wa_ltitle"):qt("wa_title"),"");
   if(Q.name.trim()) L.push(`${qt("wa_name")} : ${Q.name.trim()}`);
-  L.push(`${qt("k_wil")} : ${String(Q.wil).padStart(2,"0")} – ${lang==="ar"?w[1]:w[0]}`,"",qt("wa_ans"),`- ${qt("s_site")} : ${qt(Q.site)}`);
+  L.push(`${qt("k_wil")} : ${ltr(String(Q.wil).padStart(2,"0"))} – ${lang==="ar"?w[1]:w[0]}`,"",qt("wa_ans"),`- ${qt("s_site")} : ${qt(Q.site)}`);
   if(qLight()){
     const R=quizLight();
-    L.push(`- ${qt("k_road")} : ${qt(Q.road)}`,`- ${qt("k_len")} : ${Q.len} m`,`- ${qt("k_nrg")} : ${qt(Q.nrg)}`,"",qt("wa_est"),
-      `- ${qt("l_poles")} : ${R.poles} × ${R.poleName} (${qt("l_h")} ${R.H} m, ${qt("l_sp")} ${R.S} m)`,`- ${qt("l_lums")} : ${R.lums} × ${R.lumName}`);
+    L.push(`- ${qt("k_road")} : ${qt(Q.road)}`,`- ${qt("k_len")} : ${ltr(Q.len+" m")}`,`- ${qt("k_nrg")} : ${qt(Q.nrg)}`,"",qt("wa_est"),
+      `- ${qt("l_poles")} : ${xn(R.poles)} ${R.poleName} (${qt("l_h")} ${ltr(R.H+" m")}${lang==="ar"?"،":","} ${qt("l_sp")} ${ltr(R.S+" m")})`,`- ${qt("l_lums")} : ${xn(R.lums)} ${R.lumName}`);
   } else {
     const R=quizCompute();
     L.push(`- ${qt("k_cut")} : ${qt(Q.cut)}`);
     if(Q.cut==="iso") L.push(`- ${qt("k_need")} : ${qt(Q.need)}`);
     else L.push(`- ${qt("k_bill")} : ${qt(Q.bill)}`,`- ${qt("k_bat")} : ${qt(Q.bat)}`);
-    L.push(`- ${qt("k_area")} : ${Q.areaNA?qt("na"):Q.area+" m²"}`,`- ${qt("k_roof")} : ${qt(Q.roof)}`,"",qt("wa_est"),
-      `- ${qt("r_kwc")} : ${(Math.round(R.kwc*10)/10)} kWc (${R.n} × ${QZ.panelW} W)`,
-      `- ${qt("r_inv")} : ${R.invKw?R.invKw+" kW":qt("w_big")}`,
-      `- ${qt("r_bat")} : ${R.batMode==="no"?qt("bat_none"):`≈ ${R.nb} × GEL 12 V 200 Ah${R.batMode==="opt"?" ("+qt("bat_opt")+")":""}`}`,
-      `- ${qt("r_cons")} : ≈ ${Math.round(R.daily*10)/10} ${qt("k_day")} · ${qt("r_cov")} : ${R.cov} %`);
+    L.push(`- ${qt("k_area")} : ${Q.areaNA?qt("na"):ltr(Q.area+" m²")}`,`- ${qt("k_roof")} : ${qt(Q.roof)}`,"",qt("wa_est"),
+      `- ${qt("r_kwc")} : ${ltr(fmt1(R.kwc)+" kWc ("+R.n+" × "+QZ.panelW+" W)")}`,
+      `- ${qt("r_inv")} : ${R.invKw?ltr(R.invKw+" kW"):qt("w_big")}`,
+      `- ${qt("r_bat")} : ${R.batMode==="no"?qt("bat_none"):`${ltr("≈ "+R.nb+" × GEL 12 V 200 Ah")}${R.batMode==="opt"?" ("+qt("bat_opt")+")":""}`}`,
+      `- ${qt("r_cons")} : ${ltr("≈ "+fmt1(R.daily)+" "+qt("k_day"))} · ${qt("r_cov")} : ${ltr(R.cov+" %")}`);
   }
   if(Q.note.trim()) L.push("",`${qt("wa_note")} : ${Q.note.trim()}`);
-  a.href=wa(L.join("\n").replace(/[⁦⁩]/g,""));
+  a.href=wa(L.join("\n"));
 }
 
 const qzEl=document.getElementById("calc0");
