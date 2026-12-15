@@ -110,7 +110,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 .sl-dots{display:flex;gap:.45rem;flex-wrap:wrap}
 .sl-dots button{width:26px;height:5px;border-radius:5px;border:0;background:rgba(255,255,255,.25);cursor:pointer;padding:0;overflow:hidden;position:relative}
 .sl-dots button.on{width:46px}
-.sl-dots button.on::after{content:"";position:absolute;inset:0;background:var(--green-l);transform-origin:left;animation:slBar var(--sl-t,5s) linear both}
+.sl-dots button.on::after{content:"";position:absolute;inset:0;background:var(--green-l);transform-origin:left;animation:slBar var(--sl-t,4s) linear both}
 [dir=rtl] .sl-dots button.on::after{transform-origin:right}
 .slides.paused~.sl-nav .sl-dots button.on::after{animation-play-state:paused}
 @keyframes slBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -1278,7 +1278,7 @@ document.getElementById("calc2").addEventListener("input",e=>{
 /* ===== DIAPORAMA DE LA VITRINE =====
    Une diapo par produit : images dans img/slides/, g = gamme du catalogue.
    Pour ajouter une diapo : copiez une ligne et changez les textes. */
-const SLIDE_TIME = 5000;
+const SLIDE_TIME = 4000;
 const SLIDES = [
  {img:["allintwo"], g:"lum-sol", d:"eclairage",
   fr:["Luminaire solaire","All-in-Two","Le panneau et le luminaire séparés : plus de puissance, orienté plein soleil. 80 W et 100 W."],
