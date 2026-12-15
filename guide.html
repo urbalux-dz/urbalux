@@ -2142,7 +2142,11 @@ const DEFS=`<defs><linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop of
   <linearGradient id="bat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#E2E8F0"/></linearGradient>
   <linearGradient id="invg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E8EEF8"/></linearGradient>
   <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#E2E8F0"/></pattern></defs>`;
-const svg=(w,h,body)=>`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, Tajawal, sans-serif" direction="ltr" role="img">${DEFS}<rect width="${w}" height="${h}" fill="url(#dots)"/>${body}</svg>`;
+// identifiants uniques par schéma : un dégradé défini dans un SVG caché (display:none) ne s'affiche pas ailleurs
+let svgN=0;
+const svg=(w,h,body)=>{ const k="w"+(++svgN);
+  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, Tajawal, sans-serif" direction="ltr" role="img">${DEFS}<rect width="${w}" height="${h}" fill="url(#dots)"/>${body}</svg>`
+    .replace(/\bid="([\w-]+)"/g,`id="$1-${k}"`).replace(/url\(#([\w-]+)\)/g,`url(#$1-${k})`); };
 
 /* --- 6 schémas de principe --- */
 function wSmall(kind){
