@@ -47,7 +47,7 @@ const GROUPS = [
   "d": "eclairage",
   "fr": "Luminaires solaires",
   "ar": "مصابيح الإنارة الشمسية",
-  "cover": "lum-sol-06.jpg"
+  "cover": "lum-sol-16.jpg"
  },
  {
   "id": "lum-led",
@@ -55,6 +55,13 @@ const GROUPS = [
   "fr": "Luminaires LED SMD & COB",
   "ar": "مصابيح الطرقات LED",
   "cover": "lum-led-17.jpg"
+ },
+ {
+  "id": "candelabres",
+  "d": "eclairage",
+  "fr": "Candélabres",
+  "ar": "أعمدة الإنارة (Candélabres)",
+  "cover": "candelabres-03.jpg"
  },
  {
   "id": "proj-cob",
@@ -156,6 +163,12 @@ const CATALOG = [
 {"n": "Protecteur de tension triphasé", "g": "accessoires", "i": "accessoires-17.jpg"},
 {"n": "Compteur d'énergie rail DIN 220V", "g": "accessoires", "i": "accessoires-18.jpg"},
 {"n": "Compteur d'énergie rail DIN 380V", "g": "accessoires", "i": "accessoires-19.jpg"},
+{"n": "Candélabre tubulaire", "g": "candelabres", "i": "candelabres-01.jpg"},
+{"n": "Candélabre conique", "g": "candelabres", "i": "candelabres-02.jpg"},
+{"n": "Candélabre simple crosse", "g": "candelabres", "i": "candelabres-02.jpg"},
+{"n": "Candélabre double crosse", "g": "candelabres", "i": "candelabres-03.jpg"},
+{"n": "Candélabre pour luminaire solaire avec support panneau", "g": "candelabres", "i": "candelabres-05.jpg"},
+{"n": "Candélabre double crosse pour luminaire solaire avec support panneau", "g": "candelabres", "i": "candelabres-04.jpg"},
 {"n": "Luminaire solaire All-in-One 40W", "g": "lum-sol", "i": "lum-sol-01.jpg"},
 {"n": "Luminaire solaire All-in-One 60W", "g": "lum-sol", "i": "lum-sol-02.jpg"},
 {"n": "Luminaire solaire All-in-One 80W", "g": "lum-sol", "i": "lum-sol-03.jpg"},
