@@ -1393,6 +1393,7 @@ const SOLAR = {
     {w:5000, v:48, integ:true}
   ],
   maxRegA: 60,        // courant max d'un régulateur MPPT
+  regTol: 1.15,       // un MPPT accepte des panneaux jusqu'à +15 % de son calibre (il limite lui-même son courant)
   maxRegs: 2,         // en 24/48 V : jusqu'à 2 régulateurs avant de monter en tension (en 12 V : 1 seul)
   regulators: [10,20,30,40,50,60]
 };
@@ -1461,7 +1462,9 @@ function solarCompute(rows, days){
   const wpAt = v => Math.max(wpNeed, Math.ceil(ahFor(v)/SOLAR.batteries[0].ah)*SOLAR.batteries[0].ah*v*SOLAR.chargeC);
   // l'autonomie ne doit pas grossir l'onduleur : trop de panneaux → 2 régulateurs MPPT ;
   // on ne monte en tension que si les batteries dépassent 4 en parallèle, ou s'il faudrait plus de 2 régulateurs
-  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && wpAt(x.v)/x.v*1.25>SOLAR.maxRegA*(x.v>12?SOLAR.maxRegs:1)*1.1);
+  // puissance réellement installée (arrondie au nombre de panneaux), comme plus bas
+  const pvAt = v => Math.max(1,Math.ceil(wpAt(v)/SOLAR.panels[0].w))*SOLAR.panels[0].w;
+  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && pvAt(x.v)/x.v>SOLAR.maxRegA*(x.v>12?SOLAR.maxRegs:1)*SOLAR.regTol);
   while(i<SOLAR.inverters.length-1 && tooBig(SOLAR.inverters[i])) i++;
   const inv = SOLAR.inverters[i], V = inv.v;
   const bats = SOLAR.batteries.map(b=>{const s=V/b.v, p=Math.max(1,Math.ceil(ahFor(V)/b.ah)); return {...b,s,p,n:s*p}});
@@ -1470,10 +1473,12 @@ function solarCompute(rows, days){
   const pans = SOLAR.panels.map(p=>({...p,n:Math.max(1,Math.ceil(wp/p.w))}));
   let reg=null;
   if(!inv.integ){
-    const pv = Math.min(...pans.map(p=>p.n*p.w));
-    let I = pv/V*1.25, n=1;
+    const pv = pans[0].n*pans[0].w;   // option principale (400 W), comme le guide et le schéma
+    // MPPT : le calibre est le courant de SORTIE (côté batteries) = puissance des panneaux ÷ tension batteries.
+    // Pas de marge × 1,25 : les panneaux donnent rarement 100 % et le MPPT limite lui-même son courant (+10 % toléré).
+    let I = pv/V, n=1;
     const top = SOLAR.regulators[SOLAR.regulators.length-1];
-    while(I/n > top*1.1) n++;                          // un MPPT accepte un peu plus de panneaux (il limite le courant)
+    while(I/n > top*SOLAR.regTol) n++;                          // un MPPT accepte un peu plus de panneaux (il limite le courant)
     reg = {n, a:SOLAR.regulators.find(a=>a>=I/n) ?? top, v:V};
   }
   return {P,E,inv,bats,pans,reg,big: big || bats[0].p>SOLAR.maxParallel};
@@ -1948,7 +1953,7 @@ const LT = {
    s3:"Calculer les batteries", s3f:"Capacité (Ah) = Énergie × (part de nuit + jours sans soleil) ÷ (Tension × Décharge max × Rendement)", s3t:"Le jour, les panneaux alimentent directement les appareils : les batteries couvrent la nuit (≈ 60 % de la consommation). On ne décharge une batterie GEL qu'à 50 % pour qu'elle dure longtemps ; le rendement batterie + onduleur ≈ 85 %.",
    s4:"Calculer les panneaux", s4f:"Puissance (W) = Énergie ÷ (Heures de soleil × 0,75)  ·  et au moins 10 % de la capacité des batteries (en Wh) pour bien les recharger", s4t:"Le coefficient 0,75 tient compte des pertes : chaleur, poussière, câbles, régulateur. Les heures de soleil sont des heures « plein soleil » (1 000 W/m²), pas la durée du jour.",
    s5:"Choisir l'onduleur", s5f:"Puissance ≥ Puissance totale × 1,25  ·  et ≥ (Puissance totale + 2 × plus gros moteur) ÷ 2", s5t:"Un moteur (frigo, pompe, clim) démarre à environ 3 fois sa puissance pendant 1 à 2 secondes ; un onduleur supporte environ 2 fois sa puissance pendant ce court instant. Sa tension d'entrée doit être la même que celle des batteries : on prend le plus petit modèle disponible dans cette tension.", integ:"Régulateur MPPT intégré à l'onduleur : pas de régulateur à acheter.",
-   s6:"Choisir le régulateur de charge", s6f:"Courant (A) = Puissance des panneaux ÷ Tension des batteries × 1,25", s6t:"Au-delà de 60 A, on prend 2 régulateurs, ou un onduleur avec régulateur MPPT intégré. Un régulateur MPPT récupère jusqu'à 30 % d'énergie en plus qu'un PWM.",
+   s6:"Choisir le régulateur de charge", s6f:"Courant de sortie MPPT (A) = Puissance des panneaux ÷ Tension des batteries", s6t:"Le calibre d'un régulateur MPPT est le courant qu'il envoie aux batteries, pas le courant des panneaux. On tolère 15 % de plus : les panneaux donnent rarement 100 % et le MPPT limite lui-même son courant. Au-delà de 69 A, on prend 2 régulateurs, ou un onduleur avec régulateur MPPT intégré. Un MPPT récupère jusqu'à 30 % d'énergie en plus qu'un PWM.",
    total:"Total", res:"Résultat", inday:"par jour", series:"en série", par:"en parallèle", bats12:"batteries 12 V", or:"soit",
    wiring:"Branchement", legend:"S = batteries en série (pour la tension) · P = rangées en parallèle (pour la capacité) · I = courant de charge.", need_pv:"Pour l'énergie", need_ch:"Pour recharger les batteries", keep:"on retient le plus grand",
    mtitle:"Les erreurs les plus fréquentes",
@@ -1989,7 +1994,7 @@ const LT = {
    s3:"حساب البطاريات", s3f:"السعة (أمبير ساعي) = الطاقة × (نسبة الليل + أيام بلا شمس) ÷ (الجهد × عمق التفريغ × المردود)", s3t:"في النهار تغذّي الألواح الأجهزة مباشرة، والبطاريات تغطي الليل (حوالي 60% من الاستهلاك). لا نفرّغ بطارية GEL إلا إلى 50% حتى تعيش طويلاً، ومردود البطارية والمحوّل حوالي 85%.",
    s4:"حساب الألواح", s4f:"الاستطاعة (واط) = الطاقة ÷ (ساعات الشمس × 0.75) · وعلى الأقل 10% من سعة البطاريات (بالواط ساعي) لشحنها جيداً", s4t:"المعامل 0.75 يحسب الضياع: الحرارة، الغبار، الكوابل، المنظّم. ساعات الشمس هي ساعات «الشمس الكاملة» (1000 واط/م²) وليست طول النهار.",
    s5:"اختيار المحوّل (الأوندولور)", s5f:"الاستطاعة ≥ الاستطاعة الكلية × 1.25 · و ≥ (الاستطاعة الكلية + 2 × أكبر محرّك) ÷ 2", s5t:"المحرّك (ثلاجة، مضخة، مكيّف) يقلع بحوالي 3 أضعاف استطاعته لثانية أو ثانيتين، والمحوّل يتحمّل حوالي ضعف استطاعته خلال هذه اللحظة. يجب أن يكون جهد دخول المحوّل مساوياً لجهد البطاريات، فنأخذ أصغر نموذج متوفر بهذا الجهد.", integ:"منظّم MPPT مدمج في المحوّل: لا حاجة لشراء منظّم.",
-   s6:"اختيار منظّم الشحن", s6f:"التيار (أمبير) = استطاعة الألواح ÷ جهد البطاريات × 1.25", s6t:"فوق 60 أمبير نأخذ منظّمين، أو محوّلاً فيه منظّم MPPT مدمج. منظّم MPPT يستخرج طاقة أكثر بحوالي 30% مقارنة بـ PWM.",
+   s6:"اختيار منظّم الشحن", s6f:"تيار خروج MPPT (أمبير) = استطاعة الألواح ÷ جهد البطاريات", s6t:"عيار منظّم MPPT هو التيار الذي يرسله إلى البطاريات، وليس تيار الألواح. نقبل 15% زيادة: الألواح نادراً ما تعطي 100%، ومنظّم MPPT يحدّ تياره بنفسه. فوق 69 أمبير نأخذ منظّمين، أو محوّلاً فيه منظّم MPPT مدمج. منظّم MPPT يستخرج طاقة أكثر بحوالي 30% مقارنة بـ PWM.",
    total:"المجموع", res:"النتيجة", inday:"في اليوم", series:"على التسلسل", par:"على التوازي", bats12:"بطاريات 12 فولط", or:"أي",
    wiring:"طريقة الربط", legend:"S = بطاريات على التسلسل (لرفع الجهد) · P = صفوف على التوازي (لزيادة السعة) · I = تيار الشحن.", need_pv:"لتغطية الاستهلاك", need_ch:"لشحن البطاريات", keep:"نأخذ القيمة الأكبر",
    mtitle:"الأخطاء الأكثر شيوعاً",
@@ -2040,7 +2045,7 @@ function learnCompute(){
   const np=Math.max(1,Math.ceil(wp/LRN.panelW)), pv=np*LRN.panelW;
   const n1=P*1.25, n2=(P+2*Pm)/2, need=Math.max(n1,n2);
   const invO=(LS.V==="auto"&&C)?C.inv:(SOLAR.inverters.find(x=>x.w>=need&&x.v===V)||SOLAR.inverters.find(x=>x.w>=need&&x.v>=V)), inv=invO&&invO.w, integ=invO&&invO.integ;
-  const I=pv/V*1.25; let nr=1; while(I/nr>60*1.1) nr++;
+  const I=pv/V; let nr=1; while(I/nr>60*SOLAR.regTol) nr++;
   const reg=LRN.regSizes.find(a=>a>=I/nr)||60;
   return {rows,E,P,Pm,sun,V,k,Ah,s,p,nb,bankWh,wpE,wpC,wp,np,pv,n1,n2,need,inv,integ,I,nr,reg};
 }
@@ -2095,7 +2100,7 @@ function renderLearnSteps(){
            + ln(lt("keep"),`${nf(R.wp)} W → ${R.np} × ${LRN.panelW} W = ${nf(R.pv)} W`,"lr-r");
   const s5 = ln("",`${nf(R.P)} × 1,25 = ${nf(R.n1)} W`) + ln("",`(${nf(R.P)} + 2 × ${nf(R.Pm)}) ÷ 2 = ${nf(R.n2)} W`)
            + ln(lt("res"),R.inv?`${nf(R.inv)} W – ${R.V} V`:"> 5 000 W","lr-r");
-  const s6 = ln("",`${nf(R.pv)} ÷ ${R.V} × 1,25 = ${nf(R.I,1)} A`)
+  const s6 = ln("",`${nf(R.pv)} ÷ ${R.V} = ${nf(R.I,1)} A`)
            + (R.integ?`<p class="lr-r">${lt("integ")}</p>`:ln(lt("res"),`${R.nr>1?R.nr+" × ":""}MPPT ${R.reg} A – ${R.V} V`,"lr-r"));
   box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4)+step(5,"s5",s5)+step(6,"s6",s6)
     + `<p class="lr-leg">${lt("legend")}</p>`;
