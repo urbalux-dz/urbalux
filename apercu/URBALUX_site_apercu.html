@@ -399,7 +399,6 @@ footer .logo img{height:44px;margin-bottom:1rem}
         <li><a href="#accueil" data-i="nav_home">Accueil</a></li>
         <li><a href="#produits" data-i="nav_products">Produits</a></li>
         <li><a href="#services" data-i="nav_services">Services</a></li>
-        <li><a href="#realisations" data-i="nav_projects">Réalisations</a></li>
         <li><a href="#pourquoi" data-i="nav_about">À propos</a></li>
         <li><a href="#contact" data-i="nav_contact">Contact</a></li>
       </ul>
@@ -544,17 +543,6 @@ footer .logo img{height:44px;margin-bottom:1rem}
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="realisations">
-  <div class="wrap center">
-    <span class="eyebrow" data-i="proj_eyebrow">Réalisations</span>
-    <h2 class="title" data-i="proj_title">Nos projets sur le terrain</h2>
-    <p class="lead" data-i="proj_lead">Éclairage public solaire, projecteurs, kits domestiques et pompage : quelques installations réalisées par nos équipes.</p>
-    <div class="filters" id="pfilters"></div>
-    <div class="projects" id="projects" style="text-align:start"></div>
-  </div>
-</section>
-
 <!-- QUOTE / CONTACT -->
 <section class="quote" id="contact">
   <div class="wrap">
@@ -601,7 +589,6 @@ footer .logo img{height:44px;margin-bottom:1rem}
         <ul>
           <li><a href="#produits" data-i="nav_products">Produits</a></li>
           <li><a href="#services" data-i="nav_services">Services</a></li>
-          <li><a href="#realisations" data-i="nav_projects">Réalisations</a></li>
           <li><a href="#contact" data-i="nav_contact">Contact</a></li>
         </ul>
       </div>
@@ -1046,7 +1033,6 @@ function render(){
 
   const filt = (id,cur,used)=>`<button data-f="all" class="${cur==="all"?"on":""}">${t("all")}</button>`+
     CATS.filter(c=>used.has(c.id)).map(c=>`<button data-f="${c.id}" class="${cur===c.id?"on":""}">${L(c)[0]}</button>`).join("");
-  document.getElementById("pfilters").innerHTML = filt("pfilters",curProj,new Set(PROJECTS.map(p=>p.cat)));
 
   const sel=document.getElementById("ptype");
   sel.innerHTML=`<option value="">${t("choose")}</option>`+CATS.map(c=>`<optgroup label="${L(c)[0]}">`+GROUPS.filter(g=>g.d===c.id).map(g=>`<option>${g.fr}</option>`).join("")+`</optgroup>`).join("")+`<option>${t("other")}</option>`;
@@ -1122,6 +1108,7 @@ function route(scroll=true){
 addEventListener("hashchange",()=>route(true));
 
 function renderProjects(){
+  if(!document.getElementById("projects")) return;
   const list=PROJECTS.filter(p=>curProj==="all"||p.cat===curProj);
   document.getElementById("projects").innerHTML = list.map(p=>`
     <div class="proj reveal">${p.img?`<img src="${p.img}" alt="${L(p)[0]}" loading="lazy">`:`<div class="art">${icon(p.ic)}</div>`}
