@@ -132,43 +132,66 @@ SPECS["Luminaire LED urbain tête de mât"] = {
      ["#Mécanique"],["Dimensions","Ø 305 mm"],["Poids","2,5 kg"],["Corps","Aluminium AS13"],["Indice de protection","IP65"],["Température de fonctionnement","−25 °C à +50 °C"],["Durée de vie","50 000 h"]],
   use:"Jardins, places, allées, résidences, parcs et espaces urbains." };
 
-/* ---------- Candélabres ---------- */
-SPECS["Candélabre double crosse pour luminaire solaire avec support panneau"] = {
-  sub:"Candélabre conique H 8 m galvanisé à chaud et thermolaqué, double crosse décalée (5 m et 8 m, côtés opposés) et support de panneau solaire en tête. Conçu pour les luminaires solaires All-in-Two.",
-  hl:[["Hauteur","8 m"],["Acier","S235JR · 2,8 mm"],["Crosses","5 m / 8 m"],["Finition","Galva + thermolaquage"]],
-  s:[["#Mât et fixation"],["Hauteur totale","8 m (8 000 mm)"],["Forme du fût","Conique, section ronde, soudure longitudinale"],["Diamètres","Bas Ø 170 mm / haut Ø 90 mm"],["Épaisseur acier","2,8 mm"],["Matière","Acier S235JR"],["Platine de base","400 × 400 mm, ép. 10 mm"],["Entraxe de fixation","300 × 300 mm, 4 trous"],["Ancrages","4 tiges M20"],
-     ["#Double crosse et support solaire"],["Crosse basse","Fixée à 5 m du sol, côté A"],["Crosse haute","Fixée à 8 m, côté B opposé (180°)"],["Support panneau","En tête de mât, orientation et inclinaison réglables"],
-     ["#Finition duplex"],["Traitement","Galvanisation à chaud (NF EN ISO 1461) + thermolaquage poudre polyester 60 à 80 µm"],["Zinc","Objectif ≥ 70 µm (≈ 500 g/m²)"],["Couleur","Au choix · par défaut RAL 9006 (gris aluminium) ou RAL 7016 (gris anthracite)"],["Durabilité visée","25 à 30 ans et plus selon le milieu"]],
-  note:"Platine, ancrages et portée des crosses à confirmer selon le site (vent, fondations) et les équipements.",
-  use:"Éclairage public solaire : routes, voies à deux sens, entrées de ville, lotissements." };
+/* ---------- Candélabres (base commune 3 → 12 m) ---------- */
+(() => {
+  const R = [["3 m","2,8","70","120","250×250×6","200×200","M18×400","350×100","17 kg"],
+             ["4 m","2,8","70","120","300×300×6","220×220","M18×400","350×100","21 kg"],
+             ["5 m","2,8","60","125","315×315×6","220×220","M20×450","350×100","40 kg"],
+             ["6 m","2,8","70","136","320×320×8","220×220","M20×450","350×100","49 kg"],
+             ["7 m","2,8","70","150","335×335×8","220×220","M22×450","350×100","80 kg"],
+             ["8 m","4","70","160","335×335×8","220×220","M22×500","350×100","76 kg"],
+             ["9 m","4","70","165","400×400×8","300×300","M24×500","350×100","76 kg"],
+             ["10 m","4","72","184","400×400×8","300×300","M24×500","350×80","82 kg"],
+             ["12 m","4","65","196","400×400×10","300×300","M24×500","350×80","160 kg"]];
+  const H = ["Hauteur","Ép. tôle","Ø sommet","Ø base","Platine","Entraxe","Tiges","Portillon","Poids"];
+  const mk = (name, o) => {
+    SPECS[name] = {
+      sub:o.sub,
+      hl:[["Hauteurs","3 à 12 m"],["Acier","S235JR (E24)"],o.hl3||["Galvanisation","≥ 80 µm"],["Normes","NF EN 40"]],
+      s:[["#Description"],["Matière","Tôle d'acier S235JR (E24)"],["Forme",o.forme||"Cylindro-conique"],["Hauteurs","3 à 12 m"],["Traitement","Galvanisation à chaud (épaisseur minimale 80 µm) + thermolaquage"],["Couleur","Au choix du client"],["Ancrage","Tiges avec 2 rondelles et 2 écrous de même diamètre"],
+         ...(o.extra||[["Crosse (option)","Saillie 1 m, emmanchement 40 cm"]]),
+         ["#Référentiels"],["Normes","NF EN 40 (candélabres d'éclairage public) · NF EN 10027 (désignation des aciers)"]],
+      t:{cap:"Dimensions par hauteur", h:H, r:R},
+      note:"Cotes en mm sauf indication."+(o.note?" "+o.note:""),
+      use:o.use };
+  };
+  const SOL = "Platine, ancrages et portée des crosses à confirmer selon le site (vent, fondations) et les équipements.";
 
-SPECS["Candélabre simple crosse"] = {
-  sub:"Candélabre en deux parties d'acier (Ø 139 / Ø 90 mm) avec console simple, galvanisé à chaud et thermolaqué. Disponible de 5 à 8 m.",
-  hl:[["Hauteurs","5 · 6 · 7 · 8 m"],["Console","Ø 60 mm · saillie 1,5 m"],["Portillon","Fonderie alu"],["Finition","Galva + thermolaquage"]],
-  s:[["#Candélabre"],["1re partie","Acier Ø 139 mm, ép. 2,9 mm"],["2e partie","Acier Ø 90 mm, ép. 2,4 mm"],["Portillon","Fonderie d'aluminium 120 × 220 mm"],["Fixation","Semelle sur 4 tiges d'ancrage avec 2 écrous"],
-     ["#Console"],["Tube","Acier Ø 60 mm, saillie 1 500 mm"],["Jonction mât / console","Brides d'assemblage en fonderie d'aluminium"],
-     ["#Traitement de surface"],["Finition","Galvanisation à chaud + thermolaquage, coloris sur demande"]],
-  t:{cap:"Dimensions par hauteur", h:["Hauteur","Semelle (A)","1re partie (B)","2e partie (C)","Crosse (D)","Platine","Ép. platine"],
-     r:[["5 m","32 cm","1 m","4 m","75 cm","22 cm","6 mm"],["6 m","32 cm","1,5 m","4,5 m","144 cm","22 cm","6 mm"],["7 m","32 cm","2 m","5 m","144 cm","22 cm","6 mm"],["8 m","37 cm","2,5 m","5,5 m","144 cm","27 cm","8 mm"]]},
-  use:"Rues, cités, lotissements, voies communales." };
+  mk("Candélabre conique", {
+    sub:"Candélabre cylindro-conique en tôle d'acier S235JR (E24), de 3 à 12 m, galvanisé à chaud et thermolaqué. Supporte un ou plusieurs luminaires ou projecteurs.",
+    use:"Routes, avenues, places publiques, zones industrielles ; support de luminaires ou de projecteurs." });
 
-SPECS["Candélabre conique"] = {
-  sub:"Candélabre cylindro-conique en tôle d'acier S235JR (E24), de 3 à 12 m, galvanisé à chaud et thermolaqué. Supporte un ou plusieurs luminaires ou projecteurs.",
-  hl:[["Hauteurs","3 à 12 m"],["Acier","S235JR (E24)"],["Galvanisation","≥ 80 µm"],["Normes","NF EN 40"]],
-  s:[["#Description"],["Matière","Tôle d'acier S235JR (E24)"],["Forme","Cylindro-conique"],["Hauteurs","3 à 12 m"],["Traitement","Galvanisation à chaud (épaisseur minimale 80 µm) + thermolaquage"],["Couleur","Au choix du client"],["Ancrage","Tiges avec 2 rondelles et 2 écrous de même diamètre"],["Crosse (option)","Saillie 1 m, emmanchement 40 cm"],
-     ["#Référentiels"],["Normes","NF EN 40 (candélabres d'éclairage public) · NF EN 10027 (désignation des aciers)"]],
-  t:{cap:"Dimensions par hauteur", h:["Hauteur","Ép. tôle","Ø sommet","Ø base","Platine","Entraxe","Tiges","Portillon","Poids"],
-     r:[["3 m","2,8","70","120","250×250×6","200×200","M18×400","350×100","17 kg"],
-        ["4 m","2,8","70","120","300×300×6","220×220","M18×400","350×100","21 kg"],
-        ["5 m","2,8","60","125","315×315×6","220×220","M20×450","350×100","40 kg"],
-        ["6 m","2,8","70","136","320×320×8","220×220","M20×450","350×100","49 kg"],
-        ["7 m","2,8","70","150","335×335×8","220×220","M22×450","350×100","80 kg"],
-        ["8 m","4","70","160","335×335×8","220×220","M22×500","350×100","76 kg"],
-        ["9 m","4","70","165","400×400×8","300×300","M24×500","350×100","76 kg"],
-        ["10 m","4","72","184","400×400×8","300×300","M24×500","350×80","82 kg"],
-        ["12 m","4","65","196","400×400×10","300×300","M24×500","350×80","160 kg"]]},
-  note:"Cotes en mm sauf indication.",
-  use:"Routes, avenues, places publiques, zones industrielles ; support de luminaires ou de projecteurs." };
+  mk("Candélabre tubulaire", {
+    sub:"Candélabre en acier S235JR (E24), de 3 à 12 m, galvanisé à chaud et thermolaqué. Supporte un ou plusieurs luminaires ou projecteurs.",
+    forme:"Tubulaire",
+    use:"Rues, cités, lotissements, places publiques, parkings." });
+
+  mk("Candélabre simple crosse", {
+    sub:"Candélabre en acier S235JR (E24) avec crosse simple, de 3 à 12 m, galvanisé à chaud et thermolaqué.",
+    hl3:["Crosse","Simple"],
+    extra:[["#Crosse"],["Type","Simple crosse"],["Saillie","1 à 1,5 m selon la hauteur"],["Emmanchement luminaire","Ø 60 mm"]],
+    use:"Rues, cités, lotissements, voies communales." });
+
+  mk("Candélabre double crosse", {
+    sub:"Candélabre en acier S235JR (E24) avec double crosse, de 3 à 12 m, galvanisé à chaud et thermolaqué. Éclaire les deux côtés de la voie.",
+    hl3:["Crosse","Double"],
+    extra:[["#Crosse"],["Type","Double crosse (côtés opposés)"],["Saillie","1 à 1,5 m selon la hauteur"],["Emmanchement luminaire","Ø 60 mm"]],
+    use:"Routes à deux sens, avenues, terre-pleins centraux, places publiques." });
+
+  mk("Candélabre pour luminaire solaire avec support panneau", {
+    sub:"Candélabre en acier S235JR (E24), de 3 à 12 m, galvanisé à chaud et thermolaqué, avec crosse et support de panneau solaire en tête. Conçu pour les luminaires solaires All-in-Two.",
+    hl3:["Support","Panneau solaire"],
+    extra:[["#Crosse et support solaire"],["Crosse","Simple crosse pour luminaire solaire"],["Support panneau","En tête de mât, orientation et inclinaison réglables"]],
+    note:SOL,
+    use:"Éclairage public solaire : routes, rues, lotissements, sites isolés sans réseau électrique." });
+
+  mk("Candélabre double crosse pour luminaire solaire avec support panneau", {
+    sub:"Candélabre en acier S235JR (E24), de 3 à 12 m, galvanisé à chaud et thermolaqué, double crosse (côtés opposés) et support de panneau solaire en tête. Conçu pour les luminaires solaires All-in-Two.",
+    hl3:["Crosses","Double"],
+    extra:[["#Double crosse et support solaire"],["Crosses","Double crosse, côtés opposés (180°), hauteurs de fixation selon le mât"],["Support panneau","En tête de mât, orientation et inclinaison réglables"]],
+    note:SOL,
+    use:"Éclairage public solaire : routes, voies à deux sens, entrées de ville, lotissements." });
+})();
 
 /* ---------- Divers ---------- */
 SPECS["Dispositif d'extinction automatique par aérosol"] = {
