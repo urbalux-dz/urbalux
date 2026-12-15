@@ -137,7 +137,7 @@ const CATALOG = [
 {"n": "Batterie GEL 12V 40Ah", "g": "batteries", "i": "equipement-20.jpg"},
 {"n": "Batterie GEL 12V 80Ah", "g": "batteries", "i": "equipement-21.jpg"},
 {"n": "Batterie GEL 12V 100Ah", "g": "batteries", "i": "equipement-22.jpg"},
-{"n": "Batterie GEL 12V grande capacité", "g": "batteries", "i": "equipement-23.jpg"},
+{"n": "Batterie GEL 12V 150Ah", "g": "batteries", "i": "equipement-23.jpg"},
 {"n": "Câble solaire rouge", "g": "accessoires", "i": "equipement-24.jpg"},
 {"n": "Câble solaire noir", "g": "accessoires", "i": "equipement-25.jpg"},
 {"n": "Panneau solaire monocristallin PERC", "g": "panneaux", "i": "panneaux-01.jpg"},

@@ -179,3 +179,55 @@ SPECS["Dispositif d'extinction automatique par aérosol"] = {
      ["#Classes de feux"],["Efficace sur","Classe A (solides), B (liquides inflammables), C (gaz) · équipements électriques (catégorie E)"]],
   note:"Utilisation sur équipements électriques sous tension selon essais et validation du fabricant.",
   use:"Coffrets et armoires électriques, tableaux, onduleurs et parcs batteries, compteurs." };
+
+/* ---------- Batteries solaires 12 V ---------- */
+SPECS["Batterie GEL 12V 26Ah"] = {
+  sub:"Batterie plomb étanche à cycle profond 12 V 26 Ah, sans entretien. Conçue pour les décharges profondes répétées.",
+  hl:[["Tension","12 V"],["Capacité","26 Ah (C20)"],["Cycles à 100 % DOD","> 300"],["Dimensions","166 × 175 × 125 mm"]],
+  s:[["#Électrique"],["Tension nominale","12 V (6 éléments)"],["Capacité nominale","26 Ah (décharge 20 h, 1,75 V/élément, 25 °C)"],["Usage","Cycle profond"],["Durée de vie en cyclage","> 300 cycles à 100 % de profondeur de décharge"],
+     ["#Mécanique"],["Technologie","Plomb étanche VRLA, sans entretien"],["Dimensions","166 × 175 × 125 mm"],["Bornes","F3 / F13"]],
+  use:"Luminaires et kits solaires, éclairage de secours, petits systèmes autonomes, véhicules électriques légers." };
+
+SPECS["Batterie GEL 12V 33Ah"] = {
+  sub:"Batterie plomb étanche 12 V 33 Ah sans entretien, conçue pour une longue durée de service et une forte homogénéité en montage série.",
+  hl:[["Tension","12 V"],["Capacité","33 Ah (C10)"],["Poids","≈ 10,2 kg"],["Durée de vie","10 ans (floating)"]],
+  s:[["#Électrique"],["Tension nominale","12 V (6 éléments)"],["Capacité nominale","33 Ah (décharge 10 h, 1,80 V/élément, 25 °C)"],["Résistance interne","≈ 9 mΩ"],["Courant de décharge max.","330 A (5 s)"],["Courant de charge max.","9,9 A"],["Tension de floating","13,6 – 13,8 V à 25 °C"],["Tension de charge (cyclage)","14,6 – 14,8 V à 25 °C"],["Autodécharge","< 3 % par mois à 25 °C"],
+     ["#Mécanique"],["Technologie","Plomb étanche VRLA, sans entretien"],["Dimensions","195 × 130 × 180 mm"],["Poids","≈ 10,2 kg"],["Bornes","F7 / F11"],["Bac","ABS (UL94-HB), V1 sur demande"],
+     ["#Environnement"],["Température de fonctionnement","Décharge −20 à +60 °C · charge 0 à +50 °C"],["Durée de vie","10 ans en floating"],["Normes","IEC, JIS, BS, Eurobat"]],
+  use:"Systèmes solaires, onduleurs et UPS, éclairage de secours, alarme et sécurité, télécoms." };
+
+SPECS["Batterie GEL 12V 80Ah"] = {
+  sub:"Batterie plomb étanche 12 V 80 Ah sans entretien, haute pureté des matériaux, pour une fiabilité et une durée de service élevées.",
+  hl:[["Tension","12 V"],["Capacité","80 Ah (C10)"],["Poids","≈ 20,5 kg"],["Durée de vie","12 ans (floating)"]],
+  s:[["#Électrique"],["Tension nominale","12 V (6 éléments)"],["Capacité nominale","80 Ah (décharge 10 h, 1,80 V/élément, 25 °C)"],["Capacités de référence","C3 61,8 Ah · C5 70 Ah · C10 80 Ah · C20 84,8 Ah"],["Résistance interne","≈ 6 mΩ"],["Courant de décharge max.","800 A (5 s)"],["Courant de court-circuit","1 840 A"],["Courant de charge max.","24 A"],["Tension de floating","13,6 – 13,8 V à 25 °C (−3 mV/°C/élément)"],["Tension de charge (cyclage)","14,6 – 14,8 V à 25 °C (−4 mV/°C/élément)"],["Autodécharge","< 3 % par mois à 25 °C"],
+     ["#Mécanique"],["Technologie","Plomb étanche VRLA, sans entretien"],["Dimensions","350 × 167 × 182 mm"],["Poids","≈ 20,5 kg (± 3 %)"],["Bornes","F5 (M8) / F11 (M6)"],["Bac","ABS UL94-HB (UL94-V0 en option)"],
+     ["#Environnement"],["Température de fonctionnement","Décharge −20 à +60 °C · charge 0 à +50 °C"],["Durée de vie","12 ans en floating"],["Normes","IEC, JIS, BS, GB/T, YD/T · ISO 9001, CE, UL"]],
+  use:"Systèmes solaires, onduleurs et UPS, télécoms, réseau électrique, équipement médical, éclairage de secours." };
+
+SPECS["Batterie GEL 12V 150Ah"] = {
+  sub:"Batterie GEL hybride 12 V 150 Ah sans entretien, grande capacité pour le stockage solaire et les installations de secours.",
+  hl:[["Tension","12 V"],["Capacité","150 Ah (C10)"],["Poids","≈ 43,6 kg"],["Stockage","9 mois sans recharge"]],
+  s:[["#Électrique"],["Tension nominale","12 V"],["Capacité nominale","150 Ah (décharge 10 h, 1,80 V/élément, 25 °C)"],["Capacités de référence","C20 154,6 Ah · C10 150 Ah · C5 127,5 Ah · C3 110,7 Ah · C1 89,6 Ah"],["Résistance interne","≈ 3,7 mΩ"],["Courant de décharge max.","1 500 A (5 s)"],["Courant de charge initial max.","45 A (usage cyclique)"],["Tension de charge (cyclage)","14,4 – 15,0 V à 25 °C (−30 mV/°C)"],["Tension de floating","13,5 – 13,8 V à 25 °C (−20 mV/°C)"],["Capacité selon température","40 °C : 103 % · 25 °C : 100 % · 0 °C : 86 %"],
+     ["#Mécanique"],["Technologie","GEL hybride, plomb étanche VRLA, sans entretien"],["Dimensions","483 × 170 × 238,5 mm"],["Poids","≈ 43,6 kg"],["Bornes","T11 (M8)"],["Bac","ABS"],
+     ["#Environnement"],["Température de fonctionnement","Décharge −15 à +50 °C · charge 0 à +40 °C"],["Stockage","Jusqu'à 9 mois à 25 °C avant recharge d'entretien"]],
+  use:"Stockage d'énergie solaire, onduleurs et UPS, alimentation de secours, télécoms, signalisation, alarme et sécurité." };
+
+/* ---------- Régulateur PWM ---------- */
+SPECS["Régulateur de charge PWM"] = {
+  sub:"Régulateur de charge solaire PWM avec écran LCD rétroéclairé et double port USB. Plusieurs modes de commande de la charge, statistiques d'énergie.",
+  v:["10 A","20 A"],
+  hl:[["Tension système","12 / 24 V auto"],["Écran","LCD + 2 × USB"],["Tension PV max.","50 V"],["Plage de travail","−25 à +55 °C"]],
+  s:[["#Électrique"],["Courant de charge / décharge",["10 A","20 A"]],["Tension système","12 / 24 V (détection automatique)"],["Plage de tension batterie","9 – 32 V"],["Tension PV max. (circuit ouvert)","50 V"],["Type de charge","PWM"],["Types de batterie","Étanche (défaut), GEL, ouverte"],["Charge d'égalisation","Étanche 14,6 V · GEL non · ouverte 14,8 V"],["Charge boost","Étanche 14,4 V · GEL 14,2 V · ouverte 14,6 V"],["Charge floating","13,8 V"],["Reconnexion basse tension","12,6 V"],["Déconnexion basse tension","11,1 V"],["Compensation de température","−3 mV/°C/2 V"],["Sortie USB","2 ports, 5 V DC / 2,4 A"],["Autoconsommation","≤ 10 mA (12 V) · ≤ 18 mA (24 V)"],["Masse","Positif commun"],
+     ["#Protections"],["Protections électroniques","Inversion de polarité PV et batterie · surtension et décharge profonde batterie · surchauffe batterie et régulateur · court-circuit et surcharge de la sortie"],
+     ["#Mécanique"],["Dimensions",["142 × 85 × 41,5 mm","160 × 94,9 × 49,3 mm"]],["Bornes",["4 mm² (12 AWG)","10 mm² (8 AWG)"]],["Poids net",["0,22 kg","0,35 kg"]],["Indice de protection","IP30"],["Température de fonctionnement","−25 à +55 °C (pleine charge en continu)"],["Humidité","≤ 95 % sans condensation"],["Conformité","CE, RoHS"]],
+  note:"Valeurs de tension données pour un système 12 V à 25 °C ; à multiplier par 2 en 24 V.",
+  use:"Kits solaires domestiques, éclairage public et lampadaires solaires, éclairage de jardin, signalisation." };
+
+/* ---------- Variateur de pompe solaire ---------- */
+SPECS["Variateur de pompe 4KW / 5.5KW"] = {
+  sub:"Variateur de fréquence pour pompage solaire, alimentation directe par champ photovoltaïque, sortie triphasée 380 V.",
+  v:["4 kW","5,5 kW"],
+  hl:[["Puissance","4 / 5,5 kW"],["Sortie","3 ph 380 V"],["Fréquence","50 / 60 Hz"],["Classe","IE2"]],
+  s:[["#Électrique"],["Puissance moteur",["4 kW","5,5 kW"]],["Puissance apparente",["6,2 kVA","9,2 kVA"]],["Courant de sortie nominal",["9,5 A","14 A"]],["Tension de sortie","Triphasé 380 V"],["Fréquence","50 / 60 Hz (plage 47 – 63 Hz)"],["Pertes en veille","9 W"],["Classe d'efficacité","IE2"],
+     ["#Environnement"],["Température max. de fonctionnement","50 °C (déclassement de 1 % par °C au-delà de 40 °C)"]],
+  use:"Pompage solaire immergé ou de surface : forages, irrigation agricole, alimentation en eau." };
