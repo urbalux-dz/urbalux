@@ -168,7 +168,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 /* page gamme */
 #gamme-view{display:none;background:var(--bg);padding:0 0 70px}
 body.in-gamme #gamme-view{display:block}
-body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #pourquoi,body.in-gamme #realisations{display:none}
+body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #pourquoi,body.in-gamme #realisations{display:none}
 .g-head{background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,#123B91);color:#fff;padding:34px 0 40px}
 .crumbs{font-size:.84rem;color:#AFC0DA;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
 .crumbs a:hover{color:#fff}.crumbs b{color:#fff;font-weight:600}
@@ -329,6 +329,58 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .apps{grid-template-columns:repeat(2,1fr)}
   .pillar{flex-direction:column;padding:1.4rem}
 }
+/* etude solaire */
+#etude{background:#fff}
+.calc{display:grid;grid-template-columns:1.25fr .9fr;gap:1.6rem;margin-top:2.4rem;align-items:start}
+.c-box{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:1.4rem}
+.c-head,.c-row{display:grid;grid-template-columns:1fr 92px 92px 92px 34px;gap:.6rem;align-items:center}
+.c-head{font-size:.74rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:0 .2rem .6rem}
+[dir=rtl] .c-head{letter-spacing:0}
+.c-row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.55rem .6rem;margin-bottom:.5rem;transition:.2s}
+.c-row.on{border-color:rgba(20,168,60,.45);box-shadow:0 4px 14px rgba(20,168,60,.08)}
+.c-row .nm{font-weight:600;font-size:.92rem;color:var(--navy);display:flex;align-items:center;gap:.5rem;min-width:0}
+.c-row .nm input{padding:.5em .7em;font-weight:600}
+.c-row .nm svg{width:20px;height:20px;flex:none;color:var(--green)}
+.c-row label{display:block}
+.c-row label small{display:none}
+.c-row input[type=number]{padding:.55em .5em;text-align:center;font-weight:600;background:#FAFBFD}
+.c-del{width:30px;height:30px;border-radius:9px;border:0;background:#FDECEC;color:#C0392B;cursor:pointer;font-size:1.1rem;line-height:1}
+.c-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-top:.9rem}
+.c-add{background:#fff;border:1.5px dashed var(--blue);color:var(--blue);border-radius:999px;padding:.6em 1.2em;font:600 .9rem var(--font);cursor:pointer}
+.c-days{display:flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:600;color:var(--navy)}
+.c-days select{width:auto;padding:.5em .8em}
+.c-res{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:1.6rem;position:sticky;top:104px;box-shadow:0 20px 45px rgba(7,26,63,.25)}
+.c-res h3{font-size:1.15rem;margin-bottom:1rem}
+.c-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1rem}
+.c-kpi{background:rgba(255,255,255,.07);border-radius:14px;padding:.8rem .9rem}
+.c-kpi small{display:block;color:#9FB2D3;font-size:.75rem}
+.c-kpi b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.c-item{display:flex;gap:.8rem;padding:.85rem 0;border-top:1px solid rgba(255,255,255,.1)}
+.c-item i{flex:none;width:38px;height:38px;border-radius:11px;background:rgba(45,212,94,.14);color:var(--green-l);display:grid;place-items:center}
+.c-item i svg{width:20px;height:20px}
+.c-item small{display:block;color:#9FB2D3;font-size:.76rem;margin-bottom:.15rem}
+.c-item b{display:block;font-size:1rem}
+.c-item .or{display:block;color:#C9D5EA;font-size:.85rem;margin-top:.1rem}
+.c-item .sp{display:block;color:#8FA3C6;font-size:.74rem;margin-top:.2rem}
+.c-warn{background:rgba(255,193,7,.12);color:#FFD866;border-radius:12px;padding:.7rem .9rem;font-size:.84rem;margin-top:.6rem}
+.c-res .btn{width:100%;justify-content:center;margin-top:1.1rem}
+.c-note{color:#8FA3C6;font-size:.75rem;margin-top:.8rem;line-height:1.5}
+.c-empty{color:#C9D5EA;font-size:.95rem;padding:1rem 0}
+@media (max-width:980px){.calc{grid-template-columns:1fr}.c-res{position:static}}
+@media (max-width:620px){
+  .c-box{padding:.7rem}
+  .c-head,.c-row{grid-template-columns:1fr 50px 56px 50px 24px;gap:.35rem}
+  .c-head{font-size:.62rem;letter-spacing:0;padding:0 .4rem .4rem;text-align:center}
+  .c-head span:first-child{text-align:start}
+  .c-row{padding:.4rem .4rem;margin-bottom:.35rem;border-radius:12px}
+  .c-row .nm{font-size:.8rem;gap:.35rem;line-height:1.25}
+  .c-row .nm svg{width:16px;height:16px}
+  .c-row input[type=number]{padding:.45em .1em;font-size:.88rem;border-radius:9px}
+  .c-del{width:24px;height:24px;border-radius:7px}
+  .c-actions{flex-direction:column;align-items:stretch}
+  .c-add{width:100%}
+  .c-days{justify-content:space-between}
+}
 </style>
 </head>
 <body>
@@ -407,6 +459,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
         <li><a href="#accueil" data-i="nav_home">Accueil</a></li>
         <li><a href="#produits" data-i="nav_products">Produits</a></li>
         <li><a href="#services" data-i="nav_services">Services</a></li>
+        <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
         <li><a href="#pourquoi" data-i="nav_about">À propos</a></li>
         <li><a href="#contact" data-i="nav_contact">Contact</a></li>
       </ul>
@@ -527,6 +580,18 @@ footer .logo img{height:44px;margin-bottom:1rem}
   </div>
 </section>
 
+<!-- ETUDE SOLAIRE (calculateur) -->
+<section id="etude">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-i="et_eyebrow">Étude solaire gratuite</span>
+      <h2 class="title" data-i="et_title">Calculez votre installation solaire</h2>
+      <p class="lead" data-i="et_lead">Indiquez vos appareils : nous calculons automatiquement les panneaux, les batteries, l'onduleur et le régulateur qu'il vous faut.</p>
+    </div>
+    <div class="calc" id="calc"></div>
+  </div>
+</section>
+
 <!-- WHY -->
 <section class="why" id="pourquoi">
   <div class="wrap">
@@ -599,6 +664,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
         <ul>
           <li><a href="#produits" data-i="nav_products">Produits</a></li>
           <li><a href="#services" data-i="nav_services">Services</a></li>
+          <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
           <li><a href="#contact" data-i="nav_contact">Contact</a></li>
         </ul>
       </div>
@@ -660,6 +726,7 @@ const T = {
   cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
   hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
   hero_sub:"URBALUX، مختصة في الطاقة الشمسية والإنارة العمومية: أعمدة إنارة شمسية و LED، كشافات، ألواح، كيتات شمسية وضخ المياه، من الدراسة حتى التركيب، في كامل الجزائر.",
+  nav_study:"الدراسة الشمسية", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب التركيب الشمسي تاعك", et_lead:"اكتب الأجهزة اللي عندك: نحسبولك أوتوماتيك شحال من لوح، شحال من بطارية، واش من أوندولور وواش من ريغولاتور تحتاج.",
   hero_sub_m:"الطاقة الشمسية والإنارة العمومية، من الدراسة حتى التركيب، في كامل الجزائر.",
   b1:"طاقة شمسية 100%", b2:"توصيل لـ 58 ولاية", b3:"نصيحة وخدمة ما بعد البيع",
   p1t:"الطاقة الشمسية", p1p:"ألواح، بطاريات، أوندولور Off Grid و On Grid، كيتات للديار وكيتات متنقلة، ضخ شمسي: أنتج الكهرباء تاعك بنفسك.", p1a:"كيتات شمسية للديار", p1b:"ضخ شمسي فلاحي", p1c:"ألواح، أوندولور وبطاريات",
@@ -725,7 +792,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderProjects(); route(false); observe();
+  renderGroups(); renderProjects(); renderCalc(); route(false); observe();
 }
 
 const GN = g => lang==="ar" ? g.ar : g.fr;
@@ -831,6 +898,173 @@ document.getElementById("quote").addEventListener("submit",e=>{
     ? [`طلب عرض سعر – موقع URBALUX`,`الاسم: ${d.name}`,`الهاتف: ${d.phone}`,`الولاية: ${d.wilaya}`,`المشروع: ${d.type}`,d.msg?`التفاصيل: ${d.msg}`:""]
     : [`Demande de devis – site URBALUX`,`Nom : ${d.name}`,`Téléphone : ${d.phone}`,`Wilaya : ${d.wilaya}`,`Projet : ${d.type}`,d.msg?`Détails : ${d.msg}`:""];
   window.open(wa(lines.filter(Boolean).join("\n")),"_blank");
+});
+
+
+/* ===== ÉTUDE SOLAIRE : calculateur =====
+   Hypothèses modifiables ici. */
+const SOLAR = {
+  sunHours: 4.5,      // heures de plein soleil / jour (moyenne prudente en Algérie)
+  pvLoss: 0.75,       // pertes (chaleur, poussière, câbles, régulateur)
+  dod: 0.5,           // décharge max des batteries 12V (GEL/AGM) : 50 %
+  eff: 0.85,          // rendement onduleur + batteries
+  maxParallel: 4,     // au-delà, on passe à une tension plus haute
+  panels: [ {w:400, voc:45, imp:11}, {w:600, voc:54, imp:14} ],
+  batteries: [ {ah:200, v:12}, {ah:150, v:12} ],
+  inverters: [
+    {w:500,  v:12, integ:false},
+    {w:1000, v:12, integ:false},
+    {w:1500, v:24, integ:false},
+    {w:3000, v:24, integ:true},
+    {w:5000, v:48, integ:true}
+  ],
+  maxRegA: 60,        // au-delà (installation en 12 V), on passe en 24 V
+  regulators: [10,20,30,40,50,60]
+};
+const APPS = [
+  {k:"lamp",  w:10,  h:6,  q:6, ic:"i-bulb"},
+  {k:"fridge",w:150, h:10, q:1, ic:"i-plug", m:1},
+  {k:"freezer",w:200,h:10, q:0, ic:"i-plug", m:1},
+  {k:"tv",    w:100, h:5,  q:1, ic:"i-plug"},
+  {k:"demo",  w:20,  h:5,  q:1, ic:"i-plug"},
+  {k:"fan",   w:60,  h:6,  q:0, ic:"i-plug", m:1},
+  {k:"phone", w:10,  h:3,  q:2, ic:"i-plug"},
+  {k:"laptop",w:65,  h:4,  q:0, ic:"i-plug"},
+  {k:"modem", w:10,  h:24, q:0, ic:"i-plug"},
+  {k:"washer",w:500, h:1,  q:0, ic:"i-plug", m:1},
+  {k:"pump",  w:750, h:1,  q:0, ic:"i-pump", m:1},
+  {k:"clim",  w:1200,h:5,  q:0, ic:"i-plug", m:1}
+];
+const CT = {
+ fr:{ lamp:"Lampe LED", fridge:"Réfrigérateur", freezer:"Congélateur", tv:"Télévision", demo:"Démodulateur", fan:"Ventilateur", phone:"Chargeur de téléphone", laptop:"PC portable", modem:"Modem / routeur", washer:"Machine à laver", pump:"Pompe à eau", clim:"Climatiseur",
+   h_app:"Appareil", h_q:"Nombre", h_w:"Watts", h_h:"Heures / jour", add:"+ Ajouter un appareil", custom:"Autre appareil", days:"Autonomie sans soleil :", d1:"1 jour", d2:"2 jours", d3:"3 jours",
+   res:"Votre installation recommandée", cons:"Consommation / jour", pow:"Puissance totale", panels:"Panneaux solaires", batt:"Batteries", inv:"Onduleur", reg:"Régulateur de charge",
+   or:"ou", n_panel:"panneaux", n_batt:"batteries", wired:"branchées", series:"en série", par:"en parallèle", x:"×",
+   inv_name:(w,v)=>`Onduleur ${w>=1000?w/1000+" kW":w+" W"} – ${v} V`, inv_integ:"Off Grid, régulateur MPPT intégré",
+   reg_integ:"Inclus dans l'onduleur (MPPT intégré) : pas de régulateur à acheter.", reg_name:(n,a,v)=>`${n>1?n+" × ":""}Régulateur MPPT ${a} A – ${v} V`,
+   big:"Votre besoin dépasse 5 kW : contactez-nous pour une étude sur mesure (plusieurs onduleurs ou système triphasé).",
+   empty:"Ajoutez au moins un appareil pour voir le résultat.", send:"Envoyer mon étude sur WhatsApp",
+   note:"Estimation indicative (4,5 h de soleil/jour, batteries déchargées à 50 %). Notre équipe vérifie votre étude avant le devis.",
+   wa_title:"Étude solaire – site URBALUX", wa_apps:"Mes appareils :", wa_res:"Résultat du calcul :" },
+ ar:{ lamp:"لامبة LED", fridge:"ثلاجة (فريجيدار)", freezer:"كونجيلاتور", tv:"تلفزيون", demo:"ديمو (Démodulateur)", fan:"مروحة (فونتيلاتور)", phone:"شارجور تيليفون", laptop:"لابتوب", modem:"مودام / راوتر", washer:"ماشينة الصابون", pump:"بومبة الماء", clim:"كليماتيزور",
+   h_app:"الجهاز", h_q:"العدد", h_w:"الواط", h_h:"ساعات / يوم", add:"+ زيد جهاز", custom:"جهاز آخر", days:"الاستقلالية بلا شمس:", d1:"يوم واحد", d2:"يومين", d3:"3 أيام",
+   res:"التركيب اللي يليق لك", cons:"الاستهلاك / يوم", pow:"القوة الكلية", panels:"الألواح الشمسية", batt:"البطاريات", inv:"الأوندولور", reg:"منظم الشحن (ريغولاتور)",
+   or:"ولا", n_panel:"ألواح", n_batt:"بطاريات", wired:"مركّبين", series:"على السيري", par:"على البارالال", x:"×",
+   inv_name:(w,v)=>`أوندولور ${ltr((w>=1000?w/1000+" kW":w+" W")+" – "+v+" V")}`, inv_integ:"Off Grid، فيه ريغولاتور MPPT داخلي",
+   reg_integ:"موجود داخل الأوندولور (MPPT مدمج): ما تحتاجش تشري ريغولاتور.", reg_name:(n,a,v)=>`${n>1?ltr(n+" ×")+" ":""}ريغولاتور ${ltr("MPPT "+a+" A – "+v+" V")}`,
+   big:"الاحتياج تاعك فوق 5 كيلوواط: اتصل بينا لدراسة خاصة (بزاف أوندولورات ولا تريفازي).",
+   empty:"زيد على الأقل جهاز واحد باش يبان النتيجة.", send:"ابعث الدراسة تاعي في الواتساب",
+   note:"حساب تقريبي (4.5 ساعات شمس في النهار، البطاريات تفرغ حتى 50%). الفرقة تاعنا تراجع الدراسة قبل عرض السعر.",
+   wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"الأجهزة تاعي:", wa_res:"نتيجة الحساب:" }
+};
+const ct = k => (CT[lang] && CT[lang][k]) ?? CT.fr[k];
+const ltr = v => lang==="ar" ? "\u2066"+v+"\u2069" : v;   // garde « 1.5 kW – 24 V » dans le bon ordre en arabe
+let calcRows = APPS.map(a=>({...a}));
+let calcDays = 1;
+
+function solarCompute(rows, days){
+  const used = rows.filter(r=>r.q>0 && r.w>0);
+  const P = used.reduce((s,r)=>s+r.q*r.w,0);
+  const E = used.reduce((s,r)=>s+r.q*r.w*r.h,0);
+  if(!P) return null;
+  const maxMotor = Math.max(0,...used.filter(r=>r.m).map(r=>r.w));
+  // démarrage des moteurs (frigo, pompe…) ≈ 3× leur puissance ; un onduleur supporte ~2× sa puissance en pointe
+  const need = Math.max(P*1.25, (P+2*maxMotor)/2);
+  let i = SOLAR.inverters.findIndex(x=>x.w>=need);
+  const big = i<0; if(big) i = SOLAR.inverters.length-1;
+  const ahFor = v => E*days/(v*SOLAR.dod*SOLAR.eff);
+  // passer à une tension plus haute si trop de batteries en parallèle
+  // et si le courant de charge dépasse un régulateur de 60 A (sans MPPT intégré)
+  const wpNeed = E/(SOLAR.sunHours*SOLAR.pvLoss);
+  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && wpNeed/x.v*1.25>SOLAR.maxRegA);
+  while(i<SOLAR.inverters.length-1 && tooBig(SOLAR.inverters[i])) i++;
+  const inv = SOLAR.inverters[i], V = inv.v;
+  const bats = SOLAR.batteries.map(b=>{const s=V/b.v, p=Math.max(1,Math.ceil(ahFor(V)/b.ah)); return {...b,s,p,n:s*p}});
+  const bank = bats[0].n*bats[0].ah*12;                 // Wh stockés (option 200Ah)
+  const wp = Math.max(wpNeed, bank*0.07);          // assez de panneaux pour bien recharger les batteries
+  const pans = SOLAR.panels.map(p=>({...p,n:Math.max(1,Math.ceil(wp/p.w))}));
+  let reg=null;
+  if(!inv.integ){
+    const pv = Math.min(...pans.map(p=>p.n*p.w));
+    let I = pv/V*1.25, n=1;
+    while(I/n > SOLAR.regulators[SOLAR.regulators.length-1]) n++;
+    reg = {n, a:SOLAR.regulators.find(a=>a>=I/n), v:V};
+  }
+  return {P,E,inv,bats,pans,reg,big: big || bats[0].p>SOLAR.maxParallel};
+}
+
+function renderCalc(){
+  const el=document.getElementById("calc"); if(!el) return;
+  const nm = r => r.k ? ct(r.k) : r.name;
+  el.innerHTML = `
+  <div class="c-box">
+    <div class="c-head"><span>${ct("h_app")}</span><span>${ct("h_q")}</span><span>${ct("h_w")}</span><span>${ct("h_h")}</span><span></span></div>
+    <div id="c-rows">${calcRows.map((r,i)=>`
+      <div class="c-row${r.q>0?" on":""}" data-r="${i}">
+        <div class="nm"><svg><use href="#${r.ic}"/></svg>${r.k?`<span>${nm(r)}</span>`:`<input data-f="name" value="${(r.name||"").replace(/"/g,"&quot;")}" placeholder="${ct("custom")}">`}</div>
+        <label><small>${ct("h_q")}</small><input type="number" inputmode="numeric" min="0" data-f="q" value="${r.q}"></label>
+        <label><small>${ct("h_w")}</small><input type="number" inputmode="numeric" min="0" data-f="w" value="${r.w}"></label>
+        <label><small>${ct("h_h")}</small><input type="number" inputmode="decimal" min="0" max="24" step="0.5" data-f="h" value="${r.h}"></label>
+        ${r.k?"<span></span>":`<button type="button" class="c-del" data-del="${i}" aria-label="x">×</button>`}
+      </div>`).join("")}</div>
+    <div class="c-actions">
+      <button type="button" class="c-add" id="c-add">${ct("add")}</button>
+      <label class="c-days">${ct("days")} <select id="c-days">${[1,2,3].map(d=>`<option value="${d}"${d===calcDays?" selected":""}>${ct("d"+d)}</option>`).join("")}</select></label>
+    </div>
+  </div>
+  <div class="c-res" id="c-res"></div>`;
+  renderCalcResult();
+}
+
+function calcResultLines(R){
+  const f = n => n.toLocaleString(lang==="ar"?"fr-DZ":"fr-FR");
+  return {
+    pan: R.pans.map(p=>ltr(`${p.n} × ${p.w} W`)),
+    bat: R.bats.map(b=>ltr(`${b.n} × ${b.ah} Ah ${b.v} V`)),
+    batW: R.bats.map(b=>`${ct("wired")} ${b.s} ${ct("series")} ${ct("x")} ${b.p} ${ct("par")}`),
+    inv: ct("inv_name")(R.inv.w,R.inv.v)+(R.inv.integ?` (${ct("inv_integ")})`:""),
+    reg: R.reg ? ct("reg_name")(R.reg.n,R.reg.a,R.reg.v) : ct("reg_integ"),
+    E: ltr(f(Math.round(R.E))+" Wh"), P: ltr(f(R.P)+" W")
+  };
+}
+
+function renderCalcResult(){
+  const box=document.getElementById("c-res"); if(!box) return;
+  const R=solarCompute(calcRows,calcDays);
+  if(!R){box.innerHTML=`<h3>${ct("res")}</h3><p class="c-empty">${ct("empty")}</p>`;return}
+  const L2=calcResultLines(R);
+  const item=(ic,lab,main,or,sp)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}${sp?`<span class="sp">${sp}</span>`:""}</div></div>`;
+  box.innerHTML = `<h3>${ct("res")}</h3>
+    <div class="c-kpis"><div class="c-kpi"><small>${ct("cons")}</small><b>${L2.E}</b></div><div class="c-kpi"><small>${ct("pow")}</small><b>${L2.P}</b></div></div>
+    ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan[1]}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${p.voc} V · Imp ${p.imp} A`).join(" — ")))}
+    ${item("i-battery",ct("batt"),L2.bat[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.batW[0]})</span>`,`${ct("or")} ${L2.bat[1]} (${L2.batW[1]})`)}
+    ${item("i-inverter",ct("inv"),ct("inv_name")(R.inv.w,R.inv.v),R.inv.integ?ct("inv_integ"):"")}
+    ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
+    ${R.big?`<div class="c-warn">${ct("big")}</div>`:""}
+    <a class="btn btn-green" id="c-send" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${ct("send")}</a>
+    <p class="c-note">${ct("note")}</p>`;
+  const apps=calcRows.filter(r=>r.q>0&&r.w>0).map(r=>`- ${r.k?ct(r.k):(r.name||ct("custom"))} : ${r.q} × ${r.w} W, ${r.h} h`);
+  const msg=[ct("wa_title"),"",ct("wa_apps"),...apps,`${ct("days")} ${ct("d"+calcDays)}`,"",ct("wa_res"),
+    `${ct("cons")} : ${L2.E}`,`${ct("pow")} : ${L2.P}`,`${ct("panels")} : ${L2.pan[0]} ${ct("or")} ${L2.pan[1]}`,
+    `${ct("batt")} : ${L2.bat[0]} (${L2.batW[0]}) ${ct("or")} ${L2.bat[1]}`,`${ct("inv")} : ${L2.inv}`,`${ct("reg")} : ${L2.reg}`].join("\n");
+  document.getElementById("c-send").href=wa(msg);
+}
+
+document.getElementById("calc").addEventListener("input",e=>{
+  const row=e.target.closest("[data-r]");
+  if(row){const r=calcRows[+row.dataset.r], f=e.target.dataset.f;
+    r[f] = f==="name" ? e.target.value : Math.max(0,parseFloat(e.target.value)||0);
+    if(f==="h") r.h=Math.min(24,r.h);
+    row.classList.toggle("on",r.q>0);}
+  renderCalcResult();
+});
+document.getElementById("calc").addEventListener("change",e=>{
+  if(e.target.id==="c-days"){calcDays=+e.target.value;renderCalcResult();}
+});
+document.getElementById("calc").addEventListener("click",e=>{
+  if(e.target.id==="c-add"){calcRows.push({name:"",w:100,h:2,q:1,ic:"i-plug"});renderCalc();
+    const ins=document.querySelectorAll('#c-rows [data-f="name"]'); ins[ins.length-1]?.focus();return}
+  const d=e.target.closest("[data-del]"); if(d){calcRows.splice(+d.dataset.del,1);renderCalc();}
 });
 
 document.getElementById("yr").textContent=new Date().getFullYear();
