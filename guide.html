@@ -639,6 +639,16 @@ body.page-guide #learn-head{display:none}
 .lr-k .eq{unicode-bidi:isolate;white-space:nowrap}
 [dir=rtl] .lr-k .eq{display:block;text-align:right}
 [dir=rtl] .lr-k p+p{margin-top:.35rem}
+.lr-pw{margin-top:1rem;border:1px dashed #F59E0B;background:#FFFBEB;border-radius:14px;padding:1rem 1.1rem}
+.lr-pw h4{font-size:.98rem;color:var(--navy);margin-bottom:.6rem}
+.lr-pw2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.lr-pw2 p,.lr-pwc{font-size:.86rem;color:#475569;line-height:1.6;margin:0}
+.lr-pw2 p{background:#fff;border-radius:10px;padding:.6rem .75rem;border:1px solid #FDE68A}
+.lr-pwx{margin:.8rem 0 .5rem;background:#fff;border-radius:10px;padding:.6rem .75rem;border:1px solid #FDE68A}
+.lr-pwx small{display:block;font-weight:700;color:var(--navy);margin-bottom:.3rem;font-size:.82rem}
+.lr-pwx p{margin:.2rem 0;font-size:.88rem;color:#475569}.lr-pwx .eq{display:inline-block;font-weight:700;color:var(--navy);unicode-bidi:isolate;white-space:nowrap;margin-inline-end:.6rem}
+.lr-pwx small{text-transform:none;letter-spacing:0}
+@media (max-width:700px){.lr-pw2{grid-template-columns:1fr}}
 .lr-leg{font-size:.8rem;color:var(--muted);margin-top:.8rem;text-align:center}
 @media (max-width:760px){.lr-k .eq{white-space:normal}}
 .lr-t{font-size:.85rem;color:var(--muted);line-height:1.6}
@@ -1954,6 +1964,12 @@ const LT = {
    s3:"Calculer les batteries", s3f:"Capacité (Ah) = Énergie × (part de nuit + jours sans soleil) ÷ (Tension × Décharge max × Rendement)", s3t:"Le jour, les panneaux alimentent directement les appareils : les batteries couvrent la nuit (≈ 60 % de la consommation). On ne décharge une batterie GEL qu'à 50 % pour qu'elle dure longtemps ; le rendement batterie + onduleur ≈ 85 %.",
    s4:"Calculer les panneaux", s4f:"Puissance (W) = Énergie ÷ (Heures de soleil × 0,75)  ·  et au moins 10 % de la capacité des batteries (en Wh) pour bien les recharger", s4t:"Le coefficient 0,75 tient compte des pertes : chaleur, poussière, câbles, régulateur. Les heures de soleil sont des heures « plein soleil » (1 000 W/m²), pas la durée du jour.",
    s5:"Choisir l'onduleur", s5f:"Puissance ≥ Puissance totale × 1,25  ·  et ≥ (Puissance totale + 2 × plus gros moteur) ÷ 2", s5t:"Un moteur (frigo, pompe, clim) démarre à environ 3 fois sa puissance pendant 1 à 2 secondes ; un onduleur supporte environ 2 fois sa puissance pendant ce court instant. Sa tension d'entrée doit être la même que celle des batteries : on prend le plus petit modèle disponible dans cette tension.", integ:"Régulateur MPPT intégré à l'onduleur : pas de régulateur à acheter.",
+   pw_t:"PWM ou MPPT : pourquoi deux façons de calculer ?",
+   pw_pwm:"<b>Régulateur PWM</b> : il laisse passer le courant des panneaux tel quel vers les batteries. On le choisit avec le courant des panneaux : nombre de panneaux en parallèle × courant d'un panneau.",
+   pw_mppt:"<b>Régulateur MPPT</b> : il transforme la tension élevée des panneaux en tension des batteries, et le courant augmente d'autant. On le choisit avec le courant de sortie : puissance des panneaux ÷ tension des batteries.",
+   pw_ex:"Exemple : 4 panneaux de 400 W (11 A) en parallèle, batteries 24 V",
+   pw_e1:"Côté panneaux", pw_e2:"Côté batteries",
+   pw_c:"Un MPPT de 50 A plafonnerait à 50 A (≈ 1300 W) : il faut un MPPT de 60 A. En 12 V, les mêmes panneaux donneraient ≈ 133 A ! Avec un MPPT, vérifiez aussi la tension maximale des panneaux (Voc) et le courant d'entrée acceptés par le régulateur.",
    s6:"Choisir le régulateur de charge", s6f:"Courant de sortie MPPT (A) = Puissance des panneaux ÷ Tension des batteries", s6t:"Le calibre d'un régulateur MPPT est le courant qu'il envoie aux batteries, pas le courant des panneaux. On tolère 15 % de plus : les panneaux donnent rarement 100 % et le MPPT limite lui-même son courant. Au-delà de 69 A, on prend 2 régulateurs, ou un onduleur avec régulateur MPPT intégré. Un MPPT récupère jusqu'à 30 % d'énergie en plus qu'un PWM.",
    total:"Total", res:"Résultat", inday:"par jour", series:"en série", par:"en parallèle", bats12:"batteries 12 V", or:"soit",
    wiring:"Branchement", legend:"S = batteries en série (pour la tension) · P = rangées en parallèle (pour la capacité) · I = courant de charge.", need_pv:"Pour l'énergie", need_ch:"Pour recharger les batteries", keep:"on retient le plus grand",
@@ -1995,6 +2011,12 @@ const LT = {
    s3:"حساب البطاريات", s3f:"السعة (أمبير ساعي) = الطاقة × (نسبة الليل + أيام بلا شمس) ÷ (الجهد × عمق التفريغ × المردود)", s3t:"في النهار تغذّي الألواح الأجهزة مباشرة، والبطاريات تغطي الليل (حوالي 60% من الاستهلاك). لا نفرّغ بطارية GEL إلا إلى 50% حتى تعيش طويلاً، ومردود البطارية والمحوّل حوالي 85%.",
    s4:"حساب الألواح", s4f:"الاستطاعة (واط) = الطاقة ÷ (ساعات الشمس × 0.75) · وعلى الأقل 10% من سعة البطاريات (بالواط ساعي) لشحنها جيداً", s4t:"المعامل 0.75 يحسب الضياع: الحرارة، الغبار، الكوابل، المنظّم. ساعات الشمس هي ساعات «الشمس الكاملة» (1000 واط/م²) وليست طول النهار.",
    s5:"اختيار المحوّل (الأوندولور)", s5f:"الاستطاعة ≥ الاستطاعة الكلية × 1.25 · و ≥ (الاستطاعة الكلية + 2 × أكبر محرّك) ÷ 2", s5t:"المحرّك (ثلاجة، مضخة، مكيّف) يقلع بحوالي 3 أضعاف استطاعته لثانية أو ثانيتين، والمحوّل يتحمّل حوالي ضعف استطاعته خلال هذه اللحظة. يجب أن يكون جهد دخول المحوّل مساوياً لجهد البطاريات، فنأخذ أصغر نموذج متوفر بهذا الجهد.", integ:"منظّم MPPT مدمج في المحوّل: لا حاجة لشراء منظّم.",
+   pw_t:"PWM أو MPPT: لماذا طريقتان للحساب؟",
+   pw_pwm:"<b>منظّم PWM</b>: يمرّر تيار الألواح كما هو إلى البطاريات. نختاره بتيار الألواح: عدد الألواح على التوازي × تيار اللوح الواحد.",
+   pw_mppt:"<b>منظّم MPPT</b>: يحوّل جهد الألواح المرتفع إلى جهد البطاريات، فيرتفع التيار بنفس النسبة. نختاره بتيار الخروج: استطاعة الألواح ÷ جهد البطاريات.",
+   pw_ex:"مثال: 4 ألواح 400 واط (11 أمبير) على التوازي، بطاريات 24 فولط",
+   pw_e1:"جهة الألواح", pw_e2:"جهة البطاريات",
+   pw_c:"منظّم MPPT بـ 50 أمبير يتوقف عند 50 أمبير (حوالي 1300 واط): نحتاج MPPT بـ 60 أمبير. وعلى 12 فولط تعطي نفس الألواح حوالي 133 أمبير! ومع MPPT تأكّد أيضاً من أقصى جهد للألواح (Voc) وتيار الدخول المسموح بهما في المنظّم.",
    s6:"اختيار منظّم الشحن", s6f:"تيار خروج MPPT (أمبير) = استطاعة الألواح ÷ جهد البطاريات", s6t:"عيار منظّم MPPT هو التيار الذي يرسله إلى البطاريات، وليس تيار الألواح. نقبل 15% زيادة: الألواح نادراً ما تعطي 100%، ومنظّم MPPT يحدّ تياره بنفسه. فوق 69 أمبير نأخذ منظّمين، أو محوّلاً فيه منظّم MPPT مدمج. منظّم MPPT يستخرج طاقة أكثر بحوالي 30% مقارنة بـ PWM.",
    total:"المجموع", res:"النتيجة", inday:"في اليوم", series:"على التسلسل", par:"على التوازي", bats12:"بطاريات 12 فولط", or:"أي",
    wiring:"طريقة الربط", legend:"S = بطاريات على التسلسل (لرفع الجهد) · P = صفوف على التوازي (لزيادة السعة) · I = تيار الشحن.", need_pv:"لتغطية الاستهلاك", need_ch:"لشحن البطاريات", keep:"نأخذ القيمة الأكبر",
@@ -2102,7 +2124,9 @@ function renderLearnSteps(){
   const s5 = ln("",`${nf(R.P)} × 1,25 = ${nf(R.n1)} W`) + ln("",`(${nf(R.P)} + 2 × ${nf(R.Pm)}) ÷ 2 = ${nf(R.n2)} W`)
            + ln(lt("res"),R.inv?`${nf(R.inv)} W – ${R.V} V`:"> 5 000 W","lr-r");
   const s6 = ln("",`${nf(R.pv)} ÷ ${R.V} = ${nf(R.I,1)} A`)
-           + (R.integ?`<p class="lr-r">${lt("integ")}</p>`:ln(lt("res"),`${R.nr>1?R.nr+" × ":""}MPPT ${R.reg} A – ${R.V} V`,"lr-r"));
+           + (R.integ?`<p class="lr-r">${lt("integ")}</p>`:ln(lt("res"),`${R.nr>1?R.nr+" × ":""}MPPT ${R.reg} A – ${R.V} V`,"lr-r"))
+           + `<div class="lr-pw"><h4>${lt("pw_t")}</h4><div class="lr-pw2"><p>${lt("pw_pwm")}</p><p>${lt("pw_mppt")}</p></div>
+              <div class="lr-pwx"><small>${lt("pw_ex")}</small><p><b>${lt("pw_e1")} :</b> <span class="eq" dir="ltr">4 × 11 A = 44 A</span> <span class="eq" dir="ltr">≈ 37 V × 44 A ≈ 1600 W</span></p><p><b>${lt("pw_e2")} :</b> <span class="eq" dir="ltr">1600 W ÷ 24 V ≈ 67 A</span></p></div><p class="lr-pwc">${lt("pw_c")}</p></div>`;
   box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4)+step(5,"s5",s5)+step(6,"s6",s6)
     + `<p class="lr-leg">${lt("legend")}</p>`;
   renderWiring();
