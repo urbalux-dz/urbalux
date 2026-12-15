@@ -40,6 +40,7 @@ a{color:inherit;text-decoration:none}
 .btn svg{width:1.15em;height:1.15em}
 .btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#0F8F32;transform:translateY(-2px)}
 .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-ghost-d{border:1.5px solid var(--line);color:var(--navy);background:#fff;cursor:pointer;font-family:inherit}.btn-ghost-d:hover{border-color:var(--blue);color:var(--blue)}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d)}
 .eyebrow{display:inline-flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
 .eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--green)}
@@ -236,7 +237,8 @@ body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme
 .back:hover{background:rgba(255,255,255,.1)}
 .back svg{width:16px;height:16px;transform:scaleX(-1)}
 [dir=rtl] .back svg{transform:none}
-.g-body{display:grid;grid-template-columns:260px 1fr;gap:1.6rem;margin-top:1.6rem;align-items:start}
+.g-body{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.6rem;margin-top:1.6rem;align-items:start}
+.g-body>*{min-width:0}
 .g-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:.8rem;position:sticky;top:92px}
 .g-side h4{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);padding:.7rem .6rem .3rem}
 .g-side a{display:flex;justify-content:space-between;gap:.5rem;padding:.55rem .7rem;border-radius:10px;font-size:.88rem;color:var(--ink)}
@@ -262,7 +264,7 @@ body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme
 .g-chips{display:none}
 @media (max-width:1024px){.groups{grid-template-columns:repeat(3,1fr)}.items{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:860px){
-  .g-body{grid-template-columns:1fr;margin-top:1rem}.g-side{display:none}
+  .g-body{grid-template-columns:minmax(0,1fr);margin-top:1rem}.g-side{display:none}
   .g-chips{display:flex;gap:.5rem;overflow-x:auto;padding:1rem 0 .2rem;scrollbar-width:none}
   .g-chips a{flex:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45em 1em;font-size:.84rem;font-weight:500;white-space:nowrap}
   .g-chips a.on{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -460,6 +462,77 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .c-days{justify-content:space-between}
   .c-form{grid-template-columns:1fr}
   .c-tabs button{flex:1 1 0;justify-content:center;padding:.7em .8em;font-size:.86rem}
+}
+
+/* fiche produit */
+.item .im{position:relative;cursor:pointer}
+.item h3{cursor:pointer}
+.item .ft{position:absolute;top:.55rem;inset-inline-start:.55rem;background:var(--navy);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.03em;padding:.32em .65em;border-radius:999px;display:flex;align-items:center;gap:.35em}
+.item .ft::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green-l)}
+.item .det{background:none;border:0;padding:0;font:600 .8rem var(--font);color:var(--blue);cursor:pointer;text-align:start;display:flex;align-items:center;gap:.3em}
+.item .det:hover{text-decoration:underline}
+.pm{position:fixed;inset:0;z-index:200;background:rgba(7,26,63,.6);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:3vh 3vw;overflow-y:auto}
+.pm.on{display:flex;animation:pmIn .2s ease}
+@keyframes pmIn{from{opacity:0}to{opacity:1}}
+.pm-box{position:relative;background:#fff;border-radius:22px;width:min(1080px,100%);box-shadow:0 30px 80px rgba(7,26,63,.35);overflow:hidden;animation:pmUp .25s ease}
+@keyframes pmUp{from{transform:translateY(18px)}to{transform:none}}
+.pm-x{position:absolute;top:.8rem;inset-inline-end:.8rem;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:var(--bg);color:var(--navy);font-size:1.6rem;line-height:1;cursor:pointer}
+.pm-x:hover{background:var(--line)}
+.pm-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);border-bottom:1px solid var(--line)}
+.pm-img{background:#fff;display:grid;place-items:center;padding:1.5rem;border-inline-end:1px solid var(--line);min-height:320px}
+.pm-img img{max-width:100%;max-height:380px;object-fit:contain}
+.pm-top{padding:2rem 2rem 1.6rem;display:flex;flex-direction:column;gap:.75rem}
+.pm-grp{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.pm-top h2{font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.2;color:var(--navy);font-weight:800;padding-inline-end:2.5rem;unicode-bidi:plaintext;text-align:start}
+.pm-sub{color:var(--muted);font-size:.95rem;line-height:1.6}
+.pm-hl{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:.3rem}
+.pm-hl div{background:var(--bg);border-radius:12px;padding:.7rem .85rem;border-inline-start:3px solid var(--blue)}
+.pm-hl small{display:block;color:var(--muted);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.pm-hl b{color:var(--navy);font-size:1.02rem}
+.pm-acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+.pm-acts .btn{padding:.75em 1.2em;font-size:.9rem}
+.pm-acts .btn svg{width:18px;height:18px}
+.pm-body{padding:1.6rem 2rem 2rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem}
+.pm-body>*{min-width:0}
+.pm-body h3{font-size:1.05rem;color:var(--navy);display:flex;align-items:center;gap:.5em}
+.pm-body h3::before{content:"";width:4px;height:1.1em;background:var(--blue);border-radius:2px}
+.spec{width:100%;border-collapse:collapse;font-size:.9rem}
+.spec th,.spec td{padding:.6rem .85rem;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+.spec tr.sec td{background:var(--navy);color:#fff;font-weight:700;font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;padding:.5rem .85rem;border:0}
+.spec tr:not(.sec) td:first-child{color:var(--muted);width:38%;font-weight:500}
+.spec tr:not(.sec) td{color:var(--ink)}
+.spec tr:not(.sec):nth-child(even) td{background:#FAFBFD}
+.spec thead th{background:var(--bg);color:var(--navy);font-size:.8rem;font-weight:700}
+.spec thead th:not(:first-child),.spec tr:not(.sec) td.v{font-weight:600;color:var(--navy)}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.rng td,.rng th{white-space:nowrap}
+.rng tbody tr.hi td{background:#E8EFFE !important;color:var(--blue);font-weight:700}
+.rng td:first-child{font-weight:700;color:var(--navy)}
+.pm-note{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:.35rem}
+.pm-use{background:#E6F7EB;color:#0E5F24;border-radius:12px;padding:.8rem 1rem;font-size:.9rem}
+.pm-use b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.2rem}
+.pm-none{background:var(--bg);border-radius:14px;padding:1.2rem;color:var(--muted);font-size:.95rem;line-height:1.6}
+.pm-fr{direction:ltr;text-align:left}
+body.pm-open{overflow:hidden}
+@media (max-width:860px){
+  .pm{padding:0}
+  .pm-box{border-radius:0;min-height:100%}
+  .pm-head{grid-template-columns:1fr}
+  .pm-img{border-inline-end:0;border-bottom:1px solid var(--line);min-height:0;padding:3.2rem 1rem 1rem}
+  .pm-img img{max-height:260px}
+  .pm-top{padding:1.2rem 1.1rem}
+  .pm-body{padding:1.2rem 1.1rem 6rem}
+  .pm-acts{position:sticky;bottom:0}
+  .spec{font-size:.84rem}.spec th,.spec td{padding:.55rem .6rem}
+  .spec tr:not(.sec) td:first-child{width:44%}
+}
+@media print{
+  body.pm-open>*:not(#pm){display:none !important}
+  .pm{position:static;background:none;padding:0;display:block}
+  .pm-box{box-shadow:none;border-radius:0;width:100%}
+  .pm-x,.pm-acts,.wa,.top{display:none !important}
+  .tblw{overflow:visible}
+  .spec tr.sec td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -784,7 +857,9 @@ footer .logo img{height:44px;margin-bottom:1rem}
 <a class="wa waLink" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <button class="top" id="top" aria-label="Haut de page"><svg><use href="#i-up"/></svg></button>
 
+<div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button class="pm-x" id="pm-x" aria-label="Fermer">×</button><div id="pm-c"></div></div></div>
 <script src="catalogue.js"></script>
+<script src="fiches.js"></script>
 <script>
 /* ===================== CONFIGURATION (modifier ici) ===================== */
 const CONFIG = {
@@ -804,9 +879,9 @@ const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa",
 
 /* ===================== TEXTES FR / AR ===================== */
 const T = {
- fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", products:"produits", power:"Puissance", results:"Résultats", all_ranges:"Toutes les gammes", search_in:"Rechercher dans cette gamme…", other:"Autre / plusieurs produits", choose:"Choisir…", sl_range:"Voir la gamme" },
+ fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", products:"produits", power:"Puissance", results:"Résultats", all_ranges:"Toutes les gammes", search_in:"Rechercher dans cette gamme…", other:"Autre / plusieurs produits", choose:"Choisir…", sl_range:"Voir la gamme", ft:"Fiche technique", ft_see:"Voir la fiche technique", ft_specs:"Caractéristiques techniques", ft_use:"Applications", ft_print:"Imprimer / PDF", ft_req:"Recevoir la fiche technique", ft_none:"La fiche technique détaillée de ce produit est disponible sur demande. Écrivez-nous sur WhatsApp : nous vous l'envoyons avec le prix et la disponibilité.", ft_wa:"je voudrais la fiche technique de : ", ft_src:"Données techniques fournisseur, à titre indicatif. Pour un projet, nous confirmons les valeurs avec vous.", ft_lang:"" },
  ar:{
-  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", products:"منتوج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هاد المجموعة…", other:"آخر / بزاف منتجات", choose:"اختر…", sl_range:"شوف المجموعة",
+  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", products:"منتوج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هاد المجموعة…", other:"آخر / بزاف منتجات", choose:"اختر…", sl_range:"شوف المجموعة", ft:"فيش تقنية", ft_see:"شوف الفيش التقنية", ft_specs:"الخصائص التقنية", ft_use:"الاستعمالات", ft_print:"طباعة / PDF", ft_req:"اطلب الفيش التقنية", ft_none:"الفيش التقنية المفصّلة تاع هاد المنتوج متوفرة عند الطلب. ابعثلنا في واتساب ونبعثوهالك مع السعر والتوفر.", ft_wa:"حاب الفيش التقنية تاع: ", ft_src:"معلومات تقنية من المورّد، للاستئناس. في المشاريع نأكدو معاك القيم.", ft_lang:"الخصائص التقنية مكتوبة بالفرنسية كيما في الفيش الأصلية.",
   nav_home:"الرئيسية", nav_products:"المنتجات", nav_services:"الخدمات", nav_projects:"إنجازاتنا", nav_about:"من نحن", nav_contact:"اتصل بنا",
   cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
   hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
@@ -844,12 +919,14 @@ document.querySelectorAll("[data-ph]").forEach(el=>{T.fr[el.dataset.ph]=el.place
 let lang = localStorage.getItem("ux_lang") || "fr";
 let curCat = "all";
 const t = k => (T[lang][k] ?? T.fr[k] ?? k);
+let pmIdx=-1;
 const L = o => o[lang] || o.fr;
 const wa = txt => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
 const icon = id => `<svg><use href="#${id}"/></svg>`;
 const catOf = id => CATS.find(c=>c.id===id);
 
 function render(){
+  if(pmIdx>=0) setTimeout(()=>openProduct(pmIdx,false));
   document.documentElement.lang = lang;
   document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i]").forEach(el=>{
@@ -944,10 +1021,61 @@ function renderGamme(gid, query){
   document.getElementById("g-pw").innerHTML = pws.length>1 ? `<span class="lbl">${t("power")} :</span><button data-pw="" class="${!curPw?"on":""}">${t("all")}</button>`+pws.map(v=>`<button data-pw="${v}" class="${curPw===v?"on":""}">${v}</button>`).join("") : "";
   document.getElementById("g-count").textContent = `${list.length} ${t("products")}`;
   document.getElementById("g-items").innerHTML = list.map(p=>`
-    <article class="item"><div class="im"><img src="${IMG(p.i)}" alt="${p.n}" loading="lazy"></div>
-      <div class="ib"><h3>${p.n}</h3><a target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.n)}">${icon("i-wa")}${t("ask")}</a></div></article>`).join("");
+    <article class="item" data-p="${CATALOG.indexOf(p)}"><div class="im" data-open>${SPECS[p.n]?`<span class="ft">${t("ft")}</span>`:""}<img src="${IMG(p.i)}" alt="${p.n}" loading="lazy"></div>
+      <div class="ib"><h3 data-open>${p.n}</h3>${SPECS[p.n]?`<button class="det" data-open>${t("ft_see")} →</button>`:""}<a target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.n)}">${icon("i-wa")}${t("ask")}</a></div></article>`).join("");
   document.getElementById("g-empty").style.display = list.length?"none":"block";
 }
+
+/* ---------- fiche produit (fenêtre) ---------- */
+const escH = v => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function specRows(f){
+  const nv = f.v ? f.v.length : 0;
+  let h = nv ? `<thead><tr><th></th>${f.v.map(x=>`<th>${x}</th>`).join("")}</tr></thead>` : "";
+  h += "<tbody>"+f.s.map(r=>{
+    if(r[0][0]==="#") return `<tr class="sec"><td colspan="${nv?nv+1:2}">${escH(r[0].slice(1))}</td></tr>`;
+    const v=r[1];
+    if(Array.isArray(v)) return `<tr><td>${escH(r[0])}</td>${v.map(x=>`<td class="v">${escH(x)}</td>`).join("")}</tr>`;
+    return `<tr><td>${escH(r[0])}</td><td class="v" ${nv?`colspan="${nv}"`:""}>${escH(v)}</td></tr>`;
+  }).join("")+"</tbody>";
+  return `<div class="tblw"><table class="spec">${h}</table></div>`;
+}
+function openProduct(idx, push=true){
+  const p=CATALOG[idx]; if(!p) return;
+  const g=GROUPS.find(x=>x.id===p.g), f=SPECS[p.n];
+  const ask=wa(t("wa_hello")+t("wa_price")+p.n), req=wa(t("wa_hello")+t("ft_wa")+p.n);
+  const fr = lang==="ar" ? ' class="pm-fr" dir="ltr" lang="fr"' : "";
+  let html=`<div class="pm-head"><div class="pm-img"><img src="${IMG(p.i)}" alt="${escH(p.n)}"></div>
+    <div class="pm-top"><span class="pm-grp">${g?GN(g):""}</span><h2 id="pm-t">${escH(p.n)}</h2>
+    ${f?`<p class="pm-sub"${fr}>${escH(f.sub)}</p><div class="pm-hl"${fr}>${f.hl.map(([k,v])=>`<div><small>${escH(k)}</small><b>${escH(v)}</b></div>`).join("")}</div>`:`<p class="pm-none">${t("ft_none")}</p>`}
+    <div class="pm-acts"><a class="btn btn-green" target="_blank" rel="noopener" href="${ask}">${icon("i-wa")}${t("ask")}</a>
+    ${f?`<button class="btn btn-ghost-d" id="pm-print">${t("ft_print")}</button>`:`<a class="btn btn-ghost-d" target="_blank" rel="noopener" href="${req}">${t("ft_req")}</a>`}</div></div></div>`;
+  if(f){
+    html+=`<div class="pm-body"><div><h3>${t("ft_specs")}</h3>${t("ft_lang")?`<p class="pm-note" style="margin:.2rem 0 .7rem">${t("ft_lang")}</p>`:""}<div${fr}>${specRows(f)}</div></div>`;
+    if(f.t) html+=`<div${fr}><h3>${escH(f.t.cap)}</h3><div class="tblw"><table class="spec rng"><thead><tr>${f.t.h.map(x=>`<th>${escH(x)}</th>`).join("")}</tr></thead><tbody>${f.t.r.map((r,i)=>`<tr class="${i===f.t.hi?"hi":""}">${r.map(c=>`<td>${escH(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+    if(f.use) html+=`<div class="pm-use"><b>${t("ft_use")}</b><span${fr}>${escH(f.use)}</span></div>`;
+    html+=`<div class="pm-note">${f.note?`<span${fr}>* ${escH(f.note)}</span>`:""}<span>${t("ft_src")}</span></div></div>`;
+  }
+  document.getElementById("pm-c").innerHTML=html;
+  const pm=document.getElementById("pm"); pm.classList.add("on"); pm.setAttribute("aria-hidden","false"); pm.scrollTop=0;
+  document.body.classList.add("pm-open"); pmIdx=idx;
+  if(push) history.pushState({pm:idx},"");
+}
+function closeProduct(fromPop){
+  if(pmIdx<0) return;
+  const pm=document.getElementById("pm"); pm.classList.remove("on"); pm.setAttribute("aria-hidden","true");
+  document.body.classList.remove("pm-open"); pmIdx=-1;
+  if(!fromPop && history.state && history.state.pm!==undefined) history.back();
+}
+addEventListener("popstate",()=>closeProduct(true));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeProduct(); });
+document.getElementById("pm").addEventListener("click",e=>{
+  if(e.target.id==="pm"||e.target.closest("#pm-x")) return closeProduct();
+  if(e.target.closest("#pm-print")) window.print();
+});
+document.getElementById("g-items").addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]"); if(!o) return;
+  openProduct(+o.closest(".item").dataset.p);
+});
 let lastRoute="";
 function route(scroll=true){
   const h=decodeURIComponent(location.hash.slice(1));

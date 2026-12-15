@@ -180,7 +180,7 @@ const CATALOG = [
 {"n": "Luminaire solaire All-in-One 16 LED", "g": "lum-sol", "i": "lum-sol-09.jpg"},
 {"n": "Luminaire solaire intégré 80W", "g": "lum-sol", "i": "lum-sol-10.jpg"},
 {"n": "Luminaire solaire 8 modules 80W", "g": "lum-sol", "i": "lum-sol-11.jpg"},
-{"n": "Luminaire solaire intégré grand modèle", "g": "lum-sol", "i": "lum-sol-12.jpg"},
+{"n": "Luminaire solaire All-in-One 120W (12 modules)", "g": "lum-sol", "i": "lum-sol-12.jpg"},
 {"n": "Luminaire solaire avec panneau intégré", "g": "lum-sol", "i": "lum-sol-13.jpg"},
 {"n": "Luminaire solaire 3 modules", "g": "lum-sol", "i": "lum-sol-14.jpg"},
 {"n": "Luminaire solaire 90W", "g": "lum-sol", "i": "lum-sol-15.jpg"},
