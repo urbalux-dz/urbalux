@@ -85,8 +85,8 @@ SPECS["Luminaire solaire intégré 80W"] = {
 
 SPECS["Luminaire solaire All-in-One 150W"] = {
   sub:"Luminaire solaire tout-en-un 3 modules LED, batterie lithium LiFePO4, sans câblage.",
-  hl:[["Flux lumineux","15 000 – 16 000 lm"],["Autonomie","20 à 24 h"],["Étanchéité","IP65"],["Garantie","2 ans"]],
-  s:[["#Optique"],["Puissance","150 W"],["Source lumineuse","LED SMD 5050"],["Flux lumineux","15 000 – 16 000 lm"],["Efficacité lumineuse","150 – 160 lm/W"],["Température de couleur","8 000 K"],["Angle d'éclairage","120°"],["Dégradation lumineuse","≤ 30 % après 25 000 h"],
+  hl:[["Flux lumineux","≈ 15 000 lm"],["Autonomie","20 à 24 h"],["Étanchéité","IP65"],["Garantie","2 ans"]],
+  s:[["#Optique"],["Puissance","150 W"],["Source lumineuse","LED SMD 5050"],["Flux lumineux","≈ 15 000 lm"],["Efficacité lumineuse","100 lm/W"],["Température de couleur","8 000 K"],["Angle d'éclairage","120°"],["Dégradation lumineuse","≤ 30 % après 25 000 h"],
      ["#Alimentation solaire"],["Panneau solaire","6 V / 45 W monocristallin"],["Batterie","Lithium LiFePO4 3,2 V / 50 Ah"],["Temps de charge","8 à 10 h"],["Autonomie","20 à 24 h"],
      ["#Fonctionnement"],["Mode","100 % en présence · 30 % sans présence (12 h)"],
      ["#Installation"],["Hauteur d'installation","8 à 10 m"],["Dimensions","1 100 × 280 × 50 mm"],["Matériau","Alliage d'aluminium"],["Indice de protection","IP65"],["Durée de vie","50 000 h"]],
@@ -94,8 +94,8 @@ SPECS["Luminaire solaire All-in-One 150W"] = {
 
 SPECS["Luminaire solaire All-in-One 200W"] = {
   sub:"Luminaire solaire tout-en-un 4 modules LED, batterie lithium LiFePO4, sans câblage.",
-  hl:[["Flux lumineux","12 000 – 13 000 lm"],["Autonomie","20 à 24 h"],["Étanchéité","IP65"],["Garantie","2 ans"]],
-  s:[["#Optique"],["Puissance","200 W"],["Source lumineuse","LED SMD 3030"],["Flux lumineux","12 000 – 13 000 lm"],["Température de couleur","8 000 K"],["Angle d'éclairage","120°"],["Dégradation lumineuse","≤ 30 % après 25 000 h"],
+  hl:[["Flux lumineux","≈ 20 000 lm"],["Autonomie","20 à 24 h"],["Étanchéité","IP65"],["Garantie","2 ans"]],
+  s:[["#Optique"],["Puissance","200 W"],["Source lumineuse","LED SMD 3030"],["Flux lumineux","≈ 20 000 lm"],["Efficacité lumineuse","100 lm/W"],["Température de couleur","8 000 K"],["Angle d'éclairage","120°"],["Dégradation lumineuse","≤ 30 % après 25 000 h"],
      ["#Alimentation solaire"],["Panneau solaire","6 V / 52 W monocristallin"],["Batterie","Lithium LiFePO4 3,2 V / 50 Ah"],["Temps de charge","8 à 10 h"],["Autonomie","20 à 24 h"],
      ["#Fonctionnement"],["Mode","100 % en présence · 30 % sans présence (12 h)"],
      ["#Installation"],["Hauteur d'installation","8 à 10 m"],["Dimensions","1 200 × 320 × 150 mm"],["Matériau","Alliage d'aluminium"],["Indice de protection","IP65"],["Durée de vie","50 000 h"]],
