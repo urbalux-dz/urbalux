@@ -325,6 +325,15 @@ textarea{min-height:110px;resize:vertical}
 .fnote{grid-column:1/-1;font-size:.78rem;color:var(--muted);text-align:center}
 
 /* footer */
+.brands{background:#fff;border-top:1px solid #E6ECF3;padding:30px 0;overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.br-track{display:flex;width:max-content;animation:brs 45s linear infinite}
+.brands:hover .br-track{animation-play-state:paused}
+.br-set{display:flex;align-items:center;gap:72px;padding-right:72px}
+.br-set img{width:auto;max-width:none;filter:grayscale(1);opacity:.55;transition:filter .3s,opacity .3s}
+.br-set img:hover{filter:none;opacity:1}
+@keyframes brs{to{transform:translateX(-50%)}}
+@media (max-width:640px){.brands{padding:22px 0}.br-set{gap:44px;padding-right:44px}.br-set img{zoom:.62}.br-track{animation-duration:32s}}
+@media (prefers-reduced-motion:reduce){.br-track{animation:none;width:auto}.br-set{flex-wrap:wrap;justify-content:center;gap:28px 44px;padding:0 20px}.br-set[aria-hidden]{display:none}.brands{-webkit-mask-image:none;mask-image:none}}
 footer{background:var(--navy);color:#AFC0DA;padding:64px 0 24px;font-size:.9rem}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
 footer h4{color:#fff;margin-bottom:1rem;font-size:1rem}
@@ -1066,6 +1075,10 @@ body.page-guide #learn-head{display:none}
     </form>
   </div>
 </section>
+
+<div class="brands">
+  <div class="br-track"><div class="br-set"><img src="img/marques/peimar.webp" alt="Peimar" width="225" height="27" loading="lazy" decoding="async"><img src="img/marques/ja-solar.webp" alt="JA Solar" width="185" height="33" loading="lazy" decoding="async"><img src="img/marques/epever.webp" alt="EPEVER" width="134" height="44" loading="lazy" decoding="async"><img src="img/marques/must.webp" alt="MUST" width="140" height="43" loading="lazy" decoding="async"><img src="img/marques/invt.webp" alt="INVT" width="120" height="50" loading="lazy" decoding="async"><img src="img/marques/omic.webp" alt="OMIC Electronics" width="139" height="43" loading="lazy" decoding="async"><img src="img/marques/ritar.webp" alt="RITAR" width="98" height="50" loading="lazy" decoding="async"><img src="img/marques/jntech.webp" alt="Jntech" width="161" height="38" loading="lazy" decoding="async"><img src="img/marques/solax.webp" alt="SolaX Power" width="149" height="41" loading="lazy" decoding="async"><img src="img/marques/enertech.webp" alt="Enertech" width="107" height="50" loading="lazy" decoding="async"></div><div class="br-set" aria-hidden="true"><img src="img/marques/peimar.webp" alt="" width="225" height="27" loading="lazy" decoding="async"><img src="img/marques/ja-solar.webp" alt="" width="185" height="33" loading="lazy" decoding="async"><img src="img/marques/epever.webp" alt="" width="134" height="44" loading="lazy" decoding="async"><img src="img/marques/must.webp" alt="" width="140" height="43" loading="lazy" decoding="async"><img src="img/marques/invt.webp" alt="" width="120" height="50" loading="lazy" decoding="async"><img src="img/marques/omic.webp" alt="" width="139" height="43" loading="lazy" decoding="async"><img src="img/marques/ritar.webp" alt="" width="98" height="50" loading="lazy" decoding="async"><img src="img/marques/jntech.webp" alt="" width="161" height="38" loading="lazy" decoding="async"><img src="img/marques/solax.webp" alt="" width="149" height="41" loading="lazy" decoding="async"><img src="img/marques/enertech.webp" alt="" width="107" height="50" loading="lazy" decoding="async"></div></div>
+</div>
 
 <footer>
   <div class="wrap">
