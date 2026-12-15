@@ -70,7 +70,7 @@ SPECS["Luminaire solaire All-in-One 100W"] = {
 SPECS["Luminaire solaire All-in-One 60W"] = {
   sub:"Luminaire solaire tout-en-un avec capteur crépusculaire et détecteur de présence PIR.",
   hl:[["Flux lumineux","6 400 lm"],["Autonomie","18 h"],["Batterie","12,8 V 33 Ah"],["Garantie","3 ans"]],
-  s:[["#Optique"],["Puissance","60 W"],["LED","120 LED SMD 3030 Philips"],["Efficacité lumineuse","150 – 160 lm/W"],["Flux lumineux","6 400 lm"],
+  s:[["#Optique"],["Puissance","60 W"],["LED","120 LED SMD 3030 Philips"],["Flux lumineux","6 400 lm"],
      ["#Alimentation solaire"],["Panneau solaire","18 V / 70 W"],["Batterie","12,8 V / 33 Ah"],["Temps de charge","6 à 7 h"],["Autonomie (décharge)","18 h"],
      ["#Général"],["Mode d'éclairage","Capteur de lumière + détecteur PIR"],["Matériau","Aluminium"],["Dimensions","789 × 367 × 63,5 mm"],["Durée de vie","30 000 h"],["Conformité","CE, RoHS"]],
   use:"Rues, ruelles, cités, parkings, cours et entrées." };
@@ -79,7 +79,7 @@ SPECS["Luminaire solaire intégré 80W"] = {
   sub:"Luminaire solaire intégré : panneau, batterie LiFePO4 et LED dans un seul corps en aluminium étanche.",
   hl:[["Flux lumineux","10 000 lm"],["Autonomie","7 nuits"],["Étanchéité","IP65"],["Hauteur","7 à 9 m"]],
   s:[["#Optique"],["Puissance LED","80 W"],["Flux lumineux","10 000 lm"],["Température de couleur","6 500 K"],
-     ["#Alimentation solaire"],["Panneau solaire","80 W"],["Batterie","LiFePO4 172 Ah / 12,8 V"],["Temps de charge","10 à 12 h"],["Autonomie","7 nuits"],
+     ["#Alimentation solaire"],["Panneau solaire","80 W"],["Batterie","LiFePO4 17,2 Ah / 12,8 V"],["Temps de charge","10 à 12 h"],["Autonomie","7 nuits"],
      ["#Installation"],["Hauteur d'installation","7 à 9 m"],["Distance entre 2 poteaux","15 m"],["Dimensions","1 370 × 380 × 85 mm"],["Matériaux","Aluminium / verre"],["Indice d'étanchéité","IP65"]],
   use:"Routes et voiries, parkings, zones industrielles, lotissements, espaces publics et parcs." };
 
@@ -103,16 +103,16 @@ SPECS["Luminaire solaire All-in-One 200W"] = {
 
 SPECS["Luminaire solaire 8 modules 80W"] = {
   sub:"Luminaire solaire tout-en-un 8 modules SMD, corps aluminium étanche IP67.",
-  hl:[["Flux lumineux","15 000 lm"],["Autonomie","24 h"],["Étanchéité","IP67"],["Hauteur","5 à 8 m"]],
-  s:[["#Optique"],["Puissance","80 W"],["Type de LED","SMD · 8 modules"],["Flux lumineux","15 000 lm"],
+  hl:[["Flux lumineux","≈ 8 000 lm"],["Autonomie","24 h"],["Étanchéité","IP67"],["Hauteur","5 à 8 m"]],
+  s:[["#Optique"],["Puissance","80 W"],["Type de LED","SMD · 8 modules"],["Flux lumineux","≈ 8 000 lm"],["Efficacité lumineuse","100 lm/W"],["Température de couleur","7 500 K"],
      ["#Alimentation solaire"],["Panneau solaire","80 W monocristallin"],["Batterie","3,2 V / 50 Ah"],["Temps de recharge","7 à 9 h"],["Autonomie d'éclairage","24 h"],
      ["#Installation"],["Hauteur d'installation","5 à 8 m"],["Distance entre 2 poteaux","10 à 20 m"],["Dimensions","1 100 × 380 mm"],["Matière","Aluminium"],["Indice d'étanchéité","IP67"],["Température de fonctionnement","−20 °C à +60 °C"]],
   use:"Autoroutes, places publiques, usines, écoles, administrations." };
 
 SPECS["Luminaire solaire All-in-One 120W (12 modules)"] = {
   sub:"Luminaire solaire tout-en-un 120 W, 12 modules SMD, corps aluminium étanche IP67.",
-  hl:[["Puissance","120 W"],["Flux lumineux","25 000 lm"],["Étanchéité","IP67"],["Hauteur","5 à 8 m"]],
-  s:[["#Optique"],["Puissance","120 W"],["Type de LED","SMD · 12 modules"],["Flux lumineux","25 000 lm"],
+  hl:[["Puissance","120 W"],["Flux lumineux","≈ 12 000 lm"],["Étanchéité","IP67"],["Hauteur","5 à 8 m"]],
+  s:[["#Optique"],["Puissance","120 W"],["Type de LED","SMD · 12 modules"],["Flux lumineux","≈ 12 000 lm"],["Efficacité lumineuse","100 lm/W"],["Température de couleur","7 500 K"],
      ["#Alimentation solaire"],["Panneau solaire","100 W monocristallin"],["Batterie","3,2 V / 70 Ah"],["Temps de recharge","7 à 9 h"],["Autonomie d'éclairage","24 h"],
      ["#Installation"],["Hauteur d'installation","5 à 8 m"],["Distance entre 2 poteaux","10 à 20 m"],["Dimensions","1 320 × 380 mm"],["Matière","Aluminium"],["Indice d'étanchéité","IP67"],["Température de fonctionnement","−20 °C à +60 °C"]],
   use:"Autoroutes, places publiques, usines, écoles, administrations." };
