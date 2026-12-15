@@ -7,8 +7,17 @@
 <meta name="description" content="URBALUX, votre partenaire en éclairage public et énergie solaire : luminaires LED et solaires, projecteurs, kits solaires, pompage. Étude, fourniture, installation et service après-vente partout en Algérie.">
 <meta property="og:title" content="URBALUX · Éclairage public & énergie solaire">
 <meta property="og:description" content="Luminaires LED et solaires, projecteurs, kits solaires et pompage. Devis rapide partout en Algérie.">
-<meta property="og:image" content="img/logo.png">
-<link rel="icon" href="img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://urbalux.netlify.app/">
+<meta property="og:image" content="https://urbalux.netlify.app/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://urbalux.netlify.app/img/og-image.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#071A3F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -75,6 +84,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 .hero-logo{display:block;height:84px;width:auto;margin:0 0 1.2rem}
 .hero p.sub-m{display:none}
 .hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 2.4rem}
+.btn-calc{border-color:var(--green-l);color:#fff}.btn-calc svg{color:var(--green-l)}.btn-calc:hover{background:rgba(45,212,94,.12)}
 .badges{display:flex;gap:1.6rem;flex-wrap:wrap}
 .badge{display:flex;gap:.65rem;align-items:center;font-size:.9rem;color:#DCE5F5}
 .badge i{width:38px;height:38px;border-radius:11px;background:rgba(45,212,94,.14);display:grid;place-items:center;color:var(--green-l)}
@@ -168,7 +178,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 /* page gamme */
 #gamme-view{display:none;background:var(--bg);padding:0 0 70px}
 body.in-gamme #gamme-view{display:block}
-body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #pourquoi,body.in-gamme #realisations{display:none}
+body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #pourquoi{display:none}
 .g-head{background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,#123B91);color:#fff;padding:34px 0 40px}
 .crumbs{font-size:.84rem;color:#AFC0DA;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
 .crumbs a:hover{color:#fff}.crumbs b{color:#fff;font-weight:600}
@@ -234,19 +244,16 @@ body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme
 .pt i{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(45,212,94,.15);color:var(--green-l);display:grid;place-items:center}
 .pt svg{width:22px;height:22px}
 .pt h3{font-size:1rem;margin-bottom:.15rem}.pt p{font-size:.88rem;color:#C9D5EA}
+.stats{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat{flex:1 1 170px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:1.1rem 1.3rem}
+.stat b{display:block;font-size:2.6rem;line-height:1;font-weight:800;color:var(--green-l);font-variant-numeric:tabular-nums}
+[dir=rtl] .stat b{direction:ltr;text-align:right}
+.stat span{display:block;margin-top:.45rem;color:#DCE5F5;font-size:.92rem}
 .apps{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:2rem}
 .app{background:rgba(255,255,255,.06);border-radius:14px;padding:1rem;text-align:center;font-size:.86rem;color:#DCE5F5}
 .app svg{display:block;width:28px;height:28px;color:var(--green-l);margin:0 auto .4rem}
 
 /* projects */
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
-.proj{border-radius:var(--r);overflow:hidden;position:relative;aspect-ratio:4/3;background:linear-gradient(160deg,#0C2554,#123B91);color:#fff;display:flex;align-items:flex-end}
-.proj .art{position:absolute;inset:0;display:grid;place-items:center;opacity:.25}
-.proj .art svg{width:45%}
-.proj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.proj .cap{position:relative;padding:1.2rem 1.3rem;width:100%;background:linear-gradient(transparent,rgba(7,26,63,.92))}
-.proj .cap small{color:var(--green-l);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
-.proj .cap h3{font-size:1.02rem}
 .note{margin-top:1rem;font-size:.82rem;color:var(--muted);text-align:center}
 
 /* quote */
@@ -316,13 +323,13 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .hero .wrap,.why .wrap,.quote .wrap,.pillars{grid-template-columns:1fr}
   .pillars{margin-top:-30px}
   .hero,[dir=rtl] .hero{background:linear-gradient(180deg,rgba(7,26,63,.55) 0%,rgba(7,26,63,.85) 45%,rgba(7,26,63,.97) 100%),url(img/hero-route.jpg) 30% center/cover no-repeat,var(--navy);min-height:0}
-  .cats,.products,.projects{grid-template-columns:repeat(2,1fr)}
+  .cats,.products{grid-template-columns:repeat(2,1fr)}
   section{padding:64px 0}
   .tb-l .hide-m{display:none}
 }
 @media (max-width:520px){
-  .cats,.products,.services,.projects{grid-template-columns:1fr 1fr;gap:.8rem}
-  .services,.projects{grid-template-columns:1fr}
+  .cats,.products,.services{grid-template-columns:1fr 1fr;gap:.8rem}
+  .services{grid-template-columns:1fr}
   .cat{padding:1.1rem}.cat p{display:none}
   #quote{grid-template-columns:1fr;padding:1.4rem}
   .fgrid{grid-template-columns:1fr}
@@ -366,6 +373,19 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-res .btn{width:100%;justify-content:center;margin-top:1.1rem}
 .c-note{color:#8FA3C6;font-size:.75rem;margin-top:.8rem;line-height:1.5}
 .c-empty{color:#C9D5EA;font-size:.95rem;padding:1rem 0}
+.calc[hidden]{display:none}
+.c-tabs{display:flex;justify-content:center;gap:.6rem;margin-top:2rem;flex-wrap:wrap}
+.c-tabs button{display:inline-flex;align-items:center;gap:.5em;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:.7em 1.4em;font:600 .95rem var(--font);cursor:pointer;transition:.2s}
+.c-tabs button svg{width:20px;height:20px;color:var(--green)}
+.c-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.c-tabs button.on svg{color:var(--green-l)}
+.c-tabs+.calc{margin-top:1.6rem}
+.c-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.c-form label{display:block}
+.c-form label span{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:.35rem}
+.c-form input,.c-form select{background:#fff}
+.c-road{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem}
+.c-road svg{width:100%;height:auto;display:block}
 @media (max-width:980px){.calc{grid-template-columns:1fr}.c-res{position:static}}
 @media (max-width:620px){
   .c-box{padding:.7rem}
@@ -380,6 +400,8 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .c-actions{flex-direction:column;align-items:stretch}
   .c-add{width:100%}
   .c-days{justify-content:space-between}
+  .c-form{grid-template-columns:1fr}
+  .c-tabs button{flex:1 1 0;justify-content:center;padding:.7em .8em;font-size:.86rem}
 }
 </style>
 </head>
@@ -508,6 +530,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
       <p class="sub sub-m" data-i="hero_sub_m">Énergie solaire et éclairage public, de l'étude à l'installation, partout en Algérie.</p>
       <div class="ctas">
         <a href="#contact" class="btn btn-green"><span data-i="cta_quote">Demander un devis</span><svg class="flip"><use href="#i-arrow"/></svg></a>
+        <a href="#etude" class="btn btn-ghost btn-calc"><svg><use href="#i-solar"/></svg><span data-i="cta_calc">Calculer mon installation</span></a>
         <a href="#produits" class="btn btn-ghost" data-i="cta_catalog">Voir le catalogue</a>
       </div>
       <div class="badges">
@@ -586,9 +609,11 @@ footer .logo img{height:44px;margin-bottom:1rem}
     <div class="center">
       <span class="eyebrow" data-i="et_eyebrow">Étude solaire gratuite</span>
       <h2 class="title" data-i="et_title">Calculez votre installation solaire</h2>
-      <p class="lead" data-i="et_lead">Indiquez vos appareils : nous calculons automatiquement les panneaux, les batteries, l'onduleur et le régulateur qu'il vous faut.</p>
+      <p class="lead" data-i="et_lead">Pour votre maison ou pour l'éclairage d'une route : indiquez votre besoin, nous calculons automatiquement le matériel qu'il vous faut.</p>
     </div>
+    <div class="c-tabs" id="c-tabs"></div>
     <div class="calc" id="calc"></div>
+    <div class="calc" id="calc2" hidden></div>
   </div>
 </section>
 
@@ -599,6 +624,10 @@ footer .logo img{height:44px;margin-bottom:1rem}
       <span class="eyebrow" data-i="why_eyebrow">Pourquoi URBALUX ?</span>
       <h2 class="title" data-i="why_title">La lumière qui dure, l'énergie qui ne coûte rien</h2>
       <p class="lead" data-i="why_lead">URBALUX accompagne les communes, les entreprises, les agriculteurs et les particuliers avec des solutions d'éclairage et d'énergie solaire fiables, économiques et respectueuses de l'environnement.</p>
+      <div class="stats">
+        <div class="stat"><b>500+</b><span data-i="st1">Candélabres installés</span></div>
+        <div class="stat"><b>30+</b><span data-i="st2">Wilayas où nous avons travaillé</span></div>
+      </div>
       <div class="apps">
         <div class="app"><svg><use href="#i-road"/></svg><span data-i="a1">Rues &amp; routes</span></div>
         <div class="app"><svg><use href="#i-park"/></svg><span data-i="a2">Parcs &amp; jardins</span></div>
@@ -705,28 +734,19 @@ const CATS = [
   {id:"eclairage", ic:"i-street", fr:["Éclairage public"], ar:["الإنارة العمومية"]}
 ];
 
-/* Réalisations : remplacez par vos photos (img) et lieux */
-const PROJECTS = [
-  {cat:"eclairage", ic:"i-street", img:"", fr:["Éclairage public solaire","Wilaya de …"], ar:["إنارة عمومية شمسية","ولاية …"]},
-  {cat:"energie",   ic:"i-pump",   img:"", fr:["Pompage solaire agricole","Wilaya de …"], ar:["ضخ شمسي فلاحي","ولاية …"]},
-  {cat:"eclairage", ic:"i-flood",  img:"", fr:["Éclairage d'un stade","Wilaya de …"], ar:["إنارة ملعب","ولاية …"]},
-  {cat:"energie",   ic:"i-home",   img:"", fr:["Installation solaire domestique","Wilaya de …"], ar:["منشأة شمسية لدار","ولاية …"]},
-  {cat:"energie",   ic:"i-grid",   img:"", fr:["Centrale On Grid","Wilaya de …"], ar:["محطة On Grid","ولاية …"]},
-  {cat:"eclairage", ic:"i-street", img:"", fr:["Luminaires LED routiers","Wilaya de …"], ar:["مصابيح طرقات LED","ولاية …"]}
-];
-
 const WILAYAS = ["Adrar","Chlef","Laghouat","Oum El Bouaghi","Batna","Béjaïa","Biskra","Béchar","Blida","Bouira","Tamanrasset","Tébessa","Tlemcen","Tiaret","Tizi Ouzou","Alger","Djelfa","Jijel","Sétif","Saïda","Skikda","Sidi Bel Abbès","Annaba","Guelma","Constantine","Médéa","Mostaganem","M'Sila","Mascara","Ouargla","Oran","El Bayadh","Illizi","Bordj Bou Arréridj","Boumerdès","El Tarf","Tindouf","Tissemsilt","El Oued","Khenchela","Souk Ahras","Tipaza","Mila","Aïn Defla","Naâma","Aïn Témouchent","Ghardaïa","Relizane","Timimoun","Bordj Badji Mokhtar","Ouled Djellal","Béni Abbès","In Salah","In Guezzam","Touggourt","Djanet","El M'Ghair","El Meniaa"];
 
 /* ===================== TEXTES FR / AR ===================== */
 const T = {
- fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", products:"produits", power:"Puissance", results:"Résultats", all_ranges:"Toutes les gammes", search_in:"Rechercher dans cette gamme…", other:"Autre / plusieurs produits", proj_add:"Photo à ajouter", choose:"Choisir…" },
+ fr:{ all:"Tous", ask:"Demander le prix", more:"Voir", wa_hello:"Bonjour URBALUX, ", wa_price:"je voudrais le prix et la disponibilité de : ", wa_pdf:"je voudrais recevoir votre liste de prix (PDF).", products:"produits", power:"Puissance", results:"Résultats", all_ranges:"Toutes les gammes", search_in:"Rechercher dans cette gamme…", other:"Autre / plusieurs produits", choose:"Choisir…" },
  ar:{
-  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", products:"منتوج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هاد المجموعة…", other:"آخر / بزاف منتجات", proj_add:"زيد الصورة", choose:"اختر…",
+  all:"الكل", ask:"اطلب السعر", more:"شوف", wa_hello:"السلام عليكم URBALUX، ", wa_price:"حاب نعرف السعر والتوفر تاع: ", wa_pdf:"حاب نستقبل قائمة الأسعار (PDF).", products:"منتوج", power:"القوة", results:"نتائج البحث", all_ranges:"كل المجموعات", search_in:"ابحث في هاد المجموعة…", other:"آخر / بزاف منتجات", choose:"اختر…",
   nav_home:"الرئيسية", nav_products:"المنتجات", nav_services:"الخدمات", nav_projects:"إنجازاتنا", nav_about:"من نحن", nav_contact:"اتصل بنا",
   cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
   hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
   hero_sub:"URBALUX، مختصة في الطاقة الشمسية والإنارة العمومية: أعمدة إنارة شمسية و LED، كشافات، ألواح، كيتات شمسية وضخ المياه، من الدراسة حتى التركيب، في كامل الجزائر.",
-  nav_study:"الدراسة الشمسية", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب التركيب الشمسي تاعك", et_lead:"اكتب الأجهزة اللي عندك: نحسبولك أوتوماتيك شحال من لوح، شحال من بطارية، واش من أوندولور وواش من ريغولاتور تحتاج.",
+  nav_study:"الدراسة الشمسية", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب التركيب الشمسي تاعك", et_lead:"للدار ولا لإنارة طريق: اكتب واش تحتاج، ونحسبولك أوتوماتيك السلعة اللي يليق لك.",
+  cta_calc:"احسب التركيب تاعك", st1:"عمود إنارة ركّبناه", st2:"ولاية خدمنا فيها",
   hero_sub_m:"الطاقة الشمسية والإنارة العمومية، من الدراسة حتى التركيب، في كامل الجزائر.",
   b1:"طاقة شمسية 100%", b2:"توصيل لـ 58 ولاية", b3:"نصيحة وخدمة ما بعد البيع",
   p1t:"الطاقة الشمسية", p1p:"ألواح، بطاريات، أوندولور Off Grid و On Grid، كيتات للديار وكيتات متنقلة، ضخ شمسي: أنتج الكهرباء تاعك بنفسك.", p1a:"كيتات شمسية للديار", p1b:"ضخ شمسي فلاحي", p1c:"ألواح، أوندولور وبطاريات",
@@ -746,7 +766,6 @@ const T = {
   w2t:"اقتصاد في الطاقة", w2p:"LED وطاقة شمسية: استهلاك أقل، وصفر فاتورة للإنارة الشمسية.",
   w3t:"نصيحة على حسابك", w3p:"نعاونوك تختار الحل المناسب بالسعر المناسب، بلا ما تخلّص زايد.",
   w4t:"مخزون وتوصيل", w4p:"السلعة ديما متوفرة وتوصيل سريع لكل الولايات.",
-  proj_eyebrow:"إنجازاتنا", proj_title:"مشاريعنا في الميدان", proj_lead:"إنارة عمومية شمسية، كشافات، كيتات للديار وضخ المياه: بعض المنشآت اللي ركّبتها فرقنا.",
   ct_eyebrow:"اتصال وعرض سعر", ct_title:"حكيلنا على مشروعك", ct_lead:"عمّر الاستمارة: طلبك يوصل مباشرة للواتساب تاعنا ونردّو عليك بسرعة بعرض سعر.", ct_addr:"العنوان", ct_phone:"الهاتف",
   f_title:"طلب عرض سعر مجاني", f_name:"الاسم / الشركة", f_phone:"الهاتف", f_wilaya:"الولاية", f_type:"نوع المشروع", f_msg:"واش تحتاج (الكمية، القوة، المكان…)", f_send:"ابعث على الواتساب", f_note:"مجاني وبلا التزام.",
   f_about:"URBALUX، شريكك في الإنارة العمومية والطاقة الشمسية في الجزائر.", ft_links:"روابط", ft_ranges:"التشكيلة", rights:"جميع الحقوق محفوظة.", made:"الإنارة العمومية والطاقة الشمسية · الجزائر"
@@ -757,7 +776,7 @@ document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(!(k i
 document.querySelectorAll("[data-ph]").forEach(el=>{T.fr[el.dataset.ph]=el.placeholder});
 
 let lang = localStorage.getItem("ux_lang") || "fr";
-let curCat = "all", curProj = "all";
+let curCat = "all";
 const t = k => (T[lang][k] ?? T.fr[k] ?? k);
 const L = o => o[lang] || o.fr;
 const wa = txt => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
@@ -792,7 +811,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderProjects(); renderCalc(); route(false); observe();
+  renderGroups(); renderCalc(); renderStreet(); renderCalcTabs(); route(false); observe();
 }
 
 const GN = g => lang==="ar" ? g.ar : g.fr;
@@ -853,14 +872,6 @@ function route(scroll=true){
 }
 addEventListener("hashchange",()=>route(true));
 
-function renderProjects(){
-  if(!document.getElementById("projects")) return;
-  const list=PROJECTS.filter(p=>curProj==="all"||p.cat===curProj);
-  document.getElementById("projects").innerHTML = list.map(p=>`
-    <div class="proj reveal">${p.img?`<img src="${p.img}" alt="${L(p)[0]}" loading="lazy">`:`<div class="art">${icon(p.ic)}</div>`}
-      <div class="cap"><small>${L(p)[1]}</small><h3>${L(p)[0]}</h3></div></div>`).join("");
-}
-
 let io;
 function observe(){
   io && io.disconnect();
@@ -874,7 +885,6 @@ document.addEventListener("click",e=>{
   const dt=e.target.closest("#dtabs [data-dom]"); if(dt){curDom=dt.dataset.dom;renderGroups();return}
   const pw=e.target.closest("#g-pw [data-pw]"); if(pw){curPw=pw.dataset.pw;route(false);return}
   const ha=e.target.closest('a[href^="#"]'); if(ha && ha.getAttribute("href")===location.hash && !location.hash.startsWith("#gamme")){e.preventDefault();route(true)}
-  const pf=e.target.closest("#pfilters [data-f]"); if(pf){curProj=pf.dataset.f;render();return}
   if(e.target.closest("#nav a")) document.getElementById("nav").classList.remove("open");
 });
 document.getElementById("gsearch").addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("q").value.trim();if(v)location.hash="recherche/"+encodeURIComponent(v)});
@@ -1070,6 +1080,141 @@ document.getElementById("calc").addEventListener("click",e=>{
   if(e.target.id==="c-add"){calcRows.push({name:"",w:100,h:2,q:1,ic:"i-plug"});renderCalc();
     const ins=document.querySelectorAll('#c-rows [data-f="name"]'); ins[ins.length-1]?.focus();return}
   const d=e.target.closest("[data-del]"); if(d){calcRows.splice(+d.dataset.del,1);renderCalc();}
+});
+
+
+/* ===== ÉTUDE ÉCLAIRAGE PUBLIC (communes, entreprises) =====
+   Règles usuelles : hauteur du candélabre selon la largeur de la route,
+   espacement = hauteur × rapport (selon le type de voie). Modifiables ici. */
+const STREET = {
+  heights: [4,6,8,10,12],
+  minH:   {res:6, main:8, nat:10},          // hauteur minimale selon le type de voie
+  ratio:  {res:4, main:3.5, nat:3},         // espacement / hauteur
+  // hauteur ≥ largeur × facteur, selon la disposition
+  widthF: {one:1, stag:1/1.5, opp:1/2, mid:1/2},
+  solarMaxH: 10,
+  solarLum: {4:"All-in-One 40W", 6:"All-in-One 60W", 8:"All-in-Two 80W", 10:"All-in-Two 100W"},
+  ledLum:   {4:30, 6:60, 8:100, 10:150, 12:200}
+};
+let st = {len:500, wid:7, road:"main", lay:"one", nrg:"sol"};
+const CT2 = {
+ fr:{ tab_home:"Maison : kit solaire", tab_street:"Éclairage public",
+   len:"Longueur de la voie (m)", wid:"Largeur de la chaussée (m)", road:"Type de voie", lay:"Disposition des candélabres", nrg:"Alimentation",
+   res:"Rue / quartier résidentiel", main:"Route principale / avenue", nat:"Route nationale / boulevard",
+   one:"Un seul côté", stag:"Deux côtés en quinconce", opp:"Deux côtés face à face", mid:"Terre-plein central (double crosse)",
+   sol:"Solaire (sans réseau)", led:"Réseau électrique (LED)",
+   out:"Votre projet d'éclairage", poles:"Candélabres", lums:"Luminaires", h:"Hauteur", sp:"Espacement", every:"tous les",
+   pole_sol1:"Candélabre pour luminaire solaire avec support panneau", pole_sol2:"Candélabre double crosse pour luminaire solaire avec support panneau",
+   pole_led1:"Candélabre conique simple crosse", pole_led2:"Candélabre double crosse",
+   lum_sol:"Luminaire solaire", lum_led:"Luminaire LED", power:"Puissance installée", conso:"Consommation électrique", zero:"0 DA : 100 % solaire",
+   kwh:"kWh / an (12 h / nuit)", capped:"En solaire, nous limitons la hauteur à 10 m : l'espacement est réduit en conséquence.",
+   send:"Envoyer mon projet sur WhatsApp", note:"Pré-étude indicative selon les règles usuelles de l'éclairage routier. Notre équipe confirme par une étude photométrique avant le devis.",
+   wa_title:"Étude éclairage public – site URBALUX", wa_in:"Mon projet :", wa_res:"Résultat du calcul :", m:"m" },
+ ar:{ tab_home:"الدار: كيت شمسي", tab_street:"الإنارة العمومية",
+   len:"طول الطريق (م)", wid:"عرض الطريق (م)", road:"نوع الطريق", lay:"كيفاش نركّبو الأعمدة", nrg:"الطاقة",
+   res:"زنقة / حي سكني", main:"طريق رئيسي / شارع", nat:"طريق وطني / بولفار",
+   one:"جيهة وحدة", stag:"الجيهتين بالتناوب (quinconce)", opp:"الجيهتين وجه لوجه", mid:"في الوسط (double crosse)",
+   sol:"شمسية (بلا كهرباء)", led:"كهرباء سونلغاز (LED)",
+   out:"مشروع الإنارة تاعك", poles:"أعمدة الإنارة", lums:"المصابيح", h:"الطول", sp:"المسافة بين الأعمدة", every:"كل",
+   pole_sol1:"عمود للمصباح الشمسي مع حامل اللوح", pole_sol2:"عمود double crosse للمصباح الشمسي مع حامل اللوح",
+   pole_led1:"عمود conique simple crosse", pole_led2:"عمود double crosse",
+   lum_sol:"مصباح شمسي", lum_led:"مصباح LED", power:"القوة المركّبة", conso:"استهلاك الكهرباء", zero:"0 دج: 100% شمسي",
+   kwh:"kWh في العام (12 ساعة في الليل)", capped:"في الشمسي ما نفوتوش 10 متر في الطول: لهذا قرّبنا الأعمدة لبعضاهم.",
+   send:"ابعث المشروع تاعي في الواتساب", note:"دراسة أولية تقريبية على حساب القواعد المعروفة في إنارة الطرقات. الفرقة تاعنا تأكدها بدراسة ضوئية قبل عرض السعر.",
+   wa_title:"دراسة إنارة عمومية – موقع URBALUX", wa_in:"المشروع تاعي:", wa_res:"نتيجة الحساب:", m:"م" }
+};
+const c2 = k => (CT2[lang] && CT2[lang][k]) ?? CT2.fr[k];
+let calcTab = "home";
+const xn = n => lang==="ar" ? ltr(String(n)) : n+" ×";   // « 18 × … » en français, « 18 … » en arabe
+
+function streetCompute(o){
+  const L=Math.max(0,o.len), W=Math.max(0,o.wid);
+  if(!L||!W) return null;
+  const needH = Math.max(STREET.minH[o.road], W*STREET.widthF[o.lay]);
+  let H = STREET.heights.find(h=>h>=needH) ?? STREET.heights[STREET.heights.length-1];
+  let ratio = STREET.ratio[o.road], capped=false;
+  if(o.nrg==="sol" && H>STREET.solarMaxH){ ratio = ratio*STREET.solarMaxH/H; H=STREET.solarMaxH; capped=true; }
+  // en solaire avec une grande largeur, on rapproche un peu
+  const S = Math.max(10, Math.floor(H*ratio));
+  const perRow = Math.floor(L/S)+1;
+  const rows = o.lay==="opp" ? 2 : 1;               // quinconce : un candélabre tous les S m, en alternant les côtés
+  const poles = perRow*rows;
+  const lums = o.lay==="mid" ? poles*2 : poles;
+  const watt = o.nrg==="sol" ? parseInt(STREET.solarLum[H].match(/(\d+)W/)[1]) : STREET.ledLum[H];
+  return {H,S,poles,lums,watt,capped,
+    lumName: o.nrg==="sol" ? `${c2("lum_sol")} ${STREET.solarLum[H]}` : `${c2("lum_led")} ${watt}W`,
+    poleName: o.nrg==="sol" ? (o.lay==="mid"?c2("pole_sol2"):c2("pole_sol1")) : (o.lay==="mid"?c2("pole_led2"):c2("pole_led1")),
+    kw: lums*watt/1000, kwh: Math.round(lums*watt*12*365/1000)};
+}
+
+function renderStreet(){
+  const el=document.getElementById("calc2"); if(!el) return;
+  const sel=(k,opts)=>`<label><span>${c2(k)}</span><select data-s="${k==="road"?"road":k==="lay"?"lay":"nrg"}">${opts.map(v=>`<option value="${v}"${st[k]===v?" selected":""}>${c2(v)}</option>`).join("")}</select></label>`;
+  el.innerHTML = `
+  <div class="c-box c-form">
+    <label><span>${c2("len")}</span><input type="number" inputmode="numeric" min="0" step="10" data-s="len" value="${st.len}"></label>
+    <label><span>${c2("wid")}</span><input type="number" inputmode="decimal" min="0" step="0.5" data-s="wid" value="${st.wid}"></label>
+    ${sel("road",["res","main","nat"])}
+    ${sel("lay",["one","stag","opp","mid"])}
+    ${sel("nrg",["sol","led"])}
+    <div class="c-road" id="c-road"></div>
+  </div>
+  <div class="c-res" id="c-res2"></div>`;
+  renderStreetResult();
+}
+
+function renderStreetResult(){
+  const box=document.getElementById("c-res2"); if(!box) return;
+  const R=streetCompute(st);
+  if(!R){box.innerHTML=`<h3>${c2("out")}</h3><p class="c-empty">—</p>`;return}
+  const m=c2("m");
+  const item=(ic,lab,main,or)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}</div></div>`;
+  box.innerHTML = `<h3>${c2("out")}</h3>
+    <div class="c-kpis"><div class="c-kpi"><small>${c2("poles")}</small><b>${R.poles}</b></div><div class="c-kpi"><small>${c2("lums")}</small><b>${R.lums}</b></div></div>
+    ${item("i-street",c2("poles"),`${xn(R.poles)} ${R.poleName}`,`${c2("h")} : ${ltr(R.H+" m")} · ${c2("sp")} : ${ltr(R.S+" m")}`)}
+    ${item(st.nrg==="sol"?"i-solar":"i-bulb",c2("lums"),`${xn(R.lums)} ${R.lumName}`)}
+    ${item("i-plug",st.nrg==="sol"?c2("conso"):c2("power"),st.nrg==="sol"?c2("zero"):ltr(R.kw.toLocaleString("fr-FR")+" kW"),st.nrg==="sol"?"":ltr(R.kwh.toLocaleString("fr-FR")+" ")+c2("kwh"))}
+    ${R.capped?`<div class="c-warn">${c2("capped")}</div>`:""}
+    <a class="btn btn-green" id="c-send2" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${c2("send")}</a>
+    <p class="c-note">${c2("note")}</p>`;
+  drawRoad(R);
+  const msg=[c2("wa_title"),"",c2("wa_in"),`${c2("len")} : ${st.len}`,`${c2("wid")} : ${st.wid}`,`${c2("road")} : ${c2(st.road)}`,`${c2("lay")} : ${c2(st.lay)}`,`${c2("nrg")} : ${c2(st.nrg)}`,"",c2("wa_res"),
+    `${c2("poles")} : ${R.poles} × ${R.poleName} (${c2("h")} ${R.H} m, ${c2("sp")} ${R.S} m)`,`${c2("lums")} : ${R.lums} × ${R.lumName}`,
+    st.nrg==="sol"?c2("zero"):`${c2("power")} : ${R.kw} kW`].join("\n");
+  document.getElementById("c-send2").href=wa(msg);
+}
+
+/* petit schéma vu de dessus (toujours de gauche à droite) */
+function drawRoad(R){
+  const el=document.getElementById("c-road"); if(!el) return;
+  const W=600,Hh=120,y0=32,y1=88,n=Math.min(9,Math.max(3,Math.round(Math.min(st.len,R.S*8)/R.S)+1)),gap=(W-60)/(n-1);
+  const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="#14A83C"/><circle cx="${x}" cy="${y}" r="15" fill="#2DD45E" opacity=".18"/>`;
+  let d="";
+  for(let i=0;i<n;i++){const x=30+i*gap;
+    if(st.lay==="one") d+=dot(x,y0-12);
+    if(st.lay==="opp") d+=dot(x,y0-12)+dot(x,y1+12);
+    if(st.lay==="stag") d+= i%2? dot(x,y1+12):dot(x,y0-12);
+    if(st.lay==="mid") d+=dot(x,(y0+y1)/2);
+  }
+  const mid = st.lay==="mid" ? `<rect x="0" y="${(y0+y1)/2-5}" width="${W}" height="10" fill="#9DB4D8"/>` : `<line x1="0" y1="${(y0+y1)/2}" x2="${W}" y2="${(y0+y1)/2}" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="plan" direction="ltr">
+    <rect x="0" y="${y0}" width="${W}" height="${y1-y0}" rx="4" fill="#3B4A63"/>${mid}${d}
+    <text x="${30+gap/2}" y="${Hh-2}" text-anchor="middle" font-size="13" fill="#5B6B7F" font-family="Poppins,sans-serif">${R.S} m</text>
+    <line x1="30" y1="${Hh-16}" x2="${30+gap}" y2="${Hh-16}" stroke="#5B6B7F" stroke-width="1.5"/></svg>`;
+}
+
+function renderCalcTabs(){
+  const t=document.getElementById("c-tabs"); if(!t) return;
+  t.innerHTML=[["home","i-home"],["street","i-street"]].map(([k,ic])=>`<button type="button" data-tab="${k}" class="${calcTab===k?"on":""}"><svg><use href="#${ic}"/></svg>${c2("tab_"+k)}</button>`).join("");
+  document.getElementById("calc").hidden = calcTab!=="home";
+  document.getElementById("calc2").hidden = calcTab!=="street";
+}
+
+document.getElementById("c-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){calcTab=b.dataset.tab;renderCalcTabs();}});
+document.getElementById("calc2").addEventListener("input",e=>{
+  const k=e.target.dataset.s; if(!k) return;
+  st[k] = (k==="len"||k==="wid") ? Math.max(0,parseFloat(e.target.value)||0) : e.target.value;
+  renderStreetResult();
 });
 
 document.getElementById("yr").textContent=new Date().getFullYear();
