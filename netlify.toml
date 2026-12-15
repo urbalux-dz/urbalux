@@ -1,4 +1,3 @@
 [build]
   publish = "."
-  command = ""
-
+  command = "node tools/build-guide.js"

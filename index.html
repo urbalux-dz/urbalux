@@ -225,7 +225,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 /* page gamme */
 #gamme-view{display:none;background:var(--bg);padding:0 0 70px}
 body.in-gamme #gamme-view{display:block}
-body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #faq,body.in-gamme #pourquoi{display:none}
+body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #guide-cta,body.in-gamme #faq,body.in-gamme #pourquoi{display:none}
 .g-head{background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,#123B91);color:#fff;padding:34px 0 40px}
 .crumbs{font-size:.84rem;color:#AFC0DA;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
 .crumbs a:hover{color:#fff}.crumbs b{color:#fff;font-weight:600}
@@ -578,6 +578,32 @@ body.pm-open{overflow:hidden}
 }
 /* apprendre */
 #apprendre{background:var(--bg)}
+/* page guide séparée (guide.html) + carte d'accès sur l'accueil */
+body:not(.page-guide) #apprendre,body:not(.page-guide) .gh{display:none}
+body.page-guide>section:not(#apprendre):not(.gh){display:none}
+body.page-guide #apprendre{padding-top:10px}
+body.page-guide #learn-head{display:none}
+#g-principe,#g-exemple,#lr-wire,#g-erreurs{scroll-margin-top:14px}
+.gt{padding:10px 0 80px}
+.gt-card{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;background:linear-gradient(135deg,var(--navy),#123A7A);color:#fff;border-radius:26px;padding:2.4rem;box-shadow:0 24px 50px rgba(7,26,63,.22);overflow:hidden}
+.gt-card h2{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.25;margin:.6rem 0 .7rem;color:#fff}
+.gt-card p{color:#C8D6EE;max-width:520px}
+.gt-card .eyebrow{color:#4ADE80}.gt-card .eyebrow::before{background:#4ADE80}
+.gt-list{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.5rem;padding:0;list-style:none}
+.gt-list li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:.4rem .85rem;font-size:.85rem;font-weight:600}
+.gt-vis{display:block;background:#fff;border-radius:18px;padding:.6rem;transform:rotate(-1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.3);transition:transform .3s}
+.gt-vis:hover{transform:rotate(0) scale(1.02)}
+.gt-vis svg{display:block;width:100%;height:auto}
+.gh{padding:40px 0 34px;background:linear-gradient(180deg,#EEF4FF,#fff)}
+.gh .crumbs{font-size:.85rem;color:var(--muted);display:flex;gap:.5rem;margin-bottom:1rem}
+.gh .crumbs a{color:var(--blue);font-weight:600}.gh .crumbs b{color:var(--navy)}
+.gh h1{font-size:clamp(1.7rem,3.6vw,2.6rem);color:var(--navy);line-height:1.2;margin:.5rem 0}
+.gh-toc{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.gh-toc a{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;font-weight:700;color:var(--navy);font-size:.9rem;box-shadow:0 4px 12px rgba(7,26,63,.06)}
+.gh-toc a:hover{border-color:var(--green)}
+.gh-toc a b{color:var(--green);margin-inline-end:.4rem}
+@media (max-width:800px){.gt-card{grid-template-columns:1fr;padding:1.6rem}.gt-vis{transform:none}}
+@media print{body.page-guide .gh{display:none}}
 .lr-flow,.lr-ex,.lr-mis{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.4rem;margin-top:1.6rem}
 .lr-flow h3,.lr-ex h3,.lr-mis h3{font-size:1.1rem;color:var(--navy);margin-bottom:1rem}
 .lr-fl{display:flex;align-items:stretch;gap:.4rem}
@@ -762,6 +788,7 @@ body.pm-open{overflow:hidden}
         <li><a href="#produits" data-i="nav_products">Produits</a></li>
         <li><a href="#services" data-i="nav_services">Services</a></li>
         <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
+        <li><a href="guide.html" data-i="nav_guide">Guide</a></li>
         <li><a href="#pourquoi" data-i="nav_about">À propos</a></li>
         <li><a href="#contact" data-i="nav_contact">Contact</a></li>
       </ul>
@@ -907,7 +934,13 @@ body.pm-open{overflow:hidden}
   </div>
 </section>
 
-<!-- APPRENDRE : le calcul expliqué -->
+<!-- ACCÈS AU GUIDE (accueil) -->
+<section class="gt" id="guide-cta"><div class="wrap" id="gt-box"></div></section>
+
+<!-- EN-TÊTE DE LA PAGE GUIDE (visible seulement sur guide.html) -->
+<section class="gh" id="guide-top"><div class="wrap" id="gh-box"></div></section>
+
+<!-- APPRENDRE : le calcul expliqué (affiché seulement sur guide.html) -->
 <section id="apprendre">
   <div class="wrap">
     <div class="center" id="learn-head"></div>
@@ -1000,7 +1033,7 @@ body.pm-open{overflow:hidden}
           <li><a href="#produits" data-i="nav_products">Produits</a></li>
           <li><a href="#services" data-i="nav_services">Services</a></li>
           <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
-          <li><a href="#apprendre" data-i="nav_learn">Guide du calcul</a></li>
+          <li><a href="guide.html" data-i="nav_learn">Guide du calcul</a></li>
           <li><a href="#faq" data-i="nav_faq">Questions fréquentes</a></li>
           <li><a href="#contact" data-i="nav_contact">Contact</a></li>
         </ul>
@@ -1030,6 +1063,7 @@ body.pm-open{overflow:hidden}
 <script src="catalogue.js"></script>
 <script src="fiches.js"></script>
 <script>
+const IS_GUIDE = document.body.classList.contains("page-guide");   // guide.html (générée par tools/build-guide.js)
 /* ===================== CONFIGURATION (modifier ici) ===================== */
 const CONFIG = {
   whatsapp: "213696602460",          // numéro WhatsApp au format international, sans + ni espaces
@@ -1055,7 +1089,7 @@ const T = {
   cta_quote:"اطلب عرض سعر", cta_catalog:"شوف الكتالوج",
   hero_title:"نوّر مدينتك،<br><em>بلا فاتورة كهرباء.</em>",
   hero_sub:"URBALUX، مختصة في الطاقة الشمسية والإنارة العمومية: أعمدة إنارة شمسية و LED، كشافات، ألواح، كيتات شمسية وضخ المياه، من الدراسة حتى التركيب، في كامل الجزائر.",
-  nav_study:"الدراسة الشمسية", nav_learn:"دليل الحساب", nav_faq:"أسئلة شائعة", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب التركيب الشمسي تاعك", et_lead:"جاوب على شوية أسئلة: نقدّرولك التركيب تاعك (دار، فيرمة، شركة ولا إنارة عمومية) وتوصلك عرض السعر في الواتساب.",
+  nav_study:"الدراسة الشمسية", nav_learn:"دليل الحساب", nav_guide:"الدليل", nav_faq:"أسئلة شائعة", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب التركيب الشمسي تاعك", et_lead:"جاوب على شوية أسئلة: نقدّرولك التركيب تاعك (دار، فيرمة، شركة ولا إنارة عمومية) وتوصلك عرض السعر في الواتساب.",
   cta_calc:"دراسة مجانية في 2 دقايق", st1:"عمود إنارة ركّبناه", st2:"ولاية خدمنا فيها",
   hero_sub_m:"الطاقة الشمسية والإنارة العمومية، من الدراسة حتى التركيب، في كامل الجزائر.",
   b1:"طاقة شمسية 100%", b2:"توصيل لـ 58 ولاية", b3:"نصيحة وخدمة ما بعد البيع",
@@ -1123,7 +1157,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderCalcTabs(); route(false); observe();
+  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); route(false); observe();
 }
 
 const GN = g => lang==="ar" ? g.ar : g.fr;
@@ -1249,6 +1283,7 @@ let lastRoute="";
 function route(scroll=true){
   const h=decodeURIComponent(location.hash.slice(1));
   const m=h.match(/^(gamme|recherche)\/(.+)$/);
+  if(m && IS_GUIDE){ location.href="index.html#"+location.hash.slice(1); return; }   // les gammes s'ouvrent sur l'accueil
   if(m){
     if(h!==lastRoute){ document.getElementById("gq").value=""; curPw=""; }
     document.body.classList.add("in-gamme");
@@ -1289,6 +1324,7 @@ addEventListener("scroll",()=>topBtn.classList.toggle("show",scrollY>600),{passi
 /* active menu link */
 const secs=[...document.querySelectorAll("section[id]")];
 addEventListener("scroll",()=>{
+  if(IS_GUIDE) return;
   let cur=secs[0].id; secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur));
 },{passive:true});
@@ -1894,7 +1930,12 @@ const LT = {
    sv_tab:"Calculer mes économies", sv_bill:"Votre facture Sonelgaz par trimestre (DA)", sv_cov:"Part de votre consommation couverte par le solaire", c50:"≈ 50 % : sans batteries (le jour)", c80:"≈ 80 % : avec batteries", c100:"≈ 100 % : installation complète", sv_up:"Hausse des tarifs par an", u0:"Aucune", u3:"3 % / an", u5:"5 % / an", sv_cost:"Coût de l'installation (DA, facultatif)", sv_cost_ph:"ex : 600 000",
    sv_res:"Vos économies estimées", sv_now:"Facture actuelle / an", sv_new:"Nouvelle facture / an", sv_y:"Économie par an", sv_10:"Économie sur 10 ans", sv_25:"Économie sur 25 ans", sv_pb:"Retour sur investissement", sv_years:"ans", sv_co2:"CO₂ évité / an", sv_kg:"kg", sv_da:"DA",
    sv_send:"Recevoir une étude sur WhatsApp", sv_note:"Estimation à partir d'un tarif Sonelgaz moyen par tranches. Le remplacement éventuel des batteries (tous les 3 à 6 ans en GEL) n'est pas déduit.",
-   sv_wa:"Calcul d'économies – site URBALUX" },
+   sv_wa:"Calcul d'économies – site URBALUX",
+   gt_e:"Guide gratuit", gt_t:"Apprenez à calculer votre installation solaire", gt_p:"Un guide simple, pas à pas : consommation, panneaux, batteries, onduleur, avec des schémas de branchement clairs.",
+   gt_l:["Calcul pas à pas","Schémas série / parallèle","Schéma complet","Erreurs à éviter"], gt_b:"Ouvrir le guide",
+   gh_t:"Guide : calculer et brancher une installation solaire", gh_l:"Comprenez chaque étape avant d'acheter : combien de panneaux, de batteries, quel onduleur et comment tout brancher.",
+   gh_toc:["Le principe","Exemple pratique","Schémas de branchement","Erreurs fréquentes"], gh_home:"Accueil", gh_nav:"Guide",
+   gh_doc:"Guide : calculer et brancher une installation solaire · URBALUX" },
  ar:{ eyebrow:"دليل عملي", title:"تعلّم كيف تحسب منظومة شمسية", lead:"الطريقة التي يستعملها تقنيّونا، مشروحة خطوة بخطوة مع المعادلات. غيّر قيم المثال وستتغيّر كل الحسابات مباشرة.",
    ex:"المثال", app:"الجهاز", q:"العدد", w:"الواط", h:"ساعات / يوم", zone:"الإشعاع الشمسي", zN:"الشمال: 4.5 ساعات/يوم", zH:"الهضاب العليا: 5 ساعات/يوم", zS:"الجنوب: 5.8 ساعات/يوم", days:"الاستقلالية", d1:"ليلة واحدة", d2:"ليلة + يوم بلا شمس", d3:"ليلة + يومان بلا شمس", V:"جهد المنظومة", auto:"تلقائي",
    flow:"كيف تعمل المنظومة المستقلة", f1:"الألواح", f1s:"تنتج الكهرباء في النهار", f2:"المنظّم", f2s:"يشحن البطاريات ويحميها", f3:"البطاريات", f3s:"تخزّن الطاقة لليل", f4:"المحوّل", f4s:"يحوّل 12/24/48 فولط إلى 220 فولط", f5:"الأجهزة", f5s:"مصابيح، ثلاجة، تلفاز…",
@@ -1930,7 +1971,12 @@ const LT = {
    sv_tab:"احسب ما ستوفّره", sv_bill:"فاتورة سونلغاز في كل ثلاثي (دج)", sv_cov:"نسبة استهلاكك التي تغطيها الطاقة الشمسية", c50:"≈ 50%: بدون بطاريات (في النهار)", c80:"≈ 80%: مع بطاريات", c100:"≈ 100%: منظومة كاملة", sv_up:"ارتفاع الأسعار في السنة", u0:"بدون", u3:"3% في السنة", u5:"5% في السنة", sv_cost:"تكلفة المنظومة (دج، اختياري)", sv_cost_ph:"مثال: 600000",
    sv_res:"التوفير المتوقع", sv_now:"الفاتورة الحالية / سنة", sv_new:"الفاتورة الجديدة / سنة", sv_y:"التوفير في السنة", sv_10:"التوفير في 10 سنوات", sv_25:"التوفير في 25 سنة", sv_pb:"استرجاع رأس المال", sv_years:"سنوات", sv_co2:"CO₂ الذي تتجنّبه / سنة", sv_kg:"كغ", sv_da:"دج",
    sv_send:"اطلب دراسة على الواتساب", sv_note:"تقدير على أساس متوسط تسعيرة سونلغاز بالشرائح. لم نخصم تكلفة تغيير البطاريات (كل 3 إلى 6 سنوات بالنسبة لـ GEL).",
-   sv_wa:"حساب التوفير – موقع URBALUX" }
+   sv_wa:"حساب التوفير – موقع URBALUX",
+   gt_e:"دليل مجاني", gt_t:"تعلّم كيف تحسب منظومتك الشمسية", gt_p:"دليل بسيط خطوة بخطوة: الاستهلاك، الألواح، البطاريات، المحوّل، مع مخططات ربط واضحة.",
+   gt_l:["الحساب خطوة بخطوة","مخططات التسلسل والتوازي","المخطط الكامل","أخطاء يجب تجنّبها"], gt_b:"افتح الدليل",
+   gh_t:"الدليل: كيف تحسب وتربط منظومة شمسية", gh_l:"افهم كل خطوة قبل الشراء: كم لوحاً، كم بطارية، أي محوّل، وكيف تربط كل شيء.",
+   gh_toc:["المبدأ","مثال تطبيقي","مخططات الربط","الأخطاء الشائعة"], gh_home:"الرئيسية", gh_nav:"الدليل",
+   gh_doc:"الدليل: كيف تحسب وتربط منظومة شمسية · URBALUX" }
 };
 const lt = k => (LT[lang] && LT[lang][k]) ?? LT.fr[k];
 const nf = (n,d=0) => (Math.round(n*10**d)/10**d).toLocaleString("fr-FR");
@@ -1967,8 +2013,8 @@ function renderLearn(){
   const opt=(k,vals)=>vals.map(([v,l])=>`<option value="${v}"${String(LS[k])===String(v)?" selected":""}>${l}</option>`).join("");
   const flow=[["i-solar","f1"],["i-regul","f2"],["i-battery","f3"],["i-inverter","f4"],["i-home","f5"]];
   el.innerHTML = `
-  <div class="lr-flow"><h3>${lt("flow")}</h3><div class="lr-fl">${flow.map(([ic,k],i)=>`${i?`<span class="lr-ar" aria-hidden="true"><svg class="flip"><use href="#i-arrow"/></svg></span>`:""}<div class="lr-fn"><i><svg><use href="#${ic}"/></svg></i><b>${lt(k)}</b><small>${lt(k+"s")}</small></div>`).join("")}</div></div>
-  <div class="lr-ex"><h3>${lt("ex")}</h3>
+  <div class="lr-flow" id="g-principe"><h3>${lt("flow")}</h3><div class="lr-fl">${flow.map(([ic,k],i)=>`${i?`<span class="lr-ar" aria-hidden="true"><svg class="flip"><use href="#i-arrow"/></svg></span>`:""}<div class="lr-fn"><i><svg><use href="#${ic}"/></svg></i><b>${lt(k)}</b><small>${lt(k+"s")}</small></div>`).join("")}</div></div>
+  <div class="lr-ex" id="g-exemple"><h3>${lt("ex")}</h3>
     <div class="lr-tb"><div class="lr-tr lr-th"><span>${lt("app")}</span><span>${lt("q")}</span><span>${lt("w")}</span><span>${lt("h")}</span></div>
     ${LS.rows.map((r,i)=>`<div class="lr-tr" data-lr="${i}"><span>${ct(r.k)}</span><input type="number" min="0" inputmode="numeric" data-f="q" value="${r.q}"><input type="number" min="0" inputmode="numeric" data-f="w" value="${r.w}"><input type="number" min="0" max="24" step="0.5" inputmode="decimal" data-f="h" value="${r.h}"></div>`).join("")}</div>
     <div class="lr-opts">
@@ -1978,7 +2024,7 @@ function renderLearn(){
     </div></div>
   <div id="lr-steps"></div>
   <div id="lr-wire"></div>
-  <div class="lr-mis"><h3>${lt("mtitle")}</h3><div class="lr-mg">${[1,2,3,4,5,6].map(i=>`<div class="lr-m"><i>!</i><div><b>${lt("m"+i)}</b><p>${lt("m"+i+"p")}</p></div></div>`).join("")}</div></div>
+  <div class="lr-mis" id="g-erreurs"><h3>${lt("mtitle")}</h3><div class="lr-mg">${[1,2,3,4,5,6].map(i=>`<div class="lr-m"><i>!</i><div><b>${lt("m"+i)}</b><p>${lt("m"+i+"p")}</p></div></div>`).join("")}</div></div>
   <div class="lr-cta"><button type="button" class="btn btn-green" id="lr-go"><svg><use href="#i-solar"/></svg>${lt("go")}</button><button type="button" class="btn btn-ghost-d" id="lr-print"><svg><use href="#i-doc"/></svg>${lt("print")}</button></div>
   <p class="lr-pnote">${lt("pnote")}</p>`;
   renderLearnSteps();
@@ -2025,6 +2071,7 @@ lrEl.addEventListener("input",e=>{
 lrEl.addEventListener("change",e=>{ const o=e.target.dataset.o; if(o){ LS[o]= o==="days"?+e.target.value:e.target.value; renderLearnSteps(); } });
 lrEl.addEventListener("click",e=>{
   if(e.target.closest("#lr-go")){
+    if(IS_GUIDE){ try{sessionStorage.setItem("ux_lr",JSON.stringify({rows:LS.rows,days:LS.days}))}catch(_){} location.href="index.html#etude"; return; }
     calcRows = APPS.map(a=>{const x=LS.rows.find(r=>r.k===a.k); return x?{...a,q:x.q,w:x.w,h:x.h}:{...a,q:0};});
     calcDays = LS.days; renderCalc(); calcTab="home"; renderCalcTabs();
     document.getElementById("etude").scrollIntoView({behavior:"smooth"});
@@ -2365,7 +2412,7 @@ let slIdx = 0, slTimer = null, slHover = false;
 const slEls = () => document.querySelectorAll("#slides .slide");
 
 function renderSlides(){
-  const box=document.getElementById("slides"); if(!box) return;
+  const box=document.getElementById("slides"); if(!box||IS_GUIDE) return;
   box.querySelectorAll(".slide-p").forEach(e=>e.remove());
   box.insertAdjacentHTML("beforeend", SLIDES.map((sl,i)=>{const [kk,tt,pp]=L(sl); const name=tt;
     return `<div class="slide slide-p" aria-hidden="true">
@@ -2413,6 +2460,23 @@ function slPlay(){
   addEventListener("hashchange",()=>setTimeout(()=>slPlay(),50));
 })();
 function slPause(){ clearTimeout(slTimer); document.getElementById("slides").classList.add("paused"); }
+
+/* ===== PAGE GUIDE + CARTE D'ACCÈS ===== */
+function renderGuidePage(){
+  const g=document.getElementById("gt-box");
+  if(g) g.innerHTML=`<div class="gt-card"><div><span class="eyebrow">${lt("gt_e")}</span><h2>${lt("gt_t")}</h2><p>${lt("gt_p")}</p>
+    <ul class="gt-list">${lt("gt_l").map(x=>`<li>✓ ${x}</li>`).join("")}</ul>
+    <a class="btn btn-green" href="guide.html">${lt("gt_b")} <svg class="flip"><use href="#i-arrow"/></svg></a></div>
+    <a class="gt-vis" href="guide.html#lr-wire" aria-label="${lt("gt_b")}">${wSmall("b_sp")}</a></div>`;
+  const h=document.getElementById("gh-box");
+  if(h) h.innerHTML=`<div class="crumbs"><a href="index.html">${lt("gh_home")}</a><span>›</span><b>${lt("gh_nav")}</b></div>
+    <span class="eyebrow">${lt("gt_e")}</span><h1>${lt("gh_t")}</h1><p class="lead">${lt("gh_l")}</p>
+    <div class="gh-toc">${lt("gh_toc").map((x,i)=>`<a href="#${["g-principe","g-exemple","lr-wire","g-erreurs"][i]}"><b>${i+1}</b>${x}</a>`).join("")}</div>`;
+  if(IS_GUIDE) document.title=lt("gh_doc");
+}
+/* exemple du guide envoyé vers la calculatrice détaillée de l'accueil */
+if(!IS_GUIDE){ try{ const x=JSON.parse(sessionStorage.getItem("ux_lr")||"null"); if(x){ sessionStorage.removeItem("ux_lr");
+  calcRows = APPS.map(a=>{const r=x.rows.find(r=>r.k===a.k); return r?{...a,q:r.q,w:r.w,h:r.h}:{...a,q:0};}); calcDays=x.days||1; calcTab="home"; } }catch(_){} }
 
 document.getElementById("yr").textContent=new Date().getFullYear();
 render();

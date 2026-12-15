@@ -20,3 +20,8 @@
 
 ## النشر
 اسحب مجلد `urbalux/` في Netlify (Deploy manually)، ولا استعمل GitHub Pages.
+
+## Page « Guide » (guide.html)
+`guide.html` est générée automatiquement à partir de `index.html` par `tools/build-guide.js`
+(Netlify la régénère à chaque mise en ligne, voir `netlify.toml`). Ne pas la modifier à la main :
+modifier `index.html`, puis lancer `node tools/build-guide.js` pour la voir en local.
