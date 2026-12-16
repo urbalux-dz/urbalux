@@ -123,6 +123,10 @@ function condensed(fam) {
   return { hl: hl.slice(0, 4), table, common, use: fs0.use, note: fs0.note, sub: fs0.sub, others };
 }
 
+/* ---------- lien direct produit (même règle que prodSlug() dans index.html) ---------- */
+const sl = n => n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const prodUrl = p => { const i = CATALOG.indexOf(p), s0 = sl(p.n); let k = 1; for (let j = 0; j < i; j++) if (sl(CATALOG[j].n) === s0) k++; return SITE + "/#produit/" + s0 + (k > 1 ? "-" + k : ""); };
+
 /* ---------- QR ---------- */
 const qrCache = new Map();
 async function qr(url, dark = "#071A3F") {
@@ -169,6 +173,14 @@ function card(fam) {
   return `<div class="card"><div class="ci"><img src="${img(imgs[0])}">${imgs.length > 1 ? `<span class="n">${imgs.length} modèles</span>` : ""}</div><b>${esc(titleOf(fam))}</b>${sub ? `<span>${esc(short(sub, 120))}</span>` : ""}</div>`;
 }
 
+async function pcard(p) {
+  const f = SPECS[p.n];
+  const hl = f ? (f.hl || []).slice(0, 3).map(([k, v]) => `<li><span>${esc(k)}</span><b>${esc(short(v, 30))}</b></li>`).join("") : "";
+  return `<div class="pc"><div class="pi"><img src="${img(p.i)}">${f ? '<em>Fiche technique</em>' : ""}</div>
+  <h5>${esc(nice(p.n))}</h5>
+  <div class="pb2">${hl ? `<ul>${hl}</ul>` : '<p class="nf">Fiche technique<br>sur demande</p>'}<div class="pq">${await qr(prodUrl(p))}<span>${f ? "Fiche complète" : "Voir le produit"}</span></div></div></div>`;
+}
+
 const DOM = { energie: "Énergie solaire", eclairage: "Éclairage" };
 async function build(opt) {
   const groups = GROUPS.filter(g => CATALOG.some(p => p.g === g.id));
@@ -177,12 +189,11 @@ async function build(opt) {
     const fams = families(g), n = CATALOG.filter(p => p.g === g.id).length;
     const withF = fams.filter(f => f.fiche), noF = fams.filter(f => !f.fiche);
     const perPage = g.id === "panneaux";
-    const gh = `<div class="gh"><div><span class="mk">@@G${gi}@@</span><em>${esc(DOM[g.d] || "")} · ${String(gi + 1).padStart(2, "0")}</em><h2>${esc(g.fr)}</h2><p>${n} produit${n > 1 ? "s" : ""}${withF.length ? " · " + withF.length + " fiche" + (withF.length > 1 ? "s" : "") + " technique" + (withF.length > 1 ? "s" : "") : ""}</p></div><img src="${img(g.cover)}"></div>`;
-    const blocks = [];
-    for (const [i, f] of withF.entries()) blocks.push((perPage && i ? '<div class="pb"></div>' : "") + await ficheBlock(f, g, perPage || f.ps.length > 3));
-    const cards = noF.map(card);
-    if (cards.length) blocks.push(`<div class="keep">${withF.length ? '<h4 class="ot">Autres produits de la gamme</h4>' : ""}<div class="grid">${cards.splice(0, 3).join("")}</div></div>` + (cards.length ? `<div class="grid g2">${cards.join("")}</div>` : ""));
-    body.push(`<section class="grp" id="g-${g.id}"><div class="keep">${gh}${blocks[0]}</div>${blocks.slice(1).join("")}</section>`);
+    const gh = `<div class="gh"><div><span class="mk">@@G${gi}@@</span><em>${esc(DOM[g.d] || "")} · ${String(gi + 1).padStart(2, "0")}</em><h2>${esc(g.fr)}</h2><p>${n} produit${n > 1 ? "s" : ""}</p></div><img src="${img(g.cover)}"></div>`;
+    const ps = fams.flatMap(f => f.ps);
+    const cards = [];
+    for (const p of ps) cards.push(await pcard(p));
+    body.push(`<section class="grp" id="g-${g.id}">${gh}<div class="pg3">${cards.join("")}</div></section>`);
   }
   const toc = groups.map((g, i) => `<li><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="t">${esc(g.fr)}</span><span class="d"></span><span class="pg">${opt.pages ? opt.pages[i] : "00"}</span></li>`).join("");
   const svc = [1, 2, 3, 4].map(i => `<div><b>${T("s" + i + "t")}</b><p>${T("s" + i + "p")}</p></div>`).join("");
@@ -279,6 +290,18 @@ dt{color:var(--muted)}dd{font-weight:600;text-align:right;color:var(--ink)}
 .ci{position:relative}.ci img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}
 .ci .n{position:absolute;right:0;top:0;background:var(--green);color:#fff;font-size:6.8pt;border-radius:10mm;padding:.5mm 2mm}
 .card b{color:var(--navy);font-size:9pt;line-height:1.25}.card span{color:var(--muted);font-size:7.6pt}
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.pc{break-inside:avoid;border:1px solid var(--line);border-radius:3mm;padding:3mm;display:flex;flex-direction:column;height:60mm}
+.pi{position:relative;height:27mm;margin-bottom:2mm}.pi img{width:100%;height:100%;object-fit:contain}
+.pi em{position:absolute;left:0;top:0;font-style:normal;background:var(--green);color:#fff;font-size:6.3pt;font-weight:600;border-radius:10mm;padding:.4mm 2mm}
+.pc h5{font-size:8.4pt;line-height:1.25;color:var(--navy);font-weight:700;min-height:6.6mm}
+.pc ul{list-style:none}
+.pc li{display:flex;justify-content:space-between;gap:2mm;font-size:6.9pt;border-bottom:1px dotted var(--line);padding:.35mm 0;line-height:1.25}
+.pc li span{color:var(--muted);white-space:nowrap}.pc li b{text-align:right;font-weight:600}
+.pc .nf{font-size:7pt;color:var(--muted)}
+.pb2{margin-top:auto;display:grid;grid-template-columns:1fr 16mm;gap:3mm;align-items:end}
+.pq{text-align:center;font-size:5.6pt;color:var(--blue);font-weight:600;line-height:1.1}
+.pq svg{width:16mm;height:16mm;display:block;margin-bottom:.8mm}
 /* dos */
 .back{background:linear-gradient(200deg,var(--navy) 0%,var(--navy2) 60%,#0B3A9E 100%);color:#fff}
 .back .in{position:absolute;inset:${B + 18}mm;display:flex;flex-direction:column}
@@ -311,7 +334,7 @@ dt{color:var(--muted)}dd{font-weight:600;text-align:right;color:var(--ink)}
   <div class="stats"><div><b>${CATALOG.length}+</b>produits</div><div><b>${groups.length}</b>gammes</div><div><b>58</b>wilayas livrées</div><div><b>${Object.keys(SPECS).length}</b>fiches techniques</div></div>
 </section>
 <section class="toc"><div class="lbl">Sommaire</div><h2>Nos gammes</h2><ol>${toc}</ol>
-  <div class="hint">${await qr(SITE + "/#produits")}<div><b style="color:var(--navy)">Fiches complètes en ligne</b><br>Ce catalogue présente des fiches résumées. Scannez le code QR de chaque produit pour voir sa fiche technique complète sur urbalux-dz.com. Photos non contractuelles ; caractéristiques susceptibles d'évoluer.</div></div>
+  <div class="hint">${await qr(SITE + "/#produits")}<div><b style="color:var(--navy)">Un code QR par produit</b><br>Chaque produit porte un code QR : scannez-le avec l'appareil photo de votre téléphone pour ouvrir sa fiche technique complète sur urbalux-dz.com. Photos non contractuelles ; caractéristiques susceptibles d'évoluer.</div></div>
 </section>
 ${body.join("\n")}
 <div class="full back" ><div class="in">

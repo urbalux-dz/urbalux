@@ -1403,9 +1403,21 @@ document.getElementById("g-items").addEventListener("click",e=>{
   const o=e.target.closest("[data-open]"); if(!o) return;
   openProduct(+o.closest(".item").dataset.p);
 });
+/* identifiant stable d'un produit : son nom sans accents (+ -2, -3 si le nom existe déjà) */
+function prodSlug(i){
+  const sl=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const s=sl(CATALOG[i].n); let k=1; for(let j=0;j<i;j++) if(sl(CATALOG[j].n)===s) k++;
+  return k>1? s+"-"+k : s;
+}
 let lastRoute="";
 function route(scroll=true){
   const h=decodeURIComponent(location.hash.slice(1));
+  const pr=h.match(/^produit\/(.+)$/);
+  if(pr && IS_GUIDE){ location.href="index.html#"+location.hash.slice(1); return; }
+  if(pr){   // lien direct vers la fiche d'un produit (codes QR du catalogue PDF)
+    const idx=CATALOG.findIndex((p,i)=>prodSlug(i)===pr[1]);
+    if(idx>=0){ history.replaceState(null,"","#gamme/"+CATALOG[idx].g); route(scroll); openProduct(idx); return; }
+  }
   const m=h.match(/^(gamme|recherche)\/(.+)$/);
   if(m && IS_GUIDE){ location.href="index.html#"+location.hash.slice(1); return; }   // les gammes s'ouvrent sur l'accueil
   if(m){
