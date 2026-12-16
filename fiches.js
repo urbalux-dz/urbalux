@@ -697,8 +697,8 @@ SPECS["Radio solaire portable Bluetooth FM"] = {
 
 /* ---------- Stabilisateurs de tension muraux (relais) 1 → 10 kVA ---------- */
 (() => {
-  const R = [["1 000 VA","800 W","350 × 280 × 130","3,6 kg","8 A","Prise FR"],
-             ["2 000 VA","1 400 W","200 × 160 × 190","5,9 kg","12 A","Bornier + prise FR"],
+  const R = [["1 000 VA","800 W","200 × 160 × 190","3,6 kg","8 A","Prise FR"],
+             ["2 000 VA","1 400 W","350 × 280 × 130","5,9 kg","12 A","Bornier + prise FR"],
              ["3 000 VA","2 000 W","420 × 300 × 170","8,04 kg","16 A","Bornier + prise FR"],
              ["5 000 VA","3 400 W","420 × 300 × 170","9,9 kg","25 A","Bornier + prise FR"],
              ["8 000 VA","5 500 W","470 × 335 × 225","14,5 kg","40 A","Bornier + prise FR"],
