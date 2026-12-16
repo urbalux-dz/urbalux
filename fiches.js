@@ -481,6 +481,16 @@ SPECS["Panneau solaire monocristallin 150W"] = {
      ["#Mécanique"],["Cellules","36 cellules 156 × 156 mm"],["Dimensions","1 508 × 680 × 34 mm"],["Poids","11,8 kg"],["Cadre","Aluminium"],["Verre","Trempé (EN 12150)"],["Diodes bypass","2"],["Charge statique / dynamique","5,4 / 2,4 kN/m²"],["Tension système max.","1 000 V (classe II)"],["Courant inverse max.","15 A"],["Garantie","10 ans produit · 25 ans puissance linéaire (−0,7 %/an max.)"]],
   use:"Kits solaires 12 V, lampadaires et éclairage autonome, pompage de faible puissance, camping-cars, bergeries et sites isolés." };
 
+SPECS["Panneau solaire portable USB 1,8W / 3,5W"] = {
+  sub:"Petit panneau solaire étanche avec sortie USB, pour recharger directement téléphones, power banks, lampes, ventilateurs et radios solaires, partout où il y a du soleil.",
+  v:["1,8 W","3,5 W"],
+  hl:[["Puissance","1,8 W / 3,5 W"],["Sortie","USB 5 – 6 V"],["Étanchéité","IP65"],["Cadre","ABS / PC"]],
+  s:[["#Électrique (STC)"],["Puissance",["1,8 W","3,5 W"]],["Tension max.",["5 V","6 V"]],["Courant max.",["0,36 A","0,63 A"]],["Conditions de test","1 000 W/m², 25 °C, AM 1,5"],
+     ["#Construction"],["Matériau du cadre","ABS / PC"],["Indice de protection","IP65"],["Raccordement","Câble USB multi-embouts (téléphone, power bank, lampe, ventilateur, radio)"],
+     ["#Utilisation"],["Orientation","Face au soleil, inclinaison 45 à 90°"],["Branchement","Directement sur l'appareil, sans régulateur"]],
+  use:"Recharge de téléphones et power banks, lampes et radios solaires, camping, bergeries, chantiers et dépannage en coupure de courant.",
+  note:"Le courant fourni dépend de l'ensoleillement : à l'ombre ou par temps couvert, la recharge est beaucoup plus lente." };
+
 /* ---------- Convertisseur pur sinus ---------- */
 SPECS["Convertisseur pur sinus 300W – 8000W"] = {
   sub:"Convertisseur DC/AC à onde sinusoïdale pure avec afficheur numérique intelligent, démarrage progressif et forte capacité de surcharge pour les appareils difficiles à démarrer. De 300 à 8 000 W.",
@@ -653,3 +663,20 @@ SPECS["Panneau solaire monocristallin 420W"] = {
   t:{cap:"Gamme disponible (STC)", h:["Puissance","Voc","Vmp","Isc","Imp","Rendement"],
      r:[["385 W","36,33 V","30,56 V","13,24 A","12,60 A","19,7 %"],["390 W","36,48 V","30,71 V","13,33 A","12,70 A","20,0 %"],["395 W","36,63 V","30,86 V","13,42 A","12,80 A","20,2 %"],["400 W","36,78 V","31,01 V","13,52 A","12,90 A","20,5 %"],["405 W","36,93 V","31,16 V","13,61 A","13,00 A","20,7 %"],["410 W","37,08 V","31,31 V","13,70 A","13,09 A","21,0 %"],["415 W","37,23 V","31,46 V","13,80 A","13,19 A","21,3 %"],["420 W","37,38 V","31,61 V","13,89 A","13,29 A","21,5 %"]], hi:7},
   use:"Maisons, toitures, kits solaires autonomes, pompage, petites installations commerciales." };
+
+/* ---------- Appareils solaires portables ---------- */
+SPECS["Power bank solaire pliable 10W"] = {
+  sub:"Batterie externe avec panneau solaire pliable de 10 W : elle se recharge au soleil ou par câble Type-C, et recharge à son tour téléphones et petits appareils en USB.",
+  hl:[["Panneau","10 W pliable"],["Batterie","3 000 mAh"],["Entrée","Type-C"],["Sortie","USB"]],
+  s:[["#Énergie"],["Panneau solaire","10 W, pliable"],["Batterie","Lithium-polymère 3 000 mAh, intégrée"],["Entrée Type-C","5 – 6 V · 3 à 5 A"],["Sortie USB","5 – 6 V · 2 à 5 A"],
+     ["#Utilisation"],["Recharge","Au soleil (panneau déplié, face au soleil) ou par câble Type-C"],["Usages","Téléphones, lampes et petits appareils USB"]],
+  use:"Camping, randonnée, bergeries, chantiers, voyages et secours en coupure de courant." };
+
+SPECS["Radio solaire portable Bluetooth FM"] = {
+  sub:"Enceinte portable robuste avec radio FM, Bluetooth et petit panneau solaire intégré pour une recharge d'appoint, avec poignée et dragonne.",
+  hl:[["Puissance audio","8 W"],["Bluetooth","5.0"],["Radio","FM 87 – 108 MHz"],["Batterie","1 500 mAh"]],
+  s:[["#Audio"],["Haut-parleur","8 W · 4 Ω"],["Puissance de sortie","8 W × 1"],["Réponse en fréquence","100 Hz – 20 kHz"],["Bluetooth","Version 5.0, portée jusqu'à 10 m"],["Radio","FM 87 – 108 MHz, antenne télescopique"],
+     ["#Énergie"],["Batterie","Rechargeable 1 500 mAh"],["Tension de charge","5 V DC"],["Autonomie","3 à 5 h (3 à 4 h de musique à volume élevé)"],["Panneau solaire intégré","6 V · 1 W"],
+     ["#Dimensions"],["Emballage","265 × 159 × 110 mm"]],
+  use:"Maison, jardin, camping, bergeries, chantiers et coupures de courant.",
+  note:"Le panneau de 1 W sert de recharge d'appoint : une charge complète au soleil demande une longue journée d'ensoleillement. Pour une recharge rapide, utilisez un chargeur USB 5 V." };
