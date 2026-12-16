@@ -119,7 +119,7 @@ const CATALOG = [
 {"n": "Onduleur hybride On/Off Grid 15KW 380V", "a": "محوّل هجين On/Off Grid 15KW 380V", "g": "onduleurs", "i": "equipement-02.jpg"},
 {"n": "Onduleur hybride 3KW / 5.2KW MPPT 450V", "a": "محوّل هجين 3KW / 5.2KW MPPT 450V", "g": "onduleurs", "i": "equipement-26.jpg"},
 {"n": "Convertisseur DC/AC", "a": "محوّل DC/AC", "g": "onduleurs", "i": "equipement-03.jpg"},
-{"n": "Régulateur de charge PWM", "a": "منظّم شحن PWM", "g": "regulateurs", "i": "equipement-04.jpg"},
+{"n": "Régulateur de charge PWM", "a": "منظّم شحن PWM مع شاشة 10A – 60A", "g": "regulateurs", "i": "equipement-04.jpg"},
 {"n": "Régulateur de charge PWM 20A 24V LCD + USB", "a": "منظّم شحن PWM 20A 24V LCD + USB", "g": "regulateurs", "i": "equipement-05.jpg"},
 {"n": "Régulateur de charge PWM 10A / 20A / 30A + USB", "a": "منظّم شحن PWM مدمج 10A / 20A / 30A + USB", "g": "regulateurs", "i": "equipement-27.jpg"},
 {"n": "Régulateur de charge éclairage 10A", "a": "منظّم شحن للإنارة 10A", "g": "regulateurs", "i": "equipement-06.jpg"},
