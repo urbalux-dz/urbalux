@@ -598,26 +598,31 @@ SPECS["Onduleur de pompage solaire + réseau 0.55KW – 55KW"] = {
 
 /* ---------- Variateurs de pompage solaire (gammes 380 V et 220 V) ---------- */
 SPECS["Variateur de pompe solaire 4KW – 37KW 380V"] = {
-  sub:"Variateur de pompage solaire triphasé 380 V : alimente directement une pompe AC triphasée à partir des panneaux, avec MPPT, démarrage et arrêt progressifs et affichage du débit et de l'énergie.",
-  hl:[["Puissance pompe","4 – 37 kW"],["Tension PV max.","800 V DC"],["Rendement MPPT","99 %"],["Sortie","380 – 460 V tri"]],
-  s:[["#Entrée PV"],["Tension DC max.","800 V"],["Plage MPPT recommandée","485 – 750 V DC"],["Rendement MPPT","99 %"],["Nombre de chaînes","1"],
-     ["#Entrée AC (option)"],["Tension","330 – 460 V tri, 50 / 60 Hz (± 3 %) · le mélange PV + réseau demande un accessoire"],
-     ["#Sortie"],["Tension","380 – 460 V triphasé"],["Fréquence","0 à 50 / 60 Hz"],
-     ["#Système"],["Protections","Surtension, sous-tension, surintensité, court-circuit, manque de phase, marche à sec de la pompe"],["Affichage","LED (débit et énergie)"],["Communication","RS485"],["Refroidissement","Ventilation forcée"],["Indice de protection","IP20 (à installer à l'abri)"],["Température de fonctionnement","−25 à +50 °C (déclassement au-delà)"],["Altitude","1 000 m (déclassement au-delà)"],["Bruit","< 65 dB"],["Normes","EN 50178, IEC/EN 62109-1, IEC 61800"]],
-  t:{cap:"Gamme disponible", h:["Puissance pompe","Courant de sortie","Dimensions L/H/P (mm)","Poids"],
-     r:[["4 kW","10 A","252 / 195 / 230","3,2 kg"],["5,5 kW","13 A","340 / 273 / 288","4,9 kg"],["7,5 kW","18 A","340 / 273 / 288","4,9 kg"],["11 kW","21 A","340 / 273 / 288","5,2 kg"],["15 kW","29 A","540 / 310 / 295","9 kg"],["18,5 kW","36 A","540 / 310 / 295","9 kg"],["22 kW","42 A","540 / 310 / 295","9 kg"],["30 kW","57 A","594 / 334 / 301","16 kg"],["37 kW","71 A","594 / 334 / 301","16 kg"]]},
+  sub:"Variateur de pompage solaire triphasé 380 V : alimente directement une pompe AC triphasée à partir des panneaux, avec suivi MPPT, démarrage et arrêt progressifs, arrêt automatique par faible ensoleillement et protection de la pompe.",
+  hl:[["Puissance pompe","4 – 37 kW"],["Tension PV max.","800 V DC"],["Plage PV conseillée","300 – 750 V"],["Sortie","380 V triphasé"]],
+  s:[["#Entrée PV"],["Tension DC max.","800 V"],["Tension de démarrage","300 V"],["Tension de fonctionnement min.","250 V"],["Plage de tension conseillée","300 – 750 V DC"],["Tension MPP conseillée","550 V"],["Suivi du point de puissance max.","MPPT intégré"],
+     ["#Entrée AC (secours)"],["Tension","380 V triphasé (−15 % / +10 %) · réseau ou groupe électrogène, basculement par entrée dédiée"],
+     ["#Sortie"],["Tension","380 V triphasé"],["Pompes","Pompes AC triphasées 380 V (immergées ou de surface)"],
+     ["#Pompe et forage"],["Entrées niveau d'eau","Flotteur réservoir plein · sonde forage vide (arrêt et redémarrage automatiques)"],["Protections pompe","Marche à sec / sous-charge, surintensité, surtension, sous-tension, manque de phase, surchauffe"],["Faible ensoleillement","Mise en veille et redémarrage automatique"],
+     ["#Système"],["Communication","RS485 (Modbus)"],["Indice de protection","IP20 (à installer à l'intérieur, à l'abri du soleil)"],["Température de fonctionnement","−10 à +50 °C (déclassement au-delà de 40 °C)"],["Humidité","≤ 90 % sans condensation"],["Altitude","1 000 m (déclassement de 1 % par 100 m au-delà)"]],
+  t:{cap:"Gamme disponible", h:["Puissance pompe","Courant de sortie","Courant DC max.","Panneaux 600 W conseillés"],
+     r:[["4 kW","9,5 A","16,5 A","12 (1 × 12)"],["5,5 kW","14 A","23,9 A","13 (1 × 13)"],["7,5 kW","18,5 A","30,6 A","24 (2 × 12)"],["11 kW","25 A","39,2 A","26 (2 × 13)"],["15 kW","32 A","49 A","36 (3 × 12)"],["18,5 kW","38 A","50 A","39 (3 × 13)"],["22 kW","45 A","60 A","52 (4 × 13)"],["30 kW","60 A","81 A","72 (6 × 12)"],["37 kW","75 A","90 A","78 (6 × 13)"]]},
+  note:"Panneaux en série : la tension à vide de la chaîne par grand froid doit rester sous 800 V (13 panneaux de 600 W au maximum). Puissance des panneaux ≈ 1,3 à 1,5 × la puissance de la pompe.",
   use:"Forages et puits agricoles, irrigation, alimentation en eau des villages et des élevages." };
 
 SPECS["Variateur de pompe solaire 0.75KW – 4KW"] = {
-  sub:"Variateur de pompage solaire compact pour petites et moyennes pompes : version 220 V (entrée PV jusqu'à 450 V) ou 380 V (jusqu'à 800 V), MPPT, démarrage et arrêt progressifs, entrée réseau possible.",
-  hl:[["Puissance pompe","0,75 – 4 kW"],["Versions","220 V ou 380 V"],["Rendement MPPT","99 %"],["Communication","RS485"]],
-  s:[["#Entrée PV"],["Tension DC max.","450 V (version 220 V) · 800 V (version 380 V)"],["Plage MPPT recommandée","150 – 450 V DC (220 V) · 485 – 750 V DC (380 V)"],["Rendement MPPT","99 %"],["Nombre de chaînes","1"],
-     ["#Entrée AC (option)"],["Tension","190 – 240 V mono (version 220 V) · 330 – 460 V tri (version 380 V), 50 / 60 Hz · le mélange PV + réseau demande un accessoire"],
-     ["#Sortie"],["Tension","220 – 240 V tri (version 220 V) · 380 – 460 V tri (version 380 V)"],["Fréquence","0 à 50 / 60 Hz"],["Pompes monophasées","Les modèles 2,2 et 4 kW en 220 V entraînent aussi une pompe monophasée de 1,1 et 2,2 kW"],
-     ["#Système"],["Protections","Surtension, sous-tension, surintensité, court-circuit, manque de phase, marche à sec de la pompe"],["Affichage","LED"],["Communication","RS485"],["Refroidissement","Ventilation forcée"],["Indice de protection","IP20 (à installer à l'abri)"],["Température de fonctionnement","−25 à +50 °C (déclassement au-delà)"],["Altitude","1 000 m (déclassement au-delà)"],["Bruit","< 65 dB"],["Normes","EN 50178, IEC/EN 62109-1, IEC 61800"]],
-  t:{cap:"Gamme disponible", h:["Version","Puissance pompe","Courant de sortie","Dimensions L/H/P (mm)","Poids"],
-     r:[["220 V","0,75 kW","4 A","252 / 195 / 230","2 kg"],["220 V","1,5 kW","7 A","252 / 195 / 230","2 kg"],["220 V","2,2 kW","10 A","252 / 195 / 230","2,5 kg"],["220 V","4 kW","16 A","315 / 235 / 253","4,3 kg"],["380 V","0,75 kW","2,5 A","—","—"],["380 V","1,5 kW","3,7 A","—","—"],["380 V","2,2 kW","5 A","—","—"]]},
-  note:"Dimensions et poids des versions 380 V : à confirmer (valeurs incohérentes sur la fiche fournisseur).",
+  sub:"Variateur de pompage solaire compact pour petites et moyennes pompes : version 220 V (pompe monophasée ou triphasée 220 V) ou 380 V (pompe triphasée), suivi MPPT, démarrage et arrêt progressifs, entrée réseau en secours.",
+  hl:[["Puissance pompe","0,75 – 4 kW"],["Versions","220 V ou 380 V"],["Tension PV max.","440 / 800 V"],["Démarrage PV","200 / 300 V"]],
+  s:[["#Entrée PV"],["Tension DC max.","440 V (version 220 V) · 800 V (version 380 V)"],["Tension de démarrage","200 V (220 V) · 300 V (380 V)"],["Tension de fonctionnement min.","150 V (220 V) · 250 V (380 V)"],["Plage de tension conseillée","200 – 400 V DC (220 V) · 300 – 750 V DC (380 V)"],["Tension MPP conseillée","330 V (220 V) · 550 V (380 V)"],["Suivi du point de puissance max.","MPPT intégré"],
+     ["#Entrée AC (secours)"],["Tension","220 – 240 V monophasé (version 220 V) · 380 V triphasé (version 380 V)"],
+     ["#Sortie"],["Version 220 V","Sortie monophasée 220 V (pompes monophasées jusqu'à 2,2 kW) ou triphasée 220 V (jusqu'à 4 kW)"],["Version 380 V","Sortie triphasée 380 V"],
+     ["#Pompe et forage"],["Entrées niveau d'eau","Flotteur réservoir plein · sonde forage vide (arrêt et redémarrage automatiques)"],["Protections pompe","Marche à sec / sous-charge, surintensité, surtension, sous-tension, manque de phase, surchauffe"],["Faible ensoleillement","Mise en veille et redémarrage automatique"],
+     ["#Système"],["Communication","RS485 (Modbus)"],["Montage","Mural ou sur rail (jusqu'à 2,2 kW)"],["Indice de protection","IP20 (à installer à l'intérieur, à l'abri du soleil)"],["Température de fonctionnement","−10 à +50 °C (déclassement au-delà de 40 °C)"],["Humidité","≤ 90 % sans condensation"]],
+  t:{cap:"Gamme disponible", h:["Version","Puissance pompe","Courant de sortie","Courant DC max.","Panneaux conseillés"],
+     r:[["220 V mono","0,75 kW","7,2 A","9 A","8 × 400 W"],["220 V mono","1,5 kW","10,2 A","12 A","8 × 400 W"],["220 V mono","2,2 kW","14 A","12 A","7 × 600 W ou 8 × 400 W"],
+        ["220 V tri","0,75 kW","4,2 A","9 A","8 × 400 W"],["220 V tri","1,5 kW","7,5 A","12 A","8 × 400 W"],["220 V tri","2,2 kW","10 A","12 A","7 × 600 W ou 8 × 400 W"],["220 V tri","4 kW","16 A","20 A","7 × 600 W ou 2 × 8 × 400 W"],
+        ["380 V tri","0,75 kW","2,5 A","9 A","12 × 400 W"],["380 V tri","1,5 kW","4,2 A","9 A","12 × 400 W"],["380 V tri","2,2 kW","5,5 A","12 A","12 × 400 W ou 8 × 600 W"],["380 V tri","4 kW","9,5 A","16,5 A","12 × 600 W"]]},
+  note:"Le variateur démarre à 200 V (220 V) ou 300 V (380 V) : même pour une petite pompe, il faut assez de panneaux en série. La tension à vide de la chaîne par grand froid doit rester sous 440 V (220 V) ou 800 V (380 V). Si le courant des panneaux dépasse le courant DC max., le variateur le limite lui-même.",
   use:"Puits et forages domestiques, jardins, petites exploitations agricoles, abreuvement du bétail." };
 
 /* ---------- Pompe solaire immergée DC 48 V + contrôleur ---------- */
