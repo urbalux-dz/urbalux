@@ -180,6 +180,8 @@ nav a:hover::after,nav a.active::after{width:100%}
 .filters button{border:1px solid var(--line);background:#fff;padding:.55em 1.15em;border-radius:999px;font:500 .9rem var(--font);color:var(--ink);cursor:pointer;transition:.2s}
 .filters button.on,.filters button:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .search{max-width:460px;margin:1.6rem auto 0;position:relative}
+.dl-cat{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;padding:.6em 1.2em;border-radius:40px;border:1.5px solid var(--blue);color:var(--blue);font-weight:600;font-size:.92rem;text-decoration:none;transition:.2s}
+.dl-cat:hover{background:var(--blue);color:#fff}.dl-cat svg{width:18px;height:18px}
 .search input{width:100%;padding:.95em 1.2em;padding-inline-start:3em;border-radius:999px;border:1px solid var(--line);font:400 .95rem var(--font);background:#fff;outline:none}
 .search input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,69,200,.1)}
 .search svg{position:absolute;inset-inline-start:1.1em;top:50%;transform:translateY(-50%);width:18px;color:var(--muted)}
@@ -1016,6 +1018,7 @@ body.page-guide #learn-head{display:none}
       <h2 class="title" data-i="prod_title">Nos gammes de produits</h2>
       <p class="lead" data-i="prod_lead">Choisissez une gamme pour voir tous ses produits, puis demandez le prix sur WhatsApp.</p>
       <form class="search" id="gsearch"><svg><use href="#i-search"/></svg><input id="q" type="search" data-ph="search_ph" placeholder="Rechercher un produit… (ex : batterie 100Ah)"></form>
+      <a class="dl-cat" href="catalogue.pdf" download="Catalogue-URBALUX.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v3h16v-3"/></svg><span data-i="dl_cat">Télécharger le catalogue (PDF)</span></a>
       <div class="dtabs" id="dtabs"></div>
     </div>
     <div class="groups" id="groups"></div>
@@ -1167,6 +1170,7 @@ body.page-guide #learn-head{display:none}
           <li><a href="index.html#services" data-i="nav_services">Services</a></li>
           <li><a href="index.html#etude" data-i="nav_study">Étude solaire</a></li>
           <li><a href="guide.html" data-i="nav_learn">Guide du calcul</a></li>
+          <li><a href="catalogue.pdf" download="Catalogue-URBALUX.pdf" data-i="dl_cat_s">Catalogue PDF</a></li>
           <li><a href="index.html#faq" data-i="nav_faq">Questions fréquentes</a></li>
           <li><a href="index.html#contact" data-i="nav_contact">Contact</a></li>
         </ul>
@@ -1230,7 +1234,7 @@ const T = {
   p1t:"الطاقة الشمسية", p1p:"ألواح، بطاريات، محوّلات Off Grid وOn Grid، أطقم منزلية ومتنقلة، ضخ شمسي: أنتجوا كهرباءكم بأنفسكم.", p1a:"أطقم شمسية للمنازل", p1b:"ضخ شمسي فلاحي", p1c:"ألواح، محوّلات وبطاريات",
   p2t:"الإنارة العمومية", p2p:"مصابيح LED وشمسية للطرقات، كشافات، عاكسات ضوئية وإنارة داخلية LED: حلول تدوم للبلديات والمؤسسات والخواص.", p2a:"أعمدة شمسية All-in-One / All-in-Two", p2b:"مصابيح LED للطرقات", p2c:"كشافات للملاعب ومواقف السيارات",
   cat_eyebrow:"تشكيلتنا", cat_title:"كل ما تحتاجونه للطاقة الشمسية والإنارة العمومية", cat_lead:"منتجات مختارة للبلديات، الشركات، الفلاحين والخواص.",
-  prod_eyebrow:"الكتالوج", prod_title:"تشكيلة منتجاتنا", prod_lead:"اختر مجموعة لعرض كل منتجاتها، ثم اطلب السعر عبر الواتساب.",
+  dl_cat:"تحميل الكتالوج (PDF)", dl_cat_s:"الكتالوج PDF", prod_eyebrow:"الكتالوج", prod_title:"تشكيلة منتجاتنا", prod_lead:"اختر مجموعة لعرض كل منتجاتها، ثم اطلب السعر عبر الواتساب.",
   search_ph:"ابحث عن منتج… (مثال: بطارية 100Ah)", empty:"لم نعثر على هذا المنتج. اتصلوا بنا، فقد يكون متوفراً في المخزن.",
   pdf_title:"قائمة الأسعار الكاملة", pdf_sub:"استلموا قائمة أسعارنا المحدّثة بصيغة PDF عبر الواتساب.", pdf_btn:"استلام الأسعار",
   svc_eyebrow:"خدماتنا", svc_title:"من الدراسة إلى التشغيل", svc_lead:"محاور واحد لمشروعكم كاملاً في الإنارة أو الطاقة الشمسية.",
