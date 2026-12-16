@@ -1556,7 +1556,7 @@ function solarCompute(rows, days){
   const pvAt = v => Math.max(1,Math.ceil(wpAt(v)/SOLAR.panels[0].w))*SOLAR.panels[0].w;
   const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && pvAt(x.v)/x.v>SOLAR.maxRegA*(x.v>12?SOLAR.maxRegs:1)*SOLAR.regTol);
   while(i<SOLAR.inverters.length-1 && tooBig(SOLAR.inverters[i])) i++;
-  const inv = SOLAR.inverters[i], V = inv.v;
+  let inv = SOLAR.inverters[i]; const V = inv.v;
   const bats = SOLAR.batteries.map(b=>{const s=V/b.v, p=Math.max(1,Math.ceil(ahFor(V)/b.ah)); return {...b,s,p,n:s*p}});
   const bank = bats[0].n*bats[0].ah*12;                 // Wh stockés (option 200Ah)
   const wp = Math.max(wpNeed, bank*SOLAR.chargeC);  // assez de panneaux pour bien recharger les batteries
@@ -1571,6 +1571,8 @@ function solarCompute(rows, days){
     while(I/n > top*SOLAR.regTol) n++;                          // un MPPT accepte un peu plus de panneaux (il limite le courant)
     reg = {n, a:SOLAR.regulators.find(a=>a>=I/n) ?? top, v:V};
   }
+  // 2 régulateurs séparés ou plus : on passe à l'onduleur hybride à MPPT intégré de même tension (plus simple et moins cher)
+  if(reg && reg.n>1){ const alt=SOLAR.inverters.find(x=>x.integ && x.v===V && x.w>=inv.w); if(alt){ inv=alt; reg=null; } }
   return {P,E,inv,bats,pans,reg,big: big || bats[0].p>SOLAR.maxParallel};
 }
 
