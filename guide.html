@@ -1419,7 +1419,7 @@ const SOLAR = {
   chargeC: 0.1,       // panneaux ≥ 10 % de la capacité des batteries (en W) pour bien les recharger
   eff: 0.85,          // rendement onduleur + batteries
   maxParallel: 4,     // au-delà, on passe à une tension plus haute
-  panels: [ {w:400, voc:45.6, vmp:38, imp:10.53, isc:11.16}, {w:600, voc:52.21, vmp:44.57, imp:13.47, isc:14.26} ],   // valeurs STC des fiches (400 W full black, 600 W N-type)
+  panels: [ {w:400, voc:36.78, vmp:31.01, imp:12.90, isc:13.52}, {w:600, voc:52.21, vmp:44.57, imp:13.47, isc:14.26} ],   // valeurs STC des fiches (400 W gamme 385–420 W, 600 W N-type)
   batteries: [ {ah:200, v:12}, {ah:150, v:12} ],
   inverters: [
     {w:500,  v:12, integ:false},
@@ -1564,7 +1564,7 @@ function renderCalcResult(){
   const item=(ic,lab,main,or,sp)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}${sp?`<span class="sp">${sp}</span>`:""}</div></div>`;
   box.innerHTML = `<h3>${ct("res")}</h3>
     <div class="c-kpis"><div class="c-kpi"><small>${ct("cons")}</small><b>${L2.E}</b></div><div class="c-kpi"><small>${ct("pow")}</small><b>${L2.P}</b></div></div>
-    ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan[1]}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A`).join(" — ")))}
+    ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan[1]}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A · Isc ${fx2(p.isc)} A`).join(" — ")))}
     ${item("i-battery",ct("batt"),L2.bat[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.batW[0]})</span>`,`${ct("or")} ${L2.bat[1]} (${L2.batW[1]})`)}
     ${item("i-inverter",ct("inv"),ct("inv_name")(R.inv.w,R.inv.v),R.inv.integ?ct("inv_integ"):"")}
     ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
@@ -1993,11 +1993,11 @@ const LT = {
    s4:"Calculer les panneaux", s4f:"Puissance (W) = Énergie ÷ (Heures de soleil × 0,75)  ·  et au moins 10 % de la capacité des batteries (en Wh) pour bien les recharger", s4t:"Le coefficient 0,75 tient compte des pertes : chaleur, poussière, câbles, régulateur. Les heures de soleil sont des heures « plein soleil » (1 000 W/m²), pas la durée du jour.",
    s5:"Choisir l'onduleur", s5f:"Puissance ≥ Puissance totale × 1,25  ·  et ≥ (Puissance totale + 2 × plus gros moteur) ÷ 2", s5t:"Un moteur (frigo, pompe, clim) démarre à environ 3 fois sa puissance pendant 1 à 2 secondes ; un onduleur supporte environ 2 fois sa puissance pendant ce court instant. Sa tension d'entrée doit être la même que celle des batteries : on prend le plus petit modèle disponible dans cette tension.", integ:"Régulateur MPPT intégré à l'onduleur : pas de régulateur à acheter.",
    pw_t:"PWM ou MPPT : pourquoi deux façons de calculer ?",
-   pw_pwm:"<b>Régulateur PWM</b> : il laisse passer le courant des panneaux tel quel vers les batteries. On le choisit avec le courant des panneaux : nombre de panneaux en parallèle × courant d'un panneau.",
+   pw_pwm:"<b>Régulateur PWM</b> : il laisse passer le courant des panneaux tel quel vers les batteries. On le choisit avec le courant de court-circuit : nombre de panneaux en parallèle × Isc × 1,25.",
    pw_mppt:"<b>Régulateur MPPT</b> : il transforme la tension élevée des panneaux en tension des batteries, et le courant augmente d'autant. On le choisit avec le courant de sortie : puissance des panneaux ÷ tension des batteries.",
-   pw_ex:"Exemple : 4 panneaux de 400 W (Imp 10,53 A · Vmp 38 V) en parallèle, batteries 24 V",
+   pw_ex:"Exemple : 4 panneaux de 400 W (Imp 12,9 A · Vmp 31 V) en parallèle, batteries 24 V",
    pw_e1:"Côté panneaux", pw_e2:"Côté batteries",
-   pw_c:"Un MPPT de 50 A plafonnerait à 50 A (≈ 1300 W) : il faut un MPPT de 60 A. En 12 V, les mêmes panneaux donneraient ≈ 133 A ! Avec un MPPT, vérifiez aussi la tension maximale des panneaux (Voc) et le courant d'entrée acceptés par le régulateur.",
+   pw_c:"Un MPPT de 50 A plafonnerait à 50 A (≈ 1300 W) : il faut un MPPT de 60 A. En 12 V, les mêmes panneaux donneraient ≈ 133 A ! Avec un MPPT, vérifiez aussi l'entrée du régulateur : panneaux en série × Voc × 1,15 (froid) sous sa tension max, et Isc des panneaux en parallèle sous son courant d'entrée max. On prend toujours les valeurs STC de la fiche ; les valeurs NMOT (plus basses) servent seulement à estimer la production réelle.",
    s6:"Choisir le régulateur de charge", s6f:"Courant de sortie MPPT (A) = Puissance des panneaux ÷ Tension des batteries", s6t:"Le calibre d'un régulateur MPPT est le courant qu'il envoie aux batteries, pas le courant des panneaux. On tolère 15 % de plus : les panneaux donnent rarement 100 % et le MPPT limite lui-même son courant. Au-delà de 69 A, on prend 2 régulateurs, ou un onduleur avec régulateur MPPT intégré. Un MPPT récupère jusqu'à 30 % d'énergie en plus qu'un PWM.",
    total:"Total", res:"Résultat", inday:"par jour", series:"en série", par:"en parallèle", bats12:"batteries 12 V", or:"soit",
    wiring:"Branchement", legend:"S = batteries en série (pour la tension) · P = rangées en parallèle (pour la capacité) · I = courant de charge.", need_pv:"Pour l'énergie", need_ch:"Pour recharger les batteries", keep:"on retient le plus grand",
@@ -2040,11 +2040,11 @@ const LT = {
    s4:"حساب الألواح", s4f:"الاستطاعة (واط) = الطاقة ÷ (ساعات الشمس × 0.75) · وعلى الأقل 10% من سعة البطاريات (بالواط ساعي) لشحنها جيداً", s4t:"المعامل 0.75 يحسب الضياع: الحرارة، الغبار، الكوابل، المنظّم. ساعات الشمس هي ساعات «الشمس الكاملة» (1000 واط/م²) وليست طول النهار.",
    s5:"اختيار المحوّل (الأوندولور)", s5f:"الاستطاعة ≥ الاستطاعة الكلية × 1.25 · و ≥ (الاستطاعة الكلية + 2 × أكبر محرّك) ÷ 2", s5t:"المحرّك (ثلاجة، مضخة، مكيّف) يقلع بحوالي 3 أضعاف استطاعته لثانية أو ثانيتين، والمحوّل يتحمّل حوالي ضعف استطاعته خلال هذه اللحظة. يجب أن يكون جهد دخول المحوّل مساوياً لجهد البطاريات، فنأخذ أصغر نموذج متوفر بهذا الجهد.", integ:"منظّم MPPT مدمج في المحوّل: لا حاجة لشراء منظّم.",
    pw_t:"PWM أو MPPT: لماذا طريقتان للحساب؟",
-   pw_pwm:"<b>منظّم PWM</b>: يمرّر تيار الألواح كما هو إلى البطاريات. نختاره بتيار الألواح: عدد الألواح على التوازي × تيار اللوح الواحد.",
+   pw_pwm:"<b>منظّم PWM</b>: يمرّر تيار الألواح كما هو إلى البطاريات. نختاره بتيار الدارة القصيرة: عدد الألواح على التوازي × Isc × 1,25.",
    pw_mppt:"<b>منظّم MPPT</b>: يحوّل جهد الألواح المرتفع إلى جهد البطاريات، فيرتفع التيار بنفس النسبة. نختاره بتيار الخروج: استطاعة الألواح ÷ جهد البطاريات.",
-   pw_ex:"مثال: 4 ألواح 400 واط (Imp ‏10,53 أمبير · Vmp ‏38 فولط) على التوازي، بطاريات 24 فولط",
+   pw_ex:"مثال: 4 ألواح 400 واط (Imp ‏12,9 أمبير · Vmp ‏31 فولط) على التوازي، بطاريات 24 فولط",
    pw_e1:"جهة الألواح", pw_e2:"جهة البطاريات",
-   pw_c:"منظّم MPPT بـ 50 أمبير يتوقف عند 50 أمبير (حوالي 1300 واط): نحتاج MPPT بـ 60 أمبير. وعلى 12 فولط تعطي نفس الألواح حوالي 133 أمبير! ومع MPPT تأكّد أيضاً من أقصى جهد للألواح (Voc) وتيار الدخول المسموح بهما في المنظّم.",
+   pw_c:"منظّم MPPT بـ 50 أمبير يتوقف عند 50 أمبير (حوالي 1300 واط): نحتاج MPPT بـ 60 أمبير. وعلى 12 فولط تعطي نفس الألواح حوالي 133 أمبير! ومع MPPT تأكّد أيضاً من مدخل المنظّم: عدد الألواح على التسلسل × Voc × 1,15 (البرد) أقل من أقصى جهد له، و Isc للألواح على التوازي أقل من أقصى تيار دخول له. نأخذ دائماً قيم STC من الفيشة، أما قيم NMOT (الأقل) فهي فقط لتقدير الإنتاج الحقيقي.",
    s6:"اختيار منظّم الشحن", s6f:"تيار خروج MPPT (أمبير) = استطاعة الألواح ÷ جهد البطاريات", s6t:"عيار منظّم MPPT هو التيار الذي يرسله إلى البطاريات، وليس تيار الألواح. نقبل 15% زيادة: الألواح نادراً ما تعطي 100%، ومنظّم MPPT يحدّ تياره بنفسه. فوق 69 أمبير نأخذ منظّمين، أو محوّلاً فيه منظّم MPPT مدمج. منظّم MPPT يستخرج طاقة أكثر بحوالي 30% مقارنة بـ PWM.",
    total:"المجموع", res:"النتيجة", inday:"في اليوم", series:"على التسلسل", par:"على التوازي", bats12:"بطاريات 12 فولط", or:"أي",
    wiring:"طريقة الربط", legend:"S = بطاريات على التسلسل (لرفع الجهد) · P = صفوف على التوازي (لزيادة السعة) · I = تيار الشحن.", need_pv:"لتغطية الاستهلاك", need_ch:"لشحن البطاريات", keep:"نأخذ القيمة الأكبر",
@@ -2154,7 +2154,7 @@ function renderLearnSteps(){
   const s6 = ln("",`${nf(R.pv)} ÷ ${R.V} = ${nf(R.I,1)} A`)
            + (R.integ?`<p class="lr-r">${lt("integ")}</p>`:ln(lt("res"),`${R.nr>1?R.nr+" × ":""}MPPT ${R.reg} A – ${R.V} V`,"lr-r"))
            + `<div class="lr-pw"><h4>${lt("pw_t")}</h4><div class="lr-pw2"><p>${lt("pw_pwm")}</p><p>${lt("pw_mppt")}</p></div>
-              <div class="lr-pwx"><small>${lt("pw_ex")}</small><p><b>${lt("pw_e1")} :</b> <span class="eq" dir="ltr">4 × 10,53 A ≈ 42 A</span> <span class="eq" dir="ltr">38 V × 42 A ≈ 1600 W</span></p><p><b>${lt("pw_e2")} :</b> <span class="eq" dir="ltr">1600 W ÷ 24 V ≈ 67 A</span></p></div><p class="lr-pwc">${lt("pw_c")}</p></div>`;
+              <div class="lr-pwx"><small>${lt("pw_ex")}</small><p><b>${lt("pw_e1")} :</b> <span class="eq" dir="ltr">4 × 12,9 A ≈ 52 A</span> <span class="eq" dir="ltr">31 V × 52 A ≈ 1600 W</span></p><p><b>${lt("pw_e2")} :</b> <span class="eq" dir="ltr">1600 W ÷ 24 V ≈ 67 A</span></p></div><p class="lr-pwc">${lt("pw_c")}</p></div>`;
   box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4)+step(5,"s5",s5)+step(6,"s6",s6)
     + `<p class="lr-leg">${lt("legend")}</p>`;
   renderWiring();
@@ -2299,8 +2299,8 @@ function wFull(R){
   const maxS=Math.max(1,Math.floor((integ?450:150)/(PNL.voc*1.15)));
   let s=1; for(let k=Math.min(R.np,maxS);k>=1;k--) if(R.np%k===0){s=k;break}
   const np=R.np, nstr=np/s;
-  const ipv=nstr*PNL.imp, vpv=s*PNL.voc;
-  const brkPV=STD(ipv*1.1*1.25,[10,16,20,25,32,40,50,63,80,100,125]), vPV=STD(vpv*1.15,[250,500,1000]);
+  const ipv=nstr*PNL.isc, vpv=s*PNL.voc;
+  const brkPV=STD(ipv*1.25,[10,16,20,25,32,40,50,63,80,100,125]), vPV=STD(vpv*1.15,[250,500,1000]);
   const brkB=STD(invW/(V*0.9)*1.25,[32,40,63,80,100,125,160,200,250,300,400]);
   const brkO=STD(invW/230*1.25,[6,10,16,20,25,32,40,50]), brkI=STD(invW/230*1.6,[10,16,20,25,32,40,50,63]);
   let b="";
