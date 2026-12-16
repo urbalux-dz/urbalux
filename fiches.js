@@ -84,7 +84,7 @@ SPECS["Luminaire solaire intégré 80W"] = {
   use:"Routes et voiries, parkings, zones industrielles, lotissements, espaces publics et parcs." };
 
 SPECS["Luminaire solaire All-in-One 150W"] = {
-  sub:"Luminaire solaire tout-en-un 3 modules LED, batterie lithium LiFePO4, sans câblage.",
+  sub:"Luminaire solaire tout-en-un à 3 modules LED, panneau solaire au dos, batterie lithium LiFePO4, sans câblage.",
   hl:[["Flux lumineux","≈ 15 000 lm"],["Autonomie","20 à 24 h"],["Étanchéité","IP65"],["Garantie","2 ans"]],
   s:[["#Optique"],["Puissance","150 W"],["Source lumineuse","LED SMD 5050"],["Flux lumineux","≈ 15 000 lm"],["Efficacité lumineuse","100 lm/W"],["Température de couleur","8 000 K"],["Angle d'éclairage","120°"],["Dégradation lumineuse","≤ 30 % après 25 000 h"],
      ["#Alimentation solaire"],["Panneau solaire","6 V / 45 W monocristallin"],["Batterie","Lithium LiFePO4 3,2 V / 50 Ah"],["Temps de charge","8 à 10 h"],["Autonomie","20 à 24 h"],
@@ -93,7 +93,7 @@ SPECS["Luminaire solaire All-in-One 150W"] = {
   use:"Routes, rues, parkings, sites industriels, chantiers, écoles, espaces publics." };
 
 SPECS["Luminaire solaire All-in-One 200W"] = {
-  sub:"Luminaire solaire tout-en-un 4 modules LED, batterie lithium LiFePO4, sans câblage.",
+  sub:"Luminaire solaire tout-en-un à 4 modules LED, panneau solaire au dos, batterie lithium LiFePO4, sans câblage.",
   hl:[["Flux lumineux","≈ 20 000 lm"],["Autonomie","20 à 24 h"],["Étanchéité","IP65"],["Garantie","2 ans"]],
   s:[["#Optique"],["Puissance","200 W"],["Source lumineuse","LED SMD 3030"],["Flux lumineux","≈ 20 000 lm"],["Efficacité lumineuse","100 lm/W"],["Température de couleur","8 000 K"],["Angle d'éclairage","120°"],["Dégradation lumineuse","≤ 30 % après 25 000 h"],
      ["#Alimentation solaire"],["Panneau solaire","6 V / 52 W monocristallin"],["Batterie","Lithium LiFePO4 3,2 V / 50 Ah"],["Temps de charge","8 à 10 h"],["Autonomie","20 à 24 h"],
@@ -511,3 +511,7 @@ SPECS["Chauffe-eau solaire 200 L"] = {
      ["#Équipements"],["Échangeur","Tubulaire inox 304L intégré, 0,41 m², 1,35 L"],["Appoint électrique","Résistance céramique 1 800 W avec thermostat"],["Groupe de sécurité","Soupape tarée à 7 bar"],["Liaison capteur / ballon","Tube cuivre Ø 18 mm isolé"],["Support","Tôle galvanisée 1,5 – 2 mm, inclinaison 30° (autres sur demande)"]],
   note:"Le nom « 200 L » désigne la classe du produit ; la contenance réelle du ballon est de 185 L.",
   use:"Eau chaude sanitaire pour maisons et villas, hammams, petits hôtels et restaurants, centres de santé." };
+
+/* ---------- Luminaires solaires tout-en-un 150 / 200 W (modèle 2) : même fiche ---------- */
+SPECS["Luminaire solaire All-in-One 150W (modèle 2)"] = SPECS["Luminaire solaire All-in-One 150W"];
+SPECS["Luminaire solaire All-in-One 200W (modèle 2)"] = SPECS["Luminaire solaire All-in-One 200W"];
