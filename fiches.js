@@ -512,6 +512,3 @@ SPECS["Chauffe-eau solaire 200 L"] = {
   note:"Le nom « 200 L » désigne la classe du produit ; la contenance réelle du ballon est de 185 L.",
   use:"Eau chaude sanitaire pour maisons et villas, hammams, petits hôtels et restaurants, centres de santé." };
 
-/* ---------- Luminaires solaires tout-en-un 150 / 200 W (modèle 2) : même fiche ---------- */
-SPECS["Luminaire solaire All-in-One 150W (modèle 2)"] = SPECS["Luminaire solaire All-in-One 150W"];
-SPECS["Luminaire solaire All-in-One 200W (modèle 2)"] = SPECS["Luminaire solaire All-in-One 200W"];
