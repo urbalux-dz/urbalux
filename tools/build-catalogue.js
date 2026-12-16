@@ -201,6 +201,7 @@ async function build(B) {
     <defs><linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071A3F"/><stop offset=".6" stop-color="#0C2554"/><stop offset="1" stop-color="#0B3A9E"/></linearGradient></defs>
     <rect width="${W}" height="${H}" fill="url(#cv)"/></svg>
     <div class="cimg"></div>
+    <div class="csun"></div>
     <svg class="bg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
       <polygon points="${W * .46},0 ${W * .60},0 ${W * .50},${H} ${W * .36},${H}" fill="#071A3F" opacity=".9"/>
       <polygon points="${W * .60},0 ${W * .63},0 ${W * .53},${H} ${W * .50},${H}" fill="#14A83C"/>
@@ -365,6 +366,8 @@ h2.big{font-size:24pt;line-height:1.1;color:var(--navy);font-weight:800}h2.big s
 /* couverture & dos */
 .cover{color:#fff}
 .cimg{position:absolute;right:0;top:0;width:55%;height:100%;background:url(file://${ROOT}/img/hero-route.jpg) center/cover;opacity:.85}
+.csun{position:absolute;right:0;top:0;height:100%;width:31%;background:#2DD45E;clip-path:polygon(26% 0,100% 0,100% 100%,0 100%)}
+.csun:after{content:"";position:absolute;inset:0;background:url(file://${ROOT}/img/hero-solaire.jpg) 55% 45%/cover;clip-path:polygon(calc(26% + 1.8mm) 0,100% 0,100% 100%,1.8mm 100%)}
 .cin .clogo{position:absolute;left:18mm;top:18mm;width:118mm}
 .ct{position:absolute;left:18mm;top:66mm;width:125mm}
 .ct em{font-style:normal;font-size:8pt;letter-spacing:2.4pt;text-transform:uppercase;color:#8CF0AC}

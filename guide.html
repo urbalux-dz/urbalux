@@ -77,11 +77,18 @@ nav a:hover::after,nav a.active::after{width:100%}
 .burger svg{width:28px;height:28px}
 
 /* hero */
-.hero{position:relative;background:linear-gradient(90deg,rgba(7,26,63,.96) 0%,rgba(7,26,63,.82) 42%,rgba(7,26,63,.25) 75%,rgba(7,26,63,.1) 100%),url(img/hero-route.jpg) center/cover no-repeat,var(--navy);color:#fff;overflow:hidden;padding:110px 0 150px;min-height:600px}
-[dir=rtl] .hero{background:linear-gradient(270deg,rgba(7,26,63,.96) 0%,rgba(7,26,63,.82) 42%,rgba(7,26,63,.25) 75%,rgba(7,26,63,.1) 100%),url(img/hero-route.jpg) center/cover no-repeat,var(--navy)}
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:110px 0 150px;min-height:600px}
+/* route éclairée de nuit (gauche) + énergie solaire (bande diagonale à droite) */
+.hero-road{position:absolute;top:0;bottom:0;inset-inline-start:0;width:77%;background:linear-gradient(270deg,rgba(7,26,63,.97) 0%,rgba(7,26,63,.82) 46%,rgba(7,26,63,.2) 82%,rgba(7,26,63,.05) 100%),url(img/hero-route.jpg) left 70%/cover no-repeat;transform:scaleX(-1);pointer-events:none}
+[dir=rtl] .hero-road{transform:none;background:linear-gradient(270deg,rgba(7,26,63,.97) 0%,rgba(7,26,63,.82) 46%,rgba(7,26,63,.2) 82%,rgba(7,26,63,.05) 100%),url(img/hero-route.jpg) left 70%/cover no-repeat}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:#fff;clip-path:polygon(0 100%,100% 30%,100% 100%)}
 .hero .wrap{position:relative;z-index:1}
 .hero .slide-intro{max-width:620px}
+/* deuxième visuel du hero : énergie solaire, en bande diagonale à droite (la route éclairée reste au centre) */
+.hero-sun{position:absolute;top:0;bottom:0;inset-inline-end:0;width:31%;background:var(--green-l);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);pointer-events:none}
+.hero-sun::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,63,.25),rgba(7,26,63,0) 30%,rgba(7,26,63,.35)),url(img/hero-solaire.jpg) 58% 45%/cover no-repeat;clip-path:polygon(calc(22% + 7px) 0,100% 0,100% 100%,7px 100%)}
+[dir=rtl] .hero-sun{clip-path:polygon(0 0,78% 0,100% 100%,0 100%)}
+[dir=rtl] .hero-sun::after{clip-path:polygon(0 0,calc(78% - 7px) 0,calc(100% - 7px) 100%,0 100%)}
 .hero-dim{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 45%,rgba(20,80,200,.35),transparent 60%),linear-gradient(90deg,rgba(7,26,63,.97),rgba(7,26,63,.9));opacity:0;transition:opacity .8s;pointer-events:none}
 .hero.sl-prod .hero-dim{opacity:1}
 .slides{display:grid}
@@ -393,6 +400,8 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .hero .wrap,.why .wrap,.quote .wrap,.pillars{grid-template-columns:1fr}
   .pillars{margin-top:-30px}
   .hero,[dir=rtl] .hero{background:linear-gradient(180deg,rgba(7,26,63,.55) 0%,rgba(7,26,63,.85) 45%,rgba(7,26,63,.97) 100%),url(img/hero-route.jpg) 30% center/cover no-repeat,var(--navy);min-height:0}
+  .hero-road{display:none}
+  .hero-sun{width:44%;bottom:auto;height:340px;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent);opacity:.75}
   .cats,.products{grid-template-columns:repeat(2,1fr)}
   section{padding:64px 0}
   .tb-l .hide-m{display:none}
@@ -944,6 +953,8 @@ body.page-guide #learn-head{display:none}
 
 <!-- HERO -->
 <section class="hero" id="accueil">
+  <div class="hero-road" aria-hidden="true"></div>
+  <div class="hero-sun" aria-hidden="true"></div>
   <div class="hero-dim" aria-hidden="true"></div>
   <div class="wrap">
     <div class="slides" id="slides" aria-roledescription="carousel">
