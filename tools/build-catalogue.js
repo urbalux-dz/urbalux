@@ -132,6 +132,8 @@ async function pcard(p, wide) {
   <div class="pb2">${hl ? `<ul>${hl}</ul>` : '<p class="nf">Fiche technique<br>sur demande</p>'}<div class="pq">${await qr(prodUrl(p))}<span>${f ? "Fiche complète" : "Voir le produit"}</span></div></div></div></div>`;
 }
 
+/* image d'ouverture : tools/catalogue/img/cover-<gamme>.jpg si elle existe (catalogue seulement), sinon la couverture du site */
+const coverOf = g => { const f = path.join(__dirname, "catalogue/img", "cover-" + g.id + ".jpg"); return fs.existsSync(f) ? "file://" + f : img(g.cover); };
 /* demi-page d'ouverture d'une gamme */
 async function intro(g, gi, fams, n) {
   const nf = CATALOG.filter(p => p.g === g.id && SPECS[p.n]).length;
@@ -139,7 +141,7 @@ async function intro(g, gi, fams, n) {
   return `<div class="gi"><div class="gnum">${String(gi + 1).padStart(2, "0")}</div>
   <em class="eb">${esc(DOM[g.d] || "")}</em><h2>${esc(g.fr)}</h2>
   <p class="gm"><b>${n}</b> produit${n > 1 ? "s" : ""}${nf ? ` · <b>${nf}</b> fiche${nf > 1 ? "s" : ""} technique${nf > 1 ? "s" : ""}` : ""}</p>
-  <div class="gimg"><img src="${img(g.cover)}"></div>
+  <div class="gimg"><img src="${coverOf(g)}"></div>
   <div class="gl"><span>Dans cette gamme</span>${chips.map(c => `<i>${esc(c)}</i>`).join("")}</div>
   <div class="gq">${await qr(SITE + "/#gamme/" + g.id)}<p><b>Toute la gamme en ligne</b>Scannez pour voir les produits, les photos et demander un devis.</p></div></div>`;
 }
@@ -279,8 +281,9 @@ h2.big{font-size:24pt;line-height:1.1;color:var(--navy);font-weight:800}h2.big s
 .cg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5mm;height:100%}
 .cg.n1,.cg.n2{grid-template-columns:1fr}.cg.n1{grid-template-rows:1fr}
 .cg.n3>:last-child{grid-column:1/-1}
-.pc.w{flex-direction:row;gap:5mm}.pc.w .pi{flex:0 0 56%;margin:0}.pc.w .tx{flex:1;display:flex;flex-direction:column;justify-content:center}
-.pc.w h5{font-size:10.5pt;margin-bottom:3mm}.pc.w .pb2{grid-template-columns:1fr 18mm}.pc.w .pq svg{width:18mm;height:18mm}.pc.w li{font-size:7.6pt}
+.pc.w{flex-direction:row;gap:4mm}.pc.w .pi{flex:0 0 50%;margin:0}.pc.w .tx{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding-right:1mm}
+.tx,.pb2,.pb2>ul{min-width:0}.pc li b{overflow-wrap:anywhere}
+.pc.w h5{font-size:9.8pt;margin-bottom:3mm}.pc.w .pb2{grid-template-columns:1fr 18mm}.pc.w .pq svg{width:18mm;height:18mm}.pc.w li{font-size:7.6pt}
 .pc{background:#fff;border:.3mm solid #E1E8F2;border-radius:3.5mm;padding:3mm;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .pi{position:relative;flex:1;min-height:30mm;margin-bottom:2.5mm;border-radius:2.5mm;background:#F5F8FC}
 .pi img{position:absolute;inset:2mm;width:calc(100% - 4mm);height:calc(100% - 4mm);object-fit:contain}
@@ -348,7 +351,7 @@ h2.big{font-size:24pt;line-height:1.1;color:var(--navy);font-weight:800}h2.big s
 .why b{color:var(--navy);font-size:9pt;display:block}
 /* sommaire */
 .toc ol{list-style:none;margin-top:4mm}
-.toc li{display:flex;align-items:baseline;gap:3mm;padding:1.55mm 0;border-bottom:.25mm solid #E1E8F2;font-size:9pt}
+.toc li{display:flex;align-items:baseline;gap:3mm;padding:1.25mm 0;border-bottom:.25mm solid #E1E8F2;font-size:9pt}
 .toc li i{font-style:normal;color:var(--green);font-weight:700;width:7mm}.toc li span{font-weight:600;color:var(--navy)}
 .toc li s{flex:1;border-bottom:.3mm dotted #B9C3D3;text-decoration:none}.toc li b{color:var(--blue);font-weight:700}
 .hint{margin-top:4mm;display:flex;gap:4mm;align-items:center;background:#fff;border:.3mm solid var(--line);border-radius:3mm;padding:3mm 4mm}
