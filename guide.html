@@ -429,6 +429,8 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-row .nm{font-weight:600;font-size:.92rem;color:var(--navy);display:flex;align-items:center;gap:.5rem;min-width:0}
 .c-row .nm input{padding:.5em .7em;font-weight:600}
 .c-row .nm svg{width:20px;height:20px;flex:none;color:var(--green)}
+.nm-t{display:flex;flex-direction:column;gap:.2rem;min-width:0;flex:1}
+.c-t{width:auto;max-width:100%;align-self:flex-start;padding:.12em .4em;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:7px;background:#F7F9FC;cursor:pointer}
 .c-row label{display:block}
 .c-row label small{display:none}
 .c-row input[type=number]{padding:.55em .5em;text-align:center;font-weight:600;background:#FAFBFD}
@@ -1497,7 +1499,7 @@ const SOLAR = {
   sunHours: 4.5,      // heures de plein soleil / jour (moyenne prudente en Algérie)
   pvLoss: 0.75,       // pertes (chaleur, poussière, câbles, régulateur)
   dod: 0.5,           // décharge max des batteries 12V (GEL/AGM) : 50 %
-  nightFrac: 0.6,     // part de la consommation après le coucher du soleil (le jour, les panneaux alimentent directement)
+  nightH: 12,         // durée de la nuit (h) : le jour, les panneaux alimentent directement les appareils
   chargeC: 0.1,       // panneaux ≥ 10 % de la capacité des batteries (en W) pour bien les recharger
   eff: 0.85,          // rendement onduleur + batteries
   maxParallel: 4,     // au-delà, on passe à une tension plus haute
@@ -1529,29 +1531,35 @@ const APPS = [
   {k:"pump",  w:750, h:1,  q:0, ic:"i-pump", m:1},
   {k:"clim",  w:1200,h:5,  q:0, ic:"i-plug", m:1}
 ];
+/* moment d'utilisation de chaque appareil : n = surtout la nuit, j = surtout le jour, b = jour et nuit.
+   Les batteries couvrent l'énergie consommée la nuit (+ les jours sans soleil demandés). */
+const APP_T = {lamp:"n", fridge:"b", freezer:"b", tv:"n", demo:"n", fan:"b", phone:"n", laptop:"b", modem:"b", washer:"j", pump:"j", clim:"b"};
+const rowT = r => r.t || APP_T[r.k] || "b";
+const nightH = r => { const t=rowT(r), h=+r.h||0; return t==="n" ? Math.min(h,SOLAR.nightH) : t==="j" ? Math.max(0,h-SOLAR.nightH) : h/2; };
+const nightWh = rows => rows.reduce((s,r)=>s+r.q*r.w*nightH(r),0);
 const CT = {
  fr:{ lamp:"Lampe LED", fridge:"Réfrigérateur", freezer:"Congélateur", tv:"Télévision", demo:"Démodulateur", fan:"Ventilateur", phone:"Chargeur de téléphone", laptop:"PC portable", modem:"Modem / routeur", washer:"Machine à laver", pump:"Pompe à eau", clim:"Climatiseur",
-   h_app:"Appareil", h_q:"Nombre", h_w:"Watts", h_h:"Heures / jour", add:"+ Ajouter un appareil", custom:"Autre appareil", days:"Autonomie sans soleil :", d1:"1 jour", d2:"2 jours", d3:"3 jours",
+   h_app:"Appareil", h_q:"Nombre", h_w:"Watts", h_h:"Heures / jour", add:"+ Ajouter un appareil", custom:"Autre appareil", days:"Autonomie :", d1:"1 nuit", d2:"1 nuit + 1 jour sans soleil", d3:"1 nuit + 2 jours sans soleil", t_n:"Nuit", t_j:"Jour", t_b:"Jour et nuit", t_lab:"Utilisé", bat_need:(n,pc,d,u)=>`À couvrir : nuit ≈ ${n} (${pc} %)${d} · stockage utile ≈ ${u}`, bat_day:d=>` + ${d} jour${d>1?"s":""} sans soleil`,
    res:"Votre installation recommandée", cons:"Consommation / jour", pow:"Puissance totale", panels:"Panneaux solaires", batt:"Batteries", inv:"Onduleur", reg:"Régulateur de charge",
    or:"ou", n_panel:"panneaux", n_batt:"batteries", wired:"branchées", series:"en série", par:"en parallèle", x:"×",
    inv_name:(w,v)=>`Onduleur ${w>=1000?w/1000+" kW":w+" W"} – ${v} V`, inv_integ:"Off Grid, régulateur MPPT intégré",
    reg_integ:"Inclus dans l'onduleur (MPPT intégré) : pas de régulateur à acheter.", reg_name:(n,a,v)=>`${n>1?n+" × ":""}Régulateur MPPT ${a} A – ${v} V`,
    big:"Votre besoin dépasse 5 kW : contactez-nous pour une étude sur mesure (plusieurs onduleurs ou système triphasé).",
    empty:"Ajoutez au moins un appareil pour voir le résultat.", send:"Envoyer mon étude sur WhatsApp",
-   note:"Estimation indicative : 4,5 h de soleil/jour ; le jour les panneaux alimentent vos appareils et rechargent les batteries, qui couvrent la nuit (décharge max 50 %). Notre équipe vérifie votre étude avant le devis.",
+   note:"Estimation indicative : 4,5 h de soleil/jour ; le jour les panneaux alimentent vos appareils et rechargent les batteries, qui couvrent la consommation de nuit de chaque appareil (choisissez Jour / Nuit), avec une décharge max de 50 % et un rendement batterie + onduleur de 85 %. Notre équipe vérifie votre étude avant le devis.",
    wa_title:"Étude solaire – site URBALUX", wa_apps:"Mes appareils :", wa_res:"Résultat du calcul :",
    print:"Imprimer / PDF", pr_t:"Étude solaire : installation recommandée", pr_apps:"Vos appareils", pr_e:"Énergie (Wh/jour)", pr_tot:"Total",
    pr_sch:"Schéma de branchement", pr_date:"Date", pr_alt:"Autre option",
    pr_foot:"Étude indicative. Notre équipe vérifie votre étude et vous envoie un devis gratuit." },
  ar:{ lamp:"مصباح LED", fridge:"ثلاجة", freezer:"مجمّد", tv:"تلفاز", demo:"جهاز استقبال (ديمو)", fan:"مروحة", phone:"شاحن هاتف", laptop:"حاسوب محمول", modem:"مودم / راوتر", washer:"غسالة ملابس", pump:"مضخة ماء", clim:"مكيّف هواء",
-   h_app:"الجهاز", h_q:"العدد", h_w:"الواط", h_h:"ساعات / يوم", add:"+ إضافة جهاز", custom:"جهاز آخر", days:"الاستقلالية دون شمس:", d1:"يوم واحد", d2:"يومين", d3:"3 أيام",
+   h_app:"الجهاز", h_q:"العدد", h_w:"الواط", h_h:"ساعات / يوم", add:"+ إضافة جهاز", custom:"جهاز آخر", days:"الاستقلالية:", d1:"ليلة واحدة", d2:"ليلة + يوم بلا شمس", d3:"ليلة + يومان بلا شمس", t_n:"ليلاً", t_j:"نهاراً", t_b:"ليلاً ونهاراً", t_lab:"الاستعمال", bat_need:(n,pc,d,u)=>`المطلوب: الليل ≈ ${n} (${pc} %)${d} · التخزين الصافي ≈ ${u}`, bat_day:d=>d>1?" + يومان بلا شمس":" + يوم بلا شمس",
    res:"المنظومة الموصى بها", cons:"الاستهلاك / اليوم", pow:"القوة الكلية", panels:"الألواح الشمسية", batt:"البطاريات", inv:"المحوّل (العاكس)", reg:"منظّم الشحن",
    or:"أو", n_panel:"ألواح", n_batt:"بطاريات", wired:"موصولة", series:"على التسلسل", par:"على التوازي", x:"×",
    inv_name:(w,v)=>`محوّل ${ltr((w>=1000?w/1000+" kW":w+" W")+" – "+v+" V")}`, inv_integ:"Off Grid، بمنظّم MPPT مدمج",
    reg_integ:"مدمج في المحوّل (MPPT مدمج): لا حاجة لشراء منظّم منفصل.", reg_name:(n,a,v)=>`${n>1?ltr(n+" ×")+" ":""}منظّم ${ltr("MPPT "+a+" A – "+v+" V")}`,
    big:"احتياجك يتجاوز 5 كيلوواط: اتصلوا بنا لدراسة خاصة (عدة محوّلات أو تيار ثلاثي الطور).",
    empty:"أضف جهازاً واحداً على الأقل لعرض النتيجة.", send:"أرسل دراستي عبر الواتساب",
-   note:"حساب تقريبي: 4.5 ساعات شمس يومياً؛ في النهار تشغّل الألواح الأجهزة وتشحن البطاريات، وتغطي البطاريات الليل (تفريغ حتى 50% فقط). يراجع فريقنا الدراسة قبل عرض السعر.",
+   note:"حساب تقريبي: 4.5 ساعات شمس يومياً؛ في النهار تشغّل الألواح الأجهزة وتشحن البطاريات، وتغطي البطاريات استهلاك الليل لكل جهاز (اختر ليلاً / نهاراً)، بتفريغ حتى 50% فقط ومردود بطارية + محوّل 85%. يراجع فريقنا الدراسة قبل عرض السعر.",
    wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"أجهزتي:", wa_res:"نتيجة الحساب:",
    print:"طباعة / PDF", pr_t:"دراسة شمسية: المنظومة الموصى بها", pr_apps:"أجهزتك", pr_e:"الطاقة (Wh في اليوم)", pr_tot:"المجموع",
    pr_sch:"مخطط الربط", pr_date:"التاريخ", pr_alt:"خيار آخر",
@@ -1572,8 +1580,9 @@ function solarCompute(rows, days){
   const need = Math.max(P*1.25, (P+2*maxMotor)/2);
   let i = SOLAR.inverters.findIndex(x=>x.w>=need);
   const big = i<0; if(big) i = SOLAR.inverters.length-1;
-  // batteries : la nuit + les jours sans soleil en plus
-  const ahFor = v => E*(SOLAR.nightFrac+(days-1))/(v*SOLAR.dod*SOLAR.eff);
+  // batteries : l'énergie consommée la nuit (selon chaque appareil) + les jours entiers sans soleil demandés
+  const En = nightWh(used), Eb = En + E*(days-1);
+  const ahFor = v => Eb/(v*SOLAR.dod*SOLAR.eff);
   // passer à une tension plus haute si trop de batteries en parallèle
   // et si le courant de charge dépasse un régulateur de 60 A (sans MPPT intégré)
   const wpNeed = E/(SOLAR.sunHours*SOLAR.pvLoss);
@@ -1601,7 +1610,8 @@ function solarCompute(rows, days){
   }
   // 2 régulateurs séparés ou plus : on passe à l'onduleur hybride à MPPT intégré de même tension (plus simple et moins cher)
   if(reg && reg.n>1){ const alt=SOLAR.inverters.find(x=>x.integ && x.v===V && x.w>=inv.w); if(alt){ inv=alt; reg=null; } }
-  return {P,E,inv,bats,pans,reg,big: big || bats[0].p>SOLAR.maxParallel};
+  const useful = bats.map(b=>b.n*b.ah*b.v*SOLAR.dod*SOLAR.eff);   // énergie réellement disponible (décharge 50 %, rendement 85 %)
+  return {P,E,En,Eb,days,useful,inv,bats,pans,reg,big: big || bats[0].p>SOLAR.maxParallel};
 }
 
 function renderCalc(){
@@ -1612,7 +1622,8 @@ function renderCalc(){
     <div class="c-head"><span>${ct("h_app")}</span><span>${ct("h_q")}</span><span>${ct("h_w")}</span><span>${ct("h_h")}</span><span></span></div>
     <div id="c-rows">${calcRows.map((r,i)=>`
       <div class="c-row${r.q>0?" on":""}" data-r="${i}">
-        <div class="nm"><svg><use href="#${r.ic}"/></svg>${r.k?`<span>${nm(r)}</span>`:`<input data-f="name" value="${(r.name||"").replace(/"/g,"&quot;")}" placeholder="${ct("custom")}">`}</div>
+        <div class="nm"><svg><use href="#${r.ic}"/></svg><div class="nm-t">${r.k?`<span>${nm(r)}</span>`:`<input data-f="name" value="${(r.name||"").replace(/"/g,"&quot;")}" placeholder="${ct("custom")}">`}
+          <select class="c-t" data-f="t" aria-label="${ct("t_lab")}">${["n","j","b"].map(v=>`<option value="${v}"${rowT(r)===v?" selected":""}>${ct("t_"+v)}</option>`).join("")}</select></div></div>
         <label><small>${ct("h_q")}</small><input type="number" inputmode="numeric" min="0" data-f="q" value="${r.q}"></label>
         <label><small>${ct("h_w")}</small><input type="number" inputmode="numeric" min="0" data-f="w" value="${r.w}"></label>
         <label><small>${ct("h_h")}</small><input type="number" inputmode="decimal" min="0" max="24" step="0.5" data-f="h" value="${r.h}"></label>
@@ -1635,7 +1646,8 @@ function calcResultLines(R){
     batW: R.bats.map(b=>`${ct("wired")} ${b.s} ${ct("series")} ${ct("x")} ${b.p} ${ct("par")}`),
     inv: ct("inv_name")(R.inv.w,R.inv.v)+(R.inv.integ?` (${ct("inv_integ")})`:""),
     reg: R.reg ? ct("reg_name")(R.reg.n,R.reg.a,R.reg.v) : ct("reg_integ"),
-    E: ltr(f(Math.round(R.E))+" Wh"), P: ltr(f(R.P)+" W")
+    E: ltr(f(Math.round(R.E))+" Wh"), P: ltr(f(R.P)+" W"),
+    need: ct("bat_need")(ltr(f(Math.round(R.En))+"\u00a0Wh"), Math.round(R.En/R.E*100), R.days>1?ct("bat_day")(R.days-1)+" "+ltr("("+f(Math.round(R.E*(R.days-1)))+"\u00a0Wh)"):"", ltr(f(Math.round(R.useful[0]))+"\u00a0Wh"))
   };
 }
 
@@ -1649,24 +1661,24 @@ function renderCalcResult(){
   box.innerHTML = `<h3>${ct("res")}</h3>
     <div class="c-kpis"><div class="c-kpi"><small>${ct("cons")}</small><b>${L2.E}</b></div><div class="c-kpi"><small>${ct("pow")}</small><b>${L2.P}</b></div></div>
     ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan[1]}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A · Isc ${fx2(p.isc)} A`).join(" — ")))}
-    ${item("i-battery",ct("batt"),L2.bat[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.batW[0]})</span>`,`${ct("or")} ${L2.bat[1]} (${L2.batW[1]})`)}
+    ${item("i-battery",ct("batt"),L2.bat[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.batW[0]})</span>`,`${ct("or")} ${L2.bat[1]} (${L2.batW[1]})`,L2.need)}
     ${item("i-inverter",ct("inv"),ct("inv_name")(R.inv.w,R.inv.v),R.inv.integ?ct("inv_integ"):"")}
     ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
     ${R.big?`<div class="c-warn">${ct("big")}</div>`:""}
     <a class="btn btn-green" id="c-send" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${ct("send")}</a>
     <button type="button" class="btn c-print" id="c-print"><svg><use href="#i-doc"/></svg>${ct("print")}</button>
     <p class="c-note">${ct("note")}</p>`;
-  const apps=calcRows.filter(r=>r.q>0&&r.w>0).map(r=>`- ${r.k?ct(r.k):(r.name||ct("custom"))} : ${r.q} × ${r.w} W, ${r.h} h`);
+  const apps=calcRows.filter(r=>r.q>0&&r.w>0).map(r=>`- ${r.k?ct(r.k):(r.name||ct("custom"))} : ${r.q} × ${r.w} W, ${r.h} h (${ct("t_"+rowT(r))})`);
   const msg=[ct("wa_title"),"",ct("wa_apps"),...apps,`${ct("days")} ${ct("d"+calcDays)}`,"",ct("wa_res"),
     `${ct("cons")} : ${L2.E}`,`${ct("pow")} : ${L2.P}`,`${ct("panels")} : ${L2.pan[0]} ${ct("or")} ${L2.pan[1]}`,
-    `${ct("batt")} : ${L2.bat[0]} (${L2.batW[0]}) ${ct("or")} ${L2.bat[1]}`,`${ct("inv")} : ${L2.inv}`,`${ct("reg")} : ${L2.reg}`].join("\n");
+    `${ct("batt")} : ${L2.bat[0]} (${L2.batW[0]}) ${ct("or")} ${L2.bat[1]}`,`  ${L2.need}`,`${ct("inv")} : ${L2.inv}`,`${ct("reg")} : ${L2.reg}`].join("\n");
   document.getElementById("c-send").href=wa(msg);
 }
 
 document.getElementById("calc").addEventListener("input",e=>{
   const row=e.target.closest("[data-r]");
   if(row){const r=calcRows[+row.dataset.r], f=e.target.dataset.f;
-    r[f] = f==="name" ? e.target.value : Math.max(0,parseFloat(e.target.value)||0);
+    r[f] = f==="name"||f==="t" ? e.target.value : Math.max(0,parseFloat(e.target.value)||0);
     if(f==="h") r.h=Math.min(24,r.h);
     row.classList.toggle("on",r.q>0);}
   renderCalcResult();
@@ -2022,7 +2034,7 @@ const QT = {
    r_title:"Votre estimation", r_kwc:"Puissance solaire", r_cons:"Consommation estimée", r_day:"par jour", r_pan:"Panneaux solaires", r_inv:"Onduleur", r_bat:"Batteries", r_prod:"Production", r_year:"par an", r_cov:"Couverture annuelle estimée", r_cov_h:"Production des panneaux sur l'année comparée à votre consommation annuelle. Ce n'est pas une autonomie : la nuit et par mauvais temps, les batteries ou le réseau prennent le relais.", bat_aut:"autonomie", bat_aut2:"à consommation moyenne", h:"h", r_area:"Surface occupée", r_full:"Pour couvrir 100 % : {n} panneaux, {a}",
    inv_h:"hybride", inv_off:"Off Grid", inv_on:"réseau (autoconsommation)", mono:"monophasé", tri:"triphasé",
    bat_none:"Aucune (ajoutables plus tard)", bat_opt:"En option", bat_u:"stockage utile", bat_g:"batteries GEL 12 V 200 Ah",
-   w_area:"Votre surface limite l'installation : elle couvre environ {c} % de votre consommation.", w_big:"Projet important : nous vous proposerons une étude sur mesure.", w_prof:"Sans montant de facture, nous avons pris un profil moyen pour ce type de site.",
+   w_area:"Votre surface limite l'installation : elle couvre environ {c} % de votre consommation.", w_none:"Avec {s}, aucun panneau ne peut être posé : il faut au moins {m} par panneau (espacement compris). Nous pouvons étudier une pose au sol, sur pergola ou sur une autre toiture.", w_big:"Projet important : nous vous proposerons une étude sur mesure.", w_prof:"Sans montant de facture, nous avons pris un profil moyen pour ce type de site.",
    l_poles:"Candélabres", l_lums:"Luminaires", l_h:"hauteur", l_sp:"espacement",
    c_title:"Recevez votre devis gratuit", c_name:"Votre nom", c_name_ph:"Nom et prénom", c_note:"Précisions (facultatif)", c_note_ph:"Commune, besoins particuliers…", c_why:"Nous vous répondons sur WhatsApp, sur le numéro qui nous écrit : pas besoin de le saisir.",
    send:"Envoyer ma demande sur WhatsApp", detail:"Faire le calcul détaillé",
@@ -2045,7 +2057,7 @@ const QT = {
    r_title:"تقديرك", r_kwc:"القوة الشمسية", r_cons:"الاستهلاك التقديري", r_day:"في اليوم", r_pan:"الألواح الشمسية", r_inv:"المحوّل", r_bat:"البطاريات", r_prod:"الإنتاج", r_year:"في السنة", r_cov:"التغطية السنوية التقديرية", r_cov_h:"إنتاج الألواح على مدار السنة مقارنة باستهلاكك السنوي. هذه ليست استقلالية: في الليل وفي الطقس السيئ تتكفّل البطاريات أو الشبكة.", bat_aut:"استقلالية", bat_aut2:"بالاستهلاك المتوسط", h:"ساعة", r_area:"المساحة المشغولة", r_full:"لتغطية 100 %: عدد الألواح {n}، المساحة {a}",
    inv_h:"هجين", inv_off:"Off Grid", inv_on:"على الشبكة (استهلاك ذاتي)", mono:"أحادي الطور", tri:"ثلاثي الطور",
    bat_none:"بدون (يمكن إضافتها لاحقاً)", bat_opt:"اختياري", bat_u:"تخزين صافٍ", bat_g:"بطاريات GEL 12 V 200 Ah",
-   w_area:"مساحتك محدودة: تغطي المنظومة تقريباً {c} % من استهلاكك.", w_big:"مشروع كبير: نقترح عليك دراسة خاصة.", w_prof:"في غياب مبلغ الفاتورة، اعتمدنا على استهلاك متوسط لهذا النوع من المواقع.",
+   w_area:"مساحتك محدودة: تغطي المنظومة تقريباً {c} % من استهلاكك.", w_none:"بمساحة {s} لا يمكن تركيب أي لوح: يلزم على الأقل {m} لكل لوح (مع التباعد). يمكننا دراسة التركيب على الأرض أو على مظلة أو على سطح آخر.", w_big:"مشروع كبير: نقترح عليك دراسة خاصة.", w_prof:"في غياب مبلغ الفاتورة، اعتمدنا على استهلاك متوسط لهذا النوع من المواقع.",
    l_poles:"أعمدة الإنارة", l_lums:"المصابيح", l_h:"الارتفاع", l_sp:"المسافة",
    c_title:"اطلب عرض سعر مجاني", c_name:"الاسم", c_name_ph:"الاسم واللقب", c_note:"ملاحظات (اختياري)", c_note_ph:"البلدية، احتياج خاص…", c_why:"نردّ عليك عبر الواتساب على الرقم الذي تراسلنا منه، فلا حاجة لكتابته.",
    send:"أرسل طلبي عبر الواتساب", detail:"انتقل إلى الحساب المفصّل",
@@ -2079,9 +2091,10 @@ function quizCompute(){
   const pm2 = QZ.m2[Q.roof==="tilt"?"tilt":"flat"];
   const nNeed = Math.max(1, Math.ceil(daily/(sun*QZ.loss)*1000/QZ.panelW));
   let n=nNeed, limited=false;
-  if(!Q.areaNA && +Q.area>0){ const mx=Math.floor(+Q.area/pm2); if(mx<n){ n=Math.max(1,mx); limited=true; } }
+  if(!Q.areaNA && +Q.area>0){ const mx=Math.floor(+Q.area/pm2); if(mx<n){ n=Math.max(0,mx); limited=true; } }   // 0 : la surface ne permet même pas un panneau
   const kwc=n*QZ.panelW/1000, prod=kwc*sun*QZ.loss*365, cov=Math.min(100,Math.round(prod/(daily*365)*100));
-  const invKw = QZ.inv.find(x=>x>=kwc*0.8);
+  const none = n===0;
+  const invKw = none ? null : QZ.inv.find(x=>x>=kwc*0.8);
   const iso = Q.cut==="iso";
   const usable = iso ? daily*0.6 : daily/24*(QZ.backupH[Q.cut]||4);
   const V = (invKw||50)<=1?12:(invKw||50)<=3?24:48, s=V/12;
@@ -2089,8 +2102,8 @@ function quizCompute(){
   const batMode = iso||Q.bat==="yes" ? "yes" : Q.bat==="no" ? "no" : "opt";
   const store = nb*QZ.bat.kwh*QZ.bat.dod*QZ.bat.eff;            // stockage réellement utilisable (batteries arrondies)
   const autH = Math.floor(store/(daily/24));                     // heures tenues à consommation moyenne
-  return {sun,daily,prof,n,nNeed,limited,kwc,prod,cov,invKw,iso,usable,store,autH,nb,batMode,area:n*pm2,areaFull:nNeed*pm2,
-    big: !invKw || kwc>50 || (batMode!=="no" && nb>32)};
+  return {sun,daily,prof,n,nNeed,limited,kwc,prod,cov,invKw,iso,usable,store,autH,nb,batMode,none,pm2,area:n*pm2,areaFull:nNeed*pm2,
+    big: !none && (!invKw || kwc>50 || (batMode!=="no" && nb>32))};
 }
 function quizLight(){
   const r=QZ.road[Q.road];
@@ -2142,6 +2155,10 @@ function quizResult(){
       ${it("i-plug",Q.nrg==="sol"?c2("conso"):c2("power"),Q.nrg==="sol"?c2("zero"):ltr(R.kw.toLocaleString("fr-FR")+" kW"))}`;
   } else {
     const R=quizCompute();
+    if(R.none) res = `<div class="c-warn">${qt("w_none").replace("{m}",ltr(fmt1(R.pm2)+"\u00a0m²")).replace("{s}",ltr(Q.area+"\u00a0m²"))}</div>
+      ${it("i-solar",qt("r_pan"),"0",qt("r_full").replace("{n}",ltr(String(R.nNeed))).replace("{a}",ltr("≈\u00a0"+fmt(R.areaFull)+"\u00a0m²")))}
+      ${it("i-plug",qt("r_cons"),`${ltr("≈ "+fmt1(R.daily)+" kWh")} ${qt("r_day")}`)}`;
+    else {
     const inv = R.invKw ? `${ltr(R.invKw+" kW")} ${R.iso?qt("inv_off"):R.batMode==="no"?qt("inv_on"):qt("inv_h")} · ${R.invKw>8?qt("tri"):qt("mono")}` : qt("w_big");
     const bat = R.batMode==="no" ? qt("bat_none") : `≈ ${xn(R.nb)} ${qt("bat_g")}`;
     const batSub = R.batMode==="no" ? "" : `${R.batMode==="opt"?qt("bat_opt")+" · ":""}${qt("bat_u")} ${ltr("≈ "+fmt1(R.store)+" kWh")} · ${qt("bat_aut")} ${ltr("≈ "+R.autH)} ${qt("h")} ${qt("bat_aut2")}`;
@@ -2154,6 +2171,7 @@ function quizResult(){
       ${R.limited?`<div class="c-warn">${qt("w_area").replace("{c}",R.cov)}</div>`:""}
       ${R.big&&R.invKw?`<div class="c-warn">${qt("w_big")}</div>`:""}
       ${R.prof?`<div class="c-warn">${qt("w_prof")}</div>`:""}`;
+    }
   }
   return `<div class="qz-res">
     <div class="c-res"><h3>${qt("r_title")}</h3>${res}<p class="c-note">${qLight()?c2("note"):qt("note")}</p></div>
@@ -2181,7 +2199,11 @@ function quizSend(){
     L.push(`- ${qt("k_cut")} : ${qt(Q.cut)}`);
     if(Q.cut==="iso") L.push(`- ${qt("k_need")} : ${qt(Q.need)}`);
     else L.push(`- ${qt("k_bill")} : ${qt(Q.bill)}`,`- ${qt("k_bat")} : ${qt(Q.bat)}`);
-    L.push(`- ${qt("k_area")} : ${Q.areaNA?qt("na"):ltr(Q.area+" m²")}`,`- ${qt("k_roof")} : ${qt(Q.roof)}`,"",qt("wa_est"),
+    L.push(`- ${qt("k_area")} : ${Q.areaNA?qt("na"):ltr(Q.area+" m²")}`,`- ${qt("k_roof")} : ${qt(Q.roof)}`,"",qt("wa_est"));
+    if(R.none) L.push(`- ${qt("w_none").replace("{m}",ltr(fmt1(R.pm2)+"\u00a0m²")).replace("{s}",ltr(Q.area+"\u00a0m²"))}`,
+      `- ${qt("r_full").replace("{n}",ltr(String(R.nNeed))).replace("{a}",ltr("≈\u00a0"+fmt(R.areaFull)+"\u00a0m²"))}`,
+      `- ${qt("r_cons")} : ${ltr("≈ "+fmt1(R.daily)+" "+qt("k_day"))}`);
+    else L.push(
       `- ${qt("r_kwc")} : ${ltr(fmt1(R.kwc)+" kWc ("+R.n+" × "+QZ.panelW+" W)")}`,
       ...(R.limited?[`- ${qt("r_full").replace("{n}",ltr(String(R.nNeed))).replace("{a}",ltr("≈\u00a0"+fmt(R.areaFull)+"\u00a0m²"))}`]:[]),
       `- ${qt("r_inv")} : ${R.invKw?ltr(R.invKw+" kW"):qt("w_big")}`,
@@ -2235,7 +2257,7 @@ const LT = {
    formula:"Formule", calc:"Avec l'exemple", tip:"À savoir",
    s1:"Calculer la consommation par jour", s1f:"Énergie (Wh/jour) = Σ nombre × puissance (W) × heures d'utilisation", s1t:"Lisez la puissance sur l'étiquette de l'appareil. Pour un réfrigérateur, comptez environ 10 h de fonctionnement par jour : le moteur s'arrête et redémarre.",
    s2:"Choisir la tension du système", s2f:"On part de la tension la plus basse adaptée à l'onduleur, et on monte (12 → 24 → 48 V) si : plus de 4 batteries en parallèle, ou courant de charge > 60 A en 12 V (> 2 × 60 A en 24 V)", s2t:"Ordre de grandeur : jusqu'à ~1 kWh/jour en 12 V, jusqu'à ~4 kWh/jour en 24 V, au-delà en 48 V. Plus la tension est haute, plus le courant est faible : câbles plus fins, moins de pertes et moins d'échauffement.", s2c:"À cette tension", chg:"courant de charge",
-   s3:"Calculer les batteries", s3f:"Capacité (Ah) = Énergie × (part de nuit + jours sans soleil) ÷ (Tension × Décharge max × Rendement)", s3t:"Le jour, les panneaux alimentent directement les appareils : les batteries couvrent la nuit (≈ 60 % de la consommation). On ne décharge une batterie GEL qu'à 50 % pour qu'elle dure longtemps ; le rendement batterie + onduleur ≈ 85 %.",
+   s3:"Calculer les batteries", s3f:"Capacité (Ah) = (Énergie de nuit + Énergie × jours sans soleil) ÷ (Tension × Décharge max × Rendement)", s3t:"Le jour, les panneaux alimentent directement les appareils : les batteries ne couvrent que ce qui fonctionne la nuit. L'éclairage et la télévision comptent la nuit, la pompe et la machine à laver le jour, le réfrigérateur moitié-moitié. On ne décharge une batterie GEL qu'à 50 % pour qu'elle dure longtemps ; le rendement batterie + onduleur ≈ 85 %.",
    s4:"Calculer les panneaux", s4f:"Puissance (W) = Énergie ÷ (Heures de soleil × 0,75)  ·  et au moins 10 % de la capacité des batteries (en Wh) pour bien les recharger", s4t:"Le coefficient 0,75 tient compte des pertes : chaleur, poussière, câbles, régulateur. Les heures de soleil sont des heures « plein soleil » (1 000 W/m²), pas la durée du jour.",
    s5:"Choisir l'onduleur", s5f:"Puissance ≥ Puissance totale × 1,25  ·  et ≥ (Puissance totale + 2 × plus gros moteur) ÷ 2", s5t:"Un moteur (frigo, pompe, clim) démarre à environ 3 fois sa puissance pendant 1 à 2 secondes ; un onduleur supporte environ 2 fois sa puissance pendant ce court instant. Sa tension d'entrée doit être la même que celle des batteries : on prend le plus petit modèle disponible dans cette tension.", integ:"Régulateur MPPT intégré à l'onduleur : pas de régulateur à acheter.",
    pw_t:"PWM ou MPPT : pourquoi deux façons de calculer ?",
@@ -2282,7 +2304,7 @@ const LT = {
    formula:"المعادلة", calc:"بالمثال", tip:"معلومة مفيدة",
    s1:"حساب الاستهلاك اليومي", s1f:"الطاقة (واط ساعي/يوم) = مجموع: العدد × الاستطاعة (واط) × ساعات التشغيل", s1t:"اقرأ الاستطاعة على لوحة بيانات الجهاز. بالنسبة للثلاجة، احسب حوالي 10 ساعات تشغيل في اليوم، لأن المحرّك يتوقف ثم يعود للعمل.",
    s2:"اختيار جهد المنظومة", s2f:"نبدأ بأقل جهد يناسب المحوّل، ونرفع (12 ← 24 ← 48 فولط) إذا: تجاوزنا 4 بطاريات على التوازي، أو تيار الشحن أكبر من 60 أمبير في 12 فولط (أكبر من 2 × 60 أمبير في 24 فولط)", s2t:"كقاعدة تقريبية: حتى ~1 كيلوواط ساعي/يوم بـ 12 فولط، حتى ~4 كيلوواط ساعي/يوم بـ 24 فولط، وأكثر من ذلك بـ 48 فولط. كلما ارتفع الجهد انخفض التيار: كوابل أرق، ضياع أقل، وسخونة أقل.", s2c:"بهذا الجهد", chg:"تيار الشحن",
-   s3:"حساب البطاريات", s3f:"السعة (أمبير ساعي) = الطاقة × (نسبة الليل + أيام بلا شمس) ÷ (الجهد × عمق التفريغ × المردود)", s3t:"في النهار تغذّي الألواح الأجهزة مباشرة، والبطاريات تغطي الليل (حوالي 60% من الاستهلاك). لا نفرّغ بطارية GEL إلا إلى 50% حتى تعيش طويلاً، ومردود البطارية والمحوّل حوالي 85%.",
+   s3:"حساب البطاريات", s3f:"السعة (أمبير ساعي) = (طاقة الليل + الطاقة × أيام بلا شمس) ÷ (الجهد × عمق التفريغ × المردود)", s3t:"في النهار تغذّي الألواح الأجهزة مباشرة، والبطاريات تغطي فقط ما يشتغل في الليل: الإنارة والتلفاز في الليل، المضخة والغسالة في النهار، والثلاجة نصف بنصف. لا نفرّغ بطارية GEL إلا إلى 50% حتى تعيش طويلاً، ومردود البطارية والمحوّل حوالي 85%.",
    s4:"حساب الألواح", s4f:"الاستطاعة (واط) = الطاقة ÷ (ساعات الشمس × 0.75) · وعلى الأقل 10% من سعة البطاريات (بالواط ساعي) لشحنها جيداً", s4t:"المعامل 0.75 يحسب الضياع: الحرارة، الغبار، الكوابل، المنظّم. ساعات الشمس هي ساعات «الشمس الكاملة» (1000 واط/م²) وليست طول النهار.",
    s5:"اختيار المحوّل (الأوندولور)", s5f:"الاستطاعة ≥ الاستطاعة الكلية × 1.25 · و ≥ (الاستطاعة الكلية + 2 × أكبر محرّك) ÷ 2", s5t:"المحرّك (ثلاجة، مضخة، مكيّف) يقلع بحوالي 3 أضعاف استطاعته لثانية أو ثانيتين، والمحوّل يتحمّل حوالي ضعف استطاعته خلال هذه اللحظة. يجب أن يكون جهد دخول المحوّل مساوياً لجهد البطاريات، فنأخذ أصغر نموذج متوفر بهذا الجهد.", integ:"منظّم MPPT مدمج في المحوّل: لا حاجة لشراء منظّم.",
    pw_t:"PWM أو MPPT: لماذا طريقتان للحساب؟",
@@ -2334,8 +2356,8 @@ function learnCompute(){
   const sun=LRN.zones[LS.zone];
   const C = E ? solarCompute(rows,LS.days) : null;            // même choix que la calculatrice
   const V = LS.V==="auto" ? (C?C.inv.v:12) : +LS.V;
-  const k = SOLAR.nightFrac+(LS.days-1);
-  const Ah = E*k/(V*SOLAR.dod*SOLAR.eff);
+  const En = nightWh(rows), Eb = En + E*(LS.days-1), k = Eb/E;   // même règle jour / nuit que la calculatrice
+  const Ah = Eb/(V*SOLAR.dod*SOLAR.eff);
   const s=V/12, p=Math.max(1,Math.ceil(Ah/LRN.batAh)), nb=s*p;
   const bankWh = p*LRN.batAh*V;
   const wpE = E/(sun*SOLAR.pvLoss), wpC = bankWh*SOLAR.chargeC, wp=Math.max(wpE,wpC);
@@ -2344,7 +2366,7 @@ function learnCompute(){
   const invO=(LS.V==="auto"&&C)?C.inv:(SOLAR.inverters.find(x=>x.w>=need&&x.v===V)||SOLAR.inverters.find(x=>x.w>=need&&x.v>=V)), inv=invO&&invO.w, integ=invO&&invO.integ;
   const I=pv/V; let nr=1; while(I/nr>60*SOLAR.regTol) nr++;
   const reg=LRN.regSizes.find(a=>a>=I/nr)||60;
-  return {rows,E,P,Pm,sun,V,k,Ah,s,p,nb,bankWh,wpE,wpC,wp,np,pv,n1,n2,need,inv,integ,I,nr,reg};
+  return {rows,E,En,Eb,P,Pm,sun,V,k,Ah,s,p,nb,bankWh,wpE,wpC,wp,np,pv,n1,n2,need,inv,integ,I,nr,reg};
 }
 
 function renderLearnHead(){
@@ -2390,7 +2412,7 @@ function renderLearnSteps(){
            + ln(`${lt("total")} (${lt("inday")})`,`${nf(R.E)} Wh · P = ${nf(R.P)} W`,"lr-r");
   const s2 = ln(lt("s2c"),`${R.V} V → ${R.p} × ${LRN.batAh} Ah (P) · I ≈ ${nf(R.I)} A`)
            + ln(lt("res"),`${nf(R.E)} Wh → ${R.V} V`,"lr-r");
-  const s3 = ln("",`${nf(R.E)} × ${nf(R.k,1)} ÷ (${R.V} × 0,5 × 0,85) = ${nf(R.Ah)} Ah`)
+  const s3 = ln("",`(${nf(R.En)}${LS.days>1?` + ${nf(R.E)} × ${LS.days-1}`:""}) ÷ (${R.V} × 0,5 × 0,85) = ${nf(R.Ah)} Ah`)
            + ln(lt("wiring"),`${R.s}S × ${R.p}P`)
            + ln(lt("res"),`${R.nb} × 12 V ${LRN.batAh} Ah`,"lr-r");
   const s4 = ln(lt("need_pv"),`${nf(R.E)} ÷ (${nf(R.sun,1)} × 0,75) = ${nf(R.wpE)} W`)
@@ -2789,13 +2811,13 @@ function printCalc(){
   el.innerHTML=`<div class="cp-head"><img src="img/logo.png" alt="URBALUX"><div><h1>${ct("pr_t")}</h1><p>${ct("pr_date")} : ${date}</p></div></div>
    <h2>1. ${ct("pr_apps")}</h2>
    <table class="cp-t"><thead><tr><th>${ct("h_app")}</th><th>${ct("h_q")}</th><th>${ct("h_w")}</th><th>${ct("h_h")}</th><th>${ct("pr_e")}</th></tr></thead>
-   <tbody>${used.map(r=>`<tr><td>${nm(r)}</td><td>${r.q}</td><td>${nf(r.w)}</td><td>${nf(r.h,1)}</td><td>${nf(r.q*r.w*r.h)}</td></tr>`).join("")}</tbody>
+   <tbody>${used.map(r=>`<tr><td>${nm(r)} <small>(${ct("t_"+rowT(r))})</small></td><td>${r.q}</td><td>${nf(r.w)}</td><td>${nf(r.h,1)}</td><td>${nf(r.q*r.w*r.h)}</td></tr>`).join("")}</tbody>
    <tfoot><tr><td>${ct("pr_tot")}</td><td></td><td>${L2.P}</td><td></td><td>${L2.E}</td></tr></tfoot></table>
    <p class="cp-aut">${ct("days")} <b>${ct("d"+calcDays)}</b></p>
    <h2>2. ${ct("res")}</h2>
    <table class="cp-r">${row(ct("cons"),L2.E)}${row(ct("pow"),L2.P)}
      ${row(ct("panels"),L2.pan[0],`${ct("pr_alt")} : ${L2.pan[1]}`)}
-     ${row(ct("batt"),L2.bat[0],`${L2.batW[0]} · ${ct("pr_alt")} : ${L2.bat[1]} (${L2.batW[1]})`)}
+     ${row(ct("batt"),L2.bat[0],`${L2.batW[0]} · ${ct("pr_alt")} : ${L2.bat[1]} (${L2.batW[1]})<br>${L2.need}`)}
      ${row(ct("inv"),L2.inv)}${row(ct("reg"),L2.reg)}</table>
    <div class="cp-foot"><b>URBALUX</b> · <span dir="ltr">0696 60 24 60</span> · <span dir="ltr">0561 39 12 30</span> · Urbalux.dz@gmail.com · urbalux-dz.com<br>${ct("pr_foot")}</div>
    <h2 class="cp-brk">3. ${ct("pr_sch")}</h2>
