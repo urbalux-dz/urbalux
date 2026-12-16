@@ -1228,7 +1228,7 @@ function render(){
   renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); route(false); observe();
 }
 
-const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
+const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×–\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
 const GN = g => lang==="ar" ? g.ar : g.fr;
 const IMG = f => "img/catalogue/"+f;
 const countOf = id => CATALOG.filter(p=>p.g===id).length;

@@ -380,3 +380,134 @@ SPECS["Interrupteur-sectionneur DC 32A 1500V cadenassable"] = {
      r:[["2 pôles, 1 chaîne","32 A","32 A","23 A","16 A","13 A","7 A"],["4 pôles en série, 1 chaîne","58 A","45 A","23 A","16 A","13 A","7 A"],["4 pôles, 2 chaînes","32 A","32 A","23 A","16 A","13 A","7 A"],["4 pôles en série-parallèle, 1 chaîne","32 A","32 A","32 A","32 A","32 A","23 A"]]},
   note:"Les valeurs à 1 200 et 1 500 V concernent la version 1 500 V ; la version 1 000 V s'arrête à 1 000 V.",
   use:"Coffrets DC photovoltaïques : isolement des chaînes de panneaux en amont du régulateur ou de l'onduleur." };
+
+/* ---------- Luminaires routiers LED SMD noirs 150 → 250 W ---------- */
+(() => {
+  const mk = (name, x) => { SPECS[name] = {
+    sub:x.sub,
+    hl:[["Puissance",x.P+" W"],["Flux lumineux",x.lm+" lm"],["Efficacité",x.eff+" lm/W"],["Étanchéité",x.ip]],
+    s:[["#Électrique"],["Puissance nominale",x.P+" W"],["Tension nominale","220 – 240 V AC, 50 / 60 Hz"],["Facteur de puissance","0,9"],["Gradable","Non"],["Temps d'allumage","0,1 s"],["Cycles marche / arrêt","100 000"],["Classe énergétique","A++"],
+       ["#Optique"],["Flux lumineux",x.lm+" lm"],["Efficacité lumineuse",x.eff+" lm/W"],["Type de LED",x.led],["Couleur","Blanc froid"],["Indice de rendu des couleurs","IRC 80"],["Angle de rayonnement","120°"],
+       ["#Mécanique"],["Matériaux",x.mat],["Indice de protection",x.ip],["Température de fonctionnement","−20 à +65 °C"],["Durée de vie","30 000 h"],["Certification","CE"]],
+    use:"Éclairage routier et urbain : routes, rues, parkings, zones industrielles et cités." }; };
+  mk("Luminaire LED SMD 150W noir",{P:150,lm:"19 500",eff:130,ip:"IP66",led:"SMD",mat:"Aluminium et verre",
+     sub:"Luminaire routier LED SMD 150 W à corps aluminium noir et réflecteur, étanche IP66."});
+  mk("Luminaire LED SMD 200W noir",{P:200,lm:"26 000",eff:130,ip:"IP66",led:"SMD",mat:"Aluminium et verre",
+     sub:"Luminaire routier LED SMD 200 W à corps aluminium noir et réflecteur, étanche IP66."});
+  mk("Luminaire LED SMD 200W noir (modèle 2)",{P:200,lm:"26 000",eff:130,ip:"IP65",led:"SMD",mat:"Aluminium et verre",
+     sub:"Luminaire routier LED SMD 200 W à corps aluminium noir et grande surface d'émission, étanche IP65."});
+  mk("Luminaire LED SMD orientable 250W",{P:250,lm:"30 000",eff:120,ip:"IP66",led:"SMD, 5 modules",mat:"Aluminium",
+     sub:"Luminaire routier LED SMD 250 W à 5 modules, corps aluminium et lyre de fixation orientable pour régler l'angle d'éclairage."});
+})();
+
+/* ---------- Luminaire routier LED SMD gris 45 → 200 W ---------- */
+SPECS["Luminaire LED SMD 45W – 200W gris"] = {
+  sub:"Luminaire routier LED SMD à corps aluminium gris, adaptateur de fixation réglable et parafoudre intégré. Disponible de 45 à 200 W.",
+  v:["45 W","60 W","100 W","150 W","200 W"],
+  hl:[["Puissance","45 – 200 W"],["Efficacité","110 lm/W"],["Étanchéité","IP65"],["Durée de vie","50 000 h"]],
+  s:[["#Électrique"],["Puissance",["45 W","60 W","100 W","150 W","200 W"]],["Tension d'entrée","100 – 277 V AC, 50 / 60 Hz"],["Facteur de puissance","> 0,9"],["Protection parafoudre","4 kV (option 10 kV)"],
+     ["#Optique"],["Flux lumineux",["4 950 lm","6 600 lm","11 000 lm","16 500 lm","22 000 lm"]],["Efficacité lumineuse","110 lm/W"],["Température de couleur","3 000 à 7 000 K (au choix)"],["Indice de rendu des couleurs","IRC ≥ 70"],["Angle de rayonnement","70° × 140° (optique routière)"],
+     ["#Mécanique"],["Dimensions (mm)",["156 × 380","156 × 380","240 × 570","240 × 684","280 × 816"]],["Corps","Aluminium"],["Fixation","Adaptateur réglable"],["Indice de protection","IP65"],["Température de fonctionnement","−50 à +70 °C"],["Durée de vie","50 000 h"],["Certification","CE, RoHS"],["Garantie","3 ans"]],
+  use:"Éclairage public : routes, rues, cités, parkings et zones d'activité." };
+
+/* ---------- Projecteurs COB 3 et 4 modules ---------- */
+(() => {
+  const mk = (name, P, n, lm, eff) => { SPECS[name] = {
+    sub:"Projecteur extérieur LED COB "+P+" W à "+n+" modules, corps aluminium et verre, étanche IP66.",
+    hl:[["Puissance",P+" W"],["Flux lumineux",lm+" lm"],["Efficacité",eff+" lm/W"],["Étanchéité","IP66"]],
+    s:[["#Électrique"],["Puissance nominale",P+" W"],["Tension nominale","220 – 240 V AC, 50 / 60 Hz"],["Facteur de puissance","0,9"],["Gradable","Non"],["Temps d'allumage","0,1 s"],["Cycles marche / arrêt","100 000"],["Classe énergétique","A++"],
+       ["#Optique"],["Flux lumineux",lm+" lm"],["Efficacité lumineuse",eff+" lm/W"],["Type de LED",n+" modules COB"],["Couleur","Blanc froid"],["Indice de rendu des couleurs","IRC 80"],["Angle de rayonnement","120°"],
+       ["#Mécanique"],["Matériaux","Aluminium et verre"],["Indice de protection","IP66"],["Température de fonctionnement","−20 à +65 °C"],["Durée de vie","30 000 h"],["Certification","CE"]],
+    use:"Stades et terrains de sport, façades, chantiers, parkings, cours d'usines et entrepôts." }; };
+  mk("Projecteur LED COB 3 modules",150,3,"13 500",90);
+  mk("Projecteur LED COB 4 modules",200,4,"20 000",100);
+})();
+
+/* ---------- Projecteur SMD blanc 200 W ---------- */
+SPECS["Projecteur SMD 200W blanc (modèle 2)"] = {
+  sub:"Projecteur extérieur LED SMD 200 W, cadre blanc en aluminium et verre, étrier de fixation orientable.",
+  hl:[["Puissance","200 W"],["Flux lumineux","20 000 lm"],["Efficacité","100 lm/W"],["Étanchéité","IP65"]],
+  s:[["#Électrique"],["Puissance nominale","200 W"],["Tension nominale","220 – 240 V AC, 50 / 60 Hz"],["Facteur de puissance","0,9"],["Gradable","Non"],["Temps d'allumage","0,1 s"],["Cycles marche / arrêt","100 000"],["Classe énergétique","A++"],
+     ["#Optique"],["Flux lumineux","20 000 lm"],["Efficacité lumineuse","100 lm/W"],["Type de LED","SMD, 1 module"],["Couleur","Blanc froid"],["Indice de rendu des couleurs","IRC 80"],["Angle de rayonnement","120°"],
+     ["#Mécanique"],["Dimensions","300 × 300 × 130 mm"],["Matériaux","Aluminium et verre"],["Indice de protection","IP65"],["Température de fonctionnement","−20 à +65 °C"],["Durée de vie","30 000 h"],["Certification","CE"]],
+  use:"Façades, cours, parkings, entrepôts, terrains de sport et chantiers." };
+
+/* ---------- Projecteur SMD modulaire 400 W ---------- */
+SPECS["Projecteur LED SMD modulaire 400W"] = {
+  sub:"Projecteur LED SMD 400 W à 8 modules sur cadre aluminium noir, pour l'éclairage de grandes surfaces. Driver isolé.",
+  hl:[["Puissance","400 W"],["Flux lumineux","44 000 lm"],["Efficacité","110 lm/W"],["Étanchéité","IP66"]],
+  s:[["#Électrique"],["Puissance nominale","400 W"],["Tension nominale","85 – 265 V AC, 50 / 60 Hz"],["Facteur de puissance","0,9"],["Driver","Isolé"],["Gradable","Non"],["Temps d'allumage","0,1 s"],["Cycles marche / arrêt","100 000"],["Classe énergétique","A++"],
+     ["#Optique"],["Flux lumineux","44 000 lm"],["Efficacité lumineuse","110 lm/W"],["Type de LED","SMD, 8 modules"],["Couleur","Blanc froid 6 500 K"],["Indice de rendu des couleurs","IRC 80"],["Angle de rayonnement","110°"],
+     ["#Mécanique"],["Dimensions","680 × 430 × 190 mm"],["Corps","Aluminium pur"],["Indice de protection","IP66"],["Température de fonctionnement","−20 à +65 °C"],["Durée de vie","30 000 h"],["Certification","CE"]],
+  use:"Stades et terrains de sport, ports, grandes cours industrielles, parkings et chantiers." };
+
+/* ---------- Réflecteur cloche COB 200 W ---------- */
+SPECS["Réflecteur LED cloche COB 200W"] = {
+  sub:"Réflecteur industriel LED (high bay) 200 W à 4 COB, cloche en aluminium et dissipateur à ailettes, visserie zinguée.",
+  hl:[["Puissance","200 W"],["Flux lumineux","32 000 lm"],["Efficacité","160 lm/W"],["Durée de vie","100 000 h"]],
+  s:[["#Électrique"],["Puissance nominale","200 W"],["Tension nominale","220 – 240 V AC, 50 / 60 Hz"],["Facteur de puissance","0,95"],["Gradable","Non"],["Temps d'allumage","0,1 s"],["Cycles marche / arrêt","100 000"],["Classe énergétique","A++"],
+     ["#Optique"],["Flux lumineux","32 000 lm"],["Efficacité lumineuse","160 lm/W"],["Type de LED","4 COB"],["Température de couleur","6 500 K (blanc froid)"],["Indice de rendu des couleurs","IRC 80"],["Angle de rayonnement","90°"],
+     ["#Mécanique"],["Dimensions","400 × 400 × 170 mm"],["Matériaux","Aluminium, visserie zinguée"],["Indice de protection","IP66"],["Température de fonctionnement","−20 à +65 °C"],["Durée de vie","100 000 h"],["Certification","CE"],["Garantie","1 an"]],
+  use:"Entrepôts, ateliers, usines, hangars, salles de sport et grandes surfaces à plafond haut." };
+
+/* ---------- Panneaux solaires ---------- */
+SPECS["Panneau solaire monocristallin PERC 565W"] = {
+  sub:"Module monocristallin demi-cellules (144 demi-cellules PERC multi-busbar), faibles pertes résistives et meilleure tolérance à l'ombrage. Gamme 540 à 565 W.",
+  hl:[["Puissance","565 W"],["Rendement","21,9 %"],["Tension système","1 500 V DC"],["Garantie","12 ans produit · 25 ans puissance"]],
+  s:[["#Électrique (STC, 565 W)"],["Puissance max. (Pmax)","565 W (tolérance 0 / +5 W)"],["Tension à vide (Voc)","50,28 V"],["Tension au point max. (Vmp)","42,42 V"],["Courant de court-circuit (Isc)","14,21 A"],["Courant au point max. (Imp)","13,32 A"],["Rendement du module","21,9 %"],["Puissance en NOCT","428 W"],
+     ["#Températures"],["Coeff. de température Pmax","−0,350 %/°C"],["Coeff. de température Voc","−0,275 %/°C"],["Coeff. de température Isc","+0,045 %/°C"],["NOCT","45 ± 2 °C"],["Température de fonctionnement","−40 à +85 °C"],
+     ["#Mécanique"],["Cellules","Monocristallines PERC, 144 demi-cellules (6 × 24)"],["Dimensions","2 278 × 1 134 × 30 mm"],["Poids","27,3 kg"],["Boîte de jonction","IP68, 3 diodes"],["Câbles","4 mm² · 300 mm (portrait) ou 1 300 mm (paysage)"],["Connecteurs","Type MC4"],["Charge statique max.","5 400 Pa (avant) · 2 400 Pa (arrière)"],
+     ["#Installation"],["Tension système max.","1 000 / 1 500 V DC"],["Fusible série max.","25 A"],["Classe de sécurité","Classe II"],["Normes","IEC 61215, IEC 61730, UL 61215, UL 61730"],["Garantie","12 ans produit · 25 ans puissance linéaire (−0,55 %/an)"],["Conditionnement","36 pièces par palette"]],
+  t:{cap:"Gamme disponible (STC)", h:["Puissance","Voc","Vmp","Isc","Imp","Rendement"],
+     r:[["540 W","49,60 V","41,64 V","13,86 A","12,97 A","20,9 %"],["545 W","49,75 V","41,80 V","13,93 A","13,04 A","21,1 %"],["550 W","49,90 V","41,96 V","14,00 A","13,11 A","21,3 %"],["555 W","50,02 V","42,11 V","14,07 A","13,18 A","21,5 %"],["560 W","50,15 V","42,27 V","14,14 A","13,25 A","21,7 %"],["565 W","50,28 V","42,42 V","14,21 A","13,32 A","21,9 %"]], hi:5},
+  note:"STC : 1 000 W/m², cellule à 25 °C, AM 1,5. NOCT : 800 W/m², air 20 °C, vent 1 m/s.",
+  use:"Centrales solaires, toitures industrielles et agricoles, pompage solaire, installations résidentielles de forte puissance." };
+
+SPECS["Panneau solaire monocristallin full black 400W"] = {
+  sub:"Module monocristallin PERC 400 W entièrement noir (cellules et cadre), au design soigné pour les toitures visibles. Verre anti-reflet.",
+  hl:[["Puissance","400 W"],["Rendement","20,09 %"],["Tension système","1 500 V DC"],["Garantie","20 ans produit · 30 ans puissance"]],
+  s:[["#Électrique (STC)"],["Puissance max. (Pmax)","400 W (tolérance 0 / +5 W)"],["Tension au point max. (Vmp)","38,00 V"],["Courant au point max. (Imp)","10,53 A"],["Tension à vide (Voc)","45,60 V"],["Courant de court-circuit (Isc)","11,16 A"],["Rendement du module","20,09 %"],["Tension système max.","1 500 V DC"],["Fusible série max.","15 A"],["Classe de protection","Classe II"],
+     ["#Températures"],["Coeff. de température Pmax","−0,37 %/°C"],["Coeff. de température Voc","−0,28 %/°C"],["Coeff. de température Isc","+0,042 %/°C"],["NMOT","45 ± 2 °C"],["Température de fonctionnement","−40 à +85 °C"],
+     ["#Mécanique"],["Cellules","66 (6 × 11) monocristallines PERC M6, 166 × 166 mm, 9 busbars"],["Verre","Trempé anti-reflet 3,2 mm"],["Face arrière","TPT blanc"],["Encapsulant","EVA"],["Cadre","Aluminium anodisé noir, 40 mm"],["Boîte de jonction","IP67, 3 diodes bypass"],["Câbles","4 mm², 1 100 mm"],["Connecteurs","MC4 ou compatibles"],["Dimensions","1 900 × 1 048 × 40 mm"],["Poids","22 kg"],["Charge max. (test)","5 400 Pa"],["Réaction au feu","Classe 1"]],
+  note:"Tolérance de mesure Pmax, Voc, Isc : ± 3 %. STC : 1 000 W/m², 25 °C, AM 1,5.",
+  use:"Toitures résidentielles et commerciales, surfaces réduites, installations où l'esthétique compte." };
+
+SPECS["Panneau solaire monocristallin 150W"] = {
+  sub:"Module 150 W à 36 cellules pour systèmes 12 V : kits solaires, éclairage autonome et petits sites isolés. Puissance contrôlée TÜV.",
+  hl:[["Puissance","150 W"],["Tension Vmp","18 V"],["Système","12 V"],["Garantie","10 ans produit · 25 ans puissance"]],
+  s:[["#Électrique (STC)"],["Puissance max. (Pmax)","150 W"],["Tension à vide (Voc)","22 V"],["Tension au point max. (Vmp)","18 V"],["Courant de court-circuit (Isc)","9 A"],["Courant au point max. (Imp)","8,3 A"],["Tolérance de puissance","± 2 % (contrôle TÜV)"],
+     ["#Électrique (NOCT, 800 W/m²)"],["Puissance max.","110,1 W"],["Tension à vide","20,5 V"],["Tension au point max.","16,6 V"],["Courant de court-circuit","7,17 A"],["Courant au point max.","6,62 A"],
+     ["#Températures"],["NOCT","46 °C"],["Coeff. de température Pmax","−0,45 %/K"],["Coeff. de température Voc","−0,37 %/K"],["Coeff. de température Isc","+0,081 %/K"],["Température de fonctionnement","−40 à +85 °C"],
+     ["#Mécanique"],["Cellules","36 cellules 156 × 156 mm"],["Dimensions","1 508 × 680 × 34 mm"],["Poids","11,8 kg"],["Cadre","Aluminium"],["Verre","Trempé (EN 12150)"],["Diodes bypass","2"],["Charge statique / dynamique","5,4 / 2,4 kN/m²"],["Tension système max.","1 000 V (classe II)"],["Courant inverse max.","15 A"],["Garantie","10 ans produit · 25 ans puissance linéaire (−0,7 %/an max.)"]],
+  use:"Kits solaires 12 V, lampadaires et éclairage autonome, pompage de faible puissance, camping-cars, bergeries et sites isolés." };
+
+/* ---------- Convertisseur pur sinus ---------- */
+SPECS["Convertisseur pur sinus 300W – 8000W"] = {
+  sub:"Convertisseur DC/AC à onde sinusoïdale pure avec afficheur numérique intelligent, démarrage progressif et forte capacité de surcharge pour les appareils difficiles à démarrer. De 300 à 8 000 W.",
+  hl:[["Puissance","300 – 8 000 W"],["Entrée","12 / 24 / 48 V DC"],["Sortie","220 V AC sinus pur"],["Pointe","2 × la puissance nominale"]],
+  s:[["#Électrique"],["Tension d'entrée","12, 24 ou 48 V DC (selon modèle)"],["Tension de sortie","220 V AC ± 5 % (110 V AC en option)"],["Fréquence","50 / 60 Hz"],["Forme d'onde","Sinusoïdale pure"],["Distorsion (THD)","≤ 3 % (charge linéaire)"],["Rendement","88 à 94 %"],["Démarrage progressif","Oui"],["Port USB","5 V / 0,5 A"],
+     ["#Protections"],["Protections","Batterie faible et surtension batterie, surcharge, surchauffe, court-circuit · fusibles internes"],
+     ["#Mécanique"],["Afficheur","Numérique : tension batterie, puissance de sortie, état"],["Refroidissement","Ventilateur intelligent"],["Prises de sortie","Prises AC universelles"],["Température de fonctionnement","−10 à +50 °C"]],
+  t:{cap:"Gamme disponible", h:["Puissance nominale","Puissance de pointe"],
+     r:[["300 W","600 W"],["500 W","1 000 W"],["1 000 W","2 000 W"],["1 500 W","3 000 W"],["2 000 W","4 000 W"],["2 500 W","5 000 W"],["3 000 W","6 000 W"],["4 000 W","8 000 W"],["5 000 W","10 000 W"],["6 000 W","12 000 W"],["8 000 W","16 000 W"]], hi:4},
+  note:"Pour les fortes puissances, préférer une batterie en 24 V ou 48 V : le courant côté batterie est 2 à 4 fois plus faible qu'en 12 V.",
+  use:"Installations solaires autonomes, véhicules et bateaux, secours en cas de coupure ; réfrigérateurs, télévision, ventilateurs, machines à laver et outillage." };
+
+/* ---------- Compteur intelligent triphasé ---------- */
+SPECS["Compteur intelligent triphasé 3×220/380V"] = {
+  sub:"Compteur d'énergie électronique triphasé sur rail DIN pour installations photovoltaïques : mesure tension, courant, puissance, fréquence, facteur de puissance et énergie active. Communique avec l'onduleur par RS485 (gestion de l'injection).",
+  hl:[["Réseau","Triphasé 3 × 220 / 380 V"],["Courant max.","80 A (direct)"],["Communication","RS485"],["Montage","Rail DIN 35 mm"]],
+  s:[["#Électrique"],["Application","Triphasé 4 fils"],["Tension nominale","3 × 220 / 380 V"],["Plage de fonctionnement","0,7 à 1,2 Un"],["Courant max.","80 A en raccordement direct (version à transformateurs de courant pour plus fort courant)"],["Fréquence","50 / 60 Hz ± 5 %"],["Consommation propre","≤ 1 W · ≤ 5 VA en pointe"],
+     ["#Fonctions"],["Affichage","LCD avec touches de réglage"],["Grandeurs mesurées","Tension, courant, puissance, fréquence, facteur de puissance, énergie active"],["Communication","RS485 (adresse, débit et parité réglables)"],["Sortie impulsions","Oui"],
+     ["#Mécanique"],["Dimensions (H × L × P)","98 × 72 × 65 mm"],["Poids","0,4 kg"],["Montage","Rail DIN 35 mm, modulaire"],["Indice de protection","IP54"],["Température de fonctionnement","−40 à +60 °C"],["Humidité","0 à 95 % sans condensation"],["Conformité","CE, RoHS"]],
+  use:"Installations solaires raccordées au réseau : suivi de la consommation et de la production, limitation de l'injection (zéro injection) avec l'onduleur." };
+
+/* ---------- Chauffe-eau solaire ---------- */
+SPECS["Chauffe-eau solaire 200 L"] = {
+  sub:"Chauffe-eau solaire thermosiphon à circulation naturelle : capteur plan de 2 m² et ballon horizontal émaillé ciment de 185 L avec échangeur intégré et appoint électrique 1 800 W.",
+  hl:[["Ballon","185 L"],["Capteur","2,01 m²"],["Appoint électrique","1 800 W"],["Pression max.","10 bar"]],
+  s:[["#Capteur plan"],["Surface brute / absorbeur","2,01 m² / 1,855 m²"],["Dimensions","1 870 × 1 150 × 75 mm"],["Poids à vide","32 kg"],["Absorbeur","Aluminium, revêtement hautement sélectif, soudure laser"],["Grille","Cuivre, 6 tubes Ø 12 mm, collecteur Ø 18 mm"],["Contenance","1,6 L"],["Vitrage","Verre solaire trempé extra-clair, 3 mm"],["Isolation","Laine minérale 40 mm"],["Cadre","Aluminium anodisé d'une pièce, profil 95 mm"],["Pression max. d'utilisation","10 bar"],
+     ["#Ballon de stockage"],["Capacité","185 L"],["Disposition","Horizontale"],["Dimensions","Ø 0,55 m × 1,5 m"],["Poids","90 kg à vide · 275 kg en charge"],["Cuve","Acier grenaillé, revêtement intérieur ciment minéral"],["Anticorrosion","3 couches de ciment minéral et anode en magnésium"],["Raccords","4 embouts inox 304L"],["Isolation","Mousse polyuréthane 50 mm (37 – 40 kg/m³)"],["Jaquette","Tôle galvanisée prélaquée 0,55 mm"],["Couleurs","Blanc, gris, bleu, beige, rouge"],["Température / pression max.","120 °C · 14 bar"],
+     ["#Équipements"],["Échangeur","Tubulaire inox 304L intégré, 0,41 m², 1,35 L"],["Appoint électrique","Résistance céramique 1 800 W avec thermostat"],["Groupe de sécurité","Soupape tarée à 7 bar"],["Liaison capteur / ballon","Tube cuivre Ø 18 mm isolé"],["Support","Tôle galvanisée 1,5 – 2 mm, inclinaison 30° (autres sur demande)"]],
+  note:"Le nom « 200 L » désigne la classe du produit ; la contenance réelle du ballon est de 185 L.",
+  use:"Eau chaude sanitaire pour maisons et villas, hammams, petits hôtels et restaurants, centres de santé." };
