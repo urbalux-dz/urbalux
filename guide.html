@@ -1825,12 +1825,13 @@ const PACKS = [
 const packRows = p => APPS.map(a=>{const x=p.rows[a.k]; return x?{...a,q:x[0],w:x[1],h:x[2]}:{...a,q:0};});
 
 // pompage : [CV, kW, variateur (220 / 380 V), panneau (W), chaînes, panneaux par chaîne]
-// panneaux ≈ 1,3 à 1,5 × la pompe ; en série selon la plage MPPT du variateur (380 V : 485 – 750 V ; 220 V : 150 – 450 V)
+// panneaux ≈ 1,3 à 1,5 × la pompe ; en série selon la fiche du variateur (380 V : 300 – 750 V, max 800 V, démarrage 300 V ;
+// 220 V : 200 – 400 V, max 440 V, démarrage 200 V ; monophasé 220 V jusqu'à 2,2 kW) et son courant DC max
 const PUMP = {
   pv:{600:{vmp:44.57,voc:52.21,m2:2.58}, 400:{vmp:31.01,voc:36.78,m2:1.95}},
-  rows:[[1.5,1.1,220,400,1,6],[2,1.5,220,400,1,6],[3,2.2,220,600,1,7],[4,3,220,600,1,7],[5.5,4,380,600,1,12],[7.5,5.5,380,600,1,13],
-        [10,7.5,380,600,2,12],[15,11,380,600,2,13],[20,15,380,600,3,12],[25,18.5,380,600,4,12],[30,22,380,600,4,13],[40,30,380,600,6,12],
-        [50,37,380,600,7,12],[60,45,380,600,8,13],[75,55,380,600,10,13]],
+  rows:[[1.5,1.1,220,400,1,8],[2,1.5,220,400,1,8],[3,2.2,220,600,1,7],[4,3,380,600,1,8],[5.5,4,380,600,1,12],[7.5,5.5,380,600,1,13],
+        [10,7.5,380,600,2,12],[15,11,380,600,2,13],[20,15,380,600,3,12],[25,18.5,380,600,3,13],[30,22,380,600,4,13],[40,30,380,600,6,12],
+        [50,37,380,600,6,13],[60,45,380,600,8,13],[75,55,380,600,10,13]],
   sun:6, eta:0.45, loss:1.1, gap:1.5,
   need:{veg:60, tree:35, fod:80, cow:0.08, sheep:0.008}       // m³/jour en été (goutte-à-goutte ; aspersion pour le fourrage)
 };
@@ -1866,7 +1867,7 @@ const CT3 = {
    vfd:v=>v===220?"Variateur solaire 220 V":"Variateur solaire 380 V triphasé", cv:"CV", m3d:"m³ / jour", m3h:"m³ / h",
    pu_big:"Au-delà de 75 CV (55 kW) : contactez-nous, nous étudions une installation à plusieurs pompes.",
    pu_tbl:"Combien de panneaux pour ma pompe ?", pu_th:["Pompe","Panneaux","Puissance crête","Variateur","Surface","Eau / jour*"],
-   pu_tbl_n:"Panneaux ≈ 1,3 à 1,5 × la puissance de la pompe, pour démarrer tôt le matin. Le nombre de panneaux en série suit la tension du variateur : 12 à 13 panneaux de 600 W en 380 V, 6 à 7 en 220 V. * Eau pompée à la hauteur (HMT) saisie ci-dessus. Touchez une ligne pour la choisir.",
+   pu_tbl_n:"Panneaux ≈ 1,3 à 1,5 × la puissance de la pompe, pour démarrer tôt le matin. Le nombre de panneaux en série suit la tension du variateur : 8 à 13 panneaux de 600 W en 380 V ; 7 de 600 W ou 8 de 400 W en 220 V (le variateur démarre à 200 V, d'où plus de panneaux pour les petites pompes). * Eau pompée à la hauteur (HMT) saisie ci-dessus. Touchez une ligne pour la choisir.",
    pu_note:"Pré-étude indicative : 6 h équivalentes de plein soleil en été, rendement pompe + moteur 45 %, pertes de charge 10 %. Votre puits doit pouvoir fournir ce débit : envoyez-nous le débit et le diamètre du forage pour une étude gratuite.",
    pu_send:"Envoyer mon projet de pompage sur WhatsApp", pu_wa:"Étude pompage solaire – site URBALUX", pu_wa_in:"Mon projet :", pu_wa_res:"Résultat :", reco:"conseillée" },
  ar:{ tab_packs:"باقات جاهزة", tab_pump:"الضخ الشمسي",
@@ -1888,7 +1889,7 @@ const CT3 = {
    vfd:v=>v===220?`مغيّر سرعة شمسي ${ltr("220 V")}`:`مغيّر سرعة شمسي ${ltr("380 V")} ثلاثي الطور`, cv:"حصان", m3d:"م³ / يوم", m3h:"م³ / ساعة",
    pu_big:"أكثر من 75 حصاناً (55 kW): اتصل بنا لدراسة منظومة بعدة مضخات.",
    pu_tbl:"كم لوحاً تحتاج مضختي؟", pu_th:["المضخة","الألواح","القدرة القصوى","المغيّر","المساحة","الماء / يوم*"],
-   pu_tbl_n:"الألواح ≈ من 1,3 إلى 1,5 مرة قوة المضخة، لتبدأ الضخ باكراً في الصباح. عدد الألواح على التسلسل يحدده جهد المغيّر: من 12 إلى 13 لوح ⁦600 W⁩ في ⁦380 V⁩، ومن 6 إلى 7 في ⁦220 V⁩. * الماء المضخوخ على الارتفاع (HMT) المُدخل أعلاه. اضغط على سطر لاختياره.",
+   pu_tbl_n:"الألواح ≈ من 1,3 إلى 1,5 مرة قوة المضخة، لتبدأ الضخ باكراً في الصباح. عدد الألواح على التسلسل يحدده جهد المغيّر: من 8 إلى 13 لوح ⁦600 W⁩ في ⁦380 V⁩؛ و7 ألواح ⁦600 W⁩ أو 8 ألواح ⁦400 W⁩ في ⁦220 V⁩ (المغيّر يبدأ من ⁦200 V⁩، لذلك تحتاج المضخات الصغيرة ألواحاً أكثر). * الماء المضخوخ على الارتفاع (HMT) المُدخل أعلاه. اضغط على سطر لاختياره.",
    pu_note:"دراسة أولية تقريبية: 6 ساعات شمس كاملة مكافئة في الصيف، مردود المضخة والمحرك 45%، ضياع الضغط 10%. يجب أن يعطي البئر هذا التدفق: أرسل لنا تدفق البئر وقطره لدراسة مجانية.",
    pu_send:"أرسل مشروع الضخ عبر الواتساب", pu_wa:"دراسة ضخ شمسي – موقع URBALUX", pu_wa_in:"مشروعي:", pu_wa_res:"النتيجة:", reco:"المقترحة" }
 };
@@ -2537,7 +2538,7 @@ function renderPumpLessonSteps(){
   let s4 = ln(lp("hyd"),`${nf(R.q,1)} × ${nf(R.hmt,1)} ÷ 367 = ${nf(R.phyd,2)} kW`)+ln("",`${nf(R.phyd,2)} ÷ 0,45 = ${nf(R.pm,2)} kW`);
   if(!S){ box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4+`<p class="lr-r">${c3("pu_big")}</p>`); return; }
   s4 += ln(lp("pump"),`${nf(S.hp,1)} ${cvT} · ${nf(S.kw,1)} kW`,"lr-r");
-  const P=PUMP.pv[S.pw], hi=S.v===380?750:450, lo=S.v===380?485:150, mx=S.v===380?800:450;
+  const P=PUMP.pv[S.pw], hi=S.v===380?750:400, lo=S.v===380?300:200, mx=S.v===380?800:440;
   const s5 = ln(lp("pv"),`${nf(S.kw,1)} kW × 1,4 ≈ ${nf(S.kw*1.4,1)} kWc`)
            + ln(`${lp("ser")} (${lp("range")} ${ltr(lo+" – "+hi+" V")})`,`${S.ps} × ${nf(P.vmp,2)} V = ${nf(S.vmp)} V`)
            + ln(lp("cold"),`${S.ps} × ${nf(P.voc,2)} × 1,15 = ${nf(S.voc*1.15)} V < ${mx} V ✓`)
