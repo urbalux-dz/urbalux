@@ -146,15 +146,25 @@ async function intro(g, gi, fams, n) {
 
 /* demi-pages « promo » pour ne jamais laisser une demi-page vide */
 let promoN = 0;
+const CAP = f => "file://" + path.join(__dirname, "catalogue/img", f);
+const shot = f => `<img class="shot" src="${CAP(f)}">`;
+const phone = inner => `<div class="phone">${inner}</div>`;
+/* maquette de conversation WhatsApp (dessinée, pas une capture) */
+const waChat = () => phone(`<div class="wa"><div class="wah"><img src="file://${ROOT}/img/icon-192.png"><div><b>URBALUX</b><span>en ligne</span></div></div>
+  <div class="wab"><p class="me">Bonjour, je voudrais un devis pour 10 luminaires solaires 100 W.</p>
+  <p class="them">Bonjour et merci ! Pour quelle wilaya et quelle hauteur de poteau ?</p>
+  <p class="me">Wilaya de Blida, poteaux de 8 m.</p>
+  <p class="them">Parfait. Voici notre offre détaillée avec la livraison, et la fiche technique du luminaire.</p>
+  <p class="doc">Devis URBALUX.pdf</p></div><div class="waf"><span>Message</span><i></i></div></div>`);
 async function promo() {
   const P = [
-    { t: "Dimensionnez votre installation solaire", p: "Notre calculateur en ligne estime en une minute les panneaux, les batteries, l'onduleur et le régulateur adaptés à votre consommation.", u: SITE + "/#etude", c: "Calculateur solaire", i: "kit.webp" },
-    { t: "Votre devis gratuit sur WhatsApp", p: "Envoyez-nous la liste de vos besoins : nous vous répondons rapidement avec une offre adaptée et la livraison vers toutes les wilayas.", u: "https://wa.me/213696602460", c: "WhatsApp " + "0696 60 24 60", i: "projecteur.webp" },
-    { t: "Le guide solaire, pas à pas", p: "Comprendre la consommation, le choix des panneaux, des batteries et des protections, le pompage solaire : un guide clair et illustré.", u: SITE + "/guide", c: "Guide solaire", i: "panneaux.webp" },
-    { t: "Pompage solaire pour l'agriculture", p: "Calculez la pompe, le variateur et le nombre de panneaux pour irriguer vos parcelles sans facture d'électricité.", u: SITE + "/#etude", c: "Calcul du pompage", i: "pompe.webp" }
+    { t: "Dimensionnez votre installation solaire", p: "Notre calculateur en ligne propose en une minute les panneaux, les batteries, l'onduleur et le régulateur adaptés à votre consommation, avec le schéma de branchement.", u: SITE + "/#etude", c: "Calculateur solaire", s: shot("calc-res.jpg") + shot("calc-schema.jpg") },
+    { t: "Votre devis gratuit sur WhatsApp", p: "Envoyez-nous la liste de vos besoins : nous vous répondons rapidement avec une offre adaptée et la livraison vers toutes les wilayas.", u: "https://wa.me/213696602460", c: "WhatsApp 0696 60 24 60", s: waChat() },
+    { t: "Le guide solaire, pas à pas", p: "Comprendre la consommation, le choix des panneaux, des batteries et des protections, les schémas de branchement et le pompage solaire.", u: SITE + "/guide", c: "Guide solaire", s: phone(`<img src="${CAP("guide-1.jpg")}">`) + phone(`<img src="${CAP("guide-2.jpg")}">`) },
+    { t: "Pompage solaire pour l'agriculture", p: "Indiquez la profondeur du forage et vos cultures : le calculateur propose la pompe, le variateur et le nombre de panneaux.", u: SITE + "/#etude", c: "Calcul du pompage", s: shot("pompe-res.jpg") + shot("pompe-table.jpg") }
   ];
   const x = P[promoN++ % P.length];
-  return `<div class="promo"><img class="pim" src="file://${ROOT}/img/slides/${x.i}"><div class="pt"><em class="eb">URBALUX vous accompagne</em><h3>${x.t}</h3><p>${x.p}</p>
+  return `<div class="promo"><div class="shots">${x.s}</div><div class="pt"><em class="eb">URBALUX vous accompagne</em><h3>${x.t}</h3><p>${x.p}</p>
   <div class="pqr">${await qr(x.u, "#071A3F")}<b>${x.c}</b></div></div></div>`;
 }
 
@@ -300,10 +310,24 @@ h2.big{font-size:24pt;line-height:1.1;color:var(--navy);font-weight:800}h2.big s
 /* promo */
 .promo{height:100%;border-radius:4mm;overflow:hidden;position:relative;background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 55%,#0B3A9E 100%);color:#fff;display:flex;flex-direction:column}
 .promo:after{content:"";position:absolute;right:0;bottom:0;border-right:46mm solid var(--green);border-top:40mm solid transparent;opacity:.9}
-.pim{height:52%;width:100%;object-fit:cover;opacity:.92}
-.pt{padding:7mm 8mm;position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
-.promo .eb{color:#8CF0AC}.promo h3{font-size:17pt;line-height:1.15;margin-bottom:2.5mm}
-.promo p{opacity:.85;font-size:8.6pt;max-width:95mm}
+.shots{height:60%;padding:7mm 7mm 0;display:flex;gap:5mm;justify-content:center;align-items:center;position:relative;z-index:1}
+.shot{max-height:100%;max-width:49%;width:auto;height:auto;border-radius:2.5mm;border:.5mm solid #ffffff40;background:#fff}
+.shots .shot+.shot{margin-top:8mm}
+.phone{height:100%;aspect-ratio:9/18.3;border:1.8mm solid #050B18;border-radius:6mm;overflow:hidden;background:#fff;position:relative}
+.phone>img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone+.phone{margin-top:10mm}
+.wa{height:100%;display:flex;flex-direction:column;background:#ECE5DD;font-size:6.6pt;color:#111}
+.wah{background:#075E54;color:#fff;display:flex;gap:2mm;align-items:center;padding:3mm 2.5mm 2mm}.wah img{width:7mm;height:7mm;border-radius:50%;background:#fff}
+.wah b{display:block;font-size:7.5pt}.wah span{font-size:5.6pt;opacity:.8}
+.wab{flex:1;padding:2.5mm;display:flex;flex-direction:column;gap:1.8mm}
+.wab p{max-width:84%;padding:1.5mm 2mm;border-radius:1.8mm;line-height:1.3}
+.wab .me{align-self:flex-end;background:#DCF8C6}.wab .them{align-self:flex-start;background:#fff}
+.wab .doc{align-self:flex-start;background:#fff;font-weight:600;color:#075E54;border-left:1.2mm solid #D93025}
+.waf{display:flex;gap:1.5mm;padding:2mm;align-items:center}.waf span{flex:1;background:#fff;border-radius:10mm;padding:1.3mm 2.5mm;color:#999}
+.waf i{width:6mm;height:6mm;border-radius:50%;background:#128C7E}
+.pt{padding:6mm 8mm 7mm;position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.promo .eb{color:#8CF0AC}.promo h3{font-size:16pt;line-height:1.15;margin-bottom:2mm}
+.promo .pt>p{opacity:.85;font-size:8.4pt;max-width:100mm}
 .pqr{margin-top:auto;display:flex;align-items:center;gap:4mm}.pqr svg{width:22mm;height:22mm;background:#fff;padding:1.6mm;border-radius:2mm;flex:none}
 .pqr b{font-size:10pt}
 /* qui sommes-nous */
