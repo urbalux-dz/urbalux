@@ -83,7 +83,7 @@ SPECS["Luminaire solaire intégré 80W"] = {
      ["#Installation"],["Hauteur d'installation","7 à 9 m"],["Distance entre 2 poteaux","15 m"],["Dimensions","1 370 × 380 × 85 mm"],["Matériaux","Aluminium / verre"],["Indice d'étanchéité","IP65"]],
   use:"Routes et voiries, parkings, zones industrielles, lotissements, espaces publics et parcs." };
 
-SPECS["Luminaire solaire All-in-One 120W"] = {
+SPECS["Luminaire solaire All-in-One 120W (20 LED)"] = {
   sub:"Luminaire solaire tout-en-un de 120 W à 20 puces LED avec lentilles : panneau monocristallin de 120 W intégré, grande batterie LiFePO4 de 806 Wh et contrôleur intelligent qui adapte l'éclairage à la météo.",
   hl:[["Flux lumineux","16 000 lm"],["Batterie","LiFePO4 806 Wh"],["Autonomie","5 à 7 jours de pluie"],["Étanchéité","IP65"]],
   s:[["#Optique"],["Puissance","120 W"],["Source lumineuse","20 puces LED haute efficacité, lentilles optiques"],["Flux lumineux","16 000 lm"],["Efficacité lumineuse","≈ 133 lm/W"],["Angle d'éclairage","150° × 70°"],["Température de couleur","3 000 à 7 500 K (au choix)"],["Indice de rendu des couleurs","Ra ≥ 70"],["Durée de vie des LED","50 000 h"],
