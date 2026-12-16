@@ -445,8 +445,8 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-note{color:#8FA3C6;font-size:.75rem;margin-top:.8rem;line-height:1.5}
 .c-empty{color:#C9D5EA;font-size:.95rem;padding:1rem 0}
 .calc[hidden]{display:none}
-.c-tabs{display:flex;justify-content:center;gap:.6rem;margin-top:2rem;flex-wrap:wrap}
-.c-tabs button{display:inline-flex;align-items:center;gap:.5em;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:.7em 1.4em;font:600 .95rem var(--font);cursor:pointer;transition:.2s}
+.c-tabs{display:flex;justify-content:center;gap:.45rem;margin-top:2rem;flex-wrap:wrap}
+.c-tabs button{display:inline-flex;align-items:center;gap:.5em;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:.65em 1.05em;font:600 .88rem var(--font);cursor:pointer;transition:.2s}
 .c-tabs button svg{width:20px;height:20px;color:var(--green)}
 .c-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .c-tabs button.on svg{color:var(--green-l)}
@@ -459,6 +459,51 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-form input,.c-form select{background:#fff}
 .c-road{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem}
 .c-road svg{width:100%;height:auto;display:block}
+/* packs prêts */
+.pk-lead{max-width:760px;margin:1.6rem auto 0;text-align:center;color:var(--muted);font-size:.95rem}
+.pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem;align-items:start}
+.pk{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.3rem;display:flex;flex-direction:column}
+.pk.pop{border:2px solid var(--green);box-shadow:0 14px 34px rgba(20,168,60,.14)}
+.pk-b{position:absolute;top:-12px;inset-inline-start:1.2rem;background:var(--green);color:#fff;font-size:.72rem;font-weight:700;border-radius:999px;padding:.25em .8em}
+.pk h3{font-size:1.15rem;color:var(--navy)}
+.pk-d{color:var(--muted);font-size:.85rem;line-height:1.5;margin:.35rem 0 .9rem;min-height:3.8em}
+.pk-c{background:var(--bg);border-radius:12px;padding:.6rem .8rem;margin-bottom:.9rem}
+.pk-c small{display:block;font-size:.72rem;color:var(--muted)}
+.pk-c b{font-size:1.25rem;color:var(--navy)}.pk-c span{font-size:.8rem;color:var(--muted)}
+.pk-h{display:block;font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+[dir=rtl] .pk-h{letter-spacing:0}
+.pk-eq{list-style:none;padding:0;margin:0 0 .9rem;display:grid;gap:.45rem}
+.pk-eq li{display:flex;align-items:flex-start;gap:.5rem;font-size:.86rem;font-weight:600;color:var(--navy);line-height:1.35}
+.pk-eq svg{width:18px;height:18px;flex:none;color:var(--green);margin-top:.05rem}
+.pk-eq em{font-style:normal;font-weight:500;color:var(--muted);font-size:.78rem}
+.pk-apps{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.pk-apps span{background:#EEF3FB;color:var(--navy);border-radius:999px;font-size:.74rem;padding:.3em .7em}
+.pk-btn{display:grid;gap:.5rem;margin-top:auto}
+.pk-btn .btn{width:100%;justify-content:center;padding:.75em 1em;font-size:.88rem}
+.pk-note{text-align:center;color:var(--muted);font-size:.8rem;margin-top:1rem}
+@media (max-width:1100px){.pk-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.pk-grid{grid-template-columns:1fr}.pk-d{min-height:0}}
+/* pompage solaire */
+.pu-calc{margin-top:1.6rem}
+.pu-calc>div{min-width:0}
+.pu-hint{display:block;font-size:.75rem;color:var(--muted);margin-top:.35rem;line-height:1.45;font-weight:400}
+.c-form .pu-help{grid-column:1/-1;background:#fff;border:1px dashed var(--blue);border-radius:14px;padding:.7rem .9rem}
+.pu-help summary{cursor:pointer;font-weight:600;color:var(--blue);font-size:.9rem}
+.pu-hg{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}
+.c-kpi .u{font-size:.75rem;font-weight:500;color:#9FB2D3}
+.c-kh b{color:#fff}
+.pu-tbl{margin-top:1.2rem;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:1.3rem}
+.pu-tbl h3{font-size:1.05rem;color:var(--navy);margin-bottom:.8rem}
+.pu-scroll{overflow-x:auto}
+.pu-tbl table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:540px;background:#fff;border-radius:12px;overflow:hidden}
+.pu-tbl th{background:var(--navy);color:#fff;font-weight:600;font-size:.75rem;padding:.6rem .7rem;text-align:start}
+.pu-tbl td{padding:.55rem .7rem;border-top:1px solid var(--line);color:var(--navy);white-space:nowrap}
+.pu-tbl td small{display:block;color:var(--muted);font-size:.72rem}
+.pu-tbl td em{font-style:normal;margin-inline-start:.4rem;background:var(--green);color:#fff;font-size:.66rem;border-radius:999px;padding:.15em .55em;vertical-align:middle}
+.pu-tbl tr[data-pr]{cursor:pointer;transition:.15s}
+.pu-tbl tr[data-pr]:hover{background:#F4F8FD}
+.pu-tbl tr.on{background:#EFFAF2;box-shadow:inset 4px 0 0 var(--green)}
+[dir=rtl] .pu-tbl tr.on{box-shadow:inset -4px 0 0 var(--green)}
 /* étude rapide */
 #calc0{scroll-margin-top:100px}
 .qz{max-width:880px;margin:1.6rem auto 0;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:1.6rem}
@@ -596,7 +641,15 @@ body:not(.page-guide) #apprendre,body:not(.page-guide) .gh{display:none}
 body.page-guide>section:not(#apprendre):not(.gh){display:none}
 body.page-guide #apprendre{padding-top:10px}
 body.page-guide #learn-head{display:none}
-#g-principe,#g-exemple,#lr-wire,#g-erreurs{scroll-margin-top:14px}
+#g-principe,#g-exemple,#lr-wire,#g-erreurs,#g-pompage{scroll-margin-top:14px}
+.lp{margin-top:2.6rem;padding-top:2rem;border-top:2px dashed var(--line)}
+.lp-head{text-align:center;max-width:780px;margin:0 auto}
+.lp-head h3{font-size:1.5rem;color:var(--navy);margin:.3rem 0 .6rem}
+.lp-head p{color:var(--muted);line-height:1.6}
+.lp-in{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.lp-in label span{display:block;font-size:.8rem;font-weight:600;color:var(--navy);margin-bottom:.3rem}
+.lp-in input{text-align:center;font-weight:600;background:#FAFBFD}
+@media (max-width:760px){.lp-in{grid-template-columns:1fr 1fr}}
 /* squelette affiché pendant le chargement de la page guide */
 .sk i{display:block;height:14px;border-radius:8px;margin:.7rem 0;background:linear-gradient(90deg,#E5ECF6 25%,#F3F6FB 50%,#E5ECF6 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
 .sk-h i:nth-child(1){width:90px}.sk-h i:nth-child(2){height:34px;width:70%}.sk-h i:nth-child(3){width:50%}
@@ -993,6 +1046,8 @@ body.page-guide #learn-head{display:none}
     <div class="c-wire" id="c-wire" hidden></div>
     <div class="calc" id="calc2" hidden></div>
     <div class="calc" id="calc3" hidden></div>
+    <div id="calc4" hidden></div>
+    <div id="calc5" hidden></div>
   </div>
 </section>
 
@@ -1224,7 +1279,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); route(false); observe();
+  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); route(false); observe();
 }
 
 const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×–\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
@@ -1717,14 +1772,175 @@ function drawRoad(R){
     <line x1="30" y1="${Hh-16}" x2="${30+gap}" y2="${Hh-16}" stroke="#5B6B7F" stroke-width="1.5"/></svg>`;
 }
 
+/* ===== PACKS PRÊTS & POMPAGE SOLAIRE ===== */
+// packs : appareils [nombre, watts, heures/jour] ; l'équipement est calculé par solarCompute (même méthode que le calcul détaillé)
+const PACKS = [
+  {id:"p1", days:1, rows:{lamp:[6,10,6], tv:[1,100,5], demo:[1,20,5], phone:[2,10,3], fan:[1,60,6]}},
+  {id:"p2", days:1, rows:{lamp:[8,10,6], fridge:[1,150,10], tv:[1,100,5], demo:[1,20,5], phone:[3,10,3], fan:[1,60,6]}},
+  {id:"p3", days:1, rows:{lamp:[10,10,6], fridge:[1,150,10], freezer:[1,200,10], tv:[1,100,6], demo:[1,20,6], phone:[4,10,3], laptop:[1,65,4], washer:[1,500,1]}},
+  {id:"p4", days:1, rows:{lamp:[12,10,6], fridge:[1,150,10], freezer:[1,200,10], tv:[2,100,6], demo:[2,20,6], phone:[4,10,3], laptop:[1,65,4], washer:[1,500,1], pump:[1,750,1], clim:[1,1200,5]}}
+];
+const packRows = p => APPS.map(a=>{const x=p.rows[a.k]; return x?{...a,q:x[0],w:x[1],h:x[2]}:{...a,q:0};});
+
+// pompage : [CV, kW, variateur (220 / 380 V), panneau (W), chaînes, panneaux par chaîne]
+// panneaux ≈ 1,3 à 1,5 × la pompe ; en série selon la plage MPPT du variateur (380 V : 485 – 750 V ; 220 V : 150 – 450 V)
+const PUMP = {
+  pv:{600:{vmp:44.57,voc:52.21,m2:2.58}, 400:{vmp:31.01,voc:36.78,m2:1.95}},
+  rows:[[1.5,1.1,220,400,1,6],[2,1.5,220,400,1,6],[3,2.2,220,600,1,7],[4,3,220,600,1,7],[5.5,4,380,600,1,12],[7.5,5.5,380,600,1,13],
+        [10,7.5,380,600,2,12],[15,11,380,600,2,13],[20,15,380,600,3,12],[25,18.5,380,600,4,12],[30,22,380,600,4,13],[40,30,380,600,6,12],
+        [50,37,380,600,7,12],[60,45,380,600,8,13],[75,55,380,600,10,13]],
+  sun:6, eta:0.45, loss:1.1, gap:1.5,
+  need:{veg:60, tree:35, fod:80, cow:0.08, sheep:0.008}       // m³/jour en été (goutte-à-goutte ; aspersion pour le fourrage)
+};
+const pumpRow = r => { const [hp,kw,v,pw,ns,ps]=r, n=ns*ps, P=PUMP.pv[pw];
+  return {hp,kw,v,pw,ns,ps,n,kwc:n*pw/1000,area:Math.ceil(n*P.m2*PUMP.gap/5)*5,vmp:ps*P.vmp,voc:ps*P.voc}; };
+function pumpCompute(o){
+  const hmt=(Math.max(0,o.depth)+Math.max(0,o.height))*PUMP.loss, q=Math.max(0,o.need)/PUMP.sun;
+  const phyd=q*hmt/367, pm=phyd/PUMP.eta;
+  const i=PUMP.rows.findIndex(r=>r[1]>=pm);
+  return {hmt,q,phyd,pm,reco:i<0?null:pumpRow(PUMP.rows[i]),ri:i,big:i<0};
+}
+// eau pompée par jour par une pompe donnée à cette hauteur
+const pumpWater = (kw,hmt) => hmt>0 ? kw*PUMP.eta*367/hmt*PUMP.sun : 0;
+const waterNeed = h => h.veg*PUMP.need.veg + h.tree*PUMP.need.tree + h.fod*PUMP.need.fod + h.cow*PUMP.need.cow + h.sheep*PUMP.need.sheep;
+
+const CT3 = {
+ fr:{ tab_packs:"Packs prêts", tab_pump:"Pompage solaire",
+   pk_lead:"Des installations types, calculées avec la même méthode que le calcul détaillé. Choisissez la plus proche de vos besoins, puis ajustez-la en un clic.",
+   p1:"Pack Essentiel", p1d:"Éclairage, télévision, ventilateur et recharge : chalet, bergerie ou petit logement.",
+   p2:"Pack Confort", p2d:"Le pack Essentiel avec un réfrigérateur : une maison simple, sans coupures.",
+   p3:"Pack Famille", p3d:"Réfrigérateur, congélateur, machine à laver et PC pour une famille.",
+   p4:"Pack Premium", p4d:"Toute la maison avec un climatiseur et une pompe à eau.",
+   pk_apps:"Appareils inclus", pk_eq:"Équipement", pk_cons:"Consommation", pk_day:"Wh / jour", hd:"h/j", pk_pop:"Le plus demandé",
+   pk_custom:"Personnaliser", pk_send:"Demander ce pack", pk_wa:"Demande de pack solaire – site URBALUX",
+   pk_note:"Packs calculés pour 1 jour d'autonomie (batteries GEL 200 Ah). Ajoutez un jour d'autonomie ou modifiez les appareils avec « Personnaliser ».",
+   pu_need:"Besoin en eau (m³ / jour)", pu_depth:"Profondeur de pompage (m)", pu_height:"Hauteur du bassin / réservoir (m)",
+   pu_depth_h:"Niveau de l'eau pendant le pompage (niveau dynamique), pas le niveau au repos.",
+   pu_help:"Aide : estimer mon besoin en eau", pu_veg:"Maraîchage (ha)", pu_tree:"Arbres / oliviers (ha)", pu_fod:"Fourrage en aspersion (ha)", pu_cow:"Vaches", pu_sheep:"Moutons / chèvres",
+   pu_help_n:"Valeurs indicatives d'été en goutte-à-goutte : maraîchage 60 m³/ha/j, arbres 35 m³/ha/j, aspersion 80 m³/ha/j, vache 80 L/j, mouton 8 L/j.",
+   pu_out:"Votre pompage solaire", pu_hmt:"Hauteur totale (HMT)", pu_q:"Débit moyen", pu_pw:"Puissance de pompe nécessaire",
+   pu_pump:"Pompe conseillée", pu_sel:"Pompe choisie", pu_pan:"Panneaux solaires", pu_vfd:"Variateur de pompage", pu_area:"Surface au sol", pu_water:"Eau pompée par jour",
+   pu_str:(ns,ps)=> ns>1?`${ns} chaînes de ${ps} panneaux en série`:`1 chaîne de ${ps} panneaux en série`,
+   vfd:v=>v===220?"Variateur solaire 220 V":"Variateur solaire 380 V triphasé", cv:"CV", m3d:"m³ / jour", m3h:"m³ / h",
+   pu_big:"Au-delà de 75 CV (55 kW) : contactez-nous, nous étudions une installation à plusieurs pompes.",
+   pu_tbl:"Combien de panneaux pour ma pompe ?", pu_th:["Pompe","Panneaux","Puissance crête","Variateur","Surface","Eau / jour*"],
+   pu_tbl_n:"Panneaux ≈ 1,3 à 1,5 × la puissance de la pompe, pour démarrer tôt le matin. Le nombre de panneaux en série suit la tension du variateur : 12 à 13 panneaux de 600 W en 380 V, 6 à 7 en 220 V. * Eau pompée à la hauteur (HMT) saisie ci-dessus. Touchez une ligne pour la choisir.",
+   pu_note:"Pré-étude indicative : 6 h équivalentes de plein soleil en été, rendement pompe + moteur 45 %, pertes de charge 10 %. Votre puits doit pouvoir fournir ce débit : envoyez-nous le débit et le diamètre du forage pour une étude gratuite.",
+   pu_send:"Envoyer mon projet de pompage sur WhatsApp", pu_wa:"Étude pompage solaire – site URBALUX", pu_wa_in:"Mon projet :", pu_wa_res:"Résultat :", reco:"conseillée" },
+ ar:{ tab_packs:"باقات جاهزة", tab_pump:"الضخ الشمسي",
+   pk_lead:"منظومات نموذجية محسوبة بنفس طريقة الحساب المفصّل. اختر الأقرب لاحتياجك، ثم عدّلها بنقرة واحدة.",
+   p1:"الباقة الأساسية", p1d:"إنارة وتلفاز ومروحة وشحن الهواتف: كوخ أو زريبة أو مسكن صغير.",
+   p2:"باقة الراحة", p2d:"الباقة الأساسية مع ثلاجة: منزل بسيط دون انقطاع.",
+   p3:"باقة العائلة", p3d:"ثلاجة ومجمّد وغسالة وحاسوب لعائلة كاملة.",
+   p4:"الباقة الممتازة", p4d:"المنزل كاملاً مع مكيّف هواء ومضخة ماء.",
+   pk_apps:"الأجهزة المشمولة", pk_eq:"التجهيزات", pk_cons:"الاستهلاك", pk_day:"Wh في اليوم", hd:"سا/يوم", pk_pop:"الأكثر طلباً",
+   pk_custom:"تعديل الباقة", pk_send:"اطلب هذه الباقة", pk_wa:"طلب باقة شمسية – موقع URBALUX",
+   pk_note:"الباقات محسوبة لاستقلالية يوم واحد (بطاريات GEL ‏200 Ah). لإضافة يوم استقلالية أو تغيير الأجهزة اضغط «تعديل الباقة».",
+   pu_need:"الاحتياج من الماء (م³ / يوم)", pu_depth:"عمق الضخ (م)", pu_height:"ارتفاع الحوض / الخزان (م)",
+   pu_depth_h:"مستوى الماء في البئر أثناء الضخ (المستوى الديناميكي)، وليس المستوى وهو ساكن.",
+   pu_help:"مساعدة: تقدير احتياجي من الماء", pu_veg:"خضروات (هكتار)", pu_tree:"أشجار / زيتون (هكتار)", pu_fod:"أعلاف بالرشّ (هكتار)", pu_cow:"أبقار", pu_sheep:"أغنام / ماعز",
+   pu_help_n:"قيم تقريبية في الصيف بالتقطير: خضروات 60 م³/هكتار/يوم، أشجار 35 م³/هكتار/يوم، رشّ 80 م³/هكتار/يوم، بقرة 80 لتر/يوم، شاة 8 لتر/يوم.",
+   pu_out:"منظومة الضخ الشمسي الخاصة بك", pu_hmt:"الارتفاع الكلي (HMT)", pu_q:"متوسط التدفق", pu_pw:"قوة المضخة اللازمة",
+   pu_pump:"المضخة المقترحة", pu_sel:"المضخة المختارة", pu_pan:"الألواح الشمسية", pu_vfd:"مغيّر سرعة الضخ (Variateur)", pu_area:"المساحة على الأرض", pu_water:"الماء المضخوخ يومياً",
+   pu_str:(ns,ps)=> ns>1?`${ns} سلاسل، في كل سلسلة ${ps} ألواح على التسلسل`:`سلسلة واحدة من ${ps} ألواح على التسلسل`,
+   vfd:v=>v===220?`مغيّر سرعة شمسي ${ltr("220 V")}`:`مغيّر سرعة شمسي ${ltr("380 V")} ثلاثي الطور`, cv:"حصان", m3d:"م³ / يوم", m3h:"م³ / ساعة",
+   pu_big:"أكثر من 75 حصاناً (55 kW): اتصل بنا لدراسة منظومة بعدة مضخات.",
+   pu_tbl:"كم لوحاً تحتاج مضختي؟", pu_th:["المضخة","الألواح","القدرة القصوى","المغيّر","المساحة","الماء / يوم*"],
+   pu_tbl_n:"الألواح ≈ من 1,3 إلى 1,5 مرة قوة المضخة، لتبدأ الضخ باكراً في الصباح. عدد الألواح على التسلسل يحدده جهد المغيّر: من 12 إلى 13 لوح ⁦600 W⁩ في ⁦380 V⁩، ومن 6 إلى 7 في ⁦220 V⁩. * الماء المضخوخ على الارتفاع (HMT) المُدخل أعلاه. اضغط على سطر لاختياره.",
+   pu_note:"دراسة أولية تقريبية: 6 ساعات شمس كاملة مكافئة في الصيف، مردود المضخة والمحرك 45%، ضياع الضغط 10%. يجب أن يعطي البئر هذا التدفق: أرسل لنا تدفق البئر وقطره لدراسة مجانية.",
+   pu_send:"أرسل مشروع الضخ عبر الواتساب", pu_wa:"دراسة ضخ شمسي – موقع URBALUX", pu_wa_in:"مشروعي:", pu_wa_res:"النتيجة:", reco:"المقترحة" }
+};
+const c3 = k => (CT3[lang] && CT3[lang][k]) ?? CT3.fr[k];
+const hpName = r => lang==="ar" ? `${ltr(nf(r.hp,1))} ${c3("cv")} (${ltr(nf(r.kw,1)+"\u00a0kW")})` : `${nf(r.hp,1)}\u00a0CV (${nf(r.kw,1)}\u00a0kW)`;
+
+function renderPacks(){
+  const el=document.getElementById("calc4"); if(!el) return;
+  el.innerHTML = `<p class="pk-lead">${c3("pk_lead")}</p><div class="pk-grid">${PACKS.map((p,i)=>{
+    const rows=packRows(p), R=solarCompute(rows,p.days), L=calcResultLines(R), used=rows.filter(r=>r.q>0);
+    return `<article class="pk${i===1?" pop":""}">${i===1?`<span class="pk-b">${c3("pk_pop")}</span>`:""}
+      <h3>${c3(p.id)}</h3><p class="pk-d">${c3(p.id+"d")}</p>
+      <div class="pk-c"><small>${c3("pk_cons")}</small><b>${ltr(nf(R.E)+" Wh")}</b><span>/ ${lang==="ar"?"يوم":"jour"}</span></div>
+      <small class="pk-h">${c3("pk_eq")}</small>
+      <ul class="pk-eq">
+        <li><svg><use href="#i-solar"/></svg>${L.pan[0]}</li>
+        <li><svg><use href="#i-battery"/></svg>${L.bat[0]} <em>${ltr(R.bats[0].s+"S × "+R.bats[0].p+"P")}</em></li>
+        <li><svg><use href="#i-inverter"/></svg>${ct("inv_name")(R.inv.w,R.inv.v)}</li>
+        <li><svg><use href="#i-regul"/></svg>${R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("inv_integ")}</li>
+      </ul>
+      <small class="pk-h">${c3("pk_apps")}</small>
+      <div class="pk-apps">${used.map(r=>`<span>${xn(r.q)} ${ct(r.k)} · ${ltr(nf(r.h,1))} ${c3("hd")}</span>`).join("")}</div>
+      <div class="pk-btn"><button type="button" class="btn btn-ghost-d" data-pk="${i}">${c3("pk_custom")}</button>
+        <a class="btn btn-green" target="_blank" rel="noopener" href="${wa([c3("pk_wa"),"",c3(p.id)+" – "+ltr(nf(R.E)+" Wh")+" / "+(lang==="ar"?"يوم":"jour"),"",ct("wa_apps"),...used.map(r=>`- ${r.q} × ${ct(r.k)} (${r.w} W, ${r.h} h)`),"",ct("wa_res"),
+          `${ct("panels")} : ${L.pan[0]}`,`${ct("batt")} : ${L.bat[0]}`,`${ct("inv")} : ${L.inv}`,`${ct("reg")} : ${L.reg}`].join("\n"))}"><svg><use href="#i-wa"/></svg>${c3("pk_send")}</a></div>
+    </article>`;}).join("")}</div><p class="pk-note">${c3("pk_note")}</p>`;
+}
+document.getElementById("calc4").addEventListener("click",e=>{
+  const b=e.target.closest("[data-pk]"); if(!b) return;
+  const p=PACKS[+b.dataset.pk]; calcRows=packRows(p); calcDays=p.days; renderCalc(); calcTab="home"; renderCalcTabs();
+  document.getElementById("c-tabs").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+let pu = {need:50, depth:60, height:5, sel:-1, h:{veg:0,tree:0,fod:0,cow:0,sheep:0}};
+function renderPump(){
+  const el=document.getElementById("calc5"); if(!el) return;
+  const num=(k,v,step=1,hint="")=>`<label><span>${c3("pu_"+k)}</span><input type="number" inputmode="decimal" min="0" step="${step}" data-p="${k}" value="${v}">${hint?`<small class="pu-hint">${hint}</small>`:""}</label>`;
+  const hn=(k,step)=>`<label><span>${c3("pu_"+k)}</span><input type="number" inputmode="decimal" min="0" step="${step}" data-ph="${k}" value="${pu.h[k]}"></label>`;
+  el.innerHTML = `<div class="calc pu-calc"><div>
+    <div class="c-box c-form">
+      ${num("need",pu.need,5)}${num("depth",pu.depth,5,c3("pu_depth_h"))}${num("height",pu.height,1)}
+      <details class="pu-help"${Object.values(pu.h).some(v=>v>0)?" open":""}><summary>${c3("pu_help")}</summary>
+        <div class="pu-hg">${hn("veg",0.5)}${hn("tree",0.5)}${hn("fod",0.5)}${hn("cow",1)}${hn("sheep",10)}</div>
+        <p class="pu-hint">${c3("pu_help_n")}</p></details>
+    </div>
+    <div class="pu-tbl" id="pu-tbl"></div></div>
+    <div class="c-res" id="c-res5"></div>
+  </div>`;
+  renderPumpResult();
+}
+function renderPumpResult(){
+  const box=document.getElementById("c-res5"); if(!box) return;
+  const R=pumpCompute(pu), S = pu.sel>=0 ? pumpRow(PUMP.rows[pu.sel]) : R.reco;
+  const item=(ic,lab,main,or)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}</div></div>`;
+  let h=`<h3>${c3("pu_out")}</h3>
+    <div class="c-kpis"><div class="c-kpi"><small>${c3("pu_hmt")}</small><b>${ltr(nf(R.hmt)+" m")}</b></div><div class="c-kpi"><small>${c3("pu_q")}</small><b>${ltr(nf(R.q,1))} <span class="u">${c3("m3h")}</span></b></div></div>
+    <p class="c-kh">${c3("pu_pw")} : <b>${ltr(nf(R.pm,1)+" kW")}</b></p>`;
+  if(!S){ h+=`<div class="c-warn">${c3("pu_big")}</div>`; }
+  else {
+    const W=pumpWater(S.kw,R.hmt);
+    h+= item("i-pump",pu.sel>=0&&pu.sel!==R.ri?c3("pu_sel"):c3("pu_pump"),hpName(S),R.reco&&pu.sel>=0&&pu.sel!==R.ri?`${c3("pu_pump")} : ${hpName(R.reco)}`:"")
+      + item("i-solar",c3("pu_pan"),`${ltr(S.n+" × "+S.pw+"\u00a0W")} · ${ltr(nf(S.kwc,1)+"\u00a0kWc")}`,`${c3("pu_str")(S.ns,S.ps)} · ${ltr("Vmp\u00a0≈\u00a0"+nf(S.vmp)+"\u00a0V")}`)
+      + item("i-inverter",c3("pu_vfd"),`${c3("vfd")(S.v)} – ${ltr(nf(S.kw,1)+"\u00a0kW")}`)
+      + item("i-farm",c3("pu_area"),ltr("≈ "+nf(S.area)+" m²"))
+      + item("i-leaf",c3("pu_water"),`${ltr("≈ "+nf(W))} ${c3("m3d")}`);
+    const msg=[c3("pu_wa"),"",c3("pu_wa_in"),`${c3("pu_need")} : ${pu.need}`,`${c3("pu_depth")} : ${pu.depth}`,`${c3("pu_height")} : ${pu.height}`,"",c3("pu_wa_res"),
+      `${c3("pu_hmt")} : ${nf(R.hmt)} m`,`${c3("pu_q")} : ${nf(R.q,1)} ${c3("m3h")}`,`${pu.sel>=0?c3("pu_sel"):c3("pu_pump")} : ${S.hp} ${c3("cv")} (${S.kw} kW)`,
+      `${c3("pu_pan")} : ${S.n} × ${S.pw} W (${nf(S.kwc,1)} kWc) – ${c3("pu_str")(S.ns,S.ps)}`,`${c3("pu_vfd")} : ${S.v} V ${S.kw} kW`,`${c3("pu_water")} : ≈ ${nf(W)} ${c3("m3d")}`].join("\n");
+    h+=`<a class="btn btn-green" target="_blank" rel="noopener" href="${wa(msg)}"><svg><use href="#i-wa"/></svg>${c3("pu_send")}</a>`;
+  }
+  box.innerHTML = h+`<p class="c-note">${c3("pu_note")}</p>`;
+  const t=document.getElementById("pu-tbl"), th=c3("pu_th"), sel=pu.sel>=0?pu.sel:R.ri;
+  t.innerHTML=`<h3>${c3("pu_tbl")}</h3><div class="pu-scroll"><table><thead><tr>${th.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${PUMP.rows.map((r,i)=>{const x=pumpRow(r);
+    return `<tr data-pr="${i}" class="${i===sel?"on":""}${i===R.ri?" rc":""}"><td><b>${hpName(x)}</b>${i===R.ri?`<em>${c3("reco")}</em>`:""}</td><td>${ltr(x.n+" × "+x.pw+" W")}<small>${ltr(x.ns+" × "+x.ps)}</small></td><td>${ltr(nf(x.kwc,1)+" kWc")}</td><td>${ltr(x.v+" V")}</td><td>${ltr(nf(x.area)+" m²")}</td><td>${ltr("≈ "+nf(pumpWater(x.kw,R.hmt)))} ${lang==="ar"?"م³":"m³"}</td></tr>`;}).join("")}</tbody></table></div><p class="pu-hint">${c3("pu_tbl_n")}</p>`;
+}
+const puEl=document.getElementById("calc5");
+puEl.addEventListener("input",e=>{
+  const k=e.target.dataset.p, kh=e.target.dataset.ph;
+  if(k){ pu[k]=Math.max(0,parseFloat(e.target.value)||0); pu.sel=-1; renderPumpResult(); }
+  if(kh){ pu.h[kh]=Math.max(0,parseFloat(e.target.value)||0); pu.need=Math.round(waterNeed(pu.h)); pu.sel=-1;
+    const n=puEl.querySelector('[data-p="need"]'); if(n) n.value=pu.need; renderPumpResult(); }
+});
+puEl.addEventListener("click",e=>{ const r=e.target.closest("[data-pr]"); if(r){ pu.sel=+r.dataset.pr; renderPumpResult(); } });
+
 function renderCalcTabs(){
   const t=document.getElementById("c-tabs"); if(!t) return;
-  t.innerHTML=[["quick","i-study"],["home","i-home"],["street","i-street"],["save","i-leaf"]].map(([k,ic])=>`<button type="button" data-tab="${k}" class="${calcTab===k?"on":""}"><svg><use href="#${ic}"/></svg>${k==="quick"?qt("tab"):k==="save"?lt("sv_tab"):c2("tab_"+k)}</button>`).join("");
+  t.innerHTML=[["quick","i-study"],["packs","i-solar"],["home","i-home"],["pump","i-pump"],["street","i-street"],["save","i-leaf"]].map(([k,ic])=>`<button type="button" data-tab="${k}" class="${calcTab===k?"on":""}"><svg><use href="#${ic}"/></svg>${k==="quick"?qt("tab"):k==="save"?lt("sv_tab"):k==="packs"||k==="pump"?c3("tab_"+k):c2("tab_"+k)}</button>`).join("");
   document.getElementById("calc3").hidden = calcTab!=="save";
   document.getElementById("calc0").hidden = calcTab!=="quick";
   document.getElementById("calc").hidden = calcTab!=="home";
   document.getElementById("c-wire").hidden = calcTab!=="home";
   document.getElementById("calc2").hidden = calcTab!=="street";
+  document.getElementById("calc4").hidden = calcTab!=="packs";
+  document.getElementById("calc5").hidden = calcTab!=="pump";
 }
 
 document.getElementById("c-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){calcTab=b.dataset.tab;renderCalcTabs();}});
@@ -2125,8 +2341,9 @@ function renderLearn(){
   <div id="lr-wire"></div>
   <div class="lr-mis" id="g-erreurs"><h3>${lt("mtitle")}</h3><div class="lr-mg">${[1,2,3,4,5,6].map(i=>`<div class="lr-m"><i>!</i><div><b>${lt("m"+i)}</b><p>${lt("m"+i+"p")}</p></div></div>`).join("")}</div></div>
   <div class="lr-cta"><button type="button" class="btn btn-green" id="lr-go"><svg><use href="#i-solar"/></svg>${lt("go")}</button><button type="button" class="btn btn-ghost-d" id="lr-print"><svg><use href="#i-doc"/></svg>${lt("print")}</button></div>
-  <p class="lr-pnote">${lt("pnote")}</p>`;
-  renderLearnSteps();
+  <p class="lr-pnote">${lt("pnote")}</p>
+  <div class="lp" id="g-pompage"></div>`;
+  renderLearnSteps(); renderPumpLesson();
 }
 
 function renderLearnSteps(){
@@ -2183,6 +2400,108 @@ lrEl.addEventListener("click",e=>{
   }
 });
 window.addEventListener("afterprint",()=>document.body.classList.remove("print-learn"));
+
+/* ===== GUIDE : étude de cas, le pompage solaire d'un agriculteur ===== */
+const LPT = {
+ fr:{ toc:"Étude : pompage d'un agriculteur", e:"Étude de cas", t:"Le pompage solaire d'un agriculteur",
+   l:"Ahmed cultive 1 ha de maraîchage et 2 ha d'oliviers, et élève 10 vaches. L'eau de son forage est à 60 m pendant le pompage et son bassin est à 5 m de haut. Suivons son étude pas à pas : modifiez les valeurs, tout se recalcule.",
+   farm:"La ferme d'Ahmed",
+   s1:"Le besoin en eau par jour", s1f:"Besoin = surface × besoin par hectare + nombre d'animaux × besoin par tête, au mois le plus chaud.",
+   s1t:"Comptez juillet, le mois le plus chaud. Le goutte-à-goutte consomme environ deux fois moins d'eau que l'irrigation par submersion.",
+   s2:"La hauteur manométrique totale (HMT)", s2f:"HMT = (profondeur de pompage + hauteur du bassin) × 1,1 (pertes dans les tuyaux).",
+   s2t:"Prenez le niveau dynamique, mesuré pendant le pompage : il est souvent 10 à 30 m plus bas que le niveau au repos. Avec un long tuyau horizontal, ajoutez environ 1 m par 100 m.",
+   s3:"Le débit de la pompe", s3f:"Débit (m³/h) = besoin par jour ÷ 6 h de plein soleil équivalent.",
+   s3t:"La pompe tourne de 8 h à 17 h environ, plus lentement le matin et le soir, soit l'équivalent de 6 h à pleine puissance. Le forage doit donner au moins ce débit, sinon il s'assèche.",
+   s4:"La puissance de la pompe", s4f:"P (kW) = débit × HMT ÷ 367 ÷ 0,45 (rendement pompe + moteur). 1 CV = 0,75 kW.",
+   s4t:"On prend la puissance standard juste au-dessus. Le modèle exact (nombre d'étages, diamètre) se choisit sur la courbe débit / HMT du fabricant.",
+   s5:"Les panneaux solaires", s5f:"Puissance crête ≈ 1,3 à 1,5 × la puissance de la pompe. Le nombre de panneaux en série dépend de la plage de tension MPPT du variateur.",
+   s5t:"Toutes les chaînes doivent avoir le même nombre de panneaux. Trop peu de panneaux en série : le variateur démarre tard ou pas du tout. Trop : la tension par grand froid peut le détruire.",
+   s6:"Le variateur et l'installation", s6f:"Variateur de même puissance que la pompe (220 V ou 380 V). Pas de batteries : c'est le bassin qui stocke l'eau.",
+   s6t:"Ajoutez un disjoncteur DC, un parafoudre, la mise à la terre et une sonde de niveau dans le puits pour protéger la pompe de la marche à sec.",
+   l_veg:"Maraîchage", l_tree:"Arbres / oliviers", l_fod:"Fourrage (aspersion)", l_cow:"Vaches", l_sheep:"Moutons / chèvres",
+   hyd:"Puissance hydraulique", pump:"Pompe", pv:"Puissance crête", ser:"Panneaux en série", cold:"Voc par grand froid", range:"plage MPPT",
+   vfd:"Variateur", tank:"Bassin conseillé (1 jour)", area:"Surface des panneaux", total:"Total", res:"Résultat",
+   mt:"Erreurs fréquentes en pompage",
+   m:[["Calculer avec le niveau au repos","Le niveau baisse dès qu'on pompe : une pompe choisie avec le niveau au repos manque de pression."],
+      ["Une pompe plus forte que le forage","Si la pompe débite plus que le puits, il s'assèche et la pompe tourne à vide. Faites d'abord un essai de débit."],
+      ["Pas assez de panneaux en série","Sous la tension minimale du variateur, la pompe démarre tard ou ne démarre pas."],
+      ["Oublier le bassin","Sans réservoir, on n'irrigue que quand il y a du soleil. Le bassin permet d'arroser le soir et par temps couvert."]],
+   go:"Calculer mon pompage" },
+ ar:{ toc:"دراسة: الضخ لفلاح", e:"دراسة حالة", t:"الضخ الشمسي عند فلاح",
+   l:"أحمد يزرع هكتاراً من الخضروات وهكتارين من الزيتون، ويربّي 10 أبقار. ماء بئره على عمق 60 م أثناء الضخ، وحوضه على ارتفاع 5 م. لنتبع دراسته خطوة بخطوة: غيّر القيم وكل شيء يُعاد حسابه.",
+   farm:"مزرعة أحمد",
+   s1:"الاحتياج من الماء في اليوم", s1f:"الاحتياج = المساحة × احتياج الهكتار + عدد الحيوانات × احتياج الرأس، في أحرّ شهر.",
+   s1t:"احسب على شهر جويلية، أحرّ شهر. السقي بالتقطير يستهلك تقريباً نصف ماء السقي بالغمر.",
+   s2:"الارتفاع الكلي (HMT)", s2f:"HMT = (عمق الضخ + ارتفاع الحوض) × 1,1 (الضياع في الأنابيب).",
+   s2t:"خذ المستوى الديناميكي الذي يُقاس أثناء الضخ: غالباً ما يكون أعمق من المستوى الساكن بـ 10 إلى 30 م. ومع أنبوب أفقي طويل زد حوالي 1 م لكل 100 م.",
+   s3:"تدفق المضخة", s3f:"التدفق (م³/سا) = الاحتياج اليومي ÷ 6 ساعات شمس كاملة مكافئة.",
+   s3t:"تعمل المضخة تقريباً من 8 صباحاً إلى 5 مساءً، وتكون أبطأ في الصباح والمساء، أي ما يعادل 6 ساعات بكامل القوة. يجب أن يعطي البئر هذا التدفق على الأقل وإلا جفّ.",
+   s4:"قوة المضخة", s4f:"P ‏(kW) = التدفق × HMT ÷ 367 ÷ 0,45 (مردود المضخة والمحرك). الحصان = 0,75 kW.",
+   s4t:"نأخذ القوة المعيارية الأعلى مباشرة. النموذج الدقيق (عدد الطوابق والقطر) يُختار من منحنى التدفق / HMT للمصنّع.",
+   s5:"الألواح الشمسية", s5f:"القدرة القصوى ≈ من 1,3 إلى 1,5 مرة قوة المضخة. عدد الألواح على التسلسل يحدده مجال جهد MPPT للمغيّر.",
+   s5t:"يجب أن يكون عدد الألواح متساوياً في كل السلاسل. ألواح قليلة على التسلسل: يبدأ المغيّر متأخراً أو لا يبدأ. ألواح كثيرة: الجهد في البرد الشديد قد يتلفه.",
+   s6:"المغيّر والتركيب", s6f:"مغيّر بنفس قوة المضخة (⁦220 V⁩ أو ⁦380 V⁩). دون بطاريات: الحوض هو الذي يخزّن الماء.",
+   s6t:"أضف قاطعاً DC وواقي صواعق والتأريض ومجسّ مستوى في البئر لحماية المضخة من الدوران دون ماء.",
+   l_veg:"خضروات", l_tree:"أشجار / زيتون", l_fod:"أعلاف (رشّ)", l_cow:"أبقار", l_sheep:"أغنام / ماعز",
+   hyd:"القوة الهيدروليكية", pump:"المضخة", pv:"القدرة القصوى", ser:"ألواح على التسلسل", cold:"Voc في البرد الشديد", range:"مجال MPPT",
+   vfd:"المغيّر", tank:"الحوض المقترح (يوم واحد)", area:"مساحة الألواح", total:"المجموع", res:"النتيجة",
+   mt:"أخطاء شائعة في الضخ",
+   m:[["الحساب بالمستوى الساكن","ينزل مستوى الماء بمجرد الضخ: المضخة المختارة بالمستوى الساكن ينقصها الضغط."],
+      ["مضخة أقوى من البئر","إذا ضخّت المضخة أكثر مما يعطي البئر، يجفّ وتدور المضخة دون ماء. قم أولاً بتجربة تدفق."],
+      ["ألواح قليلة على التسلسل","تحت الجهد الأدنى للمغيّر، تبدأ المضخة متأخرة أو لا تبدأ أبداً."],
+      ["نسيان الحوض","دون خزان لا نسقي إلا في وجود الشمس. الحوض يسمح بالسقي مساءً وفي الأيام الغائمة."]],
+   go:"احسب منظومة الضخ الخاصة بي" }
+};
+const lp = k => (LPT[lang] && LPT[lang][k]) ?? LPT.fr[k];
+let LP = {veg:1, tree:2, fod:0, cow:10, sheep:0, depth:60, height:5};
+
+function renderPumpLesson(){
+  const el=document.getElementById("g-pompage"); if(!el) return;
+  const inp=(k,lab,step)=>`<label><span>${lab}</span><input type="number" min="0" step="${step}" inputmode="decimal" data-lp="${k}" value="${LP[k]}"></label>`;
+  el.innerHTML=`<div class="lp-head"><span class="eyebrow">${lp("e")}</span><h3>${lp("t")}</h3><p>${lp("l")}</p></div>
+    <div class="lr-ex lp-farm"><h3>${lp("farm")}</h3><div class="lp-in">
+      ${inp("veg",c3("pu_veg"),0.5)}${inp("tree",c3("pu_tree"),0.5)}${inp("fod",c3("pu_fod"),0.5)}${inp("cow",c3("pu_cow"),1)}${inp("sheep",c3("pu_sheep"),10)}
+      ${inp("depth",c3("pu_depth"),5)}${inp("height",c3("pu_height"),1)}</div></div>
+    <div id="lp-steps"></div>
+    <div class="lr-mis"><h3>${lp("mt")}</h3><div class="lr-mg">${lp("m").map(([b,p])=>`<div class="lr-m"><i>!</i><div><b>${b}</b><p>${p}</p></div></div>`).join("")}</div></div>
+    <div class="lr-cta"><button type="button" class="btn btn-green" id="lp-go"><svg><use href="#i-pump"/></svg>${lp("go")}</button></div>`;
+  renderPumpLessonSteps();
+}
+function renderPumpLessonSteps(){
+  const box=document.getElementById("lp-steps"); if(!box) return;
+  const need=waterNeed(LP), R=pumpCompute({need,depth:LP.depth,height:LP.height}), S=R.reco;
+  const md=lang==="ar"?"م³ / يوم":"m³ / j", cvT=lang==="ar"?"حصان":"CV";
+  const step=(n,k,calc)=>`<article class="lr-st"><div class="lr-n">${n}</div><div class="lr-c"><h3>${lp(k)}</h3>
+    <div class="lr-f"><small>${lt("formula")}</small><p>${lp(k+"f")}</p></div>
+    <div class="lr-k"><small>${lt("calc")}</small>${calc}</div>
+    <p class="lr-t"><b>${lt("tip")} :</b> ${lp(k+"t")}</p></div></article>`;
+  const ln=(lab,eq,cls="")=>`<p class="${cls}">${lab?`<span class="lb">${lab} :</span> `:""}<span class="eq" dir="ltr">${eq}</span></p>`;
+  const N=PUMP.need, parts=[["veg","ha",N.veg],["tree","ha",N.tree],["fod","ha",N.fod],["cow","",N.cow],["sheep","",N.sheep]].filter(([k])=>LP[k]>0);
+  const s1 = parts.map(([k,u,v])=>ln(lp("l_"+k),`${nf(LP[k],1)}${u?" "+u:""} × ${nf(v,3)} m³ = ${nf(LP[k]*v,1)} m³`)).join("")
+           + ln(lp("total"),`${nf(need,1)} ${md}`,"lr-r");
+  const s2 = ln("",`(${nf(LP.depth,1)} + ${nf(LP.height,1)}) × 1,1 = ${nf(R.hmt,1)} m`)+ln(lp("res"),`HMT = ${nf(R.hmt,1)} m`,"lr-r");
+  const s3 = ln("",`${nf(need,1)} ÷ 6 = ${nf(R.q,1)} m³/h`)+ln(lp("res"),`Q = ${nf(R.q,1)} m³/h`,"lr-r");
+  let s4 = ln(lp("hyd"),`${nf(R.q,1)} × ${nf(R.hmt,1)} ÷ 367 = ${nf(R.phyd,2)} kW`)+ln("",`${nf(R.phyd,2)} ÷ 0,45 = ${nf(R.pm,2)} kW`);
+  if(!S){ box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4+`<p class="lr-r">${c3("pu_big")}</p>`); return; }
+  s4 += ln(lp("pump"),`${nf(S.hp,1)} ${cvT} · ${nf(S.kw,1)} kW`,"lr-r");
+  const P=PUMP.pv[S.pw], hi=S.v===380?750:450, lo=S.v===380?485:150, mx=S.v===380?800:450;
+  const s5 = ln(lp("pv"),`${nf(S.kw,1)} kW × 1,4 ≈ ${nf(S.kw*1.4,1)} kWc`)
+           + ln(`${lp("ser")} (${lp("range")} ${ltr(lo+" – "+hi+" V")})`,`${S.ps} × ${nf(P.vmp,2)} V = ${nf(S.vmp)} V`)
+           + ln(lp("cold"),`${S.ps} × ${nf(P.voc,2)} × 1,15 = ${nf(S.voc*1.15)} V < ${mx} V ✓`)
+           + ln(lp("res"),`${S.n} × ${S.pw} W = ${nf(S.kwc,1)} kWc (${S.ns} × ${S.ps})`,"lr-r");
+  const s6 = ln(lp("vfd"),`${S.v} V · ${nf(S.kw,1)} kW`)+ln(lp("tank"),`≈ ${nf(Math.ceil(need/10)*10)} m³`)
+           + ln(lp("area"),`≈ ${nf(S.area)} m²`)+ln(c3("pu_water"),`≈ ${nf(pumpWater(S.kw,R.hmt))} ${md}`,"lr-r");
+  box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4)+step(5,"s5",s5)+step(6,"s6",s6);
+}
+document.getElementById("learn").addEventListener("input",e=>{
+  const k=e.target.dataset.lp; if(!k) return; LP[k]=Math.max(0,parseFloat(e.target.value)||0); renderPumpLessonSteps();
+});
+document.getElementById("learn").addEventListener("click",e=>{
+  if(!e.target.closest("#lp-go")) return;
+  const x={need:Math.round(waterNeed(LP)),depth:LP.depth,height:LP.height,h:{veg:LP.veg,tree:LP.tree,fod:LP.fod,cow:LP.cow,sheep:LP.sheep}};
+  if(IS_GUIDE){ try{sessionStorage.setItem("ux_pu",JSON.stringify(x))}catch(_){} location.href="index.html#etude"; return; }
+  Object.assign(pu,x,{sel:-1}); renderPump(); calcTab="pump"; renderCalcTabs(); document.getElementById("etude").scrollIntoView({behavior:"smooth"});
+});
 
 
 /* ===== SCHÉMAS DE BRANCHEMENT (SVG) ===== */
@@ -2619,9 +2938,11 @@ function renderGuidePage(){
   const h=document.getElementById("gh-box");
   if(h) h.innerHTML=`<div class="crumbs"><a href="index.html">${lt("gh_home")}</a><span>›</span><b>${lt("gh_nav")}</b></div>
     <span class="eyebrow">${lt("gt_e")}</span><h1>${lt("gh_t")}</h1><p class="lead">${lt("gh_l")}</p>
-    <div class="gh-toc">${lt("gh_toc").map((x,i)=>`<a href="#${["g-principe","g-exemple","lr-wire","g-erreurs"][i]}"><b>${i+1}</b>${x}</a>`).join("")}</div>`;
+    <div class="gh-toc">${[...lt("gh_toc"),lp("toc")].map((x,i)=>`<a href="#${["g-principe","g-exemple","lr-wire","g-erreurs","g-pompage"][i]}"><b>${i+1}</b>${x}</a>`).join("")}</div>`;
   if(IS_GUIDE) document.title=lt("gh_doc");
 }
+/* étude de pompage du guide envoyée vers l'onglet pompage de l'accueil */
+if(!IS_GUIDE){ try{ const x=JSON.parse(sessionStorage.getItem("ux_pu")||"null"); if(x){ sessionStorage.removeItem("ux_pu"); Object.assign(pu,x,{sel:-1}); calcTab="pump"; } }catch(_){} }
 /* exemple du guide envoyé vers la calculatrice détaillée de l'accueil */
 if(!IS_GUIDE){ try{ const x=JSON.parse(sessionStorage.getItem("ux_lr")||"null"); if(x){ sessionStorage.removeItem("ux_lr");
   calcRows = APPS.map(a=>{const r=x.rows.find(r=>r.k===a.k); return r?{...a,q:r.q,w:r.w,h:r.h}:{...a,q:0};}); calcDays=x.days||1; calcTab="home"; } }catch(_){} }
