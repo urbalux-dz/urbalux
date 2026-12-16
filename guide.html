@@ -1410,6 +1410,7 @@ document.getElementById("quote").addEventListener("submit",e=>{
 
 /* ===== ÉTUDE SOLAIRE : calculateur =====
    Hypothèses modifiables ici. */
+const fx2 = n => String(+(+n).toFixed(2)).replace(".",",");
 const SOLAR = {
   sunHours: 4.5,      // heures de plein soleil / jour (moyenne prudente en Algérie)
   pvLoss: 0.75,       // pertes (chaleur, poussière, câbles, régulateur)
@@ -1418,7 +1419,7 @@ const SOLAR = {
   chargeC: 0.1,       // panneaux ≥ 10 % de la capacité des batteries (en W) pour bien les recharger
   eff: 0.85,          // rendement onduleur + batteries
   maxParallel: 4,     // au-delà, on passe à une tension plus haute
-  panels: [ {w:400, voc:45, imp:11}, {w:600, voc:54, imp:14} ],
+  panels: [ {w:400, voc:45.6, vmp:38, imp:10.53, isc:11.16}, {w:600, voc:52.21, vmp:44.57, imp:13.47, isc:14.26} ],   // valeurs STC des fiches (400 W full black, 600 W N-type)
   batteries: [ {ah:200, v:12}, {ah:150, v:12} ],
   inverters: [
     {w:500,  v:12, integ:false},
@@ -1563,7 +1564,7 @@ function renderCalcResult(){
   const item=(ic,lab,main,or,sp)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}${sp?`<span class="sp">${sp}</span>`:""}</div></div>`;
   box.innerHTML = `<h3>${ct("res")}</h3>
     <div class="c-kpis"><div class="c-kpi"><small>${ct("cons")}</small><b>${L2.E}</b></div><div class="c-kpi"><small>${ct("pow")}</small><b>${L2.P}</b></div></div>
-    ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan[1]}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${p.voc} V · Imp ${p.imp} A`).join(" — ")))}
+    ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan[1]}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A`).join(" — ")))}
     ${item("i-battery",ct("batt"),L2.bat[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.batW[0]})</span>`,`${ct("or")} ${L2.bat[1]} (${L2.batW[1]})`)}
     ${item("i-inverter",ct("inv"),ct("inv_name")(R.inv.w,R.inv.v),R.inv.integ?ct("inv_integ"):"")}
     ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
@@ -1994,7 +1995,7 @@ const LT = {
    pw_t:"PWM ou MPPT : pourquoi deux façons de calculer ?",
    pw_pwm:"<b>Régulateur PWM</b> : il laisse passer le courant des panneaux tel quel vers les batteries. On le choisit avec le courant des panneaux : nombre de panneaux en parallèle × courant d'un panneau.",
    pw_mppt:"<b>Régulateur MPPT</b> : il transforme la tension élevée des panneaux en tension des batteries, et le courant augmente d'autant. On le choisit avec le courant de sortie : puissance des panneaux ÷ tension des batteries.",
-   pw_ex:"Exemple : 4 panneaux de 400 W (11 A) en parallèle, batteries 24 V",
+   pw_ex:"Exemple : 4 panneaux de 400 W (Imp 10,53 A · Vmp 38 V) en parallèle, batteries 24 V",
    pw_e1:"Côté panneaux", pw_e2:"Côté batteries",
    pw_c:"Un MPPT de 50 A plafonnerait à 50 A (≈ 1300 W) : il faut un MPPT de 60 A. En 12 V, les mêmes panneaux donneraient ≈ 133 A ! Avec un MPPT, vérifiez aussi la tension maximale des panneaux (Voc) et le courant d'entrée acceptés par le régulateur.",
    s6:"Choisir le régulateur de charge", s6f:"Courant de sortie MPPT (A) = Puissance des panneaux ÷ Tension des batteries", s6t:"Le calibre d'un régulateur MPPT est le courant qu'il envoie aux batteries, pas le courant des panneaux. On tolère 15 % de plus : les panneaux donnent rarement 100 % et le MPPT limite lui-même son courant. Au-delà de 69 A, on prend 2 régulateurs, ou un onduleur avec régulateur MPPT intégré. Un MPPT récupère jusqu'à 30 % d'énergie en plus qu'un PWM.",
@@ -2041,7 +2042,7 @@ const LT = {
    pw_t:"PWM أو MPPT: لماذا طريقتان للحساب؟",
    pw_pwm:"<b>منظّم PWM</b>: يمرّر تيار الألواح كما هو إلى البطاريات. نختاره بتيار الألواح: عدد الألواح على التوازي × تيار اللوح الواحد.",
    pw_mppt:"<b>منظّم MPPT</b>: يحوّل جهد الألواح المرتفع إلى جهد البطاريات، فيرتفع التيار بنفس النسبة. نختاره بتيار الخروج: استطاعة الألواح ÷ جهد البطاريات.",
-   pw_ex:"مثال: 4 ألواح 400 واط (11 أمبير) على التوازي، بطاريات 24 فولط",
+   pw_ex:"مثال: 4 ألواح 400 واط (Imp ‏10,53 أمبير · Vmp ‏38 فولط) على التوازي، بطاريات 24 فولط",
    pw_e1:"جهة الألواح", pw_e2:"جهة البطاريات",
    pw_c:"منظّم MPPT بـ 50 أمبير يتوقف عند 50 أمبير (حوالي 1300 واط): نحتاج MPPT بـ 60 أمبير. وعلى 12 فولط تعطي نفس الألواح حوالي 133 أمبير! ومع MPPT تأكّد أيضاً من أقصى جهد للألواح (Voc) وتيار الدخول المسموح بهما في المنظّم.",
    s6:"اختيار منظّم الشحن", s6f:"تيار خروج MPPT (أمبير) = استطاعة الألواح ÷ جهد البطاريات", s6t:"عيار منظّم MPPT هو التيار الذي يرسله إلى البطاريات، وليس تيار الألواح. نقبل 15% زيادة: الألواح نادراً ما تعطي 100%، ومنظّم MPPT يحدّ تياره بنفسه. فوق 69 أمبير نأخذ منظّمين، أو محوّلاً فيه منظّم MPPT مدمج. منظّم MPPT يستخرج طاقة أكثر بحوالي 30% مقارنة بـ PWM.",
@@ -2153,7 +2154,7 @@ function renderLearnSteps(){
   const s6 = ln("",`${nf(R.pv)} ÷ ${R.V} = ${nf(R.I,1)} A`)
            + (R.integ?`<p class="lr-r">${lt("integ")}</p>`:ln(lt("res"),`${R.nr>1?R.nr+" × ":""}MPPT ${R.reg} A – ${R.V} V`,"lr-r"))
            + `<div class="lr-pw"><h4>${lt("pw_t")}</h4><div class="lr-pw2"><p>${lt("pw_pwm")}</p><p>${lt("pw_mppt")}</p></div>
-              <div class="lr-pwx"><small>${lt("pw_ex")}</small><p><b>${lt("pw_e1")} :</b> <span class="eq" dir="ltr">4 × 11 A = 44 A</span> <span class="eq" dir="ltr">≈ 37 V × 44 A ≈ 1600 W</span></p><p><b>${lt("pw_e2")} :</b> <span class="eq" dir="ltr">1600 W ÷ 24 V ≈ 67 A</span></p></div><p class="lr-pwc">${lt("pw_c")}</p></div>`;
+              <div class="lr-pwx"><small>${lt("pw_ex")}</small><p><b>${lt("pw_e1")} :</b> <span class="eq" dir="ltr">4 × 10,53 A ≈ 42 A</span> <span class="eq" dir="ltr">38 V × 42 A ≈ 1600 W</span></p><p><b>${lt("pw_e2")} :</b> <span class="eq" dir="ltr">1600 W ÷ 24 V ≈ 67 A</span></p></div><p class="lr-pwc">${lt("pw_c")}</p></div>`;
   box.innerHTML = step(1,"s1",s1)+step(2,"s2",s2)+step(3,"s3",s3)+step(4,"s4",s4)+step(5,"s5",s5)+step(6,"s6",s6)
     + `<p class="lr-leg">${lt("legend")}</p>`;
   renderWiring();
@@ -2250,11 +2251,11 @@ const svg=(w,h,body)=>{ const k="w"+(++svgN);
 
 /* --- 6 schémas de principe --- */
 function wSmall(kind){
-  const V=SOLAR.panels[0].voc, I=SOLAR.panels[0].imp;
+  const V=SOLAR.panels[0].voc, I=SOLAR.panels[0].imp, f=x=>fx2(Math.round(x*10)/10);
   if(kind==="p_s"){ const xs=[45,170,295]; let b=xs.map(x=>panel(x,20)).join("");
     for(let i=0;i<2;i++){const a=pN(xs[i],20),c=pP(xs[i+1],20); b+=wire([a,[a[0],150],[c[0],150],c],WC.l);}
     const p=pP(xs[0],20), n=pN(xs[2],20); b+=wire([p,[p[0],205]],WC.p)+wire([n,[n[0],205]],WC.n)+term(p[0],213,"+",WC.p)+term(n[0],213,"−",WC.n);
-    return svg(440,260,b+pill(220,240,`${3*V} V · ${I} A`)); }
+    return svg(440,260,b+pill(220,240,`${f(3*V)} V · ${fx2(I)} A`)); }
   if(kind==="p_p"){ const xs=[45,170,295]; let b=xs.map(x=>panel(x,20)).join("");
     b+=wire([pP(xs[0],20),[pP(xs[0],20)[0],160],[pP(xs[2],20)[0],160],pP(xs[2],20)],WC.p);
     b+=wire([pP(xs[1],20),[pP(xs[1],20)[0],160]],WC.p);
@@ -2264,14 +2265,14 @@ function wSmall(kind){
     b+=xs.map(x=>dot(pN(x,20)[0],180,WC.n)).join("");
     b+=wire([[pP(xs[0],20)[0],160],[pP(xs[0],20)[0],205]],WC.p)+wire([[pN(xs[2],20)[0],180],[pN(xs[2],20)[0],205]],WC.n);
     b+=term(pP(xs[0],20)[0],213,"+",WC.p)+term(pN(xs[2],20)[0],213,"−",WC.n);
-    return svg(440,260,b+pill(220,240,`${V} V · ${3*I} A`)); }
+    return svg(440,260,b+pill(220,240,`${fx2(V)} V · ${f(3*I)} A`)); }
   if(kind==="p_sp"){ const xs=[25,120,235,330], w=70,h=92; let b=xs.map(x=>panel(x,20,w,h)).join("");
     const P=x=>pP(x,20,w,h), N=x=>pN(x,20,w,h);
     b+=wire([N(xs[0]),[N(xs[0])[0],134],[P(xs[1])[0],134],P(xs[1])],WC.l)+wire([N(xs[2]),[N(xs[2])[0],134],[P(xs[3])[0],134],P(xs[3])],WC.l);
     b+=wire([P(xs[0]),[P(xs[0])[0],160],[P(xs[2])[0],160],P(xs[2])],WC.p,1)+dot(P(xs[0])[0],160,WC.p)+dot(P(xs[2])[0],160,WC.p);
     b+=wire([N(xs[1]),[N(xs[1])[0],178],[N(xs[3])[0],178],N(xs[3])],WC.n,1)+dot(N(xs[1])[0],178,WC.n)+dot(N(xs[3])[0],178,WC.n);
     b+=wire([[P(xs[0])[0],160],[P(xs[0])[0],205]],WC.p)+wire([[N(xs[3])[0],178],[N(xs[3])[0],205]],WC.n)+term(P(xs[0])[0],213,"+",WC.p)+term(N(xs[3])[0],213,"−",WC.n);
-    return svg(440,260,b+pill(220,240,`${2*V} V · ${2*I} A`)); }
+    return svg(440,260,b+pill(220,240,`${f(2*V)} V · ${f(2*I)} A`)); }
   if(kind==="b_s"){ const xs=[60,260]; let b=xs.map(x=>batt(x,95)).join("");
     b+=wire([bN(xs[0],95),[bN(xs[0],95)[0],60],[bP(xs[1],95)[0],60],bP(xs[1],95)],WC.l);
     const p=bP(xs[0],95), n=bN(xs[1],95); b+=wire([p,[p[0],32]],WC.p)+wire([n,[n[0],32]],WC.n)+term(p[0],32,"+",WC.p)+term(n[0],32,"−",WC.n);

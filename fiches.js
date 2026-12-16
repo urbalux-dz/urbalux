@@ -512,3 +512,144 @@ SPECS["Chauffe-eau solaire 200 L"] = {
   note:"Le nom « 200 L » désigne la classe du produit ; la contenance réelle du ballon est de 185 L.",
   use:"Eau chaude sanitaire pour maisons et villas, hammams, petits hôtels et restaurants, centres de santé." };
 
+
+/* ---------- Onduleur hybride triphasé 15 → 30 kW (batterie haute tension) ---------- */
+SPECS["Onduleur hybride triphasé 15KW – 30KW 380V"] = {
+  sub:"Onduleur hybride triphasé pour commerces, industries et grandes villas : batteries lithium haute tension, sortie secours (EPS) avec basculement de moins de 10 ms, jusqu'à 200 % de surdimensionnement PV.",
+  v:["15 kW","20 kW","25 kW","30 kW"],
+  hl:[["Puissance","15 – 30 kW"],["Réseau","Triphasé 220 / 380 V"],["Rendement max.","98 %"],["Étanchéité","IP66"]],
+  s:[["#Entrée PV"],["Puissance PV max. recommandée",["30 000 Wc","40 000 Wc","50 000 Wc","60 000 Wc"]],["Tension PV max.","1 000 V DC"],["Tension nominale","600 V DC"],["Plage de fonctionnement MPPT","120 – 950 V DC"],["Tension de démarrage","200 V DC"],["Nombre de MPPT (chaînes)",["2 (2 / 2)","2 (2 / 2)","3 (2 / 2 / 2)","3 (2 / 2 / 2)"]],["Courant max. par MPPT","36 A"],["Courant de court-circuit max. par MPPT","45 A"],
+     ["#Sortie réseau (On-Grid)"],["Puissance apparente nominale",["15 000 VA","20 000 VA","25 000 VA","30 000 VA"]],["Puissance apparente max.",["16 500 VA","22 000 VA","27 500 VA","30 000 VA"]],["Courant nominal",["21,8 A","29,0 A","36,3 A","43,5 A"]],["Tension","3 phases + N + PE, 220 / 380 V ou 230 / 400 V"],["Fréquence","50 / 60 Hz"],["Facteur de puissance","Réglable de 0,8 avance à 0,8 retard"],["Courant d'entrée AC max.","50 A"],
+     ["#Batterie"],["Type","Lithium haute tension"],["Plage de tension","120 – 800 V DC"],["Courant de charge / décharge max.","60 A (2 × 30 A)"],
+     ["#Sortie secours (EPS)"],["Puissance nominale",["15 000 VA","20 000 VA","25 000 VA","30 000 VA"]],["Puissance de pointe","2 × la puissance nominale pendant 10 s"],["Tension","230 / 400 V, 50 / 60 Hz"],["Temps de basculement","< 10 ms"],
+     ["#Rendement"],["Rendement max.","98,0 %"],["Rendement européen","97,7 %"],
+     ["#Général"],["Dimensions (L × H × P)","696 × 526 × 240 mm"],["Poids",["46 kg","46 kg","47,5 kg","48,5 kg"]],["Indice de protection","IP66"],["Température de fonctionnement","−35 à +60 °C (déclassement au-delà de 45 °C)"],["Altitude max.","3 000 m"],["Refroidissement","Ventilation intelligente"],["Consommation de nuit","< 5 W"],["Communication","RS485, CAN, DRM, DI/DO"],["Mise en parallèle","Jusqu'à 10 onduleurs (réseau et hors réseau)"],["Fonctions","Gestion des charges, groupe électrogène, micro-réseau"],["Protections","Surtension / sous-tension, isolement DC, inversion de polarité DC, courant résiduel, surchauffe, surintensité et court-circuit AC, anti-îlotage · parafoudres type II AC et DC"]],
+  note:"Fonctionne avec des batteries lithium haute tension (au moins 3 modules en série).",
+  use:"Commerces, ateliers, usines, fermes, hôtels et grandes villas en triphasé ; autoconsommation avec stockage et secours." };
+
+/* ---------- Onduleur hybride monophasé 8 → 12 kW ---------- */
+SPECS["Onduleur hybride monophasé 8KW – 12KW"] = {
+  sub:"Onduleur hybride monophasé 48 V à 2 MPPT pour la maison et le petit tertiaire : batteries lithium ou plomb, gestion du groupe électrogène, secours avec basculement de moins de 10 ms et jusqu'à 200 % de surdimensionnement PV.",
+  v:["8 kW","10 kW","12 kW"],
+  hl:[["Puissance","8 – 12 kW"],["Batterie","48 V lithium ou plomb"],["Tension PV max.","600 V"],["Étanchéité","IP66"]],
+  s:[["#Batterie"],["Type","Lithium-ion ou plomb"],["Tension nominale","48 V (plage 40 – 60 V)"],["Courant de charge max.",["160 A","200 A","240 A"]],["Courant de décharge max.",["160 A (176 A pendant 10 min)","200 A (220 A pendant 10 min)","240 A (264 A pendant 10 min)"]],["Puissance de charge max.",["8 000 W","10 000 W","12 000 W"]],["Puissance de décharge max.",["8 800 W","11 000 W","13 200 W"]],
+     ["#Entrée PV"],["Puissance PV max.",["16 000 W","20 000 W","24 000 W"]],["Tension max.","600 V"],["Plage MPPT","60 – 550 V"],["Tension de démarrage","58 V"],["Tension nominale","360 V"],["Nombre de MPPT","2"],["Courant max. par MPPT",["32 / 16 A","32 / 32 A","32 / 32 A"]],["Chaînes par MPPT",["2 / 1","2 / 2","2 / 2"]],
+     ["#Sortie réseau et secours"],["Puissance nominale",["8 000 W","10 000 W","12 000 W"]],["Puissance max.",["8 800 W","11 000 W","13 200 W"]],["Puissance de pointe (secours, 10 s)",["16 000 VA","20 000 VA","24 000 VA"]],["Courant de sortie max.",["40 A","50 A","60 A"]],["Tension","220 / 230 / 240 V (plage 170 – 280 V)"],["Fréquence","50 / 60 Hz"],["Distorsion (THD)","< 3 %"],["Basculement secours","< 10 ms"],
+     ["#Groupe électrogène"],["Puissance nominale admise",["8 000 VA","10 000 VA","12 000 VA"]],["Puissance max. admise",["11 000 VA","12 000 VA","12 000 VA"]],
+     ["#Rendement"],["Rendement max.","97,6 %"],["Rendement européen","96,2 %"],["Batterie → AC max.","95,5 %"],["MPPT","99,9 %"],
+     ["#Général"],["Dimensions (L × H × P)","560 × 444,5 × 226 mm"],["Poids",["27 kg","29 kg","29 kg"]],["Indice de protection","IP66"],["Température de fonctionnement","−35 à +60 °C"],["Altitude max.","3 000 m"],["Refroidissement","Ventilation intelligente"],["Consommation de nuit","< 10 W"],["Communication","CAN (BMS), RS485 (compteur), LAN / Wi-Fi + application"],["Mise en parallèle","Jusqu'à 16 onduleurs (réseau et hors réseau)"],["Protections","Surveillance des chaînes et de l'isolement PV, courant résiduel, inversion de polarité PV, anti-îlotage, surintensité, court-circuit et surtension AC, sectionneur DC intégré, parafoudres type III AC et DC · AFCI en option"]],
+  use:"Maisons, villas, commerces et petites entreprises en monophasé ; stockage, secours et gestion du groupe électrogène." };
+
+/* ---------- Onduleur off-grid 3,5 / 5,5 kW ---------- */
+SPECS["Onduleur off-grid 3.5KW / 5.5KW MPPT 500V"] = {
+  sub:"Onduleur-chargeur off-grid à onde sinusoïdale pure avec régulateur MPPT intégré : charge solaire, réseau ou groupe, double sortie, fonctionnement avec ou sans batterie et mise en parallèle mono ou triphasée.",
+  v:["3,5 kW (24 V)","3,5 kW (48 V)","5,5 kW (48 V)"],
+  hl:[["Puissance","3,5 / 5,5 kW"],["Batterie","24 ou 48 V"],["Tension PV max.","500 V"],["Charge max.","jusqu'à 120 A"]],
+  s:[["#Sortie onduleur"],["Puissance nominale (30 °C)",["3 500 W","3 500 W","5 500 W"]],["Puissance de pointe (3 s)",["7 000 W","7 000 W","8 500 W"]],["Tension de sortie","220 / 230 V AC, 50 / 60 Hz"],["Forme d'onde","Sinusoïdale pure"],["Distorsion (THD)","≤ 3 %"],["Rendement max. onduleur","94 %"],["Double sortie","Sortie principale et seconde sortie délestable"],["Temps de basculement","Onduleur → réseau 10 ms · réseau → onduleur 20 ms"],
+     ["#Entrée PV"],["Tension à vide max.","500 V"],["Plage MPPT","85 – 450 V"],["Nombre de MPPT",["1","1","2"]],["Courant d'entrée max.",["20 A","20 A","20 A + 20 A"]],["Puissance PV max.",["4 200 W","4 200 W","6 600 W"]],["Rendement MPPT","≥ 99,5 %"],
+     ["#Batterie et charge"],["Tension nominale",["24 V","48 V","48 V"]],["Plage de tension",["20,4 – 32 V","40,8 – 64 V","40,8 – 64 V"]],["Courant de charge solaire max.",["120 A","60 A","100 A"]],["Courant de charge réseau max.",["110 A","60 A","100 A"]],["Entrée réseau / groupe","176 – 264 V AC (réglable 90 – 285 V), 45 – 65 Hz"],["Fonctionnement sans batterie","Oui"],
+     ["#Général"],["Dimensions (L × l × H)",["590 × 300 × 163 mm","534 × 300 × 163 mm","590 × 300 × 163 mm"]],["Poids net",["13,8 kg","12,7 kg","15,5 kg"]],["Écran","LCD couleur 320 × 480 ou monochrome (en option)"],["Communication","RS485 isolé (Wi-Fi, 4G, Bluetooth), BMS RS485"],["Mise en parallèle","12 unités en standard, jusqu'à 16 (mono ou triphasé)"],["Historique","25 000 enregistrements"],["Indice de protection","IP20 (kit anti-poussière fourni)"],["Température de fonctionnement","−20 à +50 °C (déclassement au-delà de 30 °C)"],["Altitude","4 000 m (déclassement au-delà de 2 000 m)"],["Normes","IEC 62109-1, IEC 62109-2, IEC 61683, IEC 62368"]],
+  use:"Sites isolés, maisons, écoles, centres de santé, administrations et zones à réseau instable." };
+
+/* ---------- Onduleur réseau triphasé 4 → 6 kW ---------- */
+SPECS["Onduleur réseau (On-Grid) triphasé 4KW – 6KW"] = {
+  sub:"Onduleur photovoltaïque raccordé au réseau, sans batterie : convertit la production des panneaux et l'injecte en triphasé. Large plage d'entrée, 2 MPPT, sectionneur DC intégré et suivi Wi-Fi.",
+  v:["4 kW","5 kW","6 kW"],
+  hl:[["Puissance","4 – 6 kW"],["Réseau","Triphasé 230 / 400 V"],["Rendement max.","98,4 %"],["Étanchéité","IP65"]],
+  s:[["#Entrée PV"],["Puissance PV max. recommandée",["4 800 W","6 000 W","7 200 W"]],["Tension DC max.","1 000 V"],["Tension de démarrage","160 V"],["Tension nominale","600 V"],["Plage MPPT","200 – 1 000 V"],["Courant d'entrée max.","12,5 A / 12,5 A"],["MPPT / chaînes par MPPT","2 / 1"],["Connecteurs","H4 / MC4"],
+     ["#Sortie AC"],["Puissance nominale",["4 000 W","5 000 W","6 000 W"]],["Puissance apparente max.",["4 400 VA","5 500 VA","6 600 VA"]],["Courant de sortie max.",["6,4 A","8 A","9,6 A"]],["Tension nominale","230 / 400 V (plage 320 – 478 V)"],["Fréquence","50 / 60 Hz ± 5 Hz"],["Facteur de puissance","1 (réglable 0,8 avance à 0,8 retard)"],["Distorsion (THDi)","< 3 %"],["Raccordement","3 phases + N + PE"],
+     ["#Rendement"],["Rendement max.","98,4 %"],["Rendement européen","97,6 %"],["MPPT","99,5 %"],
+     ["#Général"],["Dimensions (L × H × P)","500 × 428 × 200 mm"],["Poids","21 kg"],["Topologie","Sans transformateur"],["Refroidissement","Naturel"],["Bruit","≤ 35 dB(A)"],["Indice de protection","IP65"],["Température de fonctionnement","−25 à +60 °C (déclassement au-delà de 45 °C)"],["Altitude","3 000 m"],["Consommation de nuit","< 1 W"],["Affichage","LED"],["Interfaces","USB, Wi-Fi, RS485 · GPRS en option"],["Protections","Inversion de polarité DC, surintensité et surtension de sortie, sectionneur DC intégré, défaut de terre, courant de fuite"],["Garantie","5 ans (10 ans en option)"],["Certifications","CE, IEC 62109, EN 50549-1"]],
+  note:"Sans batterie, l'onduleur s'arrête pendant les coupures du réseau (protection anti-îlotage).",
+  use:"Toitures de maisons, commerces et bâtiments raccordés au réseau triphasé : réduction de la facture d'électricité." };
+
+/* ---------- Onduleur de pompage solaire + réseau (0,55 → 55 kW) ---------- */
+SPECS["Onduleur de pompage solaire + réseau 0.55KW – 55KW"] = {
+  sub:"Onduleur de pompage solaire hybride : alimente la pompe par les panneaux et complète automatiquement par le réseau ou un groupe (priorité au solaire) pour un pompage 24 h / 24. MPPT, démarrage et arrêt progressifs, fonctionnement sans surveillance.",
+  hl:[["Puissance","0,55 – 55 kW"],["Entrées","Solaire + réseau / groupe"],["Rendement MPPT","> 99 %"],["Étanchéité","IP65"]],
+  s:[["#Fonctionnement"],["Alimentation","Panneaux solaires et réseau / groupe simultanément, basculement automatique, priorité au solaire"],["Pompes compatibles","Pompes AC monophasées ou triphasées de même puissance"],["Rendement MPPT","> 99 %"],["Fréquence de sortie","0 à 50 / 60 Hz"],["Commande","Démarrage et arrêt progressifs, automatique, sans surveillance"],["Protections","Sous-tension, surtension, surcharge, surintensité, perte de phase réseau, marche à sec, perte de phase, court-circuit, surchauffe"],["Communication","RS485 / GPRS, suivi et marche-arrêt à distance par application"],
+     ["#Général"],["Indice de protection","IP65 (usage extérieur)"],["Température de fonctionnement","−25 à +60 °C"],["Affichage","LED / LCD"],["Altitude","3 000 m (déclassement au-delà)"],["Bruit","< 50 dB"],["Normes","EN 50178, IEC/EN 62109-1, IEC 61800"],["Garantie","3 ans"]],
+  t:{cap:"Gamme disponible", h:["Puissance pompe","Tension PV max.","Plage MPPT","Courant PV max.","Entrée réseau","Sortie","Courant de sortie"],
+     r:[["0,55 kW","450 V","80 – 400 V","20 A","220 V mono","220 / 230 V mono ou tri","5 A"],["0,75 kW","450 V","105 – 400 V","20 A","220 V mono","220 / 230 V mono ou tri","6 A"],["1,1 kW","450 V","130 – 400 V","20 A","220 V mono","220 / 230 V mono ou tri","9 A"],["1,5 kW","450 V","150 – 400 V","20 A","220 V mono","220 / 230 V mono ou tri","11 A"],["2,2 kW","540 V","280 – 400 V","20 A","220 V mono","220 / 230 V mono ou tri","15 A"],
+        ["2,2 kW","880 V","460 – 850 V","15 A","380 V tri","380 – 460 V tri","6 A"],["3 kW","880 V","460 – 850 V","15 A","380 V tri","380 – 460 V tri","7 A"],["3,7 kW","880 V","460 – 850 V","15 A","380 V tri","380 – 460 V tri","9 A"],["4 kW","880 V","460 – 850 V","15 A","380 V tri","380 – 460 V tri","10 A"],["5,5 kW","880 V","460 – 850 V","30 A","380 V tri","380 – 460 V tri","13 A"],["7,5 kW","880 V","460 – 850 V","30 A","380 V tri","380 – 460 V tri","18 A"],
+        ["11 kW","880 V","460 – 850 V","45 A","380 V tri","380 – 460 V tri","21 A"],["15 kW","880 V","460 – 850 V","60 A","380 V tri","380 – 460 V tri","29 A"],["18,5 kW","880 V","460 – 850 V","75 A","380 V tri","380 – 460 V tri","36 A"],
+        ["22 kW","880 V","460 – 850 V","49 A","380 V tri","380 – 460 V tri","42 A"],["30 kW","880 V","460 – 850 V","67 A","380 V tri","380 – 460 V tri","57 A"],["37 kW","880 V","460 – 850 V","82 A","380 V tri","380 – 460 V tri","71 A"],["45 kW","880 V","460 – 850 V","100 A","380 V tri","380 – 460 V tri","86 A"],["55 kW","880 V","460 – 850 V","122 A","380 V tri","380 – 460 V tri","104 A"]]},
+  note:"Dimensions et poids : 265 × 330 × 150 mm, 5,5 à 6,5 kg jusqu'à 7,5 kW ; 325 × 445 × 165 mm, 13 kg de 11 à 18,5 kW (ventilation forcée) ; 460 × 715 × 260 mm, 35 kg de 22 à 55 kW.",
+  use:"Irrigation agricole, élevage, eau domestique, bassins et fontaines, piscines." };
+
+/* ---------- Variateurs de pompage solaire (gammes 380 V et 220 V) ---------- */
+SPECS["Variateur de pompe solaire 4KW – 37KW 380V"] = {
+  sub:"Variateur de pompage solaire triphasé 380 V : alimente directement une pompe AC triphasée à partir des panneaux, avec MPPT, démarrage et arrêt progressifs et affichage du débit et de l'énergie.",
+  hl:[["Puissance pompe","4 – 37 kW"],["Tension PV max.","800 V DC"],["Rendement MPPT","99 %"],["Sortie","380 – 460 V tri"]],
+  s:[["#Entrée PV"],["Tension DC max.","800 V"],["Plage MPPT recommandée","485 – 750 V DC"],["Rendement MPPT","99 %"],["Nombre de chaînes","1"],
+     ["#Entrée AC (option)"],["Tension","330 – 460 V tri, 50 / 60 Hz (± 3 %) · le mélange PV + réseau demande un accessoire"],
+     ["#Sortie"],["Tension","380 – 460 V triphasé"],["Fréquence","0 à 50 / 60 Hz"],
+     ["#Système"],["Protections","Surtension, sous-tension, surintensité, court-circuit, manque de phase, marche à sec de la pompe"],["Affichage","LED (débit et énergie)"],["Communication","RS485"],["Refroidissement","Ventilation forcée"],["Indice de protection","IP20 (à installer à l'abri)"],["Température de fonctionnement","−25 à +50 °C (déclassement au-delà)"],["Altitude","1 000 m (déclassement au-delà)"],["Bruit","< 65 dB"],["Normes","EN 50178, IEC/EN 62109-1, IEC 61800"]],
+  t:{cap:"Gamme disponible", h:["Puissance pompe","Courant de sortie","Dimensions L/H/P (mm)","Poids"],
+     r:[["4 kW","10 A","252 / 195 / 230","3,2 kg"],["5,5 kW","13 A","340 / 273 / 288","4,9 kg"],["7,5 kW","18 A","340 / 273 / 288","4,9 kg"],["11 kW","21 A","340 / 273 / 288","5,2 kg"],["15 kW","29 A","540 / 310 / 295","9 kg"],["18,5 kW","36 A","540 / 310 / 295","9 kg"],["22 kW","42 A","540 / 310 / 295","9 kg"],["30 kW","57 A","594 / 334 / 301","16 kg"],["37 kW","71 A","594 / 334 / 301","16 kg"]]},
+  use:"Forages et puits agricoles, irrigation, alimentation en eau des villages et des élevages." };
+
+SPECS["Variateur de pompe solaire 0.75KW – 4KW"] = {
+  sub:"Variateur de pompage solaire compact pour petites et moyennes pompes : version 220 V (entrée PV jusqu'à 450 V) ou 380 V (jusqu'à 800 V), MPPT, démarrage et arrêt progressifs, entrée réseau possible.",
+  hl:[["Puissance pompe","0,75 – 4 kW"],["Versions","220 V ou 380 V"],["Rendement MPPT","99 %"],["Communication","RS485"]],
+  s:[["#Entrée PV"],["Tension DC max.","450 V (version 220 V) · 800 V (version 380 V)"],["Plage MPPT recommandée","150 – 450 V DC (220 V) · 485 – 750 V DC (380 V)"],["Rendement MPPT","99 %"],["Nombre de chaînes","1"],
+     ["#Entrée AC (option)"],["Tension","190 – 240 V mono (version 220 V) · 330 – 460 V tri (version 380 V), 50 / 60 Hz · le mélange PV + réseau demande un accessoire"],
+     ["#Sortie"],["Tension","220 – 240 V tri (version 220 V) · 380 – 460 V tri (version 380 V)"],["Fréquence","0 à 50 / 60 Hz"],["Pompes monophasées","Les modèles 2,2 et 4 kW en 220 V entraînent aussi une pompe monophasée de 1,1 et 2,2 kW"],
+     ["#Système"],["Protections","Surtension, sous-tension, surintensité, court-circuit, manque de phase, marche à sec de la pompe"],["Affichage","LED"],["Communication","RS485"],["Refroidissement","Ventilation forcée"],["Indice de protection","IP20 (à installer à l'abri)"],["Température de fonctionnement","−25 à +50 °C (déclassement au-delà)"],["Altitude","1 000 m (déclassement au-delà)"],["Bruit","< 65 dB"],["Normes","EN 50178, IEC/EN 62109-1, IEC 61800"]],
+  t:{cap:"Gamme disponible", h:["Version","Puissance pompe","Courant de sortie","Dimensions L/H/P (mm)","Poids"],
+     r:[["220 V","0,75 kW","4 A","252 / 195 / 230","2 kg"],["220 V","1,5 kW","7 A","252 / 195 / 230","2 kg"],["220 V","2,2 kW","10 A","252 / 195 / 230","2,5 kg"],["220 V","4 kW","16 A","315 / 235 / 253","4,3 kg"],["380 V","0,75 kW","2,5 A","—","—"],["380 V","1,5 kW","3,7 A","—","—"],["380 V","2,2 kW","5 A","—","—"]]},
+  note:"Dimensions et poids des versions 380 V : à confirmer (valeurs incohérentes sur la fiche fournisseur).",
+  use:"Puits et forages domestiques, jardins, petites exploitations agricoles, abreuvement du bétail." };
+
+/* ---------- Pompe solaire immergée DC 48 V + contrôleur ---------- */
+SPECS["Pompe solaire immergée DC 48V 500W / 600W avec contrôleur"] = {
+  sub:"Kit de pompage solaire en courant continu : pompe immergée en inox (roue SS304, moteur brushless) et contrôleur MPPT étanche, branché directement sur les panneaux, sans batterie ni onduleur.",
+  v:["500 W","600 W"],
+  hl:[["Tension","48 V DC"],["Hauteur max.","45 / 80 m"],["Débit max.","5,2 / 4 m³/h"],["Contrôleur","MPPT, IP65"]],
+  s:[["#Pompe"],["Puissance",["500 W","600 W"]],["Tension","48 V DC"],["Type",["Pompe de forage 4\"","Pompe de forage 3\""]],["Débit max.",["5,2 m³/h","4 m³/h"]],["Débit nominal",["2,9 m³/h","2,2 m³/h"]],["Hauteur manométrique max.",["45 m","80 m"]],["Refoulement","1,25\""],["Câble","2 m"],["Corps et roue","Acier inoxydable SS304, cylindre d'huile inox, roulements NSK"],["Puissance de panneaux conseillée","≥ 1,3 × la puissance de la pompe"],
+     ["#Contrôleur MPPT"],["Tension PV max.","96 V"],["Plage MPPT recommandée","60 – 90 V"],["Courant d'entrée max.","15 A"],["Puissance moteur max.","750 W (moteur brushless BLDC)"],["Rendement MPPT","> 99 %"],["Affichage","LED : puissance, tension, courant, vitesse"],["Protections","Haute et basse tension, surintensité, surchauffe · démarrage progressif"],["Indice de protection","IP65 (double joint)"],["Température de fonctionnement","−15 à +60 °C"],["Refroidissement","Naturel"],["Normes","EN 50178, IEC/EN 62109-1, IEC 61800"]],
+  note:"Pour 600 W de pompe, comptez au moins 800 W de panneaux, câblés pour travailler dans la plage 60 – 90 V du contrôleur sans jamais dépasser 96 V à vide, même par temps froid.",
+  use:"Puits et forages agricoles, irrigation goutte-à-goutte, abreuvement du bétail, eau domestique en site isolé." };
+
+/* ---------- Contrôleur de pompe AC/DC + pompes compatibles ---------- */
+SPECS["Contrôleur de pompe solaire AC/DC 1.8KW / 2.5KW"] = {
+  sub:"Contrôleur de pompe solaire hybride AC/DC : fonctionne sur les panneaux le jour et bascule sur le réseau ou un groupe électrogène au besoin. Pour pompes immergées inox AC/DC de 1,5 et 2,2 kW.",
+  v:["1,8 kW","2,5 kW"],
+  hl:[["Entrées","Solaire DC + réseau / groupe AC"],["Puissance","1,8 / 2,5 kW"],["Courant max.","17 A"],["Étanchéité","IP65"]],
+  s:[["#Contrôleur"],["Pompe associée",["Pompe 200 V","Pompe 300 V"]],["Puissance d'entrée nominale",["1,8 kW","2,5 kW"]],["Courant d'entrée max.","17 A"],["Tension d'entrée max.","420 V DC / 280 V AC"],["Tension d'entrée min.","80 V DC / 85 V AC"],["Plage MPPT",["200 – 400 V","300 – 400 V"]],["Indice de protection","IP65"],["Température de fonctionnement","−15 à +60 °C"],["Protections","Plus de 10 protections du système"],["Durée de vie (pompe et contrôleur)","5 ans (conception)"],
+     ["#Pompe immergée AC/DC associée"],["Puissance",["1 500 W","2 200 W"]],["Type","Pompe de forage 4\" inox, roue SS304"],["Alimentation","85 – 280 V AC ou 80 – 420 V DC"],["Débit max.","11 m³/h"],["Débit nominal","6,1 m³/h"],["Hauteur manométrique max.",["60 m","120 m"]],["Refoulement","2\""],["Câble","2 m"],["Puissance de panneaux conseillée","≥ 1,3 × la puissance de la pompe"]],
+  use:"Irrigation, forages agricoles, châteaux d'eau et réservoirs ; pompage jour et nuit avec appoint réseau ou groupe." };
+
+/* ---------- Panneaux solaires N-type et 420 W ---------- */
+SPECS["Panneau solaire bifacial N-type 600W"] = {
+  sub:"Module bifacial N-type demi-cellules 16 busbars, 580 à 600 W : la face arrière produit 5 à 25 % d'énergie en plus selon le sol. Excellente résistance au PID et faibles pertes en température.",
+  hl:[["Puissance","600 W"],["Rendement","23,23 %"],["Bifacialité","80 % ± 5"],["Garantie","12 ans produit · 30 ans puissance"]],
+  s:[["#Électrique (STC, 600 W)"],["Puissance max. (Pmax)","600 W (tolérance 0 / +3 %)"],["Tension à vide (Voc)","52,21 V"],["Tension au point max. (Vmp)","44,57 V"],["Courant de court-circuit (Isc)","14,26 A"],["Courant au point max. (Imp)","13,47 A"],["Rendement du module","23,23 %"],["Bifacialité","80 % ± 5 %"],
+     ["#Températures"],["Coeff. de température Pmax","−0,29 %/°C"],["Coeff. de température Voc","−0,25 %/°C"],["Coeff. de température Isc","+0,045 %/°C"],["NOCT","45 ± 2 °C"],["Température de fonctionnement","−40 à +85 °C"],
+     ["#Mécanique"],["Cellules","144 demi-cellules monocristallines N-type (72 × 2)"],["Verre avant","Trempé anti-reflet 3,2 mm"],["Face arrière","Transparente"],["Cadre","Aluminium anodisé"],["Boîte de jonction","IP68, connecteurs MC4"],["Câbles","1 200 mm"],["Dimensions","2 278 × 1 134 × 30 mm"],["Poids","27 ± 1 kg"],["Charge statique max.","5 400 Pa (avant) · 2 400 Pa (arrière)"],["Réaction au feu","Type 1"],
+     ["#Installation"],["Tension système max.","1 500 V DC"],["Fusible série max.","30 A"],["Normes","IEC 61215, IEC 61730, UL 61215, UL 61730 · brouillard salin, ammoniac, sable et poussière, PID"],["Garantie","12 ans produit · 30 ans puissance (−0,4 %/an, 87,4 % à 30 ans)"],["Conditionnement","36 pièces par palette"]],
+  t:{cap:"Gamme disponible (STC)", h:["Puissance","Voc","Vmp","Isc","Imp","Rendement"],
+     r:[["580 W","51,65 V","43,64 V","14,10 A","13,33 A","22,45 %"],["585 W","51,79 V","43,89 V","14,14 A","13,37 A","22,65 %"],["590 W","51,93 V","44,14 V","14,18 A","13,41 A","22,84 %"],["595 W","52,07 V","44,34 V","14,22 A","13,44 A","23,03 %"],["600 W","52,21 V","44,57 V","14,26 A","13,47 A","23,23 %"]], hi:4},
+  use:"Centrales au sol, toitures industrielles et agricoles, ombrières, pompage solaire ; idéal sur sol clair ou surélevé pour profiter de la face arrière." };
+
+SPECS["Panneau solaire bifacial N-type 460W"] = {
+  sub:"Module bifacial N-type double verre, demi-cellules 16 busbars, cadre et cellules noirs : format compact de 1,76 m pour les toitures, avec un gain de production par la face arrière.",
+  hl:[["Puissance","460 W"],["Rendement","23,0 %"],["Bifacialité","80 % ± 5"],["Garantie","12 ans produit · 30 ans puissance"]],
+  s:[["#Électrique (STC, 460 W)"],["Puissance max. (Pmax)","460 W (tolérance 0 / +3 %)"],["Tension à vide (Voc)","39,70 V"],["Tension au point max. (Vmp)","33,17 V"],["Courant de court-circuit (Isc)","14,64 A"],["Courant au point max. (Imp)","13,87 A"],["Rendement du module","23,0 %"],["Avec 10 % de gain face arrière","497 W · Isc 15,81 A · Imp 14,98 A"],
+     ["#Températures"],["Coeff. de température Pmax","−0,29 %/°C"],["Coeff. de température Voc","−0,25 %/°C"],["Coeff. de température Isc","+0,045 %/°C"],["NOCT","45 ± 2 °C"],["Température de fonctionnement","−40 à +85 °C"],
+     ["#Mécanique"],["Cellules","108 demi-cellules monocristallines N-type (6 × 18)"],["Verre","Double verre 1,6 mm + 1,6 mm"],["Dimensions","1 762 × 1 134 × 30 mm"],["Poids","22 kg"],["Boîte de jonction","IP68, 3 diodes"],["Câbles","4 mm² · 300 / 400 mm (portrait) ou 1 200 mm (paysage)"],["Connecteurs","Type MC4"],["Charge statique max.","5 400 Pa (avant) · 2 400 Pa (arrière)"],
+     ["#Installation"],["Tension système max.","1 500 V DC"],["Fusible série max.","30 A"],["Classe de sécurité","Classe II"],["Normes","IEC 61215, IEC 61730, UL 61215, UL 61730"],["Garantie","12 ans produit · 30 ans puissance (−1 % la 1re année puis −0,4 %/an)"],["Conditionnement","36 pièces par palette"]],
+  t:{cap:"Gamme disponible (STC)", h:["Puissance","Voc","Vmp","Isc","Imp","Rendement"],
+     r:[["435 W","38,70 V","32,29 V","14,23 A","13,47 A","21,8 %"],["440 W","38,90 V","32,47 V","14,31 A","13,55 A","22,0 %"],["445 W","39,10 V","32,65 V","14,40 A","13,63 A","22,3 %"],["450 W","39,30 V","32,82 V","14,48 A","13,71 A","22,5 %"],["455 W","39,50 V","33,00 V","14,56 A","13,79 A","22,8 %"],["460 W","39,70 V","33,17 V","14,64 A","13,87 A","23,0 %"]], hi:5},
+  use:"Toitures résidentielles et commerciales, ombrières de parking, petites et moyennes installations." };
+
+SPECS["Panneau solaire monocristallin 420W"] = {
+  sub:"Module monocristallin demi-cellules (108 demi-cellules), cadre aluminium argenté : un format compact de 1,72 m, polyvalent pour les maisons et les kits solaires. Gamme 385 à 420 W.",
+  hl:[["Puissance","420 W"],["Rendement","21,5 %"],["Tension système","1 500 V DC"],["Garantie","12 ans produit · 25 ans puissance"]],
+  s:[["#Électrique (STC, 420 W)"],["Puissance max. (Pmax)","420 W (tolérance 0 / +5 W)"],["Tension à vide (Voc)","37,38 V"],["Tension au point max. (Vmp)","31,61 V"],["Courant de court-circuit (Isc)","13,89 A"],["Courant au point max. (Imp)","13,29 A"],["Rendement du module","21,5 %"],["Puissance en NMOT","317,9 W"],
+     ["#Températures"],["Coeff. de température Pmax","−0,35 %/°C"],["Coeff. de température Voc","−0,28 %/°C"],["Coeff. de température Isc","+0,05 %/°C"],["NMOT","45 ± 2 °C"],["Température de fonctionnement","−40 à +85 °C"],
+     ["#Mécanique"],["Cellules","108 demi-cellules monocristallines (6 × 18)"],["Verre","Trempé haute transparence 3,2 mm"],["Face arrière","Blanche"],["Cadre","Aluminium anodisé argenté"],["Boîte de jonction","IP68, 3 diodes"],["Câbles","4 mm², 280 mm (portrait)"],["Connecteurs","Compatibles MC4"],["Dimensions","1 722 × 1 134 × 30 mm"],["Poids","20,5 kg"],["Charge vent / neige","2 400 / 5 400 Pa"],
+     ["#Installation"],["Tension système max.","1 500 V DC"],["Fusible série max.","25 A"],["Garantie","12 ans produit · 25 ans puissance linéaire"],["Conditionnement","36 pièces par palette"]],
+  t:{cap:"Gamme disponible (STC)", h:["Puissance","Voc","Vmp","Isc","Imp","Rendement"],
+     r:[["385 W","36,33 V","30,56 V","13,24 A","12,60 A","19,7 %"],["390 W","36,48 V","30,71 V","13,33 A","12,70 A","20,0 %"],["395 W","36,63 V","30,86 V","13,42 A","12,80 A","20,2 %"],["400 W","36,78 V","31,01 V","13,52 A","12,90 A","20,5 %"],["405 W","36,93 V","31,16 V","13,61 A","13,00 A","20,7 %"],["410 W","37,08 V","31,31 V","13,70 A","13,09 A","21,0 %"],["415 W","37,23 V","31,46 V","13,80 A","13,19 A","21,3 %"],["420 W","37,38 V","31,61 V","13,89 A","13,29 A","21,5 %"]], hi:7},
+  use:"Maisons, toitures, kits solaires autonomes, pompage, petites installations commerciales." };
