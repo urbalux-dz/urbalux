@@ -2018,7 +2018,7 @@ const QT = {
    q_road:"Quel type de voie ?", res:"Rue / quartier", main:"Route principale / avenue", nat:"Route nationale / boulevard",
    q_len:"Longueur à éclairer ?", m:"m", q_lnrg:"Alimentation des luminaires ?", sol:"Solaire (sans réseau)", led:"Réseau électrique (LED)",
    next:"Suivant", prev:"Précédent",
-   r_title:"Votre estimation", r_kwc:"Puissance solaire", r_cons:"Consommation estimée", r_day:"par jour", r_pan:"Panneaux solaires", r_inv:"Onduleur", r_bat:"Batteries", r_prod:"Production", r_year:"par an", r_cov:"Couverture annuelle estimée", r_cov_h:"Production des panneaux sur l'année comparée à votre consommation annuelle. Ce n'est pas une autonomie : la nuit et par mauvais temps, les batteries ou le réseau prennent le relais.", bat_aut:"autonomie", bat_aut2:"à consommation moyenne", h:"h", r_area:"Surface nécessaire",
+   r_title:"Votre estimation", r_kwc:"Puissance solaire", r_cons:"Consommation estimée", r_day:"par jour", r_pan:"Panneaux solaires", r_inv:"Onduleur", r_bat:"Batteries", r_prod:"Production", r_year:"par an", r_cov:"Couverture annuelle estimée", r_cov_h:"Production des panneaux sur l'année comparée à votre consommation annuelle. Ce n'est pas une autonomie : la nuit et par mauvais temps, les batteries ou le réseau prennent le relais.", bat_aut:"autonomie", bat_aut2:"à consommation moyenne", h:"h", r_area:"Surface occupée", r_full:"Pour couvrir 100 % : {n} panneaux, {a}",
    inv_h:"hybride", inv_off:"Off Grid", inv_on:"réseau (autoconsommation)", mono:"monophasé", tri:"triphasé",
    bat_none:"Aucune (ajoutables plus tard)", bat_opt:"En option", bat_u:"stockage utile", bat_g:"batteries GEL 12 V 200 Ah",
    w_area:"Votre surface limite l'installation : elle couvre environ {c} % de votre consommation.", w_big:"Projet important : nous vous proposerons une étude sur mesure.", w_prof:"Sans montant de facture, nous avons pris un profil moyen pour ce type de site.",
@@ -2041,7 +2041,7 @@ const QT = {
    q_road:"ما نوع الطريق؟", res:"شارع فرعي / حي", main:"طريق رئيسي / شارع", nat:"طريق وطني / جادّة",
    q_len:"ما طول المسافة التي تريد إنارتها؟", m:"م", q_lnrg:"كيف تعمل المصابيح؟", sol:"بالطاقة الشمسية (دون كهرباء)", led:"بكهرباء الشبكة (LED)",
    next:"التالي", prev:"السابق",
-   r_title:"تقديرك", r_kwc:"القوة الشمسية", r_cons:"الاستهلاك التقديري", r_day:"في اليوم", r_pan:"الألواح الشمسية", r_inv:"المحوّل", r_bat:"البطاريات", r_prod:"الإنتاج", r_year:"في السنة", r_cov:"التغطية السنوية التقديرية", r_cov_h:"إنتاج الألواح على مدار السنة مقارنة باستهلاكك السنوي. هذه ليست استقلالية: في الليل وفي الطقس السيئ تتكفّل البطاريات أو الشبكة.", bat_aut:"استقلالية", bat_aut2:"بالاستهلاك المتوسط", h:"ساعة", r_area:"المساحة اللازمة",
+   r_title:"تقديرك", r_kwc:"القوة الشمسية", r_cons:"الاستهلاك التقديري", r_day:"في اليوم", r_pan:"الألواح الشمسية", r_inv:"المحوّل", r_bat:"البطاريات", r_prod:"الإنتاج", r_year:"في السنة", r_cov:"التغطية السنوية التقديرية", r_cov_h:"إنتاج الألواح على مدار السنة مقارنة باستهلاكك السنوي. هذه ليست استقلالية: في الليل وفي الطقس السيئ تتكفّل البطاريات أو الشبكة.", bat_aut:"استقلالية", bat_aut2:"بالاستهلاك المتوسط", h:"ساعة", r_area:"المساحة المشغولة", r_full:"لتغطية 100 %: عدد الألواح {n}، المساحة {a}",
    inv_h:"هجين", inv_off:"Off Grid", inv_on:"على الشبكة (استهلاك ذاتي)", mono:"أحادي الطور", tri:"ثلاثي الطور",
    bat_none:"بدون (يمكن إضافتها لاحقاً)", bat_opt:"اختياري", bat_u:"تخزين صافٍ", bat_g:"بطاريات GEL 12 V 200 Ah",
    w_area:"مساحتك محدودة: تغطي المنظومة تقريباً {c} % من استهلاكك.", w_big:"مشروع كبير: نقترح عليك دراسة خاصة.", w_prof:"في غياب مبلغ الفاتورة، اعتمدنا على استهلاك متوسط لهذا النوع من المواقع.",
@@ -2088,7 +2088,7 @@ function quizCompute(){
   const batMode = iso||Q.bat==="yes" ? "yes" : Q.bat==="no" ? "no" : "opt";
   const store = nb*QZ.bat.kwh*QZ.bat.dod*QZ.bat.eff;            // stockage réellement utilisable (batteries arrondies)
   const autH = Math.floor(store/(daily/24));                     // heures tenues à consommation moyenne
-  return {sun,daily,prof,n,nNeed,limited,kwc,prod,cov,invKw,iso,usable,store,autH,nb,batMode,area:nNeed*pm2,
+  return {sun,daily,prof,n,nNeed,limited,kwc,prod,cov,invKw,iso,usable,store,autH,nb,batMode,area:n*pm2,areaFull:nNeed*pm2,
     big: !invKw || kwc>50 || (batMode!=="no" && nb>32)};
 }
 function quizLight(){
@@ -2146,7 +2146,7 @@ function quizResult(){
     const batSub = R.batMode==="no" ? "" : `${R.batMode==="opt"?qt("bat_opt")+" · ":""}${qt("bat_u")} ${ltr("≈ "+fmt1(R.store)+" kWh")} · ${qt("bat_aut")} ${ltr("≈ "+R.autH)} ${qt("h")} ${qt("bat_aut2")}`;
     res = `<div class="c-kpis"><div class="c-kpi"><small>${qt("r_kwc")}</small><b>${ltr(fmt1(R.kwc)+" kWc")}</b></div><div class="c-kpi"><small>${qt("r_cov")}</small><b>${ltr("≈ "+R.cov+" %")}</b></div></div>
       <p class="c-kh">${qt("r_cov_h")}</p>
-      ${it("i-solar",qt("r_pan"),ltr(`${R.n} × ${QZ.panelW} W`),`${qt("r_area")} ${ltr("≈ "+fmt(R.area)+" m²")}`)}
+      ${it("i-solar",qt("r_pan"),ltr(`${R.n} × ${QZ.panelW} W`),`${qt("r_area")} ${ltr("≈ "+fmt(R.area)+" m²")}${R.limited?"<br>"+qt("r_full").replace("{n}",ltr(String(R.nNeed))).replace("{a}",ltr("≈\u00a0"+fmt(R.areaFull)+"\u00a0m²")):""}`)}
       ${it("i-inverter",qt("r_inv"),inv)}
       ${it("i-battery",qt("r_bat"),bat,batSub)}
       ${it("i-plug",qt("r_cons"),`${ltr("≈ "+fmt1(R.daily)+" kWh")} ${qt("r_day")}`,`${qt("r_prod")} ${ltr("≈ "+fmt(R.prod)+" kWh")} ${qt("r_year")}`)}
@@ -2182,6 +2182,7 @@ function quizSend(){
     else L.push(`- ${qt("k_bill")} : ${qt(Q.bill)}`,`- ${qt("k_bat")} : ${qt(Q.bat)}`);
     L.push(`- ${qt("k_area")} : ${Q.areaNA?qt("na"):ltr(Q.area+" m²")}`,`- ${qt("k_roof")} : ${qt(Q.roof)}`,"",qt("wa_est"),
       `- ${qt("r_kwc")} : ${ltr(fmt1(R.kwc)+" kWc ("+R.n+" × "+QZ.panelW+" W)")}`,
+      ...(R.limited?[`- ${qt("r_full").replace("{n}",ltr(String(R.nNeed))).replace("{a}",ltr("≈\u00a0"+fmt(R.areaFull)+"\u00a0m²"))}`]:[]),
       `- ${qt("r_inv")} : ${R.invKw?ltr(R.invKw+" kW"):qt("w_big")}`,
       `- ${qt("r_bat")} : ${R.batMode==="no"?qt("bat_none"):`${ltr("≈ "+R.nb+" × GEL 12 V 200 Ah")}${R.batMode==="opt"?" ("+qt("bat_opt")+")":""} · ${qt("bat_aut")} ${ltr("≈ "+R.autH)} ${qt("h")}`}`,
       `- ${qt("r_cons")} : ${ltr("≈ "+fmt1(R.daily)+" "+qt("k_day"))} · ${qt("r_cov")} : ${ltr("≈ "+R.cov+" %")}`);
