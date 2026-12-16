@@ -159,6 +159,7 @@ const CATALOG = [
 {"n": "Batterie GEL 12V 260Ah", "a": "بطارية GEL 12V 260Ah", "g": "batteries", "i": "equipement-31.jpg"},
 {"n": "Stabilisateur de tension mural 1000VA", "a": "مثبّت جهد حائطي 1000VA", "g": "stabilisateurs", "i": "stabilisateurs-01.jpg"},
 {"n": "Stabilisateur de tension mural 3000VA", "a": "مثبّت جهد حائطي 3000VA", "g": "stabilisateurs", "i": "stabilisateurs-02.jpg"},
+{"n": "Stabilisateur de tension mural 5000VA", "a": "مثبّت جهد حائطي 5000VA", "g": "stabilisateurs", "i": "stabilisateurs-10.jpg"},
 {"n": "Stabilisateur de tension mural 10000VA", "a": "مثبّت جهد حائطي 10000VA", "g": "stabilisateurs", "i": "stabilisateurs-03.jpg"},
 {"n": "Stabilisateur de tension servomoteur 10KVA", "a": "مثبّت جهد بمحرّك مؤازر 10KVA", "g": "stabilisateurs", "i": "stabilisateurs-04.jpg"},
 {"n": "Stabilisateur de tension servomoteur 15KVA", "a": "مثبّت جهد بمحرّك مؤازر 15KVA", "g": "stabilisateurs", "i": "stabilisateurs-05.jpg"},

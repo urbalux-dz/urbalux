@@ -715,6 +715,7 @@ SPECS["Radio solaire portable Bluetooth FM"] = {
     note:"Choisissez une capacité au moins 1,5 fois supérieure à la puissance totale des appareils (3 fois pour les moteurs et compresseurs au démarrage)." }; };
   mk("Stabilisateur de tension mural 1000VA",0);
   mk("Stabilisateur de tension mural 3000VA",2);
+  mk("Stabilisateur de tension mural 5000VA",3);
   mk("Stabilisateur de tension mural 10000VA",5);
 })();
 
