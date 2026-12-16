@@ -1,0 +1,15 @@
+{
+  "name": "urbalux-tools",
+  "version": "1.0.0",
+  "description": "Outils de génération (guide, catalogue PDF)",
+  "scripts": {
+    "catalogue": "node build-catalogue.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "private": true
+}
