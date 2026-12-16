@@ -230,9 +230,9 @@ SPECS["Batterie GEL 12V 80Ah"] = {
 SPECS["Batterie GEL 12V 150Ah"] = {
   sub:"Batterie GEL hybride 12 V 150 Ah sans entretien, grande capacité pour le stockage solaire et les installations de secours.",
   hl:[["Tension","12 V"],["Capacité","150 Ah (C10)"],["Poids","≈ 43,6 kg"],["Stockage","9 mois sans recharge"]],
-  s:[["#Électrique"],["Tension nominale","12 V"],["Capacité nominale","150 Ah (décharge 10 h, 1,80 V/élément, 25 °C)"],["Capacités de référence","C20 154,6 Ah · C10 150 Ah · C5 127,5 Ah · C3 110,7 Ah · C1 89,6 Ah"],["Résistance interne","≈ 3,7 mΩ"],["Courant de décharge max.","1 500 A (5 s)"],["Courant de charge initial max.","45 A (usage cyclique)"],["Tension de charge (cyclage)","14,4 – 15,0 V à 25 °C (−30 mV/°C)"],["Tension de floating","13,5 – 13,8 V à 25 °C (−20 mV/°C)"],["Capacité selon température","40 °C : 103 % · 25 °C : 100 % · 0 °C : 86 %"],
+  s:[["#Électrique"],["Tension nominale","12 V"],["Capacité nominale","150 Ah (décharge 10 h, 1,80 V/élément, 25 °C)"],["Capacités de référence","C20 154,6 Ah · C10 150 Ah · C5 127,5 Ah · C3 110,7 Ah · C1 85,4 Ah"],["Résistance interne","≈ 3,5 mΩ"],["Courant de décharge max.","1 500 A (5 s)"],["Courant de charge initial max.","37,5 A (cyclage et floating)"],["Tension de charge (cyclage)","14,4 – 15,0 V à 25 °C (−30 mV/°C)"],["Tension de floating","13,5 – 13,8 V à 25 °C (−20 mV/°C)"],["Capacité selon température","40 °C : 103 % · 25 °C : 100 % · 0 °C : 86 %"],
      ["#Mécanique"],["Technologie","GEL hybride, plomb étanche VRLA, sans entretien"],["Dimensions","483 × 170 × 238,5 mm"],["Poids","≈ 43,6 kg"],["Bornes","T11 (M8)"],["Bac","ABS"],
-     ["#Environnement"],["Température de fonctionnement","Décharge −15 à +50 °C · charge 0 à +40 °C"],["Stockage","Jusqu'à 9 mois à 25 °C avant recharge d'entretien"]],
+     ["#Environnement"],["Température de fonctionnement","Décharge −20 à +55 °C · charge 0 à +40 °C"],["Autodécharge","≤ 3 % par mois"],["Stockage","Jusqu'à 9 mois à 25 °C avant recharge d'entretien"],["Normes","IEC 60896 · Eurobat « Long Life » · UL · CE"]],
   use:"Stockage d'énergie solaire, onduleurs et UPS, alimentation de secours, télécoms, signalisation, alarme et sécurité." };
 
 /* ---------- Régulateur PWM ---------- */
@@ -254,3 +254,129 @@ SPECS["Variateur de pompe 4KW / 5.5KW"] = {
   s:[["#Électrique"],["Puissance moteur",["4 kW","5,5 kW"]],["Puissance apparente",["6,2 kVA","9,2 kVA"]],["Courant de sortie nominal",["9,5 A","14 A"]],["Tension de sortie","Triphasé 380 V"],["Fréquence","50 / 60 Hz (plage 47 – 63 Hz)"],["Pertes en veille","9 W"],["Classe d'efficacité","IE2"],
      ["#Environnement"],["Température max. de fonctionnement","50 °C (déclassement de 1 % par °C au-delà de 40 °C)"]],
   use:"Pompage solaire immergé ou de surface : forages, irrigation agricole, alimentation en eau." };
+
+/* ---------- Onduleur hybride 3 / 5,2 kW (MPPT 450 V) ---------- */
+SPECS["Onduleur hybride 3KW / 5.2KW MPPT 450V"] = {
+  sub:"Onduleur-chargeur hybride à onde sinusoïdale pure avec régulateur solaire MPPT intégré. Fonctionne avec ou sans batterie, entrée photovoltaïque jusqu'à 450 V.",
+  v:["3 kW","5,2 kW"],
+  hl:[["Puissance","3 / 5,2 kW"],["Batterie","24 / 48 V"],["Tension PV max.","450 V DC"],["Charge solaire","80 A MPPT"]],
+  s:[["#Sortie onduleur"],["Puissance nominale",["3 000 VA / 3 000 W","5 200 VA / 5 200 W"]],["Puissance de pointe",["6 000 W","10 400 W"]],["Forme d'onde","Sinusoïdale pure"],["Tension de sortie (mode batterie)","230 V AC ± 5 % (réglable)"],["Rendement max.","93 %"],["Temps de transfert","10 ms (ordinateurs, UPS) · 20 ms (appareils domestiques)"],
+     ["#Entrée réseau / groupe"],["Tension","230 V AC"],["Plage de tension sélectionnable","170 – 280 V AC (UPS) · 90 – 280 V AC (appareils domestiques)"],["Fréquence","50 / 60 Hz (détection automatique)"],
+     ["#Batterie"],["Tension nominale",["24 V DC","48 V DC"]],["Tension de floating",["27,4 V","54,8 V"]],["Protection de surcharge",["30 V","60 V"]],
+     ["#Chargeur solaire et réseau"],["Tension PV max. (circuit ouvert)","450 V DC"],["Plage de tension MPPT","150 – 430 V DC"],["Courant PV max.","18 A"],["Courant de charge solaire max.","80 A"],["Courant de charge réseau max.","60 A"],["Courant de charge max. (total)","80 A"],
+     ["#Fonctions"],["Fonctionnement sans batterie","Oui"],["Démarrage à froid","Oui"],["Réglages","Écran LCD : modes de fonctionnement, courant et tension de charge"],["Communication","USB, RS485 · Wi-Fi en option"],["Protections","Surcharge, court-circuit, décharge profonde de la batterie"],
+     ["#Mécanique"],["Dimensions (L × H × P)",["272 × 355 × 100 mm","295 × 528 × 121 mm"]],["Poids net",["11 kg","14 kg"]],["Température de fonctionnement","0 à +50 °C"],["Température de stockage","−15 à +60 °C"],["Humidité","5 à 95 % sans condensation"]],
+  note:"Avec une entrée PV jusqu'à 450 V, les panneaux se branchent en série : vérifier la tension à vide totale de la chaîne, surtout par temps froid.",
+  use:"Maisons, commerces, fermes et sites isolés ; secours en cas de coupure ; installations solaires avec ou sans batterie." };
+
+/* ---------- Régulateur PWM compact avec USB ---------- */
+SPECS["Régulateur de charge PWM 10A / 20A / 30A + USB"] = {
+  sub:"Régulateur de charge solaire PWM compact et économique, avec voyants LED d'état de la batterie, boutons de réglage et port USB 5 V.",
+  v:["10 A","20 A","30 A"],
+  hl:[["Tension système","12 / 24 V auto"],["Courant","10 / 20 / 30 A"],["Tension PV max.","50 V"],["Sortie USB","5 V / 1,2 A"]],
+  s:[["#Électrique"],["Courant de charge / décharge",["10 A","20 A","30 A"]],["Tension système","12 / 24 V (détection automatique)"],["Plage de tension batterie","8 – 32 V"],["Tension PV max. (circuit ouvert)","50 V"],["Type de charge","PWM série"],["Types de batterie","Étanche (défaut), GEL, ouverte"],["Charge d'égalisation","Étanche 14,6 V · ouverte 14,8 V"],["Charge boost","GEL 14,2 V · étanche 14,4 V · ouverte 14,6 V"],["Charge floating","13,8 V"],["Reconnexion basse tension","12,6 V"],["Déconnexion basse tension","11,1 V"],["Compensation de température","−5 mV/°C/2 V"],["Sortie USB","5 V DC / 1,2 A"],["Autoconsommation","≤ 5 mA (12 V) · ≤ 7 mA (24 V)"],["Masse","Positif commun"],
+     ["#Protections"],["Protections électroniques","Protections électroniques étendues, compensation de température de la batterie"],
+     ["#Mécanique"],["Dimensions",["120,3 × 67 × 21,8 mm","148 × 85,6 × 34,8 mm","148 × 106,8 × 43,7 mm"]],["Poids",["0,10 kg","0,18 kg","0,29 kg"]],["Indice de protection","IP20"],["Température de fonctionnement","−35 à +50 °C"],["Humidité","≤ 95 % sans condensation"]],
+  note:"Valeurs de tension données pour un système 12 V ; à multiplier par 2 en 24 V.",
+  use:"Kits solaires domestiques, éclairage solaire, camping-cars et bateaux, petits systèmes autonomes." };
+
+/* ---------- Batteries GEL grande capacité ---------- */
+SPECS["Batterie GEL 12V 200Ah"] = {
+  sub:"Batterie GEL hybride 12 V 200 Ah sans entretien, longue durée de vie, pour le stockage solaire et les installations de secours.",
+  hl:[["Tension","12 V"],["Capacité","200 Ah (C10)"],["Poids","≈ 60,3 kg"],["Stockage","9 mois sans recharge"]],
+  s:[["#Électrique"],["Tension nominale","12 V"],["Capacité nominale","200 Ah (décharge 10 h, 1,80 V/élément, 25 °C)"],["Capacités de référence","C20 206 Ah · C10 200 Ah · C5 170 Ah · C3 147,6 Ah · C1 113,9 Ah"],["Résistance interne","≈ 3,2 mΩ"],["Courant de décharge max.","2 000 A (5 s)"],["Courant de charge initial max.","50 A (cyclage et floating)"],["Tension de charge (cyclage)","14,4 – 15,0 V à 25 °C (−30 mV/°C)"],["Tension de floating","13,5 – 13,8 V à 25 °C (−20 mV/°C)"],["Capacité selon température","40 °C : 103 % · 25 °C : 100 % · 0 °C : 86 %"],
+     ["#Mécanique"],["Technologie","GEL hybride, plomb étanche VRLA, sans entretien"],["Dimensions","522 × 240 × 218 mm (hauteur totale 224 mm)"],["Poids","≈ 60,3 kg"],["Bornes","M8"],["Bac","ABS"],
+     ["#Environnement"],["Température de fonctionnement","Décharge −20 à +55 °C · charge 0 à +40 °C"],["Autodécharge","≤ 3 % par mois"],["Stockage","Jusqu'à 9 mois à 25 °C avant recharge d'entretien"],["Normes","IEC 60896 · Eurobat « Long Life » · UL · CE"]],
+  use:"Stockage d'énergie solaire et éolienne, onduleurs et UPS, télécoms, alimentation de secours." };
+
+(() => {
+  const mk = (name, x) => { SPECS[name] = {
+    sub:"Batterie GEL 12 V "+x.c+" Ah étanche et sans entretien, conçue pour les conditions climatiques difficiles. Bonne acceptation de charge, en floating comme en cyclage.",
+    hl:[["Tension","12 V"],["Capacité",x.c+" Ah (C20)"],["Poids","≈ "+x.kg+" kg"],["Durée de vie","15 ans (floating)"]],
+    s:[["#Électrique"],["Tension nominale","12 V (6 éléments)"],["Capacité nominale",x.c+" Ah (décharge 20 h, 25 °C)"],["Capacités de référence",x.ref],["Résistance interne","≈ "+x.r+" mΩ (pleine charge, 25 °C)"],["Courant de décharge max.",x.imax+" (5 s)"],["Courant de charge initial max.",x.ich+" A"],["Tension de charge (cyclage)","14,5 – 14,9 V à 25 °C"],["Tension de floating","13,6 – 13,8 V à 25 °C"],["Capacité selon température","40 °C : 102 % · 25 °C : 100 % · 0 °C : 85 % · −15 °C : 65 %"],["Capacité restante après stockage","3 mois : 91 % · 6 mois : 82 % · 12 mois : 64 %"],
+       ["#Mécanique"],["Technologie","GEL, plomb étanche VRLA, sans entretien"],["Dimensions",x.dim],["Poids","≈ "+x.kg+" kg"],["Bornes","M8, cuivre"],["Bac","ABS UL94-HB (UL94-V0 ignifugé en option)"],
+       ["#Environnement"],["Durée de vie","15 ans en floating à 25 °C"]],
+    use:"Stockage solaire et éolien, onduleurs et UPS, télécoms, alarme et sécurité incendie, équipement médical, marine." }; };
+  mk("Batterie GEL 12V 150Ah (modèle 2)", {c:150,kg:38,r:"3,8",imax:"1 200 A",ich:45,dim:"484 × 171 × 241 mm",ref:"C20 150 Ah · C5 125 Ah · C3 105 Ah · C1 50 Ah"});
+  mk("Batterie GEL 12V 200Ah (modèle 2)", {c:200,kg:52,r:"3,5",imax:"1 600 A",ich:60,dim:"522 × 240 × 216 mm (hauteur totale 236 mm)",ref:"C20 200 Ah · C5 150 Ah · C3 120 Ah · C1 60 Ah"});
+})();
+
+SPECS["Batterie GEL 12V 260Ah"] = {
+  sub:"Batterie GEL 12 V 260 Ah de très grande capacité, étanche et sans entretien, 10 ans de durée de vie en floating.",
+  hl:[["Tension","12 V"],["Capacité","260 Ah (C20)"],["Poids","≈ 65 kg"],["Durée de vie","10 ans (floating)"]],
+  s:[["#Électrique"],["Tension nominale","12 V (6 éléments)"],["Capacité nominale","260 Ah (décharge 20 h, 1,80 V/élément, 25 °C)"],["Résistance interne","≈ 3,5 mΩ"],["Courant de décharge max.","2 600 A (5 s)"],["Courant de charge max. recommandé","78 A"],["Tension de floating","13,6 – 13,8 V à 25 °C"],["Tension de charge (cyclage / égalisation)","14,6 – 14,8 V à 25 °C"],["Capacité selon température","40 °C : 104 % · 25 °C : 100 % · 0 °C : 83 % · −20 °C : 50 %"],["Autodécharge","< 3 % par mois à 25 °C"],
+     ["#Mécanique"],["Technologie","GEL, plomb étanche VRLA, sans entretien"],["Dimensions","520 × 268 × 220 mm"],["Poids","≈ 65 kg (± 1,5 %)"],["Bornes","F14"],["Bac","ABS UL94-HB (UL94-V0 en option)"],
+     ["#Environnement"],["Température de fonctionnement","Décharge −20 à +60 °C · charge 0 à +50 °C"],["Stockage","Plus de 6 mois à 25 °C ; recharger avant utilisation"],["Durée de vie","10 ans en floating"],["Normes","IEC, JIS, BS · UL"]],
+  use:"Grandes installations solaires, onduleurs et UPS, éclairage de secours, équipement médical, alarme et sécurité." };
+
+/* ---------- Connecteurs MC4 ---------- */
+SPECS["Connecteur MC4 simple M/F"] = {
+  sub:"Paire de connecteurs solaires MC4 mâle / femelle à sertir, étanches, pour câbles photovoltaïques de 2,5 à 6 mm².",
+  hl:[["Tension","1 000 / 1 500 V DC"],["Courant","30 – 45 A"],["Étanchéité","IP67"],["Câble","2,5 – 6 mm²"]],
+  s:[["#Électrique"],["Tension assignée","1 000 V DC ou 1 500 V DC selon version"],["Courant assigné","30 A (2,5 – 6 mm²) · 45 A (4 – 6 mm²)"],["Tension d'essai","6 000 V (50 Hz, 1 min)"],["Catégorie de surtension / pollution","CAT III / 2"],["Résistance de contact","≤ 1 mΩ"],["Classe de sécurité","II"],
+     ["#Mécanique"],["Section de câble","2,5 / 4 / 6 mm² (AWG 14 / 12 / 10)"],["Diamètre extérieur du câble","4,5 – 8,5 mm"],["Raccordement","Sertissage"],["Contacts","Cuivre étamé"],["Isolant","PPO"],["Indice de protection","IP2X (débranché) · IP67 (branché)"],["Tenue au feu","UL94-V0"],["Force d'insertion / de retrait","≤ 50 N / ≥ 50 N"],["Température de fonctionnement","−40 à +125 °C"]],
+  use:"Raccordement des panneaux solaires entre eux et vers le régulateur ou l'onduleur." };
+
+SPECS["Connecteur MC4 en Y"] = {
+  sub:"Connecteurs de dérivation MC4 en Y pour mettre en parallèle des chaînes de panneaux solaires. Fournis par paire : 2 mâles → 1 femelle et 2 femelles → 1 mâle.",
+  hl:[["Tension","1 000 V DC"],["Courant","30 A"],["Étanchéité","IP67"],["Dérivations","2 à 5 entrées"]],
+  s:[["#Électrique"],["Tension assignée","1 000 V DC"],["Courant assigné","30 A"],["Tension d'essai","6 000 V (50 Hz, 1 min)"],["Catégorie de surtension / pollution","CAT III / 2"],["Résistance de contact","≤ 1 mΩ"],["Classe de sécurité","II"],
+     ["#Mécanique"],["Types disponibles","2 → 1, 3 → 1, 4 → 1, 5 → 1"],["Contacts","Cuivre étamé"],["Isolant","PA / PPO"],["Indice de protection","IP2X (débranché) · IP67 (branché)"],["Tenue au feu","UL94-V0"],["Force d'insertion / de retrait","≤ 50 N / ≥ 50 N"],["Température de fonctionnement","−40 à +110 °C"]],
+  use:"Mise en parallèle de plusieurs chaînes de panneaux vers une seule entrée du régulateur ou de l'onduleur." };
+
+/* ---------- Fusibles PV 10 × 38 et porte-fusibles ---------- */
+(() => {
+  const s = [["#Électrique"],["Tension assignée","1 000 V DC"],["Calibres disponibles","1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 32 A"],["Pouvoir de coupure","20 kA"],["Classe","gPV (protection photovoltaïque)"],["Puissance dissipée max.","3,5 W"],["Normes","IEC 60269-1 · UL 248-1"],
+     ["#Installation"],["Format de fusible","10 × 38 mm"],["Nombre de pôles","1P"],["Section de raccordement","2,5 – 10 mm²"],["Montage","Rail DIN"],["Dimensions du porte-fusible","18 × 60 × 78 mm"],["Poids","Fusible 11 g · porte-fusible 70 g"],["Indice de protection","IP20"],["Température de fonctionnement","−30 à +70 °C"],["Altitude","≤ 2 000 m"],["Humidité","≤ 95 %"]];
+  const use = "Protection de chaque chaîne de panneaux contre les surintensités et les courants inverses (défaut sur une chaîne en parallèle).";
+  SPECS["Fusible DC 10x38 6A"] = { sub:"Fusible photovoltaïque gPV 10 × 38 mm, 1 000 V DC, conçu pour couper les faibles surintensités des chaînes de panneaux.",
+    hl:[["Calibre","6 A (gamme 1 – 32 A)"],["Tension","1 000 V DC"],["Pouvoir de coupure","20 kA"],["Format","10 × 38 mm"]], s, use };
+  const holder = { sub:"Porte-fusible modulaire sur rail DIN pour fusibles photovoltaïques 10 × 38 mm, 1 000 V DC.",
+    hl:[["Fusibles","10 × 38 mm"],["Tension","1 000 V DC"],["Calibres","1 – 32 A"],["Montage","Rail DIN"]], s, use };
+  SPECS["Porte-fusible 10x38"] = holder; SPECS["Porte-fusible DC"] = holder;
+})();
+
+/* ---------- Disjoncteurs DC jusqu'à 63 A ---------- */
+(() => {
+  const P = {"1P":[18,"0,12"],"2P":[36,"0,24"],"3P":[54,"0,36"],"4P":[72,"0,48"]};
+  const mk = (name, pole, cal) => { SPECS[name] = {
+    sub:"Disjoncteur miniature DC magnéto-thermique, courbe C, pour la protection des circuits photovoltaïques et batteries.",
+    hl:[["Calibre",cal||"1 – 63 A"],["Pôles",pole],["Pouvoir de coupure","6 kA"],["Courbe","C"]],
+    s:[["#Électrique"],["Calibres disponibles","1 – 63 A"],["Tension d'emploi","12 – 1 000 V DC (selon nombre de pôles en série)"],["Tension d'isolement","1 200 V DC"],["Tension de choc","4 kV"],["Pouvoir de coupure ultime (Icu)","6 kA"],["Pouvoir de coupure de service (Ics)","75 % de Icu"],["Courbe de déclenchement","C"],["Déclenchement","Magnéto-thermique"],["Options","Déclencheur à émission, à manque de tension, contacts auxiliaire et d'alarme"],
+       ["#Installation"],["Nombre de pôles",pole],["Section de câble","1 – 25 mm² (≤ 32 A) · 10 – 35 mm² (≥ 40 A)"],["Dimensions (L × H × P)",P[pole][0]+" × 78 × 71 mm"],["Poids","≈ "+P[pole][1]+" kg"],["Montage","Rail DIN"],["Température ambiante","−20 à +40 °C"],["Altitude","≤ 2 000 m"],["Humidité","≤ 95 %"],["Catégorie d'installation","III"]],
+    use:"Protection des liaisons panneaux – régulateur, régulateur – batterie et batterie – onduleur." }; };
+  mk("Disjoncteur DC 1P","1P"); mk("Disjoncteur DC 2P","2P"); mk("Disjoncteur DC 2P double","2P"); mk("Disjoncteur DC 4P 25A","4P","25 A");
+})();
+
+SPECS["Disjoncteur DC haute intensité 63A – 125A"] = {
+  sub:"Disjoncteur DC à fort pouvoir de coupure pour installations photovoltaïques, calibres de 63 à 125 A, jusqu'à 1 000 V DC.",
+  v:["1P","2P","3P","4P"],
+  hl:[["Calibres","63 – 125 A"],["Tension","jusqu'à 1 000 V DC"],["Pouvoir de coupure","10 kA"],["Norme","IEC/EN 60947-2"]],
+  s:[["#Électrique"],["Calibres disponibles","63, 80, 100, 125 A"],["Tension assignée",["250 V DC","550 / 800 V DC","750 V DC","1 000 V DC"]],["Pouvoir de coupure ultime (Icu)","10 kA"],["Pouvoir de coupure de service (Ics)","10 kA (63 – 100 A) · 7,5 kA (125 A)"],["Déclenchement","Thermique (1,3 In) et magnétique (8 – 12 In)"],["Endurance mécanique","20 000 manœuvres"],["Endurance électrique","20 000 manœuvres (1 000 pour 125 A)"],
+     ["#Mécanique"],["Largeur",["27 mm","54 mm","81 mm","108 mm"]],["Poids",["150 g","300 g","460 g","620 g"]],["Montage","Rail DIN"]],
+  note:"Calibre donné à 30 °C : à 40 °C le courant admissible baisse d'environ 8 % (63 A → 57,7 A ; 125 A → 116 A).",
+  use:"Protection des liaisons batterie – onduleur et des circuits DC de forte puissance." };
+
+/* ---------- Parafoudres DC type 2 ---------- */
+(() => {
+  const mk = (name, pole, U, up, w, kg) => { SPECS[name] = {
+    sub:"Parafoudre DC type 2 pour installations photovoltaïques : protège régulateurs et onduleurs contre les surtensions dues à la foudre. Modules débrochables avec voyant de défaut.",
+    v:U,
+    hl:[["Type","2 (classe II)"],["Courant max.","40 kA"],["Tension",U.join(" / ")+" DC"],["Pôles",pole]],
+    s:[["#Électrique"],["Norme","EN 50539-11"],["Tension max. de service (Uc)",U.map(x=>x+" DC")],["Niveau de protection (Up)",up],["Courant nominal de décharge (In 8/20 µs)","20 kA"],["Courant max. de décharge (Imax 8/20 µs)","40 kA"],["Signalisation","Voyant de défaut ; contact à distance 250 V AC / 30 V DC, 1 A (selon modèle)"],
+       ["#Installation"],["Nombre de pôles",pole],["Section de câble","Rigide 4 – 25 mm² · souple 4 – 16 mm²"],["Bornes","M5, couple de serrage 3,5 Nm"],["Dimensions (L × H × P)",w+" × 90 × 67,6 mm"],["Poids","≈ "+kg+" kg"],["Montage","Rail DIN 35 mm"],["Indice de protection","IP40 (face avant) · IP20 (bornes)"],["Température de fonctionnement","−30 à +70 °C"],["Humidité","30 à 90 %"],["Altitude","≤ 2 000 m"]],
+    use:"À installer en parallèle aux deux extrémités de la ligne DC : côté panneaux et côté régulateur ou onduleur, surtout pour les liaisons longues ou extérieures." }; };
+  mk("Parafoudre DC 2P","2P",["600 V","800 V"],["2,0 kV","2,5 kV"],36,"0,24");
+  mk("Parafoudre DC 3P","3P",["1 000 V","1 500 V"],["3,8 kV","5,3 kV"],54,"0,36");
+})();
+
+/* ---------- Interrupteur-sectionneur DC cadenassable ---------- */
+SPECS["Interrupteur-sectionneur DC 32A 1500V cadenassable"] = {
+  sub:"Interrupteur-sectionneur DC rotatif sur rail DIN pour isoler en sécurité les chaînes de panneaux avant toute intervention. Poignée cadenassable en position OFF, coupure rapide indépendante de l'opérateur.",
+  hl:[["Courant","32 A"],["Tension","jusqu'à 1 500 V DC"],["Pôles","2 ou 4"],["Verrouillage","Cadenassable"]],
+  s:[["#Électrique"],["Norme","IEC 60947-3, catégories DC-PV1 / DC-PV2"],["Tension d'isolement (Ui)","1 500 V"],["Courant thermique (Ith)","32 A"],["Tension de choc (Uimp)","8 000 V"],["Courant de courte durée (1 s)","1 000 A (2 et 4 pôles) · 1 700 A (4 pôles en série)"],["Pouvoir de fermeture en court-circuit","1 000 A (2 et 4 pôles) · 1 700 A (4 pôles en série)"],["Courant conditionnel de court-circuit","5 000 A"],["Fusible max. associé","gL 80 A"],["Endurance mécanique","10 000 manœuvres"],["Distance entre contacts","8 mm par pôle"],
+     ["#Installation"],["Nombre de pôles","2 ou 4"],["Montage","Rail DIN 35 mm"],["Indice de protection (axe)","IP20"],["Température de fonctionnement","−25 à +70 °C (pleine performance)"],["Température de stockage","−40 à +70 °C"],["Degré de pollution","2"],["Catégorie de surtension","I à III"],["Certification","TÜV"]],
+  t:{cap:"Courant assigné selon la tension (DC-21B)", h:["Câblage","500 – 700 V","800 V","900 V","1 000 V","1 200 V","1 500 V"],
+     r:[["2 pôles, 1 chaîne","32 A","32 A","23 A","16 A","13 A","7 A"],["4 pôles en série, 1 chaîne","58 A","45 A","23 A","16 A","13 A","7 A"],["4 pôles, 2 chaînes","32 A","32 A","23 A","16 A","13 A","7 A"],["4 pôles en série-parallèle, 1 chaîne","32 A","32 A","32 A","32 A","32 A","23 A"]]},
+  note:"Les valeurs à 1 200 et 1 500 V concernent la version 1 500 V ; la version 1 000 V s'arrête à 1 000 V.",
+  use:"Coffrets DC photovoltaïques : isolement des chaînes de panneaux en amont du régulateur ou de l'onduleur." };
