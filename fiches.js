@@ -83,6 +83,15 @@ SPECS["Luminaire solaire intégré 80W"] = {
      ["#Installation"],["Hauteur d'installation","7 à 9 m"],["Distance entre 2 poteaux","15 m"],["Dimensions","1 370 × 380 × 85 mm"],["Matériaux","Aluminium / verre"],["Indice d'étanchéité","IP65"]],
   use:"Routes et voiries, parkings, zones industrielles, lotissements, espaces publics et parcs." };
 
+SPECS["Luminaire solaire All-in-One 120W"] = {
+  sub:"Luminaire solaire tout-en-un de 120 W à 20 puces LED avec lentilles : panneau monocristallin de 120 W intégré, grande batterie LiFePO4 de 806 Wh et contrôleur intelligent qui adapte l'éclairage à la météo.",
+  hl:[["Flux lumineux","16 000 lm"],["Batterie","LiFePO4 806 Wh"],["Autonomie","5 à 7 jours de pluie"],["Étanchéité","IP65"]],
+  s:[["#Optique"],["Puissance","120 W"],["Source lumineuse","20 puces LED haute efficacité, lentilles optiques"],["Flux lumineux","16 000 lm"],["Efficacité lumineuse","≈ 133 lm/W"],["Angle d'éclairage","150° × 70°"],["Température de couleur","3 000 à 7 500 K (au choix)"],["Indice de rendu des couleurs","Ra ≥ 70"],["Durée de vie des LED","50 000 h"],
+     ["#Alimentation solaire"],["Panneau solaire","120 W / 18 V monocristallin intégré (rendement 19 à 22 %)"],["Batterie","Lithium LiFePO4 806 Wh (252 Ah), plus de 2 000 cycles"],["Autonomie","5 à 7 jours de pluie"],["Indicateur","Voyants de niveau de charge de la batterie"],
+     ["#Commande"],["Contrôleur","Intelligent : puissance d'éclairage adaptée à la météo, modes programmables"],["Détecteur de présence","Radar hyperfréquence (option)"],["Protections","Double protection charge / décharge (matérielle et logicielle), équilibrage des cellules"],
+     ["#Installation"],["Hauteur de montage","8 à 10 m"],["Espacement","20 à 40 m"],["Diamètre du mât","76 mm"],["Dimensions","1 666 × 426 × 42 mm"],["Indice de protection","IP65"],["Température de fonctionnement","−20 à +60 °C (charge au-dessus de 0 °C)"],["Conception","Modulaire : batterie et LED remplaçables, sans câblage"]],
+  use:"Routes, avenues, voies communales, parkings, zones industrielles, cités et lotissements." };
+
 SPECS["Luminaire solaire All-in-One 150W"] = {
   sub:"Luminaire solaire tout-en-un à 3 modules LED, panneau solaire au dos, batterie lithium LiFePO4, sans câblage.",
   hl:[["Flux lumineux","≈ 15 000 lm"],["Autonomie","20 à 24 h"],["Étanchéité","IP65"],["Garantie","2 ans"]],
