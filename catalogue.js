@@ -36,6 +36,13 @@ const GROUPS = [
   "cover": "equipement-07.jpg"
  },
  {
+  "id": "stabilisateurs",
+  "d": "energie",
+  "fr": "Stabilisateurs de tension",
+  "ar": "مثبّتات الجهد الكهربائي",
+  "cover": "stabilisateurs-04.jpg"
+ },
+ {
   "id": "accessoires",
   "d": "energie",
   "fr": "Câbles & accessoires DC / AC",
@@ -118,6 +125,7 @@ const CATALOG = [
 {"n": "Onduleur solaire hybride", "a": "محوّل شمسي هجين", "g": "onduleurs", "i": "equipement-01.jpg"},
 {"n": "Onduleur hybride triphasé 15KW – 30KW 380V", "a": "محوّل هجين ثلاثي الطور 15KW – 30KW 380V", "g": "onduleurs", "i": "equipement-02.jpg"},
 {"n": "Onduleur hybride 3KW / 5.2KW MPPT 450V", "a": "محوّل هجين 3KW / 5.2KW MPPT 450V", "g": "onduleurs", "i": "equipement-26.jpg"},
+{"n": "Onduleur hybride 3KVA 24V / 5KVA 48V MPPT 500V", "a": "محوّل هجين 3KVA 24V / 5KVA 48V MPPT 500V", "g": "onduleurs", "i": "equipement-37.jpg"},
 {"n": "Onduleur hybride monophasé 8KW – 12KW", "a": "محوّل هجين أحادي الطور 8KW – 12KW", "g": "onduleurs", "i": "equipement-34.jpg"},
 {"n": "Onduleur off-grid 3.5KW / 5.5KW MPPT 500V", "a": "محوّل منفصل عن الشبكة (Off-Grid) 3.5KW / 5.5KW MPPT 500V", "g": "onduleurs", "i": "equipement-33.jpg"},
 {"n": "Onduleur réseau (On-Grid) triphasé 4KW – 6KW", "a": "محوّل مربوط بالشبكة (On-Grid) ثلاثي الطور 4KW – 6KW", "g": "onduleurs", "i": "equipement-35.jpg"},
@@ -149,6 +157,15 @@ const CATALOG = [
 {"n": "Batterie GEL 12V 200Ah", "a": "بطارية GEL 12V 200Ah", "g": "batteries", "i": "equipement-28.jpg"},
 {"n": "Batterie GEL 12V 200Ah (modèle 2)", "a": "بطارية GEL 12V 200Ah (طراز 2)", "g": "batteries", "i": "equipement-29.jpg"},
 {"n": "Batterie GEL 12V 260Ah", "a": "بطارية GEL 12V 260Ah", "g": "batteries", "i": "equipement-31.jpg"},
+{"n": "Stabilisateur de tension mural 1000VA", "a": "مثبّت جهد حائطي 1000VA", "g": "stabilisateurs", "i": "stabilisateurs-01.jpg"},
+{"n": "Stabilisateur de tension mural 3000VA", "a": "مثبّت جهد حائطي 3000VA", "g": "stabilisateurs", "i": "stabilisateurs-02.jpg"},
+{"n": "Stabilisateur de tension mural 10000VA", "a": "مثبّت جهد حائطي 10000VA", "g": "stabilisateurs", "i": "stabilisateurs-03.jpg"},
+{"n": "Stabilisateur de tension servomoteur 10KVA", "a": "مثبّت جهد بمحرّك مؤازر 10KVA", "g": "stabilisateurs", "i": "stabilisateurs-04.jpg"},
+{"n": "Stabilisateur de tension servomoteur 15KVA", "a": "مثبّت جهد بمحرّك مؤازر 15KVA", "g": "stabilisateurs", "i": "stabilisateurs-05.jpg"},
+{"n": "Stabilisateur de tension triphasé 10KVA", "a": "مثبّت جهد ثلاثي الطور 10KVA", "g": "stabilisateurs", "i": "stabilisateurs-06.jpg"},
+{"n": "Stabilisateur de tension triphasé 15KVA", "a": "مثبّت جهد ثلاثي الطور 15KVA", "g": "stabilisateurs", "i": "stabilisateurs-07.jpg"},
+{"n": "Stabilisateur de tension triphasé 30KVA", "a": "مثبّت جهد ثلاثي الطور 30KVA", "g": "stabilisateurs", "i": "stabilisateurs-08.jpg"},
+{"n": "Stabilisateur de tension triphasé 60KVA", "a": "مثبّت جهد ثلاثي الطور 60KVA", "g": "stabilisateurs", "i": "stabilisateurs-09.jpg"},
 {"n": "Câble solaire rouge", "a": "كابل شمسي أحمر", "g": "accessoires", "i": "equipement-24.jpg"},
 {"n": "Câble solaire noir", "a": "كابل شمسي أسود", "g": "accessoires", "i": "equipement-25.jpg"},
 {"n": "Panneau solaire monocristallin PERC 565W", "a": "لوح شمسي أحادي التبلور PERC 565W", "g": "panneaux", "i": "panneaux-01.jpg"},

@@ -694,3 +694,79 @@ SPECS["Radio solaire portable Bluetooth FM"] = {
      ["#Dimensions"],["Emballage","265 × 159 × 110 mm"]],
   use:"Maison, jardin, camping, bergeries, chantiers et coupures de courant.",
   note:"Le panneau de 1 W sert de recharge d'appoint : une charge complète au soleil demande une longue journée d'ensoleillement. Pour une recharge rapide, utilisez un chargeur USB 5 V." };
+
+/* ---------- Stabilisateurs de tension muraux (relais) 1 → 10 kVA ---------- */
+(() => {
+  const R = [["1 000 VA","800 W","350 × 280 × 130","3,6 kg","8 A","Prise FR"],
+             ["2 000 VA","1 400 W","200 × 160 × 190","5,9 kg","12 A","Bornier + prise FR"],
+             ["3 000 VA","2 000 W","420 × 300 × 170","8,04 kg","16 A","Bornier + prise FR"],
+             ["5 000 VA","3 400 W","420 × 300 × 170","9,9 kg","25 A","Bornier + prise FR"],
+             ["8 000 VA","5 500 W","470 × 335 × 225","14,5 kg","40 A","Bornier + prise FR"],
+             ["10 000 VA","6 800 W","470 × 335 × 225","17,92 kg","50 A","Bornier + prise FR"]];
+  const mk = (name, k) => { const r = R[k]; SPECS[name] = {
+    sub:"Stabilisateur automatique de tension monophasé à relais piloté par microprocesseur : il corrige en continu les baisses et hausses du réseau et protège vos appareils sensibles.",
+    hl:[["Puissance",r[0]+" / "+r[1]],["Entrée","90 – 290 V AC"],["Sortie","220 – 230 V ± 10 %"],["Garantie","1 an"]],
+    s:[["#Entrée"],["Plage de fonctionnement","90 – 290 V AC"],["Plage de régulation","110 – 280 V AC"],["Fréquence","50 / 60 Hz"],
+       ["#Sortie"],["Tension de sortie","220 – 230 V AC, 50 / 60 Hz"],["Précision de régulation","± 10 % (8 paliers)"],["Raccordement",r[5]],["Temporisation de redémarrage","5 s ou 180 s (bouton délai)"],
+       ["#Protections"],["Surtension / sous-tension","Coupure à 290 V et à 88 V"],["Surchauffe","Arrêt automatique à 120 °C"],["Court-circuit et surcharge","Arrêt automatique"],["Fusible / disjoncteur",r[4]+" / 250 V AC"],
+       ["#Général"],["Technologie","Relais commandés par microprocesseur"],["Affichage","Écran LCD : tension d'entrée et de sortie"],["Montage","Mural"],["Dimensions",r[2]+" mm"],["Poids",r[3]],["Normes","CE, RoHS, CEM"],["Garantie","1 an (12 mois)"]],
+    t:{cap:"Gamme disponible", h:["Capacité","Puissance","Dimensions (mm)","Poids","Protection"], r:R.map(x=>[x[0],x[1],x[2],x[3],x[4]]), hi:k},
+    use:"Réfrigérateurs, congélateurs, climatiseurs, compresseurs, TV, informatique et électroménager dans les zones à tension instable.",
+    note:"Choisissez une capacité au moins 1,5 fois supérieure à la puissance totale des appareils (3 fois pour les moteurs et compresseurs au démarrage)." }; };
+  mk("Stabilisateur de tension mural 1000VA",0);
+  mk("Stabilisateur de tension mural 3000VA",2);
+  mk("Stabilisateur de tension mural 10000VA",5);
+})();
+
+/* ---------- Stabilisateurs de tension servomoteur 5 → 15 kVA ---------- */
+(() => {
+  const R = [["5 000 VA","200 × 150 × 140","18,5 kg","25 A"],
+             ["8 000 VA","200 × 150 × 140","20 kg","50 A"],
+             ["10 000 VA","430 × 395 × 255","25,68 kg","50 A"],
+             ["15 000 VA","500 × 410 × 305","45,48 kg","63 A"]];
+  const mk = (name, k) => { const r = R[k]; SPECS[name] = {
+    sub:"Stabilisateur automatique de tension monophasé à servomoteur : régulation continue et précise (± 3 %), pour les installations exigeantes et les appareils sensibles.",
+    hl:[["Puissance",r[0]],["Entrée","90 – 280 V AC"],["Précision","± 3 %"],["Garantie","1 an"]],
+    s:[["#Entrée"],["Plage de fonctionnement","90 – 280 V AC"],["Plage de régulation","100 – 250 V AC"],["Fréquence","50 / 60 Hz"],
+       ["#Sortie"],["Tension de sortie","220 – 230 V AC, 50 / 60 Hz"],["Précision de régulation","± 3 %"],["Raccordement","Bornier + prise FR"+(k===2?" (en option)":"")],["Temporisation de redémarrage","5 s ou 180 s (bouton délai)"],
+       ["#Protections"],["Surtension / sous-tension","Coupure à 290 V et à 88 V"],["Surchauffe","Arrêt automatique à 120 °C"],["Court-circuit et surcharge","Arrêt automatique"],["Disjoncteur",r[3]+" / 250 V AC"],["Bypass","Disjoncteur de bypass intégré"],
+       ["#Général"],["Technologie","Servomoteur (autotransformateur à balai)"],["Affichage","Écran LCD : tension d'entrée et de sortie"],["Montage","Mural"],["Dimensions",r[1]+" mm"],["Poids",r[2]],["Normes","CE, RoHS"],["Garantie","1 an (12 mois)"]],
+    t:{cap:"Gamme disponible", h:["Capacité","Dimensions (mm)","Poids","Disjoncteur"], r:R, hi:k},
+    use:"Maisons entières, bureaux, commerces, cabinets médicaux, climatisation et équipements électroniques sensibles.",
+    note:"Le servomoteur assure une tension de sortie plus stable que les modèles à relais, sans à-coups : idéal pour le matériel électronique." }; };
+  mk("Stabilisateur de tension servomoteur 10KVA",2);
+  mk("Stabilisateur de tension servomoteur 15KVA",3);
+})();
+
+/* ---------- Stabilisateurs de tension triphasés 10 → 100 kVA ---------- */
+(() => {
+  const R = [["10 kVA","43 × 38 × 84","64 / 72 kg"],["15 kVA","43 × 38 × 84","70 / 78 kg"],["20 kVA","46 × 39,5 × 87,5","81,5 / 90 kg"],
+             ["30 kVA","46 × 42 × 87,5","90 / 99 kg"],["40 kVA","59 × 45 × 116","130 / 140 kg"],["60 kVA","59 × 45 × 116","230 / 240 kg"]];
+  const mk = (name, k) => { const r = R[k]; SPECS[name] = {
+    sub:"Stabilisateur automatique de tension triphasé à servomoteur, fabriqué en Algérie : il maintient un 380 V stable pour les ateliers, entreprises et bâtiments, avec système bypass.",
+    hl:[["Puissance",r[0]],["Entrée","3 ~ 280 – 430 V"],["Sortie","380 V ± 3 %"],["Rendement","96 %"]],
+    s:[["#Entrée"],["Phases","Triphasé"],["Plage de tension","280 – 430 V"],["Fréquence","50 / 60 Hz"],
+       ["#Sortie"],["Tension de sortie","380 V AC, 50 / 60 Hz"],["Précision de régulation","± 3 %"],["Facteur de puissance","0,8"],["Temporisation de redémarrage","6 s (courte) ou 180 s (longue)"],
+       ["#Protections"],["Surtension / sous-tension","Oui"],["Court-circuit et surcharge","Disjoncteur (MCB)"],["Bypass","Système bypass intégré"],
+       ["#Général"],["Technologie","Servomoteur, bobines de filtrage (3 colonnes)"],["Affichage","Voltmètres analogiques ou numériques (LED)"],["Rendement AC-AC","0,96"],["Bruit","≤ 50 dB"],["Température de fonctionnement","−5 à 60 °C"],["Humidité","20 – 90 %"],["Dimensions (L × P × H)",r[1]+" cm"],["Poids net / brut",r[2]],["Fabrication","Algérie"],["Garantie","12 mois, avec service après-vente"]],
+    t:{cap:"Gamme disponible", h:["Capacité","Dimensions (cm)","Poids net / brut"], r:R, hi:k},
+    use:"Ateliers, usines, chambres froides, hôpitaux, administrations, immeubles et pompage triphasé sur réseau instable.",
+    note:"Modèles 75 et 100 kVA disponibles sur demande." }; };
+  mk("Stabilisateur de tension triphasé 10KVA",0);
+  mk("Stabilisateur de tension triphasé 15KVA",1);
+  mk("Stabilisateur de tension triphasé 30KVA",3);
+  mk("Stabilisateur de tension triphasé 60KVA",5);
+})();
+
+/* ---------- Onduleur hybride 3 kVA 24 V / 5 kVA 48 V ---------- */
+SPECS["Onduleur hybride 3KVA 24V / 5KVA 48V MPPT 500V"] = {
+  sub:"Onduleur-chargeur hybride à onde sinusoïdale pure avec régulateur MPPT intégré : il fonctionne avec ou sans batterie, charge depuis les panneaux, le réseau ou un groupe électrogène.",
+  v:["3 kVA (24 V)","5 kVA (48 V)"],
+  hl:[["Puissance","3 / 5 kVA"],["Batterie","24 ou 48 V"],["Tension PV max.","500 V"],["Charge max.","80 A solaire + 60 A réseau"]],
+  s:[["#Sortie onduleur"],["Puissance continue",["3 000 VA / 3 000 W","5 000 VA / 5 000 W"]],["Puissance de pointe (5 s)",["6 000 VA","10 000 VA"]],["Tension de sortie","230 V AC ± 3 %, 50 / 60 Hz"],["Forme d'onde","Sinusoïdale pure"],["Facteur de puissance","1"],["Rendement max.",["93 %","90 %"]],["Temps de transfert","10 – 20 ms"],["Consommation à vide",["12 W","15 W"]],
+     ["#Entrée AC (réseau / groupe)"],["Tension nominale","230 V AC"],["Plage de tension","170 – 280 V (appareils sensibles : PC, caméras) ou 90 – 280 V (électroménager)"],["Fréquence","50 / 60 Hz (détection automatique)"],
+     ["#Entrée PV"],["Tension à vide max.","500 V DC"],["Plage MPPT","120 – 450 V DC"],["Puissance PV max.",["4 000 Wc","5 000 Wc"]],["Courant de charge solaire max.","80 A"],
+     ["#Batterie et charge"],["Tension nominale",["24 V","48 V"]],["Tension de floating",["27 V DC","54 V DC"]],["Protection surcharge",["33 V DC","63 V DC"]],["Courant de charge réseau max.","60 A"],["Types de batterie","Plomb ouvert, AGM, GEL (programmable)"],
+     ["#Protections"],["Protections","Surcharge, court-circuit, surchauffe, décharge profonde, inversion de polarité panneaux et batteries"],
+     ["#Général"],["Affichage","Écran LCD graphique + 3 voyants"],["Communication","USB / RS232 (logiciel fourni)"],["Contact sec","3 A / 250 V AC, démarrage automatique d'un groupe"],["Section des câbles","AC 6 / 8 mm² · PV 8 / 12 mm² · batterie 28 – 32 / 35 – 50 mm²"],["Indice de protection","IP21"],["Refroidissement","2 ventilateurs"],["Température de fonctionnement","−10 à +50 °C"],["Humidité","5 – 95 % sans condensation"],["Dimensions","295 × 468 × 120 mm"],["Poids net",["9 kg","10 kg"]],["Normes","CE, RoHS, ISO 9001 / 14001"]],
+  use:"Maisons, commerces, écoles, fermes et sites isolés ; secours en cas de coupure du réseau." };
