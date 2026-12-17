@@ -289,6 +289,22 @@ SPECS["Régulateur de charge PWM 10A / 20A / 30A + USB"] = {
   note:"Valeurs de tension données pour un système 12 V ; à multiplier par 2 en 24 V.",
   use:"Kits solaires domestiques, éclairage solaire, camping-cars et bateaux, petits systèmes autonomes." };
 
+/* ---------- Régulateur MPPT 50 → 100 A ---------- */
+SPECS["Régulateur de charge MPPT 50A – 100A"] = {
+  sub:"Régulateur de charge solaire MPPT de forte puissance pour les systèmes autonomes 12 à 48 V : suivi du point de puissance maximale ≥ 99,5 %, rendement jusqu'à 98,6 %, batteries plomb ou lithium et jusqu'à 6 régulateurs en parallèle.",
+  v:["50 A","60 A","80 A","100 A"],
+  hl:[["Courant de charge","50 – 100 A"],["Tension système","12 / 24 / 36 / 48 V auto"],["Tension PV max.","150 V ou 200 V"],["Rendement","jusqu'à 98,6 %"]],
+  s:[["#Électrique"],["Courant de charge nominal",["50 A","60 A","80 A","100 A"]],["Tension système","12 / 24 / 36 / 48 V (détection automatique)"],["Plage de tension batterie","8 – 68 V"],
+     ["Puissance PV nominale en 12 V",["625 W","750 W","1 000 W","1 250 W"]],["Puissance PV nominale en 24 V",["1 250 W","1 500 W","2 000 W","2 500 W"]],["Puissance PV nominale en 36 V",["1 875 W","2 250 W","3 000 W","3 750 W"]],["Puissance PV nominale en 48 V",["2 500 W","3 000 W","4 000 W","5 000 W"]],
+     ["Fusible batterie",["80 A / 58 V","80 A / 58 V","125 A / 58 V","150 A / 58 V"]],
+     ["#Entrée PV"],["Tension PV max. (circuit ouvert)","Version 150 V : 150 V au plus froid (138 V à 25 °C) · version 200 V : 200 V au plus froid (180 V à 25 °C)"],["Plage de tension MPPT","Tension batterie + 2 V jusqu'à 108 V (version 150 V) ou 144 V (version 200 V), à 25 °C"],["Efficacité de suivi MPPT","≥ 99,5 %"],["Rendement de conversion max.",["98,3 %","98,6 % (150 V) · 98,1 % (200 V)","98,5 %","98,6 % (150 V) · 98,5 % (200 V)"]],["Rendement à pleine charge",["97,8 % (150 V) · 97,1 % (200 V)","98,0 % (150 V) · 97,5 % (200 V)","98,0 % (150 V) · 97,5 % (200 V)","98,0 % (150 V) · 97,6 % (200 V)"]],
+     ["#Batterie et charge"],["Batteries plomb","Étanche (défaut), GEL, ouverte, réglage personnalisé"],["Batteries lithium","LiFePO4, Li(NiCoMn)O2, réglage personnalisé"],["Mode de charge","3 étapes adaptatif, réduction automatique de puissance en cas de forte chaleur"],["Compensation de température","−3 mV/°C/2 V (par défaut)"],["Autoconsommation","98 mA (12 V) · 60 mA (24 V) · 50 mA (36 V) · 46 mA (48 V)"],["Masse","Négatif commun"],
+     ["#Fonctions"],["Écran","LCD rétroéclairé, statistiques d'énergie"],["Contacts secs","Charge, réseau / groupe électrogène : 5 A / 30 V DC (max. 0,5 A / 60 V DC)"],["Communication","RS485 isolé (Modbus), 2 ports RJ45, alimentation 5 V / 200 mA · application et logiciel PC"],["Mise en parallèle","Jusqu'à 6 régulateurs"],["Capteurs déportés","Température et tension de la batterie"],
+     ["#Protections"],["Protections électroniques","Limitation du courant et de la puissance PV · court-circuit et inversion de polarité PV · retour de courant la nuit · surtension et décharge profonde de la batterie · surchauffe de la batterie et du régulateur · protection basse température des batteries lithium"],
+     ["#Mécanique"],["Dimensions (L × l × H)",["261 × 216 × 119 mm","340 × 236 × 119 mm","394 × 240 × 134 mm","394 × 242 × 143 mm"]],["Entraxe de fixation",["180 × 204 mm","260 × 224 mm","300 × 228 mm","300 × 230 mm"]],["Trous de fixation","Ø 7 mm"],["Bornes",["16 mm² (6 AWG)","35 mm² (2 AWG)","35 mm² (2 AWG)","35 mm² (2 AWG)"]],["Câble conseillé",["16 mm²","16 mm²","25 mm²","35 mm²"]],["Poids net",["3,5 kg","4,5 kg","6,1 kg","7,4 kg"]],["Indice de protection","IP20 (montage à l'intérieur)"],["Température de fonctionnement","−25 à +60 °C (puissance réduite au-delà de 45 °C)"],["Écran LCD","−20 à +70 °C"],["Stockage","−30 à +85 °C"],["Humidité","5 à 95 % sans condensation"],["Normes","IEC 62109-1, EN 61000-6-1 / 6-3, RoHS"]],
+  note:"Pas de protection contre l'inversion de polarité de la batterie : respecter le + et le − au branchement. La tension à vide de la chaîne de panneaux par grand froid ne doit pas dépasser 150 V (ou 200 V selon la version).",
+  use:"Maisons et fermes autonomes, sites isolés, télécoms, pompage sur batteries et grands kits solaires 12 à 48 V." };
+
 /* ---------- Batteries GEL grande capacité ---------- */
 SPECS["Batterie GEL 12V 200Ah"] = {
   sub:"Batterie GEL hybride 12 V 200 Ah sans entretien, longue durée de vie, pour le stockage solaire et les installations de secours.",

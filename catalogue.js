@@ -134,6 +134,7 @@ const CATALOG = [
 {"n": "Régulateur de charge PWM", "a": "منظّم شحن PWM مع شاشة 10A – 60A", "g": "regulateurs", "i": "equipement-04.jpg"},
 {"n": "Régulateur de charge PWM 20A 24V LCD + USB", "a": "منظّم شحن PWM 20A 24V LCD + USB", "g": "regulateurs", "i": "equipement-05.jpg"},
 {"n": "Régulateur de charge PWM 10A / 20A / 30A + USB", "a": "منظّم شحن PWM مدمج 10A / 20A / 30A + USB", "g": "regulateurs", "i": "equipement-27.jpg"},
+{"n": "Régulateur de charge MPPT 50A – 100A", "a": "منظّم شحن MPPT 50A – 100A", "g": "regulateurs", "i": "equipement-38.jpg"},
 {"n": "Régulateur de charge éclairage 10A", "a": "منظّم شحن للإنارة 10A", "g": "regulateurs", "i": "equipement-06.jpg"},
 {"n": "Pompe solaire immergée DC 48V 500W / 600W avec contrôleur", "a": "مضخة شمسية غاطسة DC 48V 500W / 600W مع وحدة تحكّم", "g": "pompage", "i": "equipement-07.jpg"},
 {"n": "Contrôleur de pompe solaire AC/DC 1.8KW / 2.5KW", "a": "وحدة تحكّم لمضخة شمسية AC/DC 1.8KW / 2.5KW", "g": "pompage", "i": "equipement-08.jpg"},
