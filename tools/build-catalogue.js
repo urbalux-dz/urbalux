@@ -163,10 +163,10 @@ async function promo() {
     { t: "Dimensionnez votre installation solaire", p: "Notre calculateur en ligne propose en une minute les panneaux, les batteries, l'onduleur et le régulateur adaptés à votre consommation, avec le schéma de branchement.", u: SITE + "/#etude", c: "Calculateur solaire", s: shot("calc-res.jpg") + shot("calc-schema.jpg") },
     { t: "Votre devis gratuit sur WhatsApp", p: "Envoyez-nous la liste de vos besoins : nous vous répondons rapidement avec une offre adaptée et la livraison vers toutes les wilayas.", u: "https://wa.me/213696602460", c: "WhatsApp 0696 60 24 60", s: waChat() },
     { t: "Le guide solaire, pas à pas", p: "Comprendre la consommation, le choix des panneaux, des batteries et des protections, les schémas de branchement et le pompage solaire.", u: SITE + "/guide", c: "Guide solaire", s: phone(`<img src="${CAP("guide-1.jpg")}">`) + phone(`<img src="${CAP("guide-2.jpg")}">`) },
-    { t: "Pompage solaire pour l'agriculture", p: "Indiquez la profondeur du forage et vos cultures : le calculateur propose la pompe, le variateur et le nombre de panneaux.", u: SITE + "/#etude", c: "Calcul du pompage", s: shot("pompe-res.jpg") + shot("pompe-table.jpg") }
+    { t: "Pompage solaire pour l'agriculture", p: "Indiquez la profondeur du forage et vos cultures : le calculateur propose la pompe, le variateur et le nombre de panneaux.", u: SITE + "/#etude", c: "Calcul du pompage", ph: CAP("pompage-photo.jpg") }
   ];
   const x = P[promoN++ % P.length];
-  return `<div class="promo"><div class="shots">${x.s}</div><div class="pt"><em class="eb">URBALUX vous accompagne</em><h3>${x.t}</h3><p>${x.p}</p>
+  return `<div class="promo">${x.ph ? `<div class="shots ph"><img src="${x.ph}"></div>` : `<div class="shots">${x.s}</div>`}<div class="pt"><em class="eb">URBALUX vous accompagne</em><h3>${x.t}</h3><p>${x.p}</p>
   <div class="pqr">${await qr(x.u, "#071A3F")}<b>${x.c}</b></div></div></div>`;
 }
 
@@ -315,6 +315,7 @@ h2.big{font-size:24pt;line-height:1.1;color:var(--navy);font-weight:800}h2.big s
 .promo{height:100%;border-radius:4mm;overflow:hidden;position:relative;background:linear-gradient(140deg,var(--navy) 0%,var(--navy2) 55%,#0B3A9E 100%);color:#fff;display:flex;flex-direction:column}
 .promo:after{content:"";position:absolute;right:0;bottom:0;border-right:46mm solid var(--green);border-top:40mm solid transparent;opacity:.9}
 .shots{height:60%;padding:7mm 7mm 0;display:flex;gap:5mm;justify-content:center;align-items:center;position:relative;z-index:1}
+.shots.ph{padding:0;display:block}.shots.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .shot{max-height:100%;max-width:49%;width:auto;height:auto;border-radius:2.5mm;border:.5mm solid #ffffff40;background:#fff}
 .shots .shot+.shot{margin-top:8mm}
 .phone{height:100%;aspect-ratio:9/18.3;border:1.8mm solid #050B18;border-radius:6mm;overflow:hidden;background:#fff;position:relative}
