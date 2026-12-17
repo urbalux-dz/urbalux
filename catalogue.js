@@ -249,6 +249,7 @@ const CATALOG = [
 {"n": "Luminaire LED SMD 3 modules", "a": "مصباح LED SMD 3 وحدات", "g": "lum-led", "i": "lum-led-12.jpg"},
 {"n": "Luminaire LED modulaire 4 modules", "a": "مصباح LED معياري 4 وحدات", "g": "lum-led", "i": "lum-led-13.jpg"},
 {"n": "Luminaire LED SMD avec crosse", "a": "مصباح LED SMD مع ذراع", "g": "lum-led", "i": "lum-led-14.jpg"},
+{"n": "Luminaire LED COB 50W", "a": "مصباح LED COB 50W", "g": "lum-led", "i": "lum-led-24.jpg"},
 {"n": "Luminaire LED COB 100W", "a": "مصباح LED COB 100W", "g": "lum-led", "i": "lum-led-15.jpg"},
 {"n": "Luminaire LED COB 150W", "a": "مصباح LED COB 150W", "g": "lum-led", "i": "lum-led-16.jpg"},
 {"n": "Luminaire LED COB 200W", "a": "مصباح LED COB 200W", "g": "lum-led", "i": "lum-led-17.jpg"},
