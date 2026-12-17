@@ -453,6 +453,8 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-item b{display:block;font-size:1rem}
 .c-item .or{display:block;color:#C9D5EA;font-size:.85rem;margin-top:.1rem}
 .c-item .sp{display:block;color:#8FA3C6;font-size:.74rem;margin-top:.2rem}
+.c-why{display:flex;gap:.45rem;align-items:flex-start;margin:-.35rem 0 .7rem;padding-inline-start:calc(38px + .8rem);color:#9FB2D3;font-size:.74rem;line-height:1.5}
+.c-why svg{flex:none;width:15px;height:15px;margin-top:.12rem;color:var(--green-l)}
 .c-warn{background:rgba(255,193,7,.12);color:#FFD866;border-radius:12px;padding:.7rem .9rem;font-size:.84rem;margin-top:.6rem}
 .c-res .btn{width:100%;justify-content:center;margin-top:1.1rem}
 .c-note{color:#8FA3C6;font-size:.75rem;margin-top:.8rem;line-height:1.5}
@@ -1554,6 +1556,7 @@ const CT = {
    inv_name:(w,v)=>`Onduleur ${w>=1000?w/1000+" kW":w+" W"} – ${v} V`, inv_integ:"Off Grid, régulateur MPPT intégré",
    reg_integ:"Inclus dans l'onduleur (MPPT intégré) : pas de régulateur à acheter.", reg_name:(n,a,v)=>`${n>1?n+" × ":""}Régulateur MPPT ${a} A – ${v} V`,
    big:"Votre besoin dépasse 12 kW : contactez-nous pour une étude sur mesure (plusieurs onduleurs ou système triphasé).",
+   why24:"Pourquoi 24 V ? Ce choix permet de réduire de moitié le courant de charge par rapport au 12 V et de limiter les pertes électriques. L’onduleur de 1 000 W est le plus petit modèle que nous proposons en 24 V.",
    empty:"Ajoutez au moins un appareil pour voir le résultat.", send:"Envoyer mon étude sur WhatsApp",
    note:"Estimation indicative : 4,5 h de soleil/jour ; le jour les panneaux alimentent vos appareils et rechargent les batteries, qui couvrent la consommation de nuit de chaque appareil (choisissez Jour / Nuit), avec une décharge max de 50 % et un rendement batterie + onduleur de 85 %. Notre équipe vérifie votre étude avant le devis.",
    wa_title:"Étude solaire – site URBALUX", wa_apps:"Mes appareils :", wa_res:"Résultat du calcul :",
@@ -1567,6 +1570,7 @@ const CT = {
    inv_name:(w,v)=>`محوّل ${ltr((w>=1000?w/1000+" kW":w+" W")+" – "+v+" V")}`, inv_integ:"Off Grid، بمنظّم MPPT مدمج",
    reg_integ:"مدمج في المحوّل (MPPT مدمج): لا حاجة لشراء منظّم منفصل.", reg_name:(n,a,v)=>`${n>1?ltr(n+" ×")+" ":""}منظّم ${ltr("MPPT "+a+" A – "+v+" V")}`,
    big:"احتياجك يتجاوز 12 كيلوواط: اتصلوا بنا لدراسة خاصة (عدة محوّلات أو تيار ثلاثي الطور).",
+   why24:"لماذا اخترنا نظام 24 فولت؟ لأنه يخفّض تيار الشحن إلى النصف مقارنة بنظام 12 فولت، ويقلّل ضياع الطاقة الكهربائية. والعاكس بقدرة 1000 واط هو أصغر طراز نقدّمه بهذا الجهد.",
    empty:"أضف جهازاً واحداً على الأقل لعرض النتيجة.", send:"أرسل دراستي عبر الواتساب",
    note:"حساب تقريبي: 4.5 ساعات شمس يومياً؛ في النهار تشغّل الألواح الأجهزة وتشحن البطاريات، وتغطي البطاريات استهلاك الليل لكل جهاز (اختر ليلاً / نهاراً)، بتفريغ حتى 50% فقط ومردود بطارية + محوّل 85%. يراجع فريقنا الدراسة قبل عرض السعر.",
    wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"أجهزتي:", wa_res:"نتيجة الحساب:",
@@ -1621,7 +1625,10 @@ function solarCompute(rows, days){
   // 2 régulateurs séparés ou plus : on passe à l'onduleur hybride à MPPT intégré de même tension (plus simple et moins cher)
   if(reg && reg.n>1){ const alt=SOLAR.inverters.find(x=>x.integ && x.v===V && x.w>=inv.w); if(alt){ inv=alt; reg=null; } }
   const useful = bats.map(b=>b.n*b.ah*b.v*SOLAR.dod*SOLAR.eff);   // énergie réellement disponible (décharge 50 %, rendement 85 %)
-  return {P,E,En,Eb,days,useful,inv,bats,pans,reg,big: big || bats[0].p>SOLAR.maxParallel};
+  // passage en 24 V imposé par la charge (un onduleur 12 V aurait suffi en puissance) et plus petit modèle 24 V retenu
+  const min24 = Math.min(...SOLAR.inverters.filter(x=>x.v===24&&!x.integ).map(x=>x.w));
+  const why24 = V===24 && !inv.integ && inv.w===min24 && SOLAR.inverters.some(x=>x.v===12&&x.w>=need);
+  return {P,E,En,Eb,days,useful,inv,bats,pans,reg,why24,big: big || bats[0].p>SOLAR.maxParallel};
 }
 
 function renderCalc(){
@@ -1672,7 +1679,7 @@ function renderCalcResult(){
     <div class="c-kpis"><div class="c-kpi"><small>${ct("cons")}</small><b>${L2.E}</b></div><div class="c-kpi"><small>${ct("pow")}</small><b>${L2.P}</b></div></div>
     ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan.slice(1).join(" / ")}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A · Isc ${fx2(p.isc)} A`).join(" — ")))}
     ${item("i-battery",ct("batt"),L2.bat[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.batW[0]})</span>`,`${ct("or")} ${L2.bat[1]} (${L2.batW[1]})`,L2.need)}
-    ${item("i-inverter",ct("inv"),ct("inv_name")(R.inv.w,R.inv.v),R.inv.integ?ct("inv_integ"):"")}
+    ${item("i-inverter",ct("inv"),ct("inv_name")(R.inv.w,R.inv.v),R.inv.integ?ct("inv_integ"):"")}${R.why24?`<p class="c-why"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg><span>${ct("why24")}</span></p>`:""}
     ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
     ${R.big?`<div class="c-warn">${ct("big")}</div>`:""}
     <a class="btn btn-green" id="c-send" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${ct("send")}</a>
