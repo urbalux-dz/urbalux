@@ -96,14 +96,14 @@ const GROUPS = [
   "d": "eclairage",
   "fr": "Réflecteurs LED (High Bay)",
   "ar": "عاكسات LED للمخازن والقاعات",
-  "cover": "reflecteurs-03.jpg"
+  "cover": "reflecteurs-05.jpg"
  },
  {
   "id": "appliques",
   "d": "eclairage",
   "fr": "Appliques solaires & kits",
   "ar": "المصابيح الجدارية والأطقم الشمسية",
-  "cover": "appliques-03.jpg"
+  "cover": "appliques-25.jpg"
  },
  {
   "id": "lampes",
@@ -178,6 +178,7 @@ const CATALOG = [
 {"n": "Panneau solaire bifacial", "a": "لوح شمسي ثنائي الوجه", "g": "panneaux", "i": "panneaux-02.jpg"},
 {"n": "Panneau solaire polycristallin", "a": "لوح شمسي متعدد التبلور", "g": "panneaux", "i": "panneaux-03.jpg"},
 {"n": "Panneau solaire portable USB 1,8W / 3,5W", "a": "لوح شمسي محمول USB 1,8W / 3,5W", "g": "panneaux", "i": "panneaux-04.jpg"},
+{"n": "Chauffe-eau solaire 200 L", "a": "سخّان ماء شمسي 200 لتر", "g": "panneaux", "i": "autres-23.jpg"},
 {"n": "Connecteur MC4 simple M/F", "a": "موصّل MC4 بسيط ذكر/أنثى", "g": "accessoires", "i": "accessoires-01.jpg"},
 {"n": "Connecteur MC4 en Y", "a": "موصّل MC4 على شكل Y", "g": "accessoires", "i": "accessoires-02.jpg"},
 {"n": "Fusible DC 10x38 6A", "a": "صمام DC 10x38 6A", "g": "accessoires", "i": "accessoires-03.jpg"},
@@ -322,7 +323,6 @@ const CATALOG = [
 {"n": "Jupe de poteau décorative", "a": "تنورة زخرفية لقاعدة العمود", "g": "autres", "i": "autres-20.jpg"},
 {"n": "Convertisseur de voiture 12V / 220V", "a": "محوّل سيارة 12V / 220V", "g": "autres", "i": "autres-21.jpg"},
 {"n": "Dispositif d'extinction automatique par aérosol", "a": "جهاز إطفاء آلي بالهباء (Aérosol)", "g": "autres", "i": "autres-22.jpg"},
-{"n": "Chauffe-eau solaire 200 L", "a": "سخّان ماء شمسي 200 لتر", "g": "autres", "i": "autres-23.jpg"},
 {"n": "Projecteur COB 100W", "a": "كشاف COB 100W", "g": "proj-cob", "i": "proj-cob-01.jpg"},
 {"n": "Projecteur COB 100W (modèle 2)", "a": "كشاف COB 100W (طراز 2)", "g": "proj-cob", "i": "proj-cob-02.jpg"},
 {"n": "Projecteur COB 100W (modèle 3)", "a": "كشاف COB 100W (طراز 3)", "g": "proj-cob", "i": "proj-cob-03.jpg"},
