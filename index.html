@@ -1505,10 +1505,14 @@ const SOLAR = {
   maxParallel: 4,     // au-delà, on passe à une tension plus haute
   panels: [ {w:400, voc:36.78, vmp:31.01, imp:12.90, isc:13.52}, {w:600, voc:52.21, vmp:44.57, imp:13.47, isc:14.26} ],   // valeurs STC des fiches (400 W gamme 385–420 W, 600 W N-type)
   batteries: [ {ah:200, v:12}, {ah:150, v:12} ],
+  // convertisseurs pur sinus (12 / 24 / 48 V, gamme 300 – 8000 W) et hybrides à MPPT intégré ; triés par puissance
   inverters: [
     {w:500,  v:12, integ:false},
     {w:1000, v:12, integ:false},
+    {w:1000, v:24, integ:false},
+    {w:1000, v:48, integ:false},
     {w:1500, v:24, integ:false},
+    {w:2000, v:48, integ:false},
     {w:3000, v:24, integ:true},
     {w:5000, v:48, integ:true}
   ],
@@ -1578,8 +1582,7 @@ function solarCompute(rows, days){
   const maxMotor = Math.max(0,...used.filter(r=>r.m).map(r=>r.w));
   // démarrage des moteurs (frigo, pompe…) ≈ 3× leur puissance ; un onduleur supporte ~2× sa puissance en pointe
   const need = Math.max(P*1.25, (P+2*maxMotor)/2);
-  let i = SOLAR.inverters.findIndex(x=>x.w>=need);
-  const big = i<0; if(big) i = SOLAR.inverters.length-1;
+  const big = !SOLAR.inverters.some(x=>x.w>=need);
   // batteries : l'énergie consommée la nuit (selon chaque appareil) + les jours entiers sans soleil demandés
   const En = nightWh(used), Eb = En + E*(days-1);
   const ahFor = v => Eb/(v*SOLAR.dod*SOLAR.eff);
@@ -1592,8 +1595,10 @@ function solarCompute(rows, days){
   // puissance réellement installée (arrondie au nombre de panneaux), comme plus bas
   const pvAt = v => Math.max(1,Math.ceil(wpAt(v)/SOLAR.panels[0].w))*SOLAR.panels[0].w;
   const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && pvAt(x.v)/x.v>SOLAR.maxRegA*(x.v>12?SOLAR.maxRegs:1)*SOLAR.regTol);
-  while(i<SOLAR.inverters.length-1 && tooBig(SOLAR.inverters[i])) i++;
-  let inv = SOLAR.inverters[i]; const V = inv.v;
+  // 1) la tension se choisit d'abord (batteries en parallèle, courant de charge) ;
+  // 2) puis le plus petit onduleur ≥ besoin à CETTE tension : passer en 24/48 V ne doit pas gonfler la puissance.
+  const fits = big ? SOLAR.inverters.slice(-1) : SOLAR.inverters.filter(x=>x.w>=need);
+  let inv = fits.find(x=>!tooBig(x)) || fits[fits.length-1]; const V = inv.v;
   const bats = SOLAR.batteries.map(b=>{const s=V/b.v, p=Math.max(1,Math.ceil(ahFor(V)/b.ah)); return {...b,s,p,n:s*p}});
   const bank = bats[0].n*bats[0].ah*12;                 // Wh stockés (option 200Ah)
   const wp = Math.max(wpNeed, bank*SOLAR.chargeC);  // assez de panneaux pour bien recharger les batteries
