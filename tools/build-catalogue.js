@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* URBALUX : génère le catalogue PDF à partir de catalogue.js et fiches.js.
-     node tools/build-catalogue.js            -> catalogue.pdf (écran, A4 paysage) + catalogue-impression.pdf (imprimeur, fond perdu 3 mm)
+     node tools/build-catalogue.js            -> catalogue.pdf (écran, A4 paysage) + catalogue-impression.pdf (imprimeur, fond perdu 3 mm, CMYK, traits de coupe ; nécessite Ghostscript)
      node tools/build-catalogue.js --html     -> écrit aussi tools/catalogue/out.html (contrôle)
    Rien à modifier quand on ajoute un produit ou une fiche : le catalogue se refait tout seul.
    Familles imposées : tools/catalogue/familles.js */
@@ -414,6 +414,7 @@ async function pdf(browser, html, out) {
     const { html, pages } = await build(B);
     if (!B && process.argv.includes("--html")) fs.writeFileSync(path.join(__dirname, "catalogue/out.html"), html);
     await pdf(browser, html, path.join(ROOT, name));
+    if (B) await require("./print-prep")(path.join(ROOT, name), B);   // CMYK + traits de coupe
     console.log(name, "OK", pages, "pages");
   }
   await browser.close();
