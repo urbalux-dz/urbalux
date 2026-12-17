@@ -1503,18 +1503,23 @@ const SOLAR = {
   chargeC: 0.1,       // panneaux ≥ 10 % de la capacité des batteries (en W) pour bien les recharger
   eff: 0.85,          // rendement onduleur + batteries
   maxParallel: 4,     // au-delà, on passe à une tension plus haute
-  panels: [ {w:400, voc:36.78, vmp:31.01, imp:12.90, isc:13.52}, {w:600, voc:52.21, vmp:44.57, imp:13.47, isc:14.26} ],   // valeurs STC des fiches (400 W gamme 385–420 W, 600 W N-type)
+  // le 1er panneau sert au calcul et au schéma, les autres sont proposés en équivalence
+  panels: [ {w:400, voc:36.78, vmp:31.01, imp:12.90, isc:13.52}, {w:460, voc:39.70, vmp:33.17, imp:13.87, isc:14.64}, {w:600, voc:52.21, vmp:44.57, imp:13.47, isc:14.26}, {w:720, voc:50.0, vmp:41.9, imp:17.19, isc:18.30} ],   // valeurs STC des fiches (400 W gamme 385–420 W, 460 W et 600 W N-type) ; 720 W : valeurs estimées
   batteries: [ {ah:200, v:12}, {ah:150, v:12} ],
   // convertisseurs pur sinus (12 / 24 / 48 V, gamme 300 – 8000 W) et hybrides à MPPT intégré ; triés par puissance
   inverters: [
     {w:500,  v:12, integ:false},
+    {w:800,  v:12, integ:false},
     {w:1000, v:12, integ:false},
     {w:1000, v:24, integ:false},
     {w:1000, v:48, integ:false},
     {w:1500, v:24, integ:false},
     {w:2000, v:48, integ:false},
     {w:3000, v:24, integ:true},
-    {w:5000, v:48, integ:true}
+    {w:5000, v:48, integ:true},
+    {w:8000, v:48, integ:true, vmax:550},
+    {w:10000,v:48, integ:true, vmax:550},
+    {w:12000,v:48, integ:true, vmax:550}
   ],
   maxRegA: 60,        // courant max d'un régulateur MPPT
   regTol: 1.15,       // un MPPT accepte des panneaux jusqu'à +15 % de son calibre (il limite lui-même son courant)
@@ -1548,7 +1553,7 @@ const CT = {
    or:"ou", n_panel:"panneaux", n_batt:"batteries", wired:"branchées", series:"en série", par:"en parallèle", x:"×",
    inv_name:(w,v)=>`Onduleur ${w>=1000?w/1000+" kW":w+" W"} – ${v} V`, inv_integ:"Off Grid, régulateur MPPT intégré",
    reg_integ:"Inclus dans l'onduleur (MPPT intégré) : pas de régulateur à acheter.", reg_name:(n,a,v)=>`${n>1?n+" × ":""}Régulateur MPPT ${a} A – ${v} V`,
-   big:"Votre besoin dépasse 5 kW : contactez-nous pour une étude sur mesure (plusieurs onduleurs ou système triphasé).",
+   big:"Votre besoin dépasse 12 kW : contactez-nous pour une étude sur mesure (plusieurs onduleurs ou système triphasé).",
    empty:"Ajoutez au moins un appareil pour voir le résultat.", send:"Envoyer mon étude sur WhatsApp",
    note:"Estimation indicative : 4,5 h de soleil/jour ; le jour les panneaux alimentent vos appareils et rechargent les batteries, qui couvrent la consommation de nuit de chaque appareil (choisissez Jour / Nuit), avec une décharge max de 50 % et un rendement batterie + onduleur de 85 %. Notre équipe vérifie votre étude avant le devis.",
    wa_title:"Étude solaire – site URBALUX", wa_apps:"Mes appareils :", wa_res:"Résultat du calcul :",
@@ -1561,7 +1566,7 @@ const CT = {
    or:"أو", n_panel:"ألواح", n_batt:"بطاريات", wired:"موصولة", series:"على التسلسل", par:"على التوازي", x:"×",
    inv_name:(w,v)=>`محوّل ${ltr((w>=1000?w/1000+" kW":w+" W")+" – "+v+" V")}`, inv_integ:"Off Grid، بمنظّم MPPT مدمج",
    reg_integ:"مدمج في المحوّل (MPPT مدمج): لا حاجة لشراء منظّم منفصل.", reg_name:(n,a,v)=>`${n>1?ltr(n+" ×")+" ":""}منظّم ${ltr("MPPT "+a+" A – "+v+" V")}`,
-   big:"احتياجك يتجاوز 5 كيلوواط: اتصلوا بنا لدراسة خاصة (عدة محوّلات أو تيار ثلاثي الطور).",
+   big:"احتياجك يتجاوز 12 كيلوواط: اتصلوا بنا لدراسة خاصة (عدة محوّلات أو تيار ثلاثي الطور).",
    empty:"أضف جهازاً واحداً على الأقل لعرض النتيجة.", send:"أرسل دراستي عبر الواتساب",
    note:"حساب تقريبي: 4.5 ساعات شمس يومياً؛ في النهار تشغّل الألواح الأجهزة وتشحن البطاريات، وتغطي البطاريات استهلاك الليل لكل جهاز (اختر ليلاً / نهاراً)، بتفريغ حتى 50% فقط ومردود بطارية + محوّل 85%. يراجع فريقنا الدراسة قبل عرض السعر.",
    wa_title:"دراسة شمسية – موقع URBALUX", wa_apps:"أجهزتي:", wa_res:"نتيجة الحساب:",
@@ -1665,7 +1670,7 @@ function renderCalcResult(){
   const item=(ic,lab,main,or,sp)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}${sp?`<span class="sp">${sp}</span>`:""}</div></div>`;
   box.innerHTML = `<h3>${ct("res")}</h3>
     <div class="c-kpis"><div class="c-kpi"><small>${ct("cons")}</small><b>${L2.E}</b></div><div class="c-kpi"><small>${ct("pow")}</small><b>${L2.P}</b></div></div>
-    ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan[1]}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A · Isc ${fx2(p.isc)} A`).join(" — ")))}
+    ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan.slice(1).join(" / ")}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A · Isc ${fx2(p.isc)} A`).join(" — ")))}
     ${item("i-battery",ct("batt"),L2.bat[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.batW[0]})</span>`,`${ct("or")} ${L2.bat[1]} (${L2.batW[1]})`,L2.need)}
     ${item("i-inverter",ct("inv"),ct("inv_name")(R.inv.w,R.inv.v),R.inv.integ?ct("inv_integ"):"")}
     ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
@@ -1675,7 +1680,7 @@ function renderCalcResult(){
     <p class="c-note">${ct("note")}</p>`;
   const apps=calcRows.filter(r=>r.q>0&&r.w>0).map(r=>`- ${r.k?ct(r.k):(r.name||ct("custom"))} : ${r.q} × ${r.w} W, ${r.h} h (${ct("t_"+rowT(r))})`);
   const msg=[ct("wa_title"),"",ct("wa_apps"),...apps,`${ct("days")} ${ct("d"+calcDays)}`,"",ct("wa_res"),
-    `${ct("cons")} : ${L2.E}`,`${ct("pow")} : ${L2.P}`,`${ct("panels")} : ${L2.pan[0]} ${ct("or")} ${L2.pan[1]}`,
+    `${ct("cons")} : ${L2.E}`,`${ct("pow")} : ${L2.P}`,`${ct("panels")} : ${L2.pan[0]} ${ct("or")} ${L2.pan.slice(1).join(" / ")}`,
     `${ct("batt")} : ${L2.bat[0]} (${L2.batW[0]}) ${ct("or")} ${L2.bat[1]}`,`  ${L2.need}`,`${ct("inv")} : ${L2.inv}`,`${ct("reg")} : ${L2.reg}`].join("\n");
   document.getElementById("c-send").href=wa(msg);
 }
@@ -2425,7 +2430,7 @@ function renderLearnSteps(){
            + ln(lt("need_ch"),`10 % × ${nf(R.bankWh)} Wh = ${nf(R.wpC)} W`)
            + ln(lt("keep"),`${nf(R.wp)} W → ${R.np} × ${LRN.panelW} W = ${nf(R.pv)} W`,"lr-r");
   const s5 = ln("",`${nf(R.P)} × 1,25 = ${nf(R.n1)} W`) + ln("",`(${nf(R.P)} + 2 × ${nf(R.Pm)}) ÷ 2 = ${nf(R.n2)} W`)
-           + ln(lt("res"),R.inv?`${nf(R.inv)} W – ${R.V} V`:"> 5 000 W","lr-r");
+           + ln(lt("res"),R.inv?`${nf(R.inv)} W – ${R.V} V`:"> 12 000 W","lr-r");
   const s6 = ln("",`${nf(R.pv)} ÷ ${R.V} = ${nf(R.I,1)} A`)
            + (R.integ?`<p class="lr-r">${lt("integ")}</p>`:ln(lt("res"),`${R.nr>1?R.nr+" × ":""}MPPT ${R.reg} A – ${R.V} V`,"lr-r"))
            + `<div class="lr-pw"><h4>${lt("pw_t")}</h4><div class="lr-pw2"><p>${lt("pw_pwm")}</p><p>${lt("pw_mppt")}</p></div>
@@ -2671,15 +2676,16 @@ function wSmall(kind){
 /* --- schéma complet, calculé à partir de l'exemple --- */
 const STD = (v,arr)=>arr.find(a=>a>=v) ?? arr[arr.length-1];
 function wFull(R){
-  const integ=!!R.integ, invW=R.inv||5000, V=R.V, PNL=SOLAR.panels[0];
-  // chaînes : tension max d'entrée PV ≈ 450 V (onduleur hybride) ou 150 V (régulateur MPPT)
-  const maxS=Math.max(1,Math.floor((integ?450:150)/(PNL.voc*1.15)));
+  const integ=!!R.integ, invW=R.inv||12000, V=R.V, PNL=SOLAR.panels[0];
+  const vIn=integ?((SOLAR.inverters.find(x=>x.integ&&x.w===invW&&x.v===V)||{}).vmax||450):150;
+  // chaînes : tension max d'entrée PV ≈ 450 V (hybride, 550 V pour 8–12 kW) ou 150 V (régulateur MPPT)
+  const maxS=Math.max(1,Math.floor(vIn/(PNL.voc*1.15)));
   let s=1; for(let k=Math.min(R.np,maxS);k>=1;k--) if(R.np%k===0){s=k;break}
   const np=R.np, nstr=np/s;
   const ipv=nstr*PNL.isc, vpv=s*PNL.voc;
   const brkPV=STD(ipv*1.25,[10,16,20,25,32,40,50,63,80,100,125]), vPV=STD(vpv*1.15,[250,500,1000]);
   const brkB=STD(invW/(V*0.9)*1.25,[32,40,63,80,100,125,160,200,250,300,400]);
-  const brkO=STD(invW/230*1.25,[6,10,16,20,25,32,40,50]), brkI=STD(invW/230*1.6,[10,16,20,25,32,40,50,63]);
+  const brkO=STD(invW/230*1.25,[6,10,16,20,25,32,40,50,63,80]), brkI=STD(invW/230*1.6,[10,16,20,25,32,40,50,63,80,100]);
   let b="";
   const label=(x,y,l1,l2,c=WC.p)=>`<g><rect x="${x}" y="${y}" width="190" height="46" rx="10" fill="#fff" stroke="${c}" stroke-width="1.6"/>${txt(x+95,y+19,l1,{fs:12,fw:600,c:WC.mute,dir:lang==="ar"?"rtl":""})}${txt(x+95,y+37,l2,{fs:14,fw:800})}</g>`;
   const breaker=(x,y,name)=>`<g><rect x="${x}" y="${y}" width="74" height="70" rx="8" fill="#fff" stroke="#94A3B8" stroke-width="2"/><rect x="${x+14}" y="${y+30}" width="20" height="18" rx="3" fill="#1A56DB"/><rect x="${x+40}" y="${y+30}" width="20" height="18" rx="3" fill="#1A56DB"/>${txt(x+37,y+22,name,{fs:12,fw:800})}</g>`;
@@ -2822,7 +2828,7 @@ function printCalc(){
    <p class="cp-aut">${ct("days")} <b>${ct("d"+calcDays)}</b></p>
    <h2>2. ${ct("res")}</h2>
    <table class="cp-r">${row(ct("cons"),L2.E)}${row(ct("pow"),L2.P)}
-     ${row(ct("panels"),L2.pan[0],`${ct("pr_alt")} : ${L2.pan[1]}`)}
+     ${row(ct("panels"),L2.pan[0],`${ct("pr_alt")} : ${L2.pan.slice(1).join(" / ")}`)}
      ${row(ct("batt"),L2.bat[0],`${L2.batW[0]} · ${ct("pr_alt")} : ${L2.bat[1]} (${L2.batW[1]})<br>${L2.need}`)}
      ${row(ct("inv"),L2.inv)}${row(ct("reg"),L2.reg)}</table>
    <div class="cp-foot"><b>URBALUX</b> · <span dir="ltr">0696 60 24 60</span> · <span dir="ltr">0561 39 12 30</span> · Urbalux.dz@gmail.com · urbalux-dz.com<br>${ct("pr_foot")}</div>
@@ -2896,8 +2902,8 @@ const SLIDES = [
   fr:["Luminaire solaire","All-in-Two","Le panneau et le luminaire séparés : plus de puissance, orienté plein soleil. 80 W et 100 W."],
   ar:["مصباح شمسي","All-in-Two","اللوح منفصل عن المصباح: قدرة أكبر، ويمكن توجيه اللوح نحو الشمس. 80 W و100 W."]},
  {img:["onduleur","convertisseur"], g:"onduleurs", d:"energie",
-  fr:["Énergie solaire","Onduleurs Off Grid / On Grid","De 500 W à 5 kW, avec régulateur MPPT intégré sur les modèles 3 et 5 kW."],
-  ar:["الطاقة الشمسية","المحوّلات Off Grid / On Grid","من 500 W إلى 5 kW، وطرازا 3 و5 kW مزوّدان بمنظّم MPPT مدمج."]},
+  fr:["Énergie solaire","Onduleurs Off Grid / On Grid","De 500 W à 12 kW, avec régulateur MPPT intégré à partir de 3 kW."],
+  ar:["الطاقة الشمسية","المحوّلات Off Grid / On Grid","من 500 W إلى 12 kW، مع منظّم MPPT مدمج ابتداءً من 3 kW."]},
  {img:["pompe"], g:"pompage", d:"energie",
   fr:["Énergie solaire","Pompage solaire","Pompes immergées, contrôleurs et variateurs : l'eau de votre forage sans facture."],
   ar:["الطاقة الشمسية","الضخ الشمسي","مضخات غاطسة، وحدات تحكّم ومغيّرات سرعة: مياه البئر دون فاتورة كهرباء."]},
