@@ -1447,6 +1447,18 @@ function openProduct(idx, push=true){
   document.body.classList.add("pm-open"); pmIdx=idx;
   if(push) history.pushState({pm:idx},"");
 }
+/* impression d'une fiche : attendre que la photo, le logo et le mât soient chargés (sinon le PDF sort sans image sur téléphone) */
+async function printFiche(){
+  const btn=document.getElementById("pm-print"); if(btn) btn.disabled=true;
+  const imgs=[...document.querySelectorAll("#pm-c img")];
+  imgs.forEach(i=>{ i.loading="eager"; });
+  await Promise.race([
+    Promise.all(imgs.map(i=>(i.complete&&i.naturalWidth ? Promise.resolve() : new Promise(r=>{i.addEventListener("load",r,{once:true});i.addEventListener("error",r,{once:true});})).then(()=>i.decode?i.decode().catch(()=>{}):0))),
+    new Promise(r=>setTimeout(r,8000))]);
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  if(btn) btn.disabled=false;
+  window.print();
+}
 function closeProduct(fromPop){
   if(pmIdx<0) return;
   const pm=document.getElementById("pm"); pm.classList.remove("on"); pm.setAttribute("aria-hidden","true");
@@ -1457,7 +1469,7 @@ addEventListener("popstate",()=>closeProduct(true));
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeProduct(); });
 document.getElementById("pm").addEventListener("click",e=>{
   if(e.target.id==="pm"||e.target.closest("#pm-x")) return closeProduct();
-  if(e.target.closest("#pm-print")) window.print();
+  if(e.target.closest("#pm-print")) printFiche();
 });
 document.getElementById("g-items").addEventListener("click",e=>{
   const o=e.target.closest("[data-open]"); if(!o) return;
