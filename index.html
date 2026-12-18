@@ -636,7 +636,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .pm-use b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.2rem}
 .pm-none{background:var(--bg);border-radius:14px;padding:1.2rem;color:var(--muted);font-size:.95rem;line-height:1.6}
 .pm-fr{direction:ltr;text-align:left}
-.pm-img .pm-v{display:none}
+.pm-img .pm-vw{display:none}
 body.pm-open{overflow:hidden}
 @media (max-width:860px){
   .pm{padding:0}
@@ -838,17 +838,36 @@ body.page-guide #learn-head{display:none}
   .pm-x,.pm-acts,.wa,.top{display:none !important}
   .tblw{overflow:visible}
   .spec tr.sec td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  /* candélabres : photo du mât en hauteur à droite, caractéristiques à côté, tableau de gamme en pleine largeur dessous */
-  #pm-c.tall{display:grid;grid-template-columns:minmax(0,1fr) 58mm;grid-template-areas:"top img" "specs img" "rest rest";column-gap:5mm}
-  [dir=rtl] #pm-c.tall{grid-template-areas:"img top" "img specs" "rest rest";grid-template-columns:58mm minmax(0,1fr)}
+  /* candélabres (comme une fiche constructeur) : le mât occupe toute la hauteur de la page à droite,
+     description, caractéristiques et tableau de gamme serrés à gauche, le tout sur une page */
+  #pm-c.tall{display:grid;grid-template-columns:minmax(0,1fr) 54mm;grid-template-rows:repeat(6,auto) 1fr;column-gap:5mm;font-size:.92em}
+  #pm-c.tall .pm-top,#pm-c.tall .pm-body>*{grid-column:1}
+  #pm-c.tall .pm-img{grid-column:2;grid-row:1/-1}
+  [dir=rtl] #pm-c.tall{grid-template-columns:54mm minmax(0,1fr)}
+  [dir=rtl] #pm-c.tall .pm-top,[dir=rtl] #pm-c.tall .pm-body>*{grid-column:2}
+  [dir=rtl] #pm-c.tall .pm-img{grid-column:1}
   #pm-c.tall .pm-head,#pm-c.tall .pm-body{display:contents}
-  #pm-c.tall .pm-top{grid-area:top;padding:0 0 4mm}
-  #pm-c.tall .pm-img{grid-area:img;position:relative;min-height:0;padding:0;border:0;border-inline-start:1px solid var(--line)}
+  #pm-c.tall .pm-top{grid-row:1;padding:0 0 3mm;gap:2mm}
+  #pm-c.tall .pm-top h2{font-size:1.35rem}
+  #pm-c.tall .pm-sub{font-size:.78rem;line-height:1.4}
+  #pm-c.tall .pm-use{padding:2mm 3mm;font-size:.76rem}#pm-c.tall .pm-note{font-size:.68rem;gap:.5mm}
+  #pm-c.tall .pm-body>*{break-inside:auto}
+  #pm-c.tall .pm-hl{grid-template-columns:repeat(4,1fr);gap:2mm}
+  #pm-c.tall .pm-hl div{padding:1.6mm 2mm}#pm-c.tall .pm-hl small{font-size:.6rem}#pm-c.tall .pm-hl b{font-size:.84rem}
+  #pm-c.tall .pm-img{position:relative;min-height:0;padding:0;border:0;display:flex;align-items:flex-end;justify-content:center}
   #pm-c.tall .pm-img img{display:none}
-  #pm-c.tall .pm-img img.pm-v{display:block;position:absolute;inset:0 0 0 3mm;width:calc(100% - 3mm);height:100%;max-height:none;object-fit:contain;object-position:center}
-  #pm-c.tall .pm-body>*{grid-column:1/-1;margin-top:5mm}
-  #pm-c.tall .pm-body>:first-child{grid-area:specs;margin-top:0}
-  #pm-c.tall .pm-hl{grid-template-columns:repeat(2,1fr)}
+  #pm-c.tall .pm-vw{display:block;position:relative;padding-inline-end:8mm}
+  #pm-c.tall .pm-img img.pm-v{display:block;width:46mm;height:auto;max-height:252mm;max-width:none;object-fit:contain}
+  #pm-c.tall .pm-h{display:block;position:absolute;top:1mm;bottom:1mm;inset-inline-end:2mm;width:0;border-inline-start:.35mm solid #C81E1E}
+  #pm-c.tall .pm-h::before,#pm-c.tall .pm-h::after{content:"";position:absolute;left:-1.35mm;border:1.2mm solid transparent}
+  #pm-c.tall .pm-h::before{top:-.5mm;border-bottom:2.4mm solid #C81E1E;border-top:0}
+  #pm-c.tall .pm-h::after{bottom:-.5mm;border-top:2.4mm solid #C81E1E;border-bottom:0}
+  #pm-c.tall .pm-h b{position:absolute;top:50%;left:-2.6mm;width:5mm;text-align:center;transform:translateY(-50%);color:#C81E1E;font-size:13pt;line-height:1;font-weight:800;background:#fff;padding:1.5mm 0}
+  #pm-c.tall .pm-body>*{margin:0 0 2.5mm}
+  #pm-c.tall .pm-body h3{font-size:.9rem;margin-bottom:1.5mm}
+  #pm-c.tall .spec{font-size:.66rem;line-height:1.3}#pm-c.tall .spec td,#pm-c.tall .spec th{padding:.7mm 2mm}
+  #pm-c.tall .spec tr.sec td{font-size:.56rem;padding:.8mm 2mm}
+  #pm-c.tall .spec.rng,#pm-c.tall .spec.rng thead th{font-size:.6rem}#pm-c.tall .spec.rng th,#pm-c.tall .spec.rng td{padding:.7mm .9mm;white-space:nowrap}
   .spec.rng{font-size:.74rem}.spec.rng th,.spec.rng td{padding:.4rem .4rem}.spec.rng tr:not(.sec) td:first-child{width:auto}
   .pm-body>div:not(:first-child):has(.tblw),.pm-use{break-inside:avoid}
 }
@@ -1405,7 +1424,7 @@ function openProduct(idx, push=true){
   const ask=wa(t("wa_hello")+t("wa_price")+p.n), req=wa(t("wa_hello")+t("ft_wa")+p.n);
   const fr = lang==="ar" ? ' class="pm-fr" dir="ltr" lang="fr"' : "";
   const tall = p.g==="candelabres" && /^candelabres-/.test(p.i);   // photo de mât : verticale à l'impression
-  let html=`<div class="pm-head"><div class="pm-img"><img src="${IMG(p.i)}" alt="${escH(PN(p))}">${tall?`<img class="pm-v" src="${IMG("v/"+p.i)}" alt="">`:""}</div>
+  let html=`<div class="pm-head"><div class="pm-img"><img src="${IMG(p.i)}" alt="${escH(PN(p))}">${tall?`<span class="pm-vw"><img class="pm-v" src="${IMG("v/"+p.i)}" alt=""><span class="pm-h"><b>H</b></span></span>`:""}</div>
     <div class="pm-top"><span class="pm-grp">${g?GN(g):""}</span><h2 id="pm-t">${escH(PN(p))}</h2>${lang==="ar"&&p.a?`<p class="pm-ref" dir="ltr" lang="fr">${escH(p.n)}</p>`:""}
     ${f?`<p class="pm-sub"${fr}>${escH(f.sub)}</p><div class="pm-hl"${fr}>${f.hl.map(([k,v])=>`<div><small>${escH(k)}</small><b>${escH(v)}</b></div>`).join("")}</div>`:`<p class="pm-none">${t("ft_none")}</p>`}
     <div class="pm-acts"><a class="btn btn-green" target="_blank" rel="noopener" href="${ask}">${icon("i-wa")}${t("ask")}</a>
