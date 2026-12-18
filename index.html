@@ -833,8 +833,9 @@ body.page-guide #learn-head{display:none}
 }
 @media print{
   body.pm-open>*:not(#pm){display:none !important}
-  .pm{position:static;background:none;padding:0;display:block}
-  .pm-box{box-shadow:none;border-radius:0;width:100%}
+  html,body,body.pm-open{overflow:visible !important;height:auto !important}
+  .pm{position:static;background:none;padding:0;display:block;overflow:visible !important;backdrop-filter:none}
+  .pm-box{box-shadow:none;border-radius:0;width:100%;overflow:visible;animation:none;transform:none}
   .pm-x,.pm-acts,.wa,.top{display:none !important}
   .tblw{overflow:visible}
   .spec tr.sec td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -1455,6 +1456,7 @@ async function printFiche(){
   await Promise.race([
     Promise.all(imgs.map(i=>(i.complete&&i.naturalWidth ? Promise.resolve() : new Promise(r=>{i.addEventListener("load",r,{once:true});i.addEventListener("error",r,{once:true});})).then(()=>i.decode?i.decode().catch(()=>{}):0))),
     new Promise(r=>setTimeout(r,8000))]);
+  const pm=document.getElementById("pm"); if(pm) pm.scrollTop=0; window.scrollTo(0,0);
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   if(btn) btn.disabled=false;
   window.print();
