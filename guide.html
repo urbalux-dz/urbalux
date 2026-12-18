@@ -840,10 +840,10 @@ body.page-guide #learn-head{display:none}
   .spec tr.sec td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   /* candélabres (comme une fiche constructeur) : le mât occupe toute la hauteur de la page à droite,
      description, caractéristiques et tableau de gamme serrés à gauche, le tout sur une page */
-  #pm-c.tall{display:grid;grid-template-columns:minmax(0,1fr) 54mm;grid-template-rows:repeat(6,auto) 1fr;column-gap:5mm;font-size:.92em}
+  #pm-c.tall{display:grid;grid-template-columns:minmax(0,1fr) 60mm;grid-template-rows:repeat(6,auto) 1fr;column-gap:5mm;font-size:.92em}
   #pm-c.tall .pm-top,#pm-c.tall .pm-body>*{grid-column:1}
   #pm-c.tall .pm-img{grid-column:2;grid-row:1/-1}
-  [dir=rtl] #pm-c.tall{grid-template-columns:54mm minmax(0,1fr)}
+  [dir=rtl] #pm-c.tall{grid-template-columns:60mm minmax(0,1fr)}
   [dir=rtl] #pm-c.tall .pm-top,[dir=rtl] #pm-c.tall .pm-body>*{grid-column:2}
   [dir=rtl] #pm-c.tall .pm-img{grid-column:1}
   #pm-c.tall .pm-head,#pm-c.tall .pm-body{display:contents}
@@ -857,7 +857,7 @@ body.page-guide #learn-head{display:none}
   #pm-c.tall .pm-img{position:relative;min-height:0;padding:0;border:0;display:flex;align-items:flex-end;justify-content:center}
   #pm-c.tall .pm-img img{display:none}
   #pm-c.tall .pm-vw{display:block;position:relative;padding-inline-end:8mm}
-  #pm-c.tall .pm-img img.pm-v{display:block;width:46mm;height:auto;max-height:252mm;max-width:none;object-fit:contain}
+  #pm-c.tall .pm-img img.pm-v{display:block;width:52mm;height:auto;max-height:252mm;max-width:none;object-fit:contain}
   #pm-c.tall .pm-h{display:block;position:absolute;top:1mm;bottom:1mm;inset-inline-end:2mm;width:0;border-inline-start:.35mm solid #C81E1E}
   #pm-c.tall .pm-h::before,#pm-c.tall .pm-h::after{content:"";position:absolute;left:-1.35mm;border:1.2mm solid transparent}
   #pm-c.tall .pm-h::before{top:-.5mm;border-bottom:2.4mm solid #C81E1E;border-top:0}
