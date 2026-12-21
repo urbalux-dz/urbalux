@@ -646,7 +646,9 @@ body.pm-open{overflow:hidden}
   .pm-img img{max-height:260px}
   .pm-top{padding:1.2rem 1.1rem}
   .pm-body{padding:1.2rem 1.1rem 6rem}
-  .pm-acts{position:sticky;bottom:0}
+  .pm-acts{position:sticky;bottom:0;background:#fff;padding:.5rem 0;gap:.45rem}
+  .pm-acts .btn{flex:1 1 40%;justify-content:center;padding:.7em .7em;font-size:.84rem}
+  .pm-acts .btn:first-child{flex:1 1 0}.pm-acts [data-share]{flex:0 0 auto;order:1}.pm-acts>:nth-child(2){order:2}.pm-acts [data-add]{order:3}
   .spec{font-size:.84rem}.spec th,.spec td{padding:.55rem .6rem}
   .spec tr:not(.sec) td:first-child{width:44%}
 }
@@ -877,6 +879,58 @@ body.page-guide #learn-head{display:none}
   .spec.rng{font-size:.74rem}.spec.rng th,.spec.rng td{padding:.4rem .4rem}.spec.rng tr:not(.sec) td:first-child{width:auto}
   .pm-body>div:not(:first-child):has(.tblw),.pm-use{break-inside:avoid}
 }
+
+/* ===== Demande de devis (panier) + partage + vidéos ===== */
+.item .ib .add{display:flex;justify-content:center;align-items:center;gap:.4em;border:1.5px solid var(--line);background:#fff;color:var(--navy);font:600 .8rem 'Poppins',sans-serif;padding:.5em;border-radius:10px;cursor:pointer;margin-top:-.3rem}
+.item .ib .add:hover{border-color:var(--blue);color:var(--blue)}
+.item .ib .add.in{background:#EAF0FD;border-color:#BFD0F6;color:var(--blue)}
+.item .ib .add svg{width:15px;height:15px}
+.pm-acts .btn.in{background:#EAF0FD;border-color:#BFD0F6;color:var(--blue)}
+.cfab{position:fixed;bottom:22px;inset-inline-start:22px;z-index:61;display:none;align-items:center;gap:.55em;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:.85em 1.25em;font:600 .92rem 'Poppins',sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(7,26,63,.35)}
+.cfab.on{display:flex}.cfab svg{width:20px;height:20px}
+.cfab b{background:var(--green);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.8rem;padding:0 .4em}
+.cfab.bump{animation:cbump .45s}
+@keyframes cbump{30%{transform:scale(1.12)}}
+.cdr{position:fixed;inset:0;z-index:95;background:rgba(7,26,63,.45);display:none}
+.cdr.on{display:block}
+.cdr-p{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(0,0,0,.2);animation:cdrIn .25s}
+@keyframes cdrIn{from{transform:translateX(30px);opacity:0}}
+.cdr-h{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;border-bottom:1px solid var(--line)}
+.cdr-h h3{font-size:1.1rem;color:var(--navy);margin:0}
+.cdr-h button{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);font-size:1.5rem;cursor:pointer;color:var(--navy)}
+.cdr-l{flex:1;overflow:auto;padding:.6rem 1.2rem}
+.cdr-i{display:grid;grid-template-columns:56px 1fr auto;gap:.7rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.cdr-i img{width:56px;height:56px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
+.cdr-i .n{font-size:.84rem;font-weight:600;color:var(--navy);line-height:1.3;unicode-bidi:plaintext}
+.cdr-i .rm{background:none;border:0;color:#B42318;font:500 .75rem 'Poppins',sans-serif;cursor:pointer;padding:.2rem 0}
+.cdr-q{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;direction:ltr}
+.cdr-q button{width:32px;height:34px;border:0;background:var(--bg);font-size:1.1rem;cursor:pointer;color:var(--navy)}
+.cdr-q input{width:46px;height:34px;border:0;text-align:center;font:600 .9rem 'Poppins',sans-serif;-moz-appearance:textfield}
+.cdr-q input::-webkit-inner-spin-button{display:none}
+.cdr-e{text-align:center;color:var(--muted);padding:2.5rem 1rem;font-size:.92rem}
+.cdr-f{border-top:1px solid var(--line);padding:1rem 1.2rem 1.2rem;display:grid;gap:.6rem;background:#FAFBFD}
+.cdr-f input,.cdr-f select,.cdr-f textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.65em .8em;font:400 .88rem 'Poppins',sans-serif;background:#fff}
+.cdr-f textarea{resize:vertical;min-height:54px}
+.cdr-f .row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.cdr-f .btn{justify-content:center;width:100%}
+.cdr-f .clr{background:none;border:0;color:var(--muted);font:500 .8rem 'Poppins',sans-serif;cursor:pointer;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:120;background:var(--navy);color:#fff;padding:.7em 1.2em;border-radius:12px;font-size:.88rem;font-weight:500;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#videos{background:linear-gradient(180deg,#fff,#F4F7FC)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,300px));gap:1.4rem;justify-content:center;margin-top:1.8rem}
+.vid{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.vid .vw{position:relative;aspect-ratio:9/16;background:#050E24}
+.vid video{width:100%;height:100%;display:block;object-fit:cover;background:#050E24}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(transparent 55%,rgba(5,14,36,.55));cursor:pointer}
+.vid .play span{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.2s}
+.vid .play:hover span{transform:scale(1.08)}
+.vid .play svg{width:28px;height:28px;color:var(--blue);margin-inline-start:4px}
+.vid.on .play{display:none}
+.vid .vb{padding:.9rem 1rem 1.05rem}
+.vid h3{font-size:.98rem;color:var(--navy);margin:0 0 .25rem}
+.vid p{font-size:.84rem;color:var(--muted);margin:0;line-height:1.5}
+@media (max-width:520px){.cfab{bottom:18px;inset-inline-start:14px;padding:.75em 1em;font-size:.85rem}.vids{grid-template-columns:minmax(0,320px)}}
+@media print{.cfab,.cdr,.toast{display:none !important}}
 </style>
 </head>
 <body>
@@ -921,6 +975,9 @@ body.page-guide #learn-head{display:none}
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
     <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
@@ -1152,6 +1209,18 @@ body.page-guide #learn-head{display:none}
 </section>
 
 <!-- FAQ -->
+<!-- VIDÉOS -->
+<section id="videos">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow" data-i="vd_eyebrow">Vidéos</span>
+      <h2 class="title" data-i="vd_title">URBALUX en vidéo</h2>
+      <p class="lead" data-i="vd_lead">Découvrez nos solutions en images : énergie solaire, pompage, stockage et éclairage public.</p>
+    </div>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap">
     <div class="center" id="faq-head"></div>
@@ -1213,6 +1282,7 @@ body.page-guide #learn-head{display:none}
           <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
           <li><a href="guide.html" data-i="nav_learn">Guide du calcul</a></li>
           <li><a href="catalogue.pdf" download="Catalogue-URBALUX.pdf" data-i="dl_cat_s">Catalogue PDF</a></li>
+          <li><a href="#videos" data-i="vd_eyebrow">Vidéos</a></li>
           <li><a href="#faq" data-i="nav_faq">Questions fréquentes</a></li>
           <li><a href="#contact" data-i="nav_contact">Contact</a></li>
         </ul>
@@ -1238,6 +1308,13 @@ body.page-guide #learn-head{display:none}
 <a class="wa waLink" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <div id="calc-print" class="cp"></div>
 <button class="top" id="top" aria-label="Haut de page"><svg><use href="#i-up"/></svg></button>
+<button class="cfab" id="cfab" type="button"><svg><use href="#i-cart"/></svg><span data-i="cr_fab">Ma demande de devis</span><b id="cfab-n">0</b></button>
+<div class="cdr" id="cdr" aria-hidden="true"><div class="cdr-p" role="dialog" aria-modal="true" aria-labelledby="cdr-t">
+  <div class="cdr-h"><h3 id="cdr-t" data-i="cr_title">Ma demande de devis</h3><button type="button" id="cdr-x" aria-label="Fermer">×</button></div>
+  <div class="cdr-l" id="cdr-l"></div>
+  <div class="cdr-f" id="cdr-f"></div>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button class="pm-x" id="pm-x" aria-label="Fermer">×</button><div id="pm-c"></div></div></div>
 <script src="catalogue.js"></script>
@@ -1337,7 +1414,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); route(false); observe();
+  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); renderVideos(); renderCart(); route(false); observe();
 }
 
 const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×–\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
@@ -1407,7 +1484,7 @@ function renderGamme(gid, query){
   document.getElementById("g-count").textContent = `${list.length} ${t("products")}`;
   document.getElementById("g-items").innerHTML = list.map(p=>`
     <article class="item" data-p="${CATALOG.indexOf(p)}"><div class="im" data-open>${SPECS[p.n]?`<span class="ft">${t("ft")}</span>`:""}<img src="${IMG(p.i)}" alt="${escH(PN(p))}" loading="lazy"></div>
-      <div class="ib"><h3 data-open>${escH(PN(p))}</h3>${SPECS[p.n]?`<button class="det" data-open>${t("ft_see")} →</button>`:""}<a target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.n)}">${icon("i-wa")}${t("ask")}</a></div></article>`).join("");
+      <div class="ib"><h3 data-open>${escH(PN(p))}</h3>${SPECS[p.n]?`<button class="det" data-open>${t("ft_see")} →</button>`:""}<a target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+p.n)}">${icon("i-wa")}${t("ask")}</a>${addBtn(CATALOG.indexOf(p))}</div></article>`).join("");
   document.getElementById("g-empty").style.display = list.length?"none":"block";
 }
 
@@ -1436,7 +1513,9 @@ function openProduct(idx, push=true){
     <div class="pm-top"><span class="pm-grp">${g?GN(g):""}</span><h2 id="pm-t">${escH(PN(p))}</h2>${lang==="ar"&&p.a?`<p class="pm-ref" dir="ltr" lang="fr">${escH(p.n)}</p>`:""}
     ${f?`<p class="pm-sub"${fr}>${escH(f.sub)}</p><div class="pm-hl"${fr}>${f.hl.map(([k,v])=>`<div><small>${escH(k)}</small><b>${escH(v)}</b></div>`).join("")}</div>`:`<p class="pm-none">${t("ft_none")}</p>`}
     <div class="pm-acts"><a class="btn btn-green" target="_blank" rel="noopener" href="${ask}">${icon("i-wa")}${t("ask")}</a>
-    ${f?`<button class="btn btn-ghost-d" id="pm-print">${t("ft_print")}</button>`:`<a class="btn btn-ghost-d" target="_blank" rel="noopener" href="${req}">${t("ft_req")}</a>`}</div></div></div>`;
+    ${f?`<button class="btn btn-ghost-d" id="pm-print">${t("ft_print")}</button>`:`<a class="btn btn-ghost-d" target="_blank" rel="noopener" href="${req}">${t("ft_req")}</a>`}
+    <button type="button" class="btn btn-ghost-d${cartHas(idx)?" in":""}" data-add="${idx}">${icon("i-cart")}<span>${cartHas(idx)?xt("cr_in"):xt("cr_add")}</span></button>
+    <button type="button" class="btn btn-ghost-d" data-share="${idx}">${icon("i-share")}${xt("sh_btn")}</button></div></div></div>`;
   if(f){
     html+=`<div class="pm-body"><div><h3>${t("ft_specs")}</h3>${t("ft_lang")?`<p class="pm-note" style="margin:.2rem 0 .7rem">${t("ft_lang")}</p>`:""}<div${fr}>${specRows(f)}</div></div>`;
     if(f.t) html+=`<div${fr}><h3>${escH(f.t.cap)}</h3><div class="tblw"><table class="spec rng"><thead><tr>${f.t.h.map(x=>`<th>${escH(x)}</th>`).join("")}</tr></thead><tbody>${f.t.r.map((r,i)=>`<tr class="${i===f.t.hi?"hi":""}">${r.map(c=>`<td>${escH(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
@@ -1483,6 +1562,95 @@ function prodSlug(i){
   const s=sl(CATALOG[i].n); let k=1; for(let j=0;j<i;j++) if(sl(CATALOG[j].n)===s) k++;
   return k>1? s+"-"+k : s;
 }
+
+/* ===== Demande de devis (panier), partage d'une fiche, vidéos ===== */
+const X={fr:{cr_add:"Ajouter au devis",cr_in:"Dans le devis ✓",cr_added:"Ajouté à votre demande de devis",cr_empty:"Votre demande est vide.<br>Ajoutez des produits avec le bouton « Ajouter au devis ».",cr_rm:"Retirer",cr_name:"Nom / Société",cr_phone:"Téléphone",cr_wil:"Wilaya",cr_note:"Précisions (lieu, délai, installation…)",cr_send:"Envoyer la demande sur WhatsApp",cr_clear:"Vider la liste",cr_clear_q:"Vider toute la liste ?",cr_wa:"Bonjour URBALUX, je voudrais un devis pour :",cr_wa_cli:"Client",cr_cnt:n=>n+(n>1?" produits":" produit"),
+ sh_btn:"Partager",sh_txt:"Voici ce produit chez URBALUX : ",sh_ok:"Lien copié",
+ vids:[["La chaîne solaire URBALUX","Panneaux, pompage, armoires, onduleurs, stockage et luminaires solaires."]]},
+ ar:{cr_add:"أضف إلى طلب السعر",cr_in:"في الطلب ✓",cr_added:"أُضيف إلى طلب عرض السعر",cr_empty:"طلبكم فارغ.<br>أضيفوا منتجات بزر « أضف إلى طلب السعر ».",cr_rm:"حذف",cr_name:"الاسم / الشركة",cr_phone:"الهاتف",cr_wil:"الولاية",cr_note:"تفاصيل (المكان، الأجل، التركيب…)",cr_send:"إرسال الطلب عبر الواتساب",cr_clear:"إفراغ القائمة",cr_clear_q:"إفراغ القائمة كاملة؟",cr_wa:"السلام عليكم URBALUX، أرغب في عرض سعر لـ:",cr_wa_cli:"الزبون",cr_cnt:n=>n+" منتج",
+ sh_btn:"مشاركة",sh_txt:"شوف هذا المنتج عند URBALUX: ",sh_ok:"تم نسخ الرابط",
+ vids:[["سلسلة الطاقة الشمسية مع URBALUX","ألواح، ضخ المياه، خزائن التحكم، المموّجات، التخزين والإنارة الشمسية."]]}};
+const xt=k=>X[lang][k]??X.fr[k];
+Object.assign(T.ar,{cr_fab:"طلب عرض السعر",cr_title:"طلب عرض السعر",vd_eyebrow:"فيديوهات",vd_title:"URBALUX بالفيديو",vd_lead:"اكتشفوا حلولنا بالصور: الطاقة الشمسية، ضخ المياه، التخزين والإنارة العمومية."});
+
+/* vidéos : pour en ajouter une, mettre le fichier dans video/ et ajouter une ligne ici (+ son titre dans X.fr.vids / X.ar.vids) */
+const VIDEOS=[{src:"video/urbalux-solutions.mp4",poster:"video/urbalux-solutions.jpg"}];
+function renderVideos(){
+  const el=document.getElementById("vids"); if(!el||el.dataset.ok===lang) return;
+  el.dataset.ok=lang;
+  el.innerHTML=VIDEOS.map((v,i)=>{const tx=xt("vids")[i]||["",""];return `<article class="vid"><div class="vw"><video preload="none" playsinline controls poster="${v.poster}" src="${v.src}"></video><button type="button" class="play" aria-label="Lecture"><span><svg><use href="#i-play"/></svg></span></button></div><div class="vb"><h3>${escH(tx[0])}</h3><p>${escH(tx[1])}</p></div></article>`}).join("");
+}
+document.getElementById("vids").addEventListener("click",e=>{
+  const b=e.target.closest(".play"); if(!b) return;
+  const card=b.closest(".vid"), v=card.querySelector("video");
+  document.querySelectorAll("#vids video").forEach(o=>{if(o!==v)o.pause()});
+  card.classList.add("on"); v.play().catch(()=>{});
+});
+
+let cart=[]; try{cart=JSON.parse(localStorage.getItem("ux_cart")||"[]").filter(c=>c&&c.s)}catch(e){cart=[]}
+let cartF={}; try{cartF=JSON.parse(localStorage.getItem("ux_cart_f")||"{}")}catch(e){}
+const cartIdx=s=>CATALOG.findIndex((p,i)=>prodSlug(i)===s);
+const cartHas=i=>cart.some(c=>c.s===prodSlug(i));
+const cartSave=()=>localStorage.setItem("ux_cart",JSON.stringify(cart));
+const addBtn=i=>`<button type="button" class="add${cartHas(i)?" in":""}" data-add="${i}">${cartHas(i)?xt("cr_in"):"+ "+xt("cr_add")}</button>`;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("on"),1900)}
+function cartAdd(i){
+  const s=prodSlug(i), c=cart.find(x=>x.s===s);
+  if(c) { openCart(); return; }
+  cart.push({s,q:1}); cartSave(); renderCart(); toast(xt("cr_added"));
+  const f=document.getElementById("cfab"); f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump");
+  document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>{b.classList.add("in");const sp=b.querySelector("span");if(sp)sp.textContent=xt("cr_in");else b.textContent=xt("cr_in")});
+}
+function renderCart(){
+  cart=cart.filter(c=>cartIdx(c.s)>=0);
+  const n=cart.length, fab=document.getElementById("cfab");
+  fab.classList.toggle("on",n>0); document.getElementById("cfab-n").textContent=n;
+  const l=document.getElementById("cdr-l"), f=document.getElementById("cdr-f");
+  if(!n){ l.innerHTML=`<p class="cdr-e">${xt("cr_empty")}</p>`; f.innerHTML=""; return; }
+  l.innerHTML=cart.map((c,k)=>{const p=CATALOG[cartIdx(c.s)];return `<div class="cdr-i"><img src="${IMG(p.i)}" alt=""><div><div class="n">${escH(PN(p))}</div><button type="button" class="rm" data-rm="${k}">${xt("cr_rm")}</button></div>
+    <div class="cdr-q"><button type="button" data-q="${k}" data-d="-1">−</button><input type="number" inputmode="numeric" min="1" value="${c.q}" data-qi="${k}" aria-label="Qté"><button type="button" data-q="${k}" data-d="1">+</button></div></div>`}).join("");
+  if(!f.innerHTML){
+    f.innerHTML=`<div class="row"><input data-cf="name" placeholder="${xt("cr_name")}" value="${escH(cartF.name||"")}"><input data-cf="phone" type="tel" inputmode="tel" placeholder="${xt("cr_phone")}" value="${escH(cartF.phone||"")}"></div>
+    <select data-cf="wil"><option value="">${xt("cr_wil")}…</option>${WILAYAS.map((w,i)=>{const v=String(i+1).padStart(2,"0")+" - "+w;return `<option${cartF.wil===v?" selected":""}>${v}</option>`}).join("")}</select>
+    <textarea data-cf="note" placeholder="${xt("cr_note")}">${escH(cartF.note||"")}</textarea>
+    <a class="btn btn-green" id="cdr-send" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${xt("cr_send")}</a>
+    <button type="button" class="clr" id="cdr-clr">${xt("cr_clear")}</button>`;
+  }
+  cartLink();
+}
+function cartLink(){
+  const a=document.getElementById("cdr-send"); if(!a) return;
+  const lines=[xt("cr_wa"),""].concat(cart.map((c,k)=>{const p=CATALOG[cartIdx(c.s)];return `${k+1}. ${p.n} × ${c.q}`}));
+  const who=[cartF.name,cartF.phone,cartF.wil].filter(Boolean).join(" · ");
+  if(who) lines.push("",`${xt("cr_wa_cli")} : ${who}`);
+  if(cartF.note) lines.push("",cartF.note);
+  a.href=wa(lines.join("\n"));
+}
+function openCart(){renderCart();const d=document.getElementById("cdr");d.classList.add("on");d.setAttribute("aria-hidden","false");document.body.classList.add("pm-open")}
+function closeCart(){const d=document.getElementById("cdr");if(!d.classList.contains("on"))return;d.classList.remove("on");d.setAttribute("aria-hidden","true");if(pmIdx<0)document.body.classList.remove("pm-open")}
+document.getElementById("cfab").onclick=openCart;
+document.getElementById("cdr").addEventListener("click",e=>{
+  if(e.target.id==="cdr"||e.target.closest("#cdr-x")) return closeCart();
+  const rm=e.target.closest("[data-rm]"); if(rm){const s=cart[+rm.dataset.rm].s;cart.splice(+rm.dataset.rm,1);cartSave();renderCart();cartSync(s);if(!cart.length)closeCart();return}
+  const q=e.target.closest("[data-q]"); if(q){const c=cart[+q.dataset.q];c.q=Math.max(1,(+c.q||1)+(+q.dataset.d));cartSave();renderCart();return}
+  if(e.target.closest("#cdr-clr")&&confirm(xt("cr_clear_q"))){const ss=cart.map(c=>c.s);cart=[];cartSave();renderCart();ss.forEach(cartSync);closeCart()}
+});
+document.getElementById("cdr").addEventListener("input",e=>{
+  const qi=e.target.dataset.qi; if(qi!==undefined){cart[+qi].q=Math.max(1,parseInt(e.target.value)||1);cartSave();cartLink();return}
+  const k=e.target.dataset.cf; if(k){cartF[k]=e.target.value;localStorage.setItem("ux_cart_f",JSON.stringify(cartF));cartLink()}
+});
+document.getElementById("cdr").addEventListener("change",e=>{const qi=e.target.dataset.qi;if(qi!==undefined)e.target.value=cart[+qi].q});
+function cartSync(s){const i=cartIdx(s);document.querySelectorAll(`[data-add="${i}"]`).forEach(b=>{b.classList.remove("in");const sp=b.querySelector("span");if(sp)sp.textContent=xt("cr_add");else b.textContent="+ "+xt("cr_add")})}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+async function shareProduct(i){
+  const p=CATALOG[i], url=location.origin+location.pathname.replace(/guide(\.html)?$/,"")+"#produit/"+prodSlug(i), txt=xt("sh_txt")+PN(p);
+  if(navigator.share){ try{ await navigator.share({title:"URBALUX – "+p.n,text:txt,url}); }catch(e){} return; }
+  window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+url),"_blank","noopener");
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]"); if(a){e.preventDefault();cartAdd(+a.dataset.add);return}
+  const sh=e.target.closest("[data-share]"); if(sh){e.preventDefault();shareProduct(+sh.dataset.share)}
+});
 let lastRoute="";
 function route(scroll=true){
   const h=decodeURIComponent(location.hash.slice(1));
