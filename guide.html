@@ -291,6 +291,18 @@ body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme
 .svc .ic svg{width:28px;height:28px}
 .svc h3{color:var(--navy);margin-bottom:.4rem;font-size:1.1rem}
 .svc p{color:var(--muted);font-size:.9rem}
+.offre{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:center;text-align:start;margin-top:2.2rem;padding:1.6rem;border-radius:var(--r);background:linear-gradient(120deg,#071A3F,#0C2554 60%,#0A2E85);color:#fff;box-shadow:var(--shadow)}
+.of-cv{display:block;border-radius:10px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4);transform:rotate(-3deg);transition:.25s}
+.of-cv:hover{transform:rotate(0) scale(1.03)}
+.of-cv img{display:block;width:100%;height:auto}
+.of-tg{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;color:#2DD45E;text-transform:uppercase}
+.of-tx h3{font-size:1.45rem;margin:.3rem 0 .5rem;color:#fff}
+.of-tx p{color:#C9D5EA;font-size:.93rem;line-height:1.65;margin:0 0 1.1rem;max-width:42em}
+.of-bt{display:flex;flex-wrap:wrap;gap:.6rem}
+.of-bt .btn svg{width:18px;height:18px}
+.of-bt .btn-ghost-d{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.of-bt .btn-ghost-d:hover{border-color:#fff;color:#fff}
+@media (max-width:640px){.offre{grid-template-columns:1fr;padding:1.3rem}.of-cv{width:150px;margin:0 auto .4rem}.of-bt .btn{flex:1 1 100%;justify-content:center}}
 
 /* why */
 .why{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;position:relative;overflow:hidden}
@@ -1144,6 +1156,18 @@ body.page-guide #learn-head{display:none}
       <div class="svc reveal"><div class="ic"><svg><use href="#i-wrench"/></svg></div><h3 data-i="s3t">Installation</h3><p data-i="s3p">Notre équipe installe et met en service vos systèmes, dans le respect des normes et des délais.</p></div>
       <div class="svc reveal"><div class="ic"><svg><use href="#i-shield"/></svg></div><h3 data-i="s4t">Service après-vente</h3><p data-i="s4p">Conseil, garantie et suivi après l'achat : nous restons à vos côtés.</p></div>
     </div>
+    <div class="offre reveal">
+      <a class="of-cv" href="offre-de-services-urbalux.pdf" target="_blank" rel="noopener"><img src="img/offre-services.webp" alt="Offre de services URBALUX" loading="lazy" width="400" height="566"></a>
+      <div class="of-tx">
+        <span class="of-tg" data-i="of_tag">PDF · 6 pages · 2 Mo</span>
+        <h3 data-i="of_t">Notre offre de services</h3>
+        <p data-i="of_p">Éclairage public, éclairage industriel, énergie photovoltaïque, pompage solaire et irrigation : notre démarche, de l'étude au service après-vente. À télécharger ou à transmettre à votre commune, votre entreprise ou votre bureau d'études.</p>
+        <div class="of-bt">
+          <a class="btn btn-blue" href="offre-de-services-urbalux.pdf" download="Offre-de-services-URBALUX.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v3h16v-3"/></svg><span data-i="of_dl">Télécharger l'offre (PDF)</span></a>
+          <a class="btn btn-ghost-d" href="offre-de-services-urbalux.pdf" target="_blank" rel="noopener" data-i="of_view">Consulter en ligne</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1283,6 +1307,7 @@ body.page-guide #learn-head{display:none}
           <li><a href="index.html#etude" data-i="nav_study">Étude solaire</a></li>
           <li><a href="guide.html" data-i="nav_learn">Guide du calcul</a></li>
           <li><a href="catalogue.pdf" download="Catalogue-URBALUX.pdf" data-i="dl_cat_s">Catalogue PDF</a></li>
+          <li><a href="offre-de-services-urbalux.pdf" target="_blank" rel="noopener" data-i="of_s">Offre de services (PDF)</a></li>
           <li><a href="index.html#videos" data-i="vd_eyebrow">Vidéos</a></li>
           <li><a href="index.html#faq" data-i="nav_faq">Questions fréquentes</a></li>
           <li><a href="index.html#contact" data-i="nav_contact">Contact</a></li>
@@ -1572,7 +1597,7 @@ const X={fr:{cr_add:"Ajouter au devis",cr_in:"Dans le devis ✓",cr_added:"Ajout
  sh_btn:"مشاركة",sh_txt:"شوف هذا المنتج عند URBALUX: ",sh_ok:"تم نسخ الرابط",
  vids:[["سلسلة الطاقة الشمسية مع URBALUX","ألواح، ضخ المياه، خزائن التحكم، المموّجات، التخزين والإنارة الشمسية."]]}};
 const xt=k=>X[lang][k]??X.fr[k];
-Object.assign(T.ar,{cr_fab:"طلب عرض السعر",cr_title:"طلب عرض السعر",vd_eyebrow:"فيديوهات",vd_title:"URBALUX بالفيديو",vd_lead:"اكتشفوا حلولنا بالصور: الطاقة الشمسية، ضخ المياه، التخزين والإنارة العمومية."});
+Object.assign(T.ar,{of_tag:"PDF · 6 صفحات · 2 ميغا",of_t:"عرض خدماتنا",of_p:"الإنارة العمومية، الإنارة الصناعية، الطاقة الكهروضوئية، الضخ الشمسي والسقي: طريقة عملنا من الدراسة إلى خدمة ما بعد البيع. حمّلوه أو أرسلوه إلى بلديتكم أو مؤسستكم أو مكتب الدراسات. (الوثيقة بالفرنسية)",of_dl:"تحميل العرض (PDF)",of_view:"تصفّح العرض",of_s:"عرض الخدمات (PDF)",cr_fab:"طلب عرض السعر",cr_title:"طلب عرض السعر",vd_eyebrow:"فيديوهات",vd_title:"URBALUX بالفيديو",vd_lead:"اكتشفوا حلولنا بالصور: الطاقة الشمسية، ضخ المياه، التخزين والإنارة العمومية."});
 
 /* vidéos : pour en ajouter une, mettre le fichier dans video/ et ajouter une ligne ici (+ son titre dans X.fr.vids / X.ar.vids) */
 const VIDEOS=[{src:"video/urbalux-solutions.mp4",poster:"video/urbalux-solutions.jpg"}];
