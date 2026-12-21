@@ -132,6 +132,15 @@ nav a:hover::after,nav a.active::after{width:100%}
 .hero-logo{display:block;height:84px;width:auto;margin:0 0 1.2rem}
 .hero p.sub-m{display:none}
 .hero .ctas{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 2.4rem}
+.btn-vid{background:transparent;color:#fff;border:0;padding-inline:.4em}.btn-vid .pl{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:vpulse 2.2s infinite;flex:none}
+.btn-vid .pl svg{width:16px;height:16px;margin-inline-start:2px}.btn-vid:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+@keyframes vpulse{70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.vm{position:fixed;inset:0;z-index:110;background:rgba(3,10,28,.86);display:none;align-items:center;justify-content:center;padding:2.5vh 1rem;backdrop-filter:blur(4px)}
+.vm.on{display:flex}
+.vm-b{position:relative;height:min(88vh,calc((100vw - 2rem)*16/9));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pmUp .25s}
+.vm-b video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.vm-x{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+@media print{.vm{display:none !important}}
 .btn-calc{border-color:var(--green-l);color:#fff}.btn-calc svg{color:var(--green-l)}.btn-calc:hover{background:rgba(45,212,94,.12)}
 .badges{display:flex;gap:1.6rem;flex-wrap:wrap}
 .badge{display:flex;gap:.65rem;align-items:center;font-size:.9rem;color:#DCE5F5}
@@ -1081,6 +1090,7 @@ body.page-guide #learn-head{display:none}
         <a href="index.html#contact" class="btn btn-green"><span data-i="cta_quote">Demander un devis</span><svg class="flip"><use href="#i-arrow"/></svg></a>
         <a href="index.html#etude" class="btn btn-ghost btn-calc"><svg><use href="#i-solar"/></svg><span data-i="cta_calc">Étude gratuite en 2 min</span></a>
         <a href="index.html#produits" class="btn btn-ghost" data-i="cta_catalog">Voir le catalogue</a>
+        <button type="button" class="btn btn-vid" data-vid="0"><span class="pl"><svg><use href="#i-play"/></svg></span><span data-i="cta_vid">Découvrir URBALUX en 30 secondes</span></button>
       </div>
       <div class="badges">
         <div class="badge"><i><svg><use href="#i-solar"/></svg></i><span data-i="b1">100 % solaire</span></div>
@@ -1341,6 +1351,7 @@ body.page-guide #learn-head{display:none}
   <div class="cdr-f" id="cdr-f"></div>
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="vm" id="vm" aria-hidden="true"><div class="vm-b" role="dialog" aria-modal="true" aria-label="Vidéo URBALUX"><button type="button" class="vm-x" id="vm-x" aria-label="Fermer">×</button><video id="vm-v" playsinline controls preload="none"></video></div></div>
 
 <div class="pm" id="pm" aria-hidden="true"><div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-t"><button class="pm-x" id="pm-x" aria-label="Fermer">×</button><div id="pm-c"></div></div></div>
 <script src="catalogue.js"></script>
@@ -1597,7 +1608,7 @@ const X={fr:{cr_add:"Ajouter au devis",cr_in:"Dans le devis ✓",cr_added:"Ajout
  sh_btn:"مشاركة",sh_txt:"شوف هذا المنتج عند URBALUX: ",sh_ok:"تم نسخ الرابط",
  vids:[["سلسلة الطاقة الشمسية مع URBALUX","ألواح، ضخ المياه، خزائن التحكم، المموّجات، التخزين والإنارة الشمسية."]]}};
 const xt=k=>X[lang][k]??X.fr[k];
-Object.assign(T.ar,{of_tag:"PDF · 6 صفحات · 2 ميغا",of_t:"عرض خدماتنا",of_p:"الإنارة العمومية، الإنارة الصناعية، الطاقة الكهروضوئية، الضخ الشمسي والسقي: طريقة عملنا من الدراسة إلى خدمة ما بعد البيع. حمّلوه أو أرسلوه إلى بلديتكم أو مؤسستكم أو مكتب الدراسات. (الوثيقة بالفرنسية)",of_dl:"تحميل العرض (PDF)",of_view:"تصفّح العرض",of_s:"عرض الخدمات (PDF)",cr_fab:"طلب عرض السعر",cr_title:"طلب عرض السعر",vd_eyebrow:"فيديوهات",vd_title:"URBALUX بالفيديو",vd_lead:"اكتشفوا حلولنا بالصور: الطاقة الشمسية، ضخ المياه، التخزين والإنارة العمومية."});
+Object.assign(T.ar,{cta_vid:"اكتشف URBALUX في 30 ثانية",of_tag:"PDF · 6 صفحات · 2 ميغا",of_t:"عرض خدماتنا",of_p:"الإنارة العمومية، الإنارة الصناعية، الطاقة الكهروضوئية، الضخ الشمسي والسقي: طريقة عملنا من الدراسة إلى خدمة ما بعد البيع. حمّلوه أو أرسلوه إلى بلديتكم أو مؤسستكم أو مكتب الدراسات. (الوثيقة بالفرنسية)",of_dl:"تحميل العرض (PDF)",of_view:"تصفّح العرض",of_s:"عرض الخدمات (PDF)",cr_fab:"طلب عرض السعر",cr_title:"طلب عرض السعر",vd_eyebrow:"فيديوهات",vd_title:"URBALUX بالفيديو",vd_lead:"اكتشفوا حلولنا بالصور: الطاقة الشمسية، ضخ المياه، التخزين والإنارة العمومية."});
 
 /* vidéos : pour en ajouter une, mettre le fichier dans video/ et ajouter une ligne ici (+ son titre dans X.fr.vids / X.ar.vids) */
 const VIDEOS=[{src:"video/urbalux-solutions.mp4",poster:"video/urbalux-solutions.jpg"}];
@@ -1606,6 +1617,16 @@ function renderVideos(){
   el.dataset.ok=lang;
   el.innerHTML=VIDEOS.map((v,i)=>{const tx=xt("vids")[i]||["",""];return `<article class="vid"><div class="vw"><video preload="none" playsinline controls poster="${v.poster}" src="${v.src}"></video><button type="button" class="play" aria-label="Lecture"><span><svg><use href="#i-play"/></svg></span></button></div><div class="vb"><h3>${escH(tx[0])}</h3><p>${escH(tx[1])}</p></div></article>`}).join("");
 }
+/* vidéo en fenêtre (bouton du haut de page) */
+function openVid(i){const v=VIDEOS[i];if(!v)return;const m=document.getElementById("vm"),el=document.getElementById("vm-v");
+  document.querySelectorAll("#vids video").forEach(o=>o.pause());
+  if(el.getAttribute("src")!==v.src){el.poster=v.poster;el.src=v.src}
+  el.currentTime=0;el.muted=false;m.classList.add("on");m.setAttribute("aria-hidden","false");document.body.classList.add("pm-open");el.play().catch(()=>{})}
+function closeVid(){const m=document.getElementById("vm");if(!m.classList.contains("on"))return;document.getElementById("vm-v").pause();m.classList.remove("on");m.setAttribute("aria-hidden","true");if(pmIdx<0)document.body.classList.remove("pm-open")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vid]");if(b){e.preventDefault();openVid(+b.dataset.vid)}});
+document.getElementById("vm").addEventListener("click",e=>{if(e.target.id==="vm"||e.target.closest("#vm-x"))closeVid()});
+document.getElementById("vm-v").addEventListener("ended",closeVid);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeVid()});
 document.getElementById("vids").addEventListener("click",e=>{
   const b=e.target.closest(".play"); if(!b) return;
   const card=b.closest(".vid"), v=card.querySelector("video");
