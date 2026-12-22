@@ -863,6 +863,12 @@ body.page-guide #learn-head{display:none}
 .sp-more svg{width:15px;height:15px}
 [dir=rtl] .sp-more svg{transform:scaleX(-1)}
 .sp-grid > .sp-card:nth-child(4){grid-column:span 1}
+.sp-3d{display:block;text-align:start;position:relative;margin-top:34px;border-radius:22px;overflow:hidden;background:#071A3F;color:#fff;text-decoration:none}
+.sp-3d img{width:100%;height:340px;object-fit:cover;display:block;transition:transform .6s}.sp-3d:hover img{transform:scale(1.03)}
+.sp-3d>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;padding:0 44px;background:linear-gradient(90deg,rgba(7,26,63,.92),rgba(7,26,63,.55) 40%,rgba(7,26,63,0) 65%)}
+[dir=rtl] .sp-3d>span{background:linear-gradient(270deg,rgba(7,26,63,.92),rgba(7,26,63,.55) 40%,rgba(7,26,63,0) 65%)}
+.sp-3d b{font-size:1.6rem;line-height:1.25;max-width:380px}.sp-3d small{font-size:.95rem;max-width:340px;color:#C9D6EE}.sp-3d em{font-style:normal}
+@media(max-width:620px){.sp-3d img{height:210px}.sp-3d>span{position:static;padding:20px;background:none!important}.sp-3d b{font-size:1.3rem}}
 @media (min-width:981px){.sp-grid:not(.sp-mini) > .sp-card:nth-child(4){grid-column:1/2;margin-inline-start:50%;margin-inline-end:-50%}.sp-grid:not(.sp-mini) > .sp-card:nth-child(5){margin-inline-start:50%;margin-inline-end:-50%}}
 .sp-mini{grid-template-columns:repeat(4,1fr);gap:1rem}
 .sp-mini .sp-tx{padding:1.6rem 1rem 1rem}.sp-mini .sp-tx h3{font-size:.98rem}
@@ -1272,6 +1278,8 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
     <h2 class="title" data-i="sp_title">Nos spécialités</h2>
     <p class="lead" data-i="sp_lead">Cinq métiers, de la toiture d'une maison à la centrale photovoltaïque, avec nos propres équipes d'étude, d'installation et de maintenance.</p>
     <div class="sp-grid" id="sp-grid"></div>
+    <a class="sp-3d" href="maison-solaire-3d.html"><img src="img/maison-3d.webp" alt="" width="1200" height="600" loading="lazy">
+      <span><b data-i="m3_t">Visitez une maison solaire en 3D</b><small data-i="m3_d">Tournez autour, passez sous les panneaux, entrez voir l'onduleur et les batteries.</small><em class="btn btn-green" data-i="m3_b">Entrer dans la maison</em></span></a>
   </div>
 </section>
 
@@ -1731,6 +1739,7 @@ const X={fr:{cr_add:"Ajouter au devis",cr_in:"Dans le devis ✓",cr_added:"Ajout
  sh_btn:"مشاركة",sh_txt:"شوف هذا المنتج عند URBALUX: ",sh_ok:"تم نسخ الرابط",
  vids:[["سلسلة الطاقة الشمسية مع URBALUX","ألواح، ضخ المياه، خزائن التحكم، المموّجات، التخزين والإنارة الشمسية."]]}};
 const xt=k=>X[lang][k]??X.fr[k];
+Object.assign(T.ar,{m3_t:"زُر منزلًا شمسيًا ثلاثي الأبعاد",m3_d:"دُر حوله، انزل تحت الألواح، وادخل لترى المحوّل والبطاريات.",m3_b:"ادخل إلى المنزل"});
 Object.assign(T.ar,{sp_eyebrow:"اكتشف كل تخصّصاتنا",sp_title:"تخصّصاتنا",sp_lead:"خمسة مجالات، من سطح المنزل إلى المحطة الكهروضوئية، بفرقنا الخاصة للدراسة والتركيب والصيانة.",cta_vid:"اكتشف URBALUX في 30 ثانية",of_tag:"PDF · 6 صفحات · 2 ميغا",of_t:"عرض خدماتنا",of_p:"الإنارة العمومية، الإنارة الصناعية، الطاقة الكهروضوئية، الضخ الشمسي والسقي: طريقة عملنا من الدراسة إلى خدمة ما بعد البيع. حمّلوه أو أرسلوه إلى بلديتكم أو مؤسستكم أو مكتب الدراسات. (الوثيقة بالفرنسية)",of_dl:"تحميل العرض (PDF)",of_view:"تصفّح العرض",of_s:"عرض الخدمات (PDF)",cr_fab:"طلب عرض السعر",cr_title:"طلب عرض السعر",vd_eyebrow:"فيديوهات",vd_title:"URBALUX بالفيديو",vd_lead:"اكتشفوا حلولنا بالصور: الطاقة الشمسية، ضخ المياه، التخزين والإنارة العمومية."});
 
 /* vidéos : pour en ajouter une, mettre le fichier dans video/ et ajouter une ligne ici (+ son titre dans X.fr.vids / X.ar.vids) */
@@ -1967,7 +1976,7 @@ function renderSpecPage(slug){
     <div class="wrap sp-body">
       <div class="sp-pres"><div><h2>${spt("pres")}</h2><p>${L.intro}</p>
         <div class="sp-links"><a class="btn btn-blue" href="#gamme/${sp.g}">${spt("prods")} <svg><use href="#i-arrow"/></svg></a>
-        ${sp.commune?`<a class="btn btn-ghost-d" href="#etude" data-sp-tab="commune">${spt("commune")}</a>`:`<a class="btn btn-ghost-d" href="#etude">${spt("study")}</a>`}</div></div>
+        ${sp.commune?`<a class="btn btn-ghost-d" href="#etude" data-sp-tab="commune">${spt("commune")}</a>`:`<a class="btn btn-ghost-d" href="#etude">${spt("study")}</a>`}${sp.s==="installation-photovoltaique"?`<a class="btn btn-ghost-d" href="maison-solaire-3d.html">${lang==="ar"?"منزل شمسي 3D":"Maison solaire en 3D"}</a>`:""}</div></div>
         <div class="sp-box"><h3>${spt("adv")}</h3><ul class="sp-ok">${li(L.adv)}</ul></div></div>
       <div class="sp-two"><div class="sp-box"><h3>${spt("cas")}</h3><ul class="sp-dot">${li(L.cas)}</ul></div>
         <div class="sp-box"><h3>${spt("sol")}</h3><div class="sp-chips">${L.sol.map(x=>`<span>${x}</span>`).join("")}</div></div></div>

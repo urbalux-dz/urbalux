@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison solaire en 3D · URBALUX</title>
+<meta name="description" content="Découvrez en 3D une installation solaire complète URBALUX : panneaux dans la cour, structure, onduleur hybride et batteries.">
+<meta property="og:title" content="Votre maison solaire en 3D · URBALUX">
+<meta property="og:image" content="https://urbalux-dz.com/img/og-image.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<meta name="theme-color" content="#071A3F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071A3F;--blue:#0B45C8;--green:#14A83C;--green-l:#2DD45E;--sun:#FFB547}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#050B1A;color:#fff;font-family:Poppins,system-ui,sans-serif}
+[dir=rtl] body,[dir=rtl] button{font-family:Cairo,Poppins,sans-serif}
+#bg{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 38%,#1B2E57 0%,#0B1734 48%,#050B1A 100%);transition:background 1.4s}
+body.night #bg{background:radial-gradient(120% 90% at 50% 38%,#121a33 0%,#070c1c 55%,#02040b 100%)}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;z-index:5;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
+.brand img{height:34px}
+.brand span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#9FB2D6;border-inline-start:1px solid rgba(255,255,255,.2);padding-inline-start:14px}
+[dir=rtl] .brand span{letter-spacing:0}
+.tr{display:flex;gap:10px;align-items:center}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:.45em 1em;font-size:.8rem;cursor:pointer;font-family:inherit;text-decoration:none;backdrop-filter:blur(6px)}
+.pill:hover{background:rgba(255,255,255,.16)}
+.cap{position:fixed;left:26px;bottom:26px;max-width:min(470px,calc(100% - 52px));z-index:5}
+.scrim{position:fixed;inset:auto 0 0 0;height:46vh;background:linear-gradient(to top,rgba(5,11,26,.88),rgba(5,11,26,.55) 45%,rgba(5,11,26,0));pointer-events:none;z-index:3}
+[dir=rtl] .cap{left:auto;right:26px}
+.cap .num{font-size:.75rem;letter-spacing:.22em;color:var(--sun);font-weight:600;text-transform:uppercase}
+[dir=rtl] .cap .num{letter-spacing:0}
+.cap h1{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700;line-height:1.1;margin:.35rem 0 .55rem}
+.cap p{color:#C3CFE6;font-size:.95rem;line-height:1.6}
+.cap .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:.9rem}
+.cap .specs b{font-weight:600;font-size:.8rem;background:rgba(45,212,94,.13);border:1px solid rgba(45,212,94,.35);color:#7EF0A0;border-radius:999px;padding:.3em .8em}
+.cap .fade{animation:fd .7s both}
+@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.nav{position:fixed;right:26px;bottom:26px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+[dir=rtl] .nav{right:auto;left:26px;align-items:flex-start}
+.dots{display:flex;gap:7px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.28);cursor:pointer;padding:0;transition:.3s}
+.dots button.on{background:var(--sun);width:26px;border-radius:6px}
+.arrows{display:flex;gap:10px;align-items:center}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.arrows button:hover{background:rgba(255,255,255,.16)}
+.arrows button:disabled{opacity:.3;cursor:default}
+[dir=rtl] .arrows button{transform:scaleX(-1)}
+.cta{display:inline-flex;align-items:center;gap:.5em;background:var(--green);color:#fff;text-decoration:none;border-radius:999px;padding:.8em 1.3em;font-weight:600;font-size:.9rem;box-shadow:0 10px 26px rgba(20,168,60,.35)}
+.cta svg{width:18px;height:18px}
+.cta:hover{background:#0F8F32}
+.scrim.up{inset:0 0 auto 0;height:120px;background:linear-gradient(rgba(5,11,26,.85),rgba(5,11,26,0))}
+.tags{position:fixed;inset:0;pointer-events:none;z-index:4}
+.tag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .5s}
+.tag.on{opacity:1}
+.tag span{background:rgba(7,26,63,.82);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:10px;padding:.35em .7em;font-size:.76rem;white-space:nowrap;font-weight:500}
+.tag span small{display:block;color:var(--sun);font-size:.68rem;font-weight:600}
+.tag.on span{pointer-events:auto;cursor:pointer}
+.tag i{width:1px;height:26px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0))}
+.tag i::after{content:"";position:absolute;bottom:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--sun);transform:translateX(-50%);box-shadow:0 0 0 4px rgba(255,181,71,.25)}
+.hint{position:fixed;top:78px;left:50%;transform:translateX(-50%);font-size:.75rem;color:#8EA2C8;z-index:5;transition:opacity .6s}
+.load{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:#050B1A;transition:opacity .6s}
+.load.out{opacity:0;pointer-events:none}
+.load div{width:160px;height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.load div::after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--blue),var(--green-l));animation:ld 1s infinite ease-in-out}
+@keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:700px){
+  .top{padding:14px 16px}.brand img{height:28px}.brand span{display:none}
+  .cap{left:16px;right:16px;bottom:120px;max-width:none}
+  [dir=rtl] .cap{right:16px}
+  .arrows{margin-inline-start:auto}.cap h1{font-size:1.4rem}.cap p{font-size:.82rem;line-height:1.5}.cap .specs{margin-top:.6rem;gap:6px}.cap .specs b{font-size:.72rem}
+  .scrim:not(.up){height:52vh;background:linear-gradient(to top,rgba(5,11,26,.95),rgba(5,11,26,.8) 55%,rgba(5,11,26,0))}
+  .hint{white-space:nowrap;font-size:.68rem}
+  .nav{left:16px;right:16px;bottom:18px;flex-direction:row-reverse;justify-content:space-between;align-items:center}
+  [dir=rtl] .nav{left:16px;flex-direction:row}
+  .cta{padding:.75em 1.05em;font-size:.82rem}
+  .dots{position:fixed;bottom:84px;left:16px}
+  [dir=rtl] .dots{left:auto;right:16px}
+  .hint{top:64px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="c" tabindex="0" aria-label="Maquette 3D d'une maison solaire"></canvas>
+<div class="tags" id="tags"></div>
+<div class="top">
+  <a class="brand" href="index.html#specialite/installation-photovoltaique"><img src="img/logo-white.png" alt="URBALUX"><span data-t="kicker">Maison solaire 3D</span></a>
+  <div class="tr"><button class="pill" id="lang" type="button">العربية</button><a class="pill" href="index.html" data-t="back">← Retour au site</a></div>
+</div>
+<div class="hint" id="hint" data-t="hint">Faites glisser pour tourner · pincez pour zoomer</div>
+<div class="scrim"></div><div class="scrim up"></div>
+<div class="cap" id="cap"></div>
+<div class="nav">
+  <div class="dots" id="dots"></div>
+  <div class="arrows"><button type="button" id="prev" aria-label="Précédent">←</button><button type="button" id="next" aria-label="Suivant">→</button>
+    <a class="cta" id="cta" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="cta">Étude gratuite</span></a></div>
+</div>
+<div class="load" id="load"><div></div></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/three/OrbitControls.js';
+import { RoomEnvironment } from './vendor/three/RoomEnvironment.js';
+
+/* ---------- textes ---------- */
+const WA="213696602460";
+const TXT={
+ fr:{kicker:"Maison solaire 3D",back:"← Retour au site",hint:"Faites glisser pour tourner · pincez pour zoomer",cta:"Étude gratuite",
+  wa:"Bonjour URBALUX, j'ai vu la maison solaire en 3D. Je voudrais une étude pour ma maison.",
+  steps:[
+   ["Votre maison solaire","Une maison avec sa cour, équipée par URBALUX : les panneaux dans la cour, l'onduleur et les batteries dans un local technique.",["4,4 kWc","Onduleur hybride 5 kW","Stockage 9,6 kWh"]],
+   ["Les panneaux solaires","8 panneaux monocristallins de 550 W, orientés plein sud et inclinés à 30° pour produire le maximum toute l'année.",["8 × 550 W","Plein sud","Inclinaison 30°"]],
+   ["Sous les panneaux","Une structure en acier galvanisé, fixée sur des plots en béton : rails, pinces et visserie inox. Elle résiste au vent et au sable.",["Acier galvanisé","Plots béton","Câble solaire 6 mm²"]],
+   ["Le local technique","Le câble solaire arrive dans un local aéré et à l'abri du soleil, où se trouvent l'onduleur, les protections et les batteries.",["Protections DC / AC","Local ventilé"]],
+   ["L'onduleur hybride","Il transforme le courant des panneaux en 220 V pour la maison, charge les batteries avec son régulateur MPPT et peut utiliser le réseau en secours.",["5 kW · 48 V","MPPT intégré","Écran de suivi"]],
+   ["Les batteries","4 batteries GEL 12 V 200 Ah en série dans une armoire : 48 V et 9,6 kWh stockés pour la nuit et les coupures.",["4 × 12 V 200 Ah GEL","48 V","9,6 kWh"]],
+   ["La nuit, la maison reste éclairée","Les batteries prennent le relais : éclairage, réfrigérateur, TV et ventilateurs fonctionnent même sans soleil et pendant les coupures.",["Autonomie la nuit","Secours en cas de coupure"]]],
+  tags:{pan:["Panneaux","8 × 550 W"],str:["Structure","acier galvanisé"],inv:["Onduleur","5 kW"],bat:["Batteries","48 V · 9,6 kWh"],box:["Protections","DC / AC"],cab:["Câble solaire","6 mm²"],tank:["Citerne",""]}},
+ ar:{kicker:"منزل شمسي ثلاثي الأبعاد",back:"→ العودة إلى الموقع",hint:"اسحب للتدوير · قرّب بإصبعين للتكبير",cta:"دراسة مجانية",
+  wa:"السلام عليكم URBALUX، شاهدت المنزل الشمسي ثلاثي الأبعاد. أريد دراسة لمنزلي.",
+  steps:[
+   ["منزلك الشمسي","منزل بفنائه جهّزته URBALUX: الألواح في الفناء، والمحوّل والبطاريات في غرفة تقنية.",["4,4 kWc","محوّل هجين 5 kW","تخزين 9,6 kWh"]],
+   ["الألواح الشمسية","8 ألواح أحادية التبلور بقدرة 550 W، موجّهة نحو الجنوب ومائلة بـ 30° لأقصى إنتاج طوال السنة.",["8 × 550 W","نحو الجنوب","ميل 30°"]],
+   ["تحت الألواح","هيكل من الحديد المجلفن مثبّت على قواعد خرسانية: سكك، مشابك وبراغي من الإينوكس. يقاوم الرياح والرمال.",["حديد مجلفن","قواعد خرسانية","كابل شمسي 6 مم²"]],
+   ["الغرفة التقنية","يصل الكابل الشمسي إلى غرفة مهوّاة بعيدة عن الشمس، فيها المحوّل والحمايات والبطاريات.",["حمايات DC / AC","غرفة مهوّاة"]],
+   ["المحوّل الهجين","يحوّل كهرباء الألواح إلى 220 V للمنزل، يشحن البطاريات بمنظّم MPPT ويمكنه استعمال الشبكة كاحتياط.",["5 kW · 48 V","MPPT مدمج","شاشة متابعة"]],
+   ["البطاريات","4 بطاريات GEL ‏12 V ‏200 Ah على التسلسل في خزانة: 48 V و9,6 kWh مخزّنة لليل والانقطاعات.",["4 × 12 V 200 Ah GEL","48 V","9,6 kWh"]],
+   ["في الليل، يبقى المنزل مضاءً","البطاريات تتولّى المهمة: الإنارة والثلاجة والتلفاز والمراوح تعمل حتى دون شمس وأثناء الانقطاعات.",["استقلالية في الليل","احتياط عند الانقطاع"]]],
+  tags:{pan:["الألواح","8 × 550 W"],str:["الهيكل","حديد مجلفن"],inv:["المحوّل","5 kW"],bat:["البطاريات","48 V · 9,6 kWh"],box:["الحمايات","DC / AC"],cab:["الكابل الشمسي","6 مم²"],tank:["الخزان",""]}}
+};
+let lang=(localStorage.getItem("ux_lang")==="ar")?"ar":"fr";
+
+/* ---------- moteur ---------- */
+const canvas=document.getElementById("c");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.8;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(38,1,0.1,200);
+const controls=new OrbitControls(camera,canvas);
+controls.enableDamping=true; controls.dampingFactor=.08; controls.enablePan=false;
+controls.minDistance=1.2; controls.maxDistance=48; controls.maxPolarAngle=Math.PI*0.495;
+
+const hemi=new THREE.HemisphereLight(0xdfe9ff,0x3a3125,0.9); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1dc,2.6);
+sun.position.set(14,22,16); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); const sc=sun.shadow.camera; sc.left=-16;sc.right=16;sc.top=16;sc.bottom=-16;sc.near=1;sc.far=70;
+sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03; scene.add(sun);
+
+/* ---------- matériaux ---------- */
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const mWall=M(0xEFE6D6), mWall2=M(0xE6DBC8), mRoof=M(0xD9D2C6,{roughness:.95}), mGround=M(0xCDB894,{roughness:1});
+const mBase=new THREE.MeshStandardMaterial({color:0x0d1730,roughness:.35,metalness:.6});
+const mGalva=M(0xB9C2CC,{metalness:.85,roughness:.38}), mAlu=M(0xC9CED6,{metalness:.9,roughness:.3});
+const mConc=M(0xA9A59D,{roughness:1}), mDark=M(0x1d232c,{roughness:.6}), mWood=M(0x7A4E2D,{roughness:.7});
+const mGlass=new THREE.MeshStandardMaterial({color:0x223a5c,roughness:.08,metalness:.6,emissive:0x000000});
+const mGate=M(0x1F5134,{metalness:.5,roughness:.5}), mCable=M(0x15181c,{roughness:.5}), mTank=M(0x2C6FB5,{roughness:.5});
+const mInv=M(0xF4F6F8,{roughness:.4}), mBat=M(0x22272F,{roughness:.55}), mCab=M(0x6B7480,{metalness:.6,roughness:.45});
+const mLeaf=M(0x5F7F3A,{roughness:.9}), mTrunk=M(0x6B5139);
+// carrelage de la cour
+function tileTex(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
+  g.fillStyle="#d9c7a6";g.fillRect(0,0,256,256);g.strokeStyle="#bfa982";g.lineWidth=3;
+  for(let i=0;i<=256;i+=64){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(256,i);g.stroke();}
+  g.fillStyle="rgba(150,110,70,.25)";for(let x=0;x<4;x++)for(let y=0;y<4;y++)if((x+y)%2){g.fillRect(x*64+2,y*64+2,60,60)}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;}
+// cellules du panneau
+function cellTex(){const c=document.createElement("canvas");c.width=256;c.height=512;const g=c.getContext("2d");
+  g.fillStyle="#0a1426";g.fillRect(0,0,256,512);
+  const cw=256/6,ch=512/12;
+  for(let x=0;x<6;x++)for(let y=0;y<12;y++){const gr=g.createLinearGradient(0,y*ch,0,(y+1)*ch);gr.addColorStop(0,"#13254a");gr.addColorStop(1,"#0b1834");g.fillStyle=gr;g.fillRect(x*cw+1.5,y*ch+1.5,cw-3,ch-3);
+    g.strokeStyle="rgba(170,190,220,.25)";g.lineWidth=1;for(let k=1;k<4;k++){g.beginPath();g.moveTo(x*cw+k*cw/4,y*ch+2);g.lineTo(x*cw+k*cw/4,(y+1)*ch-2);g.stroke();}}
+  g.fillStyle="rgba(200,210,230,.5)";g.fillRect(0,255,256,2);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const mPanel=new THREE.MeshStandardMaterial({map:cellTex(),roughness:.18,metalness:.35});
+// écran de l'onduleur
+function screenTex(){const c=document.createElement("canvas");c.width=256;c.height=160;const g=c.getContext("2d");
+  g.fillStyle="#04121f";g.fillRect(0,0,256,160);g.fillStyle="#2DD45E";g.font="bold 34px Poppins,sans-serif";g.fillText("4.2 kW",18,52);
+  g.fillStyle="#7fb6ff";g.font="20px Poppins,sans-serif";g.fillText("BAT 96%  48.6V",18,92);g.fillStyle="#FFB547";g.fillText("PV 330V  MPPT",18,128);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const mScreen=new THREE.MeshBasicMaterial({map:screenTex()});
+
+const root=new THREE.Group(); scene.add(root);
+function box(w,h,d,mat,x,y,z,parent=root,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m;}
+function cyl(r,h,mat,x,y,z,parent=root,seg=20){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+
+/* ---------- socle et terrain ---------- */
+const base=new THREE.Mesh(new THREE.CylinderGeometry(15.5,15.8,0.5,96),mBase); base.position.y=-0.27; base.receiveShadow=true; root.add(base);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(15.6,0.04,8,160),new THREE.MeshBasicMaterial({color:0x3f6bd6})); ring.rotation.x=Math.PI/2; ring.position.y=-0.02; root.add(ring);
+box(18.6,0.06,17.2,mGround,0,-0.01,0.2,root,false);
+const tt=tileTex(); tt.repeat.set(12/2,11/2);
+const court=new THREE.Mesh(new THREE.PlaneGeometry(12,11),new THREE.MeshStandardMaterial({map:tt,roughness:.8}));
+court.rotation.x=-Math.PI/2; court.position.set(2,0.025,2.5); court.receiveShadow=true; root.add(court);
+
+/* ---------- maison ---------- */
+const H=3.2;
+const house=new THREE.Group(); root.add(house);
+// bloc principal (nord)
+box(16,H,5,mWall,0,H/2,-5.5,house);
+box(16.2,0.12,5.2,mRoof,0,H+0.06,-5.5,house);
+[[0,-3.0,16.2,0.12],[0,-8.0,16.2,0.12]].forEach(([x,z,w,d])=>box(w,0.45,d,mWall2,x,H+0.34,z,house));
+[[-8.04,-5.5],[8.04,-5.5]].forEach(([x,z])=>box(0.12,0.45,5.2,mWall2,x,H+0.34,z,house));
+// fenêtres et porte du bloc principal (côté cour)
+const winsMain=[];
+[-1.5,1.8,5.2].forEach(x=>{winsMain.push(box(1.3,1.3,0.06,mGlass,x,1.75,-2.98,house,false));box(1.5,0.1,0.18,mWall2,x,1.05,-2.92,house);});
+box(1.1,2.2,0.07,mWood,-4.9,1.1,-2.97,house,false);
+// citerne sur le toit
+const tank=cyl(0.65,1.5,mTank,5.6,H+1.0,-6.4,house); box(1.6,0.25,1.6,mConc,5.6,H+0.13,-6.4,house);
+// aile ouest (local technique au sud)
+const wing=new THREE.Group(); root.add(wing);
+const fadeMats=[];
+function fm(c){const m=M(c);m.transparent=true;fadeMats.push(m);return m;}
+const wWall=fm(0xEFE6D6), wRoof=fm(0xD9D2C6), wPar=fm(0xE6DBC8), wGlass=new THREE.MeshStandardMaterial({color:0x223a5c,roughness:.08,metalness:.6,transparent:true}); fadeMats.push(wGlass);
+const wDoor=fm(0x7A4E2D);
+// murs du local : x -8..-4, z -3..5
+box(0.2,H,8,mWall,-7.9,H/2,1,wing);           // ouest
+box(4,H,0.2,wWall,-6,H/2,4.9,wing);           // sud
+box(0.2,H,8,wWall,-4.1,H/2,1,wing);           // est (côté cour)
+box(3.6,H,0.15,M(0xE9E0CF),-6,H/2,-0.2,wing); // cloison
+box(4.2,0.12,8.2,wRoof,-6,H+0.06,1,wing);
+box(4.2,0.45,0.12,wPar,-6,H+0.34,5.04,wing); box(0.12,0.45,8.2,wPar,-3.96,H+0.34,1,wing);
+box(0.06,2.1,1.0,wDoor,-4.0,1.05,3.4,wing,false);
+const winWing=box(0.06,1.1,1.2,wGlass,-4.0,1.8,1.3,wing,false);
+box(1.0,1.0,0.06,wGlass,-6.2,1.9,5.0,wing,false);
+// sol du local
+box(3.6,0.03,4.9,M(0xBFB6A8,{roughness:.6}),-6,0.03,2.35,root,false);
+// mur de clôture
+const mFence=M(0xE8DDCB);
+box(10.5,2.2,0.22,mFence,2.95,1.1,8.6); box(0.22,2.2,11.6,mFence,8.1,1.1,2.8);
+box(0.22,2.2,3.8,mFence,-7.9,1.1,6.7); box(2.7,2.2,0.22,mFence,-6.65,1.1,8.6);
+box(10.6,0.12,0.34,mWall2,2.95,2.26,8.6); box(2.8,0.12,0.34,mWall2,-6.65,2.26,8.6); box(0.34,0.12,11.8,mWall2,8.1,2.26,2.8);
+// portail
+const gate=new THREE.Group(); root.add(gate); gate.position.set(-3.8,0,8.6);
+box(3,2.0,0.08,mGate,0,1.05,0,gate);
+for(let i=-1.3;i<=1.31;i+=0.26) box(0.04,1.8,0.1,M(0x173f28,{metalness:.5}),i,1.05,0.02,gate);
+// arbre et plantes
+const tree=new THREE.Group(); root.add(tree); tree.position.set(7.1,0,7.6); tree.scale.setScalar(.8);
+cyl(0.14,1.8,mTrunk,0,0.9,0,tree,10);
+[[0,2.3,0,1.1],[0.6,2.0,0.3,0.8],[-0.5,2.1,-0.3,0.85],[0.1,2.8,0.1,0.8]].forEach(([x,y,z,r])=>{const s=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),mLeaf);s.position.set(x,y,z);s.castShadow=true;tree.add(s);});
+[[7.4,-2.2],[-2.9,-2.3],[7.4,0]].forEach(([x,z])=>{cyl(0.28,0.45,M(0xB0643A),x,0.23,z,root,14);const s=new THREE.Mesh(new THREE.IcosahedronGeometry(0.42,1),mLeaf);s.position.set(x,0.75,z);s.castShadow=true;root.add(s);});
+
+/* ---------- champ solaire ---------- */
+const array=new THREE.Group(); root.add(array); array.position.set(2.6,0,2.2);
+const PW=1.134,PL=2.279,G=0.02,TILT=THREE.MathUtils.degToRad(30),COLS=4,ROWS=2,FRONT=0.55;
+const slopeLen=ROWS*PL+(ROWS-1)*G, depth=Math.cos(TILT)*slopeLen, rise=Math.sin(TILT)*slopeLen, width=COLS*PW+(COLS-1)*G;
+const tilt=new THREE.Group(); array.add(tilt);
+tilt.position.set(0,FRONT,depth/2); tilt.rotation.x=TILT;  // bord avant au sud (z+), monte vers le nord
+const panels=[];
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
+  const x=-width/2+PW/2+c*(PW+G), z=-(PL/2+r*(PL+G));
+  const p=new THREE.Group(); p.position.set(x,0.09,z); tilt.add(p);
+  const glass=new THREE.Mesh(new THREE.BoxGeometry(PW-0.03,0.02,PL-0.03),[mAlu,mAlu,mPanel,mDark,mAlu,mAlu]); glass.castShadow=true; glass.receiveShadow=true; p.add(glass);
+  const fr=[[PW,0.035,0.03,0,0,PL/2-0.015],[PW,0.035,0.03,0,0,-PL/2+0.015],[0.03,0.035,PL,PW/2-0.015,0,0],[0.03,0.035,PL,-PW/2+0.015,0,0]];
+  fr.forEach(([w,h,d,a,b,e])=>box(w,h,d,mAlu,a,b,e,p));
+  box(0.14,0.05,0.1,mDark,0,-0.035,-PL/2+0.25,p,false); // boîte de jonction
+  panels.push(p);
+}
+// rails (2 par rangée) et pinces
+for(let r=0;r<ROWS;r++)[-0.55,0.55].forEach(o=>{const z=-(PL/2+r*(PL+G))+o;box(width+0.2,0.05,0.045,mGalva,0,0.04,z,tilt);
+  for(let c=0;c<=COLS;c++){const x=-width/2+c*(PW+G)-G/2;box(0.06,0.04,0.07,mAlu,x,0.115,z,tilt,false);} });
+// chevrons (pannes inclinées)
+const rafX=[-width/2+0.45,-width/6,width/6,width/2-0.45];
+rafX.forEach(x=>box(0.06,0.08,slopeLen+0.1,mGalva,x,-0.03,-slopeLen/2,tilt));
+// poteaux avant/arrière, contreventements, plots béton
+rafX.forEach(x=>{
+  const zf=depth/2-0.15, zb=-depth/2+0.25, hf=FRONT-0.02, hb=FRONT+rise*((depth/2-zb)/depth)-0.05;
+  box(0.07,hf,0.07,mGalva,x,hf/2,zf,array); box(0.07,hb,0.07,mGalva,x,hb/2,zb,array);
+  box(0.36,0.25,0.36,mConc,x,0.12,zf,array); box(0.36,0.25,0.36,mConc,x,0.12,zb,array);
+  const br=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.04,Math.hypot(zf-zb,hb*0.7)),mGalva);
+  br.position.set(x,hb*0.42,(zf+zb)/2); br.rotation.x=Math.atan2(hb*0.7,zf-zb); br.castShadow=true; array.add(br);
+});
+box(width-0.6,0.05,0.05,mGalva,0,0.6,-depth/2+0.25,array); box(width-0.6,0.05,0.05,mGalva,0,0.35,depth/2-0.15,array);
+// boîte de jonction du champ (coffret DC) sous les panneaux
+box(0.4,0.5,0.18,M(0xE8EBEF,{roughness:.4}),-width/2+0.2,0.85,-depth/2+0.33,array);
+
+/* ---------- local technique : équipements ---------- */
+const tech=new THREE.Group(); root.add(tech);
+// onduleur au mur ouest
+const inv=new THREE.Group(); tech.add(inv); inv.position.set(-7.66,1.55,1.75); inv.rotation.y=Math.PI/2;
+box(0.5,0.66,0.2,mInv,0,0,0,inv); box(0.5,0.08,0.21,M(0x0B45C8),0,0.3,0,inv);
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.22,0.14),mScreen); scr.position.set(0,0.1,0.101); inv.add(scr);
+[[-.12,-.2],[0,-.2],[.12,-.2]].forEach(([x,y],i)=>{const l=new THREE.Mesh(new THREE.CircleGeometry(.012,12),new THREE.MeshBasicMaterial({color:[0x2DD45E,0xFFB547,0x2DD45E][i]}));l.position.set(x,y,.101);inv.add(l);});
+box(0.5,0.05,0.04,M(0x9aa3ad),0,-0.36,0.04,inv);
+// coffret de protections
+const pbox=new THREE.Group(); tech.add(pbox); pbox.position.set(-7.72,1.6,0.85); pbox.rotation.y=Math.PI/2;
+box(0.42,0.5,0.12,M(0xF2F2F0),0,0,0,pbox); box(0.34,0.12,0.02,M(0x2a3440),0,0.05,0.065,pbox);
+for(let i=0;i<5;i++) box(0.05,0.08,0.03,M(i<2?0xD9342B:0x1E66D0),-0.12+i*0.06,0.05,0.08,pbox,false);
+// armoire à batteries
+const cab=new THREE.Group(); tech.add(cab); cab.position.set(-7.4,0,3.55);
+const cw=0.62,ch=1.25,cd=0.95;
+box(cw,0.04,cd,mCab,0,ch,0,cab); box(cw,0.04,cd,mCab,0,0.06,0,cab); box(cw,0.04,cd,mCab,0,0.66,0,cab);
+[[-cw/2,-cd/2],[cw/2,-cd/2],[-cw/2,cd/2],[cw/2,cd/2]].forEach(([x,z])=>box(0.04,ch,0.04,mCab,x,ch/2,z,cab));
+box(0.02,ch,cd,mCab,-cw/2,ch/2,0,cab);
+const bats=[];
+[[0.08,-0.22],[0.08,0.22],[0.68,-0.22],[0.68,0.22]].forEach(([y,z])=>{
+  const b=new THREE.Group(); b.position.set(0,y+0.13,z); cab.add(b);
+  box(0.5,0.23,0.4,mBat,0,0,0,b); box(0.5,0.02,0.4,M(0x14A83C),0,0.125,0,b,false);
+  const f=y<0.5?-1:1; /* étage du bas inversé : le + rejoint le − de l'étage du haut (série 48 V) */
+  cyl(0.025,0.04,M(0xD9342B),0.12,0.14,-0.12*f,b,10); cyl(0.025,0.04,M(0x111111),0.12,0.14,0.12*f,b,10);
+  bats.push(b);
+});
+// câbles (série) sur les batteries
+[[[0.08,0.10],[0.08,-0.10]],[[0.68,0.10],[0.68,-0.10]]].forEach(([p,q])=>{const y=p[0]+0.29;tube([[-7.28,y,3.55+p[1]*-1],[-7.28,y+0.05,3.55],[-7.28,y,3.55+p[1]]],0.014);});
+tube([[-7.28,0.37,3.89],[-7.12,0.42,3.98],[-7.12,0.9,3.98],[-7.28,0.97,3.89]],0.014);
+// gaines : du champ au local, du local à la maison
+function tube(pts,r=0.035,mat=mCable){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,"catmullrom",0.05);
+  const m=new THREE.Mesh(new THREE.TubeGeometry(curve,120,r,8,false),mat);m.castShadow=true;root.add(m);return curve;}
+const ax=array.position.x-width/2+0.2, az=array.position.z-depth/2+0.33;
+const cPV=tube([[ax,0.6,az],[ax,0.08,az+0.1],[ax-0.6,0.06,az+0.4],[-3.6,0.06,az+0.4],[-4.0,0.3,1.1],[-4.4,0.3,1.1],[-7.5,0.3,1.1],[-7.6,0.9,1.25],[-7.62,1.25,1.6]]);
+const cBAT=tube([[-7.62,1.25,1.9],[-7.62,0.95,2.2],[-7.6,1.02,2.9],[-7.28,1.06,3.1],[-7.28,0.97,3.21]],0.022,M(0xb3261e));
+tube([[-7.62,1.25,1.85],[-7.64,0.85,2.2],[-7.64,0.55,2.9],[-7.28,0.5,3.1],[-7.28,0.37,3.21]],0.022); // négatif
+const cHOUSE=tube([[-7.62,1.85,1.75],[-7.62,2.9,1.5],[-7.5,2.95,0.2],[-7.4,2.95,-0.5],[-6.0,2.95,-2.6]],0.03,M(0x2a2f36));
+// conduit gris visible au sol (protection)
+tube([[ax-0.6,0.06,az+0.4],[-3.6,0.06,az+0.4]],0.06,M(0x8c939c,{roughness:.6}));
+
+/* ---------- flux d'énergie ---------- */
+const flows=[];
+function flow(curve,color,n,speed){const g=new THREE.SphereGeometry(0.045,10,10);const mat=new THREE.MeshBasicMaterial({color,transparent:true,opacity:0});
+  for(let i=0;i<n;i++){const s=new THREE.Mesh(g,mat);root.add(s);flows.push({s,curve,t:i/n,speed,mat});}}
+flow(cPV,0xFFC94D,14,0.09); flow(cBAT,0x2DD45E,5,0.2); flow(cHOUSE,0x7fb6ff,7,0.14);
+let flowOn=0;
+
+/* ---------- lumières de nuit ---------- */
+const lampL=new THREE.PointLight(0xffc27a,0,9,1.6); lampL.position.set(1.8,2.6,-2.6); root.add(lampL);
+const lampC=new THREE.PointLight(0xffd59a,0,7,1.6); lampC.position.set(7.6,2.3,4); root.add(lampC);
+const roomL=new THREE.PointLight(0xfff0d8,0,6,1.5); roomL.position.set(-6,2.7,2.4); root.add(roomL);
+box(0.18,0.12,0.12,M(0x222222),7.95,2.3,4,root,false); box(0.18,0.12,0.12,M(0x222222),1.8,2.7,-2.92,root,false);
+
+/* ---------- étiquettes ---------- */
+const tagEl=document.getElementById("tags"), tags={};
+const tagPos={pan:[2.6,2.95,0.3],str:[2.6,0.9,3.0],inv:[-7.6,1.9,1.75],bat:[-7.4,1.45,3.55],box:[-7.7,1.87,0.85],cab:[-1.5,0.3,0.8],tank:[5.6,5.0,-6.4]};
+for(const k in tagPos){const d=document.createElement("div");d.className="tag";d.innerHTML="<span></span><i></i>";tagEl.appendChild(d);d.onclick=()=>go({pan:1,str:2,cab:3,box:3,inv:4,bat:5,tank:0}[k]);tags[k]={el:d,p:new THREE.Vector3(...tagPos[k])};}
+
+/* ---------- étapes ---------- */
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const STEPS=[
+ {cam:V(21,15,25),tgt:V(0,0.8,0),tags:["pan","bat"],cut:0,night:0,flow:1,rot:1},
+ {cam:V(6.5,5.2,9.5),tgt:V(2.6,1.4,2.0),tags:["pan"],cut:0,night:0,flow:0},
+ {cam:V(5.2,0.55,-1.6),tgt:V(2.2,1.0,3.4),tags:["str","cab"],cut:0,night:0,flow:1,sub:1},
+ {cam:V(-1.4,7.6,7.4),tgt:V(-6.0,0.9,2.3),tags:["inv","bat"],cut:1,night:0,flow:1},
+ {cam:V(-5.6,1.75,1.85),tgt:V(-7.66,1.5,1.75),tags:["inv","box"],cut:1,night:0,flow:1},
+ {cam:V(-5.7,1.6,3.0),tgt:V(-7.4,0.6,3.55),tags:["bat"],cut:1,night:0,flow:1},
+ {cam:V(-18,11,20),tgt:V(0,0.8,0),tags:[],cut:0,night:1,flow:1,rot:1}
+];
+let cur=-1, tween=null, autoRot=false;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let cutVal=0,cutTo=0,nightVal=0,nightTo=0,flowVal=0,flowTo=0;
+function go(i,instant){
+  i=Math.max(0,Math.min(STEPS.length-1,i)); if(i===cur&&!instant) return; cur=i; const s=STEPS[i];
+  const narrow=innerWidth<700, k=narrow?[1.2,1.25,1,1.3,1.45,1.3,1.2][i]:1;
+  const camTo=s.tgt.clone().add(s.cam.clone().sub(s.tgt).multiplyScalar(k));
+  tween={from:camera.position.clone(),to:camTo,tf:controls.target.clone(),tt:s.tgt.clone(),t:instant?1:0,dur:instant?0.001:2.2};
+  if(i>0)document.getElementById("hint").style.opacity=0;
+  autoRot=!!s.rot; cutTo=s.cut; nightTo=s.night; flowTo=s.flow;
+  document.body.classList.toggle("night",!!s.night);
+  if(instant){cutVal=cutTo;nightVal=nightTo;flowVal=flowTo;}
+  ui();
+}
+function ui(){
+  const T=TXT[lang], s=T.steps[cur];
+  document.getElementById("cap").innerHTML=`<div class="fade"><div class="num">${String(cur+1).padStart(2,"0")} / ${String(STEPS.length).padStart(2,"0")}</div><h1>${s[0]}</h1><p>${s[1]}</p><div class="specs">${s[2].map(x=>`<b>${x}</b>`).join("")}</div></div>`;
+  document.getElementById("dots").innerHTML=STEPS.map((_,j)=>`<button type="button" data-i="${j}" class="${j===cur?"on":""}" aria-label="${j+1}"></button>`).join("");
+  document.getElementById("prev").disabled=cur===0;
+  document.getElementById("next").textContent=cur===STEPS.length-1?"↺":"→";
+  for(const k in tags){const on=STEPS[cur].tags.includes(k);tags[k].el.classList.toggle("on",on);const v=T.tags[k];tags[k].el.querySelector("span").innerHTML=v[0]+(v[1]?`<small>${v[1]}</small>`:"");}
+}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  const T=TXT[l];document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);
+  document.getElementById("lang").textContent=l==="ar"?"Français":"العربية";
+  document.getElementById("cta").href=`https://wa.me/${WA}?text=${encodeURIComponent(T.wa)}`;
+  if(cur>=0) ui();}
+document.getElementById("lang").onclick=()=>{setLang(lang==="ar"?"fr":"ar");localStorage.setItem("ux_lang",lang);};
+document.getElementById("next").onclick=()=>go(cur===STEPS.length-1?0:cur+1);
+document.getElementById("prev").onclick=()=>go(cur-1);
+document.getElementById("dots").onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);};
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+(lang==="ar"?-1:1));if(e.key==="ArrowLeft")go(cur+(lang==="ar"?1:-1));});
+controls.addEventListener("start",()=>{tween=null;autoRot=false;document.getElementById("hint").style.opacity=0;});
+
+/* ---------- boucle ---------- */
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<700?50:38;if(w<700)camera.setViewOffset(w,h,0,h*0.2,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();}
+addEventListener("resize",resize); resize();
+const clock=new THREE.Clock(), tmp=new THREE.Vector3();
+const day={hemi:0.45,sun:2.5,exp:0.8}, nightC={hemi:0.05,sun:0.03,exp:0.95};
+function frame(){
+  const dt=Math.min(clock.getDelta(),0.1);
+  if(tween){tween.t=Math.min(1,tween.t+dt/tween.dur);const e=ease(tween.t);camera.position.lerpVectors(tween.from,tween.to,e);controls.target.lerpVectors(tween.tf,tween.tt,e);if(tween.t>=1)tween=null;}
+  if(autoRot&&!tween){const o=camera.position.clone().sub(controls.target);o.applyAxisAngle(new THREE.Vector3(0,1,0),dt*0.12);camera.position.copy(controls.target).add(o);}
+  cutVal+=(cutTo-cutVal)*Math.min(1,dt*3); nightVal+=(nightTo-nightVal)*Math.min(1,dt*2); flowVal+=(flowTo-flowVal)*Math.min(1,dt*3);
+  fadeMats.forEach(m=>{m.opacity=1-cutVal*0.9;m.depthWrite=cutVal<0.5;});
+  hemi.intensity=THREE.MathUtils.lerp(day.hemi,nightC.hemi,nightVal); sun.intensity=THREE.MathUtils.lerp(day.sun,nightC.sun,nightVal);
+  renderer.toneMappingExposure=THREE.MathUtils.lerp(day.exp,nightC.exp,nightVal);
+  scene.environmentIntensity=THREE.MathUtils.lerp(0.55,0.07,nightVal);
+  lampL.intensity=nightVal*9; lampC.intensity=nightVal*7; roomL.intensity=Math.max(cutVal*0.0,nightVal*4);
+  mGlass.emissive.setRGB(1,.72,.38).multiplyScalar(nightVal*1.3); wGlass.emissive.setRGB(1,.72,.38).multiplyScalar(nightVal*1.3);
+  flows.forEach(f=>{const isPV=f.curve===cPV;f.t=(f.t+dt*f.speed*(isPV&&nightVal>0.5?0:1))%1;f.curve.getPointAt(f.t,f.s.position);
+    const vis=flowVal*(isPV?(1-nightVal):1);f.mat.opacity=vis*0.95;f.s.visible=vis>0.02;});
+  controls.update(); renderer.render(scene,camera);
+  // étiquettes
+  for(const k in tags){const t=tags[k];if(!t.el.classList.contains("on"))continue;tmp.copy(t.p).project(camera);
+    t.el.style.left=((tmp.x+1)/2*innerWidth)+"px";t.el.style.top=((1-tmp.y)/2*innerHeight)+"px";const ty=(1-tmp.y)/2*innerHeight;t.el.style.visibility=tmp.z<1&&Math.abs(tmp.x)<.92&&ty>125?"visible":"hidden";}
+  requestAnimationFrame(frame);
+}
+setLang(lang);
+camera.position.set(32,22,38); controls.target.set(0,0.8,0);
+const start=parseInt((location.hash.match(/\d+/)||[1])[0],10)-1;
+go(isNaN(start)?0:start, location.hash.includes("now"));
+requestAnimationFrame(frame);
+setTimeout(()=>document.getElementById("load").classList.add("out"),350);
+window.__go=go;
+</script>
+</body>
+</html>
