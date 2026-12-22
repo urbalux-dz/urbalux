@@ -788,3 +788,17 @@ SPECS["Onduleur hybride 3KVA 24V / 5KVA 48V MPPT 500V"] = {
      ["#Général"],["Affichage","Écran LCD graphique + 3 voyants"],["Communication","USB / RS232 (logiciel fourni)"],["Mise en parallèle",["—","Carte parallèle : jusqu'à 6 onduleurs, jusqu'à 30 kW"]],["Contact sec","3 A / 250 V AC, démarrage automatique d'un groupe"],["Section des câbles","AC 6 / 8 mm² · PV 8 / 12 mm² · batterie 28 – 32 / 35 – 50 mm²"],["Indice de protection","IP21"],["Refroidissement","2 ventilateurs"],["Température de fonctionnement","−10 à +50 °C"],["Humidité","5 – 95 % sans condensation"],["Dimensions","295 × 468 × 120 mm"],["Poids net",["9 kg","10 kg"]],["Normes","CE, RoHS, ISO 9001 / 14001"]],
   note:"Le modèle 5 kW est équipé d'une carte parallèle : jusqu'à 6 onduleurs raccordés ensemble pour atteindre 30 kW.",
   use:"Maisons, commerces, écoles, fermes et sites isolés ; secours en cas de coupure du réseau." };
+
+/* ---------- Variateur de pompage solaire 0,75 kW ---------- */
+SPECS["Variateur de vitesse 0.75KW"] = {
+  sub:"Variateur de pompage solaire 0,75 kW (1 CV) : alimente une petite pompe AC directement par les panneaux, avec suivi MPPT, démarrage et arrêt progressifs et protection de la pompe. Existe en version 220 V et 380 V.",
+  hl:[["Puissance pompe","0,75 kW · 1 CV"],["Versions","220 V ou 380 V"],["Rendement MPPT","99 %"],["Tension PV max.","500 / 900 V"]],
+  s:[["#Entrée PV"],["Tension DC max.","440 – 500 V (version 220 V) · 800 – 900 V (version 380 V)"],["Tension de démarrage","200 V (220 V) · 300 V (380 V)"],["Tension de fonctionnement min.","150 V (220 V) · 250 V (380 V)"],["Plage de tension conseillée","200 – 400 V DC (220 V) · 300 – 750 V DC (380 V)"],["Tension MPP conseillée","330 V (220 V) · 550 V (380 V)"],["Rendement MPPT","99 %"],
+     ["#Entrée AC (secours)"],["Tension","220 – 240 V monophasé (version 220 V) · 380 – 440 V triphasé (version 380 V) · réseau ou groupe, fonctionnement hybride possible"],
+     ["#Sortie"],["Puissance","0,75 kW (1 CV) · 1,6 kVA"],["Version 220 V","Pompe triphasée 220 V : 4,2 A · pompe monophasée 220 V (avec ou sans condensateur) : 7,2 A"],["Version 380 V","Pompe triphasée 380 V : 2,5 A"],["Fréquence de sortie","0 – 400 Hz"],
+     ["#Pompe et forage"],["Entrées niveau d'eau","Flotteur réservoir plein · sonde forage vide"],["Protections","Marche à sec (sous-charge), surtension / sous-tension, surcharge, foudre et surtensions, surchauffe, perte de phase"],
+     ["#Système"],["Montage","Mural, sur rail ou par bride"],["Refroidissement","Ventilateur"],["Indice de protection","IP20 (IP54 en coffret, en option)"],["Température de fonctionnement","−10 à +50 °C (déclassement de 1 % par °C au-delà de 40 °C)"],["Altitude","1 000 m sans déclassement"],["Suivi à distance","Module 4G / Wi-Fi en option (application et navigateur)"]],
+  t:{cap:"Panneaux conseillés (sans module élévateur)", h:["Version","Courant de sortie","Panneaux 540 W"],
+     r:[["220 V","4,2 A (tri) · 7,2 A (mono)","8 en série"],["380 V","2,5 A","14 en série"]]},
+  note:"Avec le module élévateur de tension en option, 2 panneaux de 540 W suffisent pour démarrer (220 V ou 380 V).",
+  use:"Petits forages et puits, arrosage de jardins et de serres, abreuvement du bétail, remplissage de réservoirs." };
