@@ -823,6 +823,18 @@ body.page-guide #learn-head{display:none}
   body.print-learn *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.print-learn .reveal{opacity:1 !important;transform:none !important}
 }
+
+/* simulateur d'économies — éclairage public des communes */
+.cm-bars{margin:.2rem 0 1rem;display:grid;gap:.55rem}
+.cm-bar small{display:flex;justify-content:space-between;color:#B9C7E0;font-size:.76rem;margin-bottom:.25rem}
+.cm-bar small b{color:#fff;font-weight:600}
+.cm-bar div{height:12px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.cm-bar i{display:block;height:100%;border-radius:8px;background:#F59E0B;transition:width .4s}
+.cm-bar.new i{background:linear-gradient(90deg,var(--green),var(--green-l))}
+.cm-pct{display:inline-block;background:rgba(45,212,94,.15);color:var(--green-l);border-radius:999px;padding:.1em .6em;font-size:.8rem;font-weight:700;margin-inline-start:.3rem}
+.cm-hint{grid-column:1/-1;margin:-.3rem 0 0;color:var(--muted);font-size:.78rem;line-height:1.5}
+.cm-sub{grid-column:1/-1;margin:.4rem 0 -.2rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+#calc6 .c-res .btn{width:100%;justify-content:center;margin-top:.6rem}
 .cp{display:none}
 .c-print{width:100%;justify-content:center;margin-top:.6rem;background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;font-family:inherit}
 .c-print:hover{border-color:#fff;background:rgba(255,255,255,.08)}
@@ -1196,6 +1208,7 @@ body.page-guide #learn-head{display:none}
     <div class="calc" id="calc3" hidden></div>
     <div id="calc4" hidden></div>
     <div id="calc5" hidden></div>
+    <div id="calc6" hidden></div>
   </div>
 </section>
 
@@ -1450,7 +1463,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); renderVideos(); renderCart(); route(false); observe();
+  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderCommune(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); renderVideos(); renderCart(); route(false); observe();
 }
 
 const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×–\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
@@ -2262,7 +2275,7 @@ puEl.addEventListener("click",e=>{ const r=e.target.closest("[data-pr]"); if(r){
 
 function renderCalcTabs(){
   const t=document.getElementById("c-tabs"); if(!t) return;
-  t.innerHTML=[["quick","i-study"],["packs","i-solar"],["home","i-home"],["pump","i-pump"],["street","i-street"],["save","i-leaf"]].map(([k,ic])=>`<button type="button" data-tab="${k}" class="${calcTab===k?"on":""}"><svg><use href="#${ic}"/></svg>${k==="quick"?qt("tab"):k==="save"?lt("sv_tab"):k==="packs"||k==="pump"?c3("tab_"+k):c2("tab_"+k)}</button>`).join("");
+  t.innerHTML=[["quick","i-study"],["packs","i-solar"],["home","i-home"],["pump","i-pump"],["street","i-street"],["commune","i-bulb"],["save","i-leaf"]].map(([k,ic])=>`<button type="button" data-tab="${k}" class="${calcTab===k?"on":""}"><svg><use href="#${ic}"/></svg>${k==="quick"?qt("tab"):k==="save"?lt("sv_tab"):k==="commune"?cmt("tab"):k==="packs"||k==="pump"?c3("tab_"+k):c2("tab_"+k)}</button>`).join("");
   document.getElementById("calc3").hidden = calcTab!=="save";
   document.getElementById("calc0").hidden = calcTab!=="quick";
   document.getElementById("calc").hidden = calcTab!=="home";
@@ -2270,6 +2283,7 @@ function renderCalcTabs(){
   document.getElementById("calc2").hidden = calcTab!=="street";
   document.getElementById("calc4").hidden = calcTab!=="packs";
   document.getElementById("calc5").hidden = calcTab!=="pump";
+  document.getElementById("calc6").hidden = calcTab!=="commune";
 }
 
 document.getElementById("c-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){calcTab=b.dataset.tab;renderCalcTabs();}});
@@ -3126,6 +3140,138 @@ function renderCalcWiring(C){
   el.innerHTML=wFullCard(R,wt("full_c"));
 }
 
+
+
+/* ===== SIMULATEUR D'ÉCONOMIES — ÉCLAIRAGE PUBLIC DES COMMUNES =====
+   Hypothèses modifiables ici. w = puissance de la lampe, wt = puissance totale avec ballast,
+   led = LED équivalente proposée, life = durée de vie moyenne de la lampe (années). */
+const CM_LAMPS = {
+  shp70:{w:70,wt:83,led:30,life:3}, shp100:{w:100,wt:115,led:40,life:3}, shp150:{w:150,wt:170,led:60,life:3},
+  shp250:{w:250,wt:275,led:100,life:3}, shp400:{w:400,wt:430,led:150,life:3},
+  hg125:{w:125,wt:137,led:40,life:2}, hg250:{w:250,wt:270,led:80,life:2},
+  hal500:{w:500,wt:500,led:100,life:1}, cfl:{w:85,wt:90,led:40,life:2}
+};
+const CM_LED_LIFE = 12;          // années (≈ 50 000 h)
+const CM_CO2 = 0.55;             // kg de CO₂ par kWh (même valeur que le calcul des économies)
+let CM = {n:100, lamp:"shp250", led:100, sol:"led", h:11, price:5, dim:1, rep:6000, cost:""};
+const CMT = {
+ fr:{tab:"Économies commune", intro:"Pour les APC, les entreprises et les bureaux d'études : comparez votre éclairage public actuel avec des luminaires LED ou solaires.",
+   s_now:"Éclairage actuel", s_new:"Solution proposée", s_cost:"Coûts",
+   n:"Nombre de points lumineux", lamp:"Lampes actuelles", led:"Puissance LED proposée (W)", sol:"Solution", sol_led:"Luminaires LED (sur le réseau)", sol_sun:"Luminaires solaires autonomes",
+   h:"Heures d'allumage par nuit", price:"Prix moyen du kWh (DA)", price_h:"Le prix figure sur votre facture Sonelgaz (montant ÷ kWh). 5 DA par défaut.",
+   dim:"Abaissement de 50 % de minuit à 5 h", dim0:"Non", dim1:"Oui (LED programmable)", rep:"Coût d'un remplacement de lampe (lampe + nacelle, DA)", cost:"Coût du projet (DA, facultatif)", cost_ph:"ex : 8 000 000",
+   l_shp70:"Sodium 70 W", l_shp100:"Sodium 100 W", l_shp150:"Sodium 150 W", l_shp250:"Sodium 250 W", l_shp400:"Sodium 400 W", l_hg125:"Mercure 125 W", l_hg250:"Mercure 250 W", l_hal500:"Halogène 500 W", l_cfl:"Fluocompacte 85 W",
+   out:"Économies estimées", y:"Économie par an", red:"Baisse de la facture", y10:"Économie sur 10 ans", now:"Facture actuelle / an", next:"Nouvelle facture / an",
+   kw:"Puissance installée", kwh:"kWh / an", maint:"Maintenance évitée / an", maint_s:n=>`≈ ${n} remplacements de lampes en moins par an`,
+   co2:"CO₂ évité / an", t:"t", pb:"Retour sur investissement", yrs:"ans", zero:"0 DA : aucune facture d'électricité",
+   send:"Recevoir l'étude détaillée sur WhatsApp", print:"Imprimer le rapport (PDF)",
+   note:"Estimation indicative, hors abonnement et taxes. Les luminaires solaires demandent un changement de batterie tous les 5 à 8 ans (lithium) ; ils évitent en revanche les câbles, les tranchées et le raccordement au réseau.",
+   wa:"Bonjour URBALUX, voici la simulation d'économies de notre éclairage public :", pr_t:"Simulation d'économies — éclairage public", pr_date:"Date",
+   pr_in:"Situation actuelle", pr_out:"Résultats", pr_foot:"Étude gratuite et devis détaillé sur demande : relevé des points lumineux, choix des luminaires et simulation photométrique."},
+ ar:{tab:"توفير البلدية", intro:"للبلديات والمؤسسات ومكاتب الدراسات: قارنوا الإنارة العمومية الحالية بمصابيح LED أو شمسية.",
+   s_now:"الإنارة الحالية", s_new:"الحل المقترح", s_cost:"التكاليف",
+   n:"عدد نقاط الإنارة", lamp:"المصابيح الحالية", led:"قوة مصباح LED المقترح (W)", sol:"الحل", sol_led:"مصابيح LED (على الشبكة)", sol_sun:"مصابيح شمسية مستقلة",
+   h:"ساعات التشغيل في الليلة", price:"متوسط سعر الكيلوواط ساعي (دج)", price_h:"تجدون السعر في فاتورة سونلغاز (المبلغ ÷ عدد kWh). 5 دج افتراضياً.",
+   dim:"تخفيض الإضاءة 50% من منتصف الليل إلى 5 صباحاً", dim0:"لا", dim1:"نعم (LED قابل للبرمجة)", rep:"تكلفة تبديل مصباح (المصباح + الرافعة، دج)", cost:"تكلفة المشروع (دج، اختياري)", cost_ph:"مثال: 8000000",
+   l_shp70:"صوديوم 70 W", l_shp100:"صوديوم 100 W", l_shp150:"صوديوم 150 W", l_shp250:"صوديوم 250 W", l_shp400:"صوديوم 400 W", l_hg125:"زئبق 125 W", l_hg250:"زئبق 250 W", l_hal500:"هالوجين 500 W", l_cfl:"مصباح اقتصادي 85 W",
+   out:"التوفير المتوقّع", y:"التوفير في السنة", red:"انخفاض الفاتورة", y10:"التوفير في 10 سنوات", now:"الفاتورة الحالية / سنة", next:"الفاتورة الجديدة / سنة",
+   kw:"القدرة المركّبة", kwh:"kWh / سنة", maint:"صيانة يتم تفاديها / سنة", maint_s:n=>`≈ ${n} تبديل مصباح أقل في السنة`,
+   co2:"CO₂ يتم تفاديه / سنة", t:"طن", pb:"استرجاع الاستثمار", yrs:"سنة", zero:"0 دج: لا فاتورة كهرباء",
+   send:"استلام الدراسة المفصّلة عبر الواتساب", print:"طباعة التقرير (PDF)",
+   note:"تقدير تقريبي دون الاشتراك والرسوم. المصابيح الشمسية تحتاج تبديل البطارية كل 5 إلى 8 سنوات (ليثيوم)، لكنها تُغني عن الكوابل والحفر والربط بالشبكة.",
+   wa:"السلام عليكم URBALUX، هذه محاكاة التوفير للإنارة العمومية عندنا:", pr_t:"محاكاة التوفير — الإنارة العمومية", pr_date:"التاريخ",
+   pr_in:"الوضعية الحالية", pr_out:"النتائج", pr_foot:"دراسة مجانية وعرض سعر مفصّل عند الطلب: جرد نقاط الإنارة، اختيار المصابيح ومحاكاة الإضاءة."}
+};
+const cmt = k => (CMT[lang] && CMT[lang][k]) ?? CMT.fr[k];
+function cmCompute(){
+  const n=Math.max(0,Math.round(+CM.n||0)), L=CM_LAMPS[CM.lamp]; if(!n||!L) return null;
+  const hy=Math.max(0,+CM.h||0)*365, price=Math.max(0,+CM.price||0), led=Math.max(0,+CM.led||0), sun=CM.sol==="sun";
+  const kwhNow=n*L.wt*hy/1000;
+  const dimF = (!sun && +CM.dim) ? 1-0.5*Math.min(5,+CM.h||0)/Math.max(1,+CM.h||1) : 1;   // 50 % pendant 5 h
+  const kwhNew= sun ? 0 : n*led*hy*dimF/1000;
+  const repNow=n/L.life, repNew= n/CM_LED_LIFE, rc=Math.max(0,+CM.rep||0);
+  const eNow=kwhNow*price, eNew=kwhNew*price, mNow=repNow*rc, mNew=sun?0:repNew*rc;
+  const yr=(eNow-eNew)+(mNow-mNew), cost=+CM.cost||0;
+  return {n,L,led,sun,kwhNow,kwhNew,eNow,eNew,mSave:mNow-mNew,repLess:Math.max(0,Math.round(repNow-(sun?0:repNew))),yr,y10:yr*10,
+    red:eNow>0?(eNow-eNew)/eNow*100:0,kwNow:n*L.wt/1000,kwNew:sun?0:n*led/1000,co2:(kwhNow-kwhNew)*CM_CO2/1000,pb:cost>0&&yr>0?cost/yr:null};
+}
+const cmDA = v => lang==="ar" ? ltr(nf(v))+" دج" : nf(v)+" DA";
+function renderCommune(){
+  const el=document.getElementById("calc6"); if(!el) return;
+  const opt=(k,list)=>list.map(([v,l])=>`<option value="${v}"${String(CM[k])===String(v)?" selected":""}>${l}</option>`).join("");
+  const num=(k,step,ph)=>`<input type="number" inputmode="decimal" min="0" step="${step}" data-cm="${k}" value="${CM[k]}"${ph?` placeholder="${ph}"`:""}>`;
+  el.innerHTML=`<div class="calc"><div class="c-box c-form">
+    <p class="cm-hint" style="margin:0 0 .2rem">${cmt("intro")}</p>
+    <p class="cm-sub">${cmt("s_now")}</p>
+    <label><span>${cmt("n")}</span>${num("n",10)}</label>
+    <label><span>${cmt("lamp")}</span><select data-cm="lamp">${opt("lamp",Object.keys(CM_LAMPS).map(k=>[k,cmt("l_"+k)]))}</select></label>
+    <label><span>${cmt("h")}</span>${num("h",0.5)}</label>
+    <label><span>${cmt("price")}</span>${num("price",0.1)}</label>
+    <p class="cm-hint">${cmt("price_h")}</p>
+    <p class="cm-sub">${cmt("s_new")}</p>
+    <label><span>${cmt("sol")}</span><select data-cm="sol">${opt("sol",[["led",cmt("sol_led")],["sun",cmt("sol_sun")]])}</select></label>
+    <label><span>${cmt("led")}</span>${num("led",10)}</label>
+    <label style="grid-column:1/-1"${CM.sol==="sun"?" hidden":""} id="cm-dim"><span>${cmt("dim")}</span><select data-cm="dim">${opt("dim",[[0,cmt("dim0")],[1,cmt("dim1")]])}</select></label>
+    <p class="cm-sub">${cmt("s_cost")}</p>
+    <label><span>${cmt("rep")}</span>${num("rep",500)}</label>
+    <label><span>${cmt("cost")}</span>${num("cost",100000,cmt("cost_ph"))}</label>
+  </div><div class="c-res" id="c-res6"></div></div>`;
+  renderCommuneResult();
+}
+function renderCommuneResult(){
+  const box=document.getElementById("c-res6"); if(!box) return;
+  const R=cmCompute();
+  if(!R){box.innerHTML=`<h3>${cmt("out")}</h3><p class="c-empty">—</p>`;return}
+  const it=(ic,l,v,sub)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${l}</small><b>${v}</b>${sub?`<span class="or">${sub}</span>`:""}</div></div>`;
+  const w=R.eNow>0?Math.max(2,R.eNew/R.eNow*100):0;
+  box.innerHTML=`<h3>${cmt("out")}</h3>
+    <div class="c-kpis"><div class="c-kpi"><small>${cmt("y")}</small><b>${cmDA(R.yr)}</b></div><div class="c-kpi"><small>${cmt("y10")}</small><b>${cmDA(R.y10)}</b></div></div>
+    <div class="cm-bars">
+      <div class="cm-bar"><small><span>${cmt("now")}</span><b>${cmDA(R.eNow)}</b></small><div><i style="width:100%"></i></div></div>
+      <div class="cm-bar new"><small><span>${cmt("next")} <span class="cm-pct">${ltr("−"+nf(R.red)+" %")}</span></span><b>${R.sun?cmt("zero"):cmDA(R.eNew)}</b></small><div><i style="width:${R.sun?0:w}%"></i></div></div>
+    </div>
+    ${it("i-plug",cmt("kw"),ltr(nf(R.kwNow,1)+" kW → "+nf(R.kwNew,1)+" kW"),ltr(nf(R.kwhNow)+" → "+nf(R.kwhNew))+" "+cmt("kwh"))}
+    ${R.mSave>0?it("i-wrench",cmt("maint"),cmDA(R.mSave),cmt("maint_s")(ltr(nf(R.repLess)))):""}
+    ${it("i-leaf",cmt("co2"),`${ltr("≈ "+nf(R.co2,1))} ${cmt("t")}`)}
+    ${R.pb!==null?it("i-award",cmt("pb"),`${ltr("≈ "+nf(R.pb,1))} ${cmt("yrs")}`):""}
+    <a class="btn btn-green" id="cm-send" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${cmt("send")}</a>
+    <button type="button" class="btn c-print" id="cm-print"><svg><use href="#i-doc"/></svg>${cmt("print")}</button>
+    <p class="c-note">${cmt("note")}</p>`;
+  document.getElementById("cm-send").href=wa(cmLines(R).join("\n"));
+}
+function cmLines(R){
+  return [cmt("wa"),"",`${cmt("n")} : ${R.n}`,`${cmt("lamp")} : ${cmt("l_"+CM.lamp)}`,`${cmt("sol")} : ${R.sun?cmt("sol_sun"):cmt("sol_led")+" "+R.led+" W"}`,`${cmt("h")} : ${CM.h}`,`${cmt("price")} : ${CM.price}`,"",
+    `${cmt("now")} : ${nf(R.eNow)} DA`,`${cmt("next")} : ${nf(R.eNew)} DA (−${nf(R.red)} %)`,`${cmt("y")} : ${nf(R.yr)} DA`,`${cmt("y10")} : ${nf(R.y10)} DA`,`${cmt("co2")} : ${nf(R.co2,1)} ${cmt("t")}`]
+    .concat(R.pb!==null?[`${cmt("pb")} : ${nf(R.pb,1)} ${cmt("yrs")}`]:[]);
+}
+function printCommune(){
+  const R=cmCompute(); if(!R) return;
+  const d=new Date(), date=ltr(`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`);
+  const row=(a,b,c)=>`<tr><th>${a}</th><td><b>${b}</b>${c?`<small>${c}</small>`:""}</td></tr>`;
+  const el=document.getElementById("calc-print");
+  el.innerHTML=`<div class="cp-head"><img src="img/logo.png" alt="URBALUX"><div><h1>${cmt("pr_t")}</h1><p>${cmt("pr_date")} : ${date}</p></div></div>
+   <h2>1. ${cmt("pr_in")}</h2>
+   <table class="cp-r">${row(cmt("n"),ltr(String(R.n)))}${row(cmt("lamp"),cmt("l_"+CM.lamp))}${row(cmt("h"),ltr(String(CM.h)))}${row(cmt("price"),ltr(String(CM.price)))}
+     ${row(cmt("sol"),R.sun?cmt("sol_sun"):cmt("sol_led")+" – "+ltr(R.led+" W"),!R.sun&&+CM.dim?cmt("dim"):"")}</table>
+   <h2>2. ${cmt("pr_out")}</h2>
+   <table class="cp-r">${row(cmt("now"),cmDA(R.eNow),ltr(nf(R.kwhNow))+" "+cmt("kwh"))}${row(cmt("next"),R.sun?cmt("zero"):cmDA(R.eNew),ltr(nf(R.kwhNew))+" "+cmt("kwh")+" · "+cmt("red")+" : "+ltr("−"+nf(R.red)+" %"))}
+     ${row(cmt("kw"),ltr(nf(R.kwNow,1)+" kW → "+nf(R.kwNew,1)+" kW"))}${R.mSave>0?row(cmt("maint"),cmDA(R.mSave),cmt("maint_s")(ltr(nf(R.repLess)))):""}
+     ${row(cmt("y"),cmDA(R.yr))}${row(cmt("y10"),cmDA(R.y10))}${row(cmt("co2"),ltr("≈ "+nf(R.co2,1))+" "+cmt("t"))}${R.pb!==null?row(cmt("pb"),ltr("≈ "+nf(R.pb,1))+" "+cmt("yrs")):""}</table>
+   <p class="cp-note">${cmt("note")}</p>
+   <div class="cp-foot"><b>URBALUX</b> · <span dir="ltr">0696 60 24 60</span> · <span dir="ltr">0561 39 12 30</span> · Urbalux.dz@gmail.com · urbalux-dz.com<br>${cmt("pr_foot")}</div>`;
+  document.body.classList.add("print-calc");
+  const done=()=>{document.body.classList.remove("print-calc"); el.innerHTML=""; removeEventListener("afterprint",done);};
+  addEventListener("afterprint",done);
+  const img=el.querySelector("img"); const go=()=>window.print();
+  img.complete?go():(img.onload=img.onerror=go);
+}
+const cmEl=document.getElementById("calc6");
+cmEl.addEventListener("input",e=>{const k=e.target.dataset.cm; if(!k) return;
+  CM[k]=e.target.value;
+  if(k==="lamp"){ CM.led=CM_LAMPS[CM.lamp].led; const i=cmEl.querySelector('[data-cm="led"]'); if(i) i.value=CM.led; }
+  if(k==="sol"){ const d=document.getElementById("cm-dim"); if(d) d.hidden=CM.sol==="sun"; }
+  renderCommuneResult();});
+cmEl.addEventListener("click",e=>{ if(e.target.closest("#cm-print")) printCommune(); });
 
 /* ===== CALCUL DES ÉCONOMIES ===== */
 let SV = {bill:10000, cov:80, up:0, cost:""};
