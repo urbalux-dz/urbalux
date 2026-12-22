@@ -13,175 +13,177 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#071A3F;--blue:#0B45C8;--green:#14A83C;--green-l:#2DD45E;--sun:#FFB547}
+:root{--navy:#071A3F;--blue:#0B45C8;--green:#14A83C;--line:#DCE4F0;--mut:#566685}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#050B1A;color:#fff;font-family:Poppins,system-ui,sans-serif}
+html,body{height:100%;overflow:hidden;background:#EAF0F8;color:var(--navy);font-family:Poppins,system-ui,sans-serif}
+button{font-family:inherit;color:inherit;cursor:pointer}
 [dir=rtl] body,[dir=rtl] button{font-family:Cairo,Poppins,sans-serif}
-#bg{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 38%,#1B2E57 0%,#0B1734 48%,#050B1A 100%);transition:background 1.4s}
-body.night #bg{background:radial-gradient(120% 90% at 50% 38%,#121a33 0%,#070c1c 55%,#02040b 100%)}
+#bg,#bgn{position:fixed;inset:0;background:radial-gradient(110% 90% at 50% 40%,#FFFFFF 0%,#EDF3FB 50%,#D5E1F1 100%)}
+#bgn{background:radial-gradient(110% 90% at 50% 40%,#22365F 0%,#0C1833 55%,#050B1A 100%);opacity:0;transition:opacity 1.4s}
+body.night #bgn{opacity:1}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
-.top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;z-index:5;pointer-events:none}
-.top>*{pointer-events:auto}
-.brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
-.brand img{height:34px}
-.brand span{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#9FB2D6;border-inline-start:1px solid rgba(255,255,255,.2);padding-inline-start:14px}
-[dir=rtl] .brand span{letter-spacing:0}
-.tr{display:flex;gap:10px;align-items:center}
-.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:.45em 1em;font-size:.8rem;cursor:pointer;font-family:inherit;text-decoration:none;backdrop-filter:blur(6px)}
-.pill:hover{background:rgba(255,255,255,.16)}
-.cap{position:fixed;left:26px;bottom:26px;max-width:min(470px,calc(100% - 52px));z-index:5}
-.scrim{position:fixed;inset:auto 0 0 0;height:46vh;background:linear-gradient(to top,rgba(5,11,26,.88),rgba(5,11,26,.55) 45%,rgba(5,11,26,0));pointer-events:none;z-index:3}
-[dir=rtl] .cap{left:auto;right:26px}
-.cap .num{font-size:.75rem;letter-spacing:.22em;color:var(--sun);font-weight:600;text-transform:uppercase}
-[dir=rtl] .cap .num{letter-spacing:0}
-.cap h1{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:700;line-height:1.1;margin:.35rem 0 .55rem}
-.cap p{color:#C3CFE6;font-size:.95rem;line-height:1.6}
-.cap .specs{display:flex;flex-wrap:wrap;gap:8px;margin-top:.9rem}
-.cap .specs b{font-weight:600;font-size:.8rem;background:rgba(45,212,94,.13);border:1px solid rgba(45,212,94,.35);color:#7EF0A0;border-radius:999px;padding:.3em .8em}
-.cap .fade{animation:fd .7s both}
-@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.nav{position:fixed;right:26px;bottom:26px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-[dir=rtl] .nav{right:auto;left:26px;align-items:flex-start}
-.dots{display:flex;gap:7px}
-.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.28);cursor:pointer;padding:0;transition:.3s}
-.dots button.on{background:var(--sun);width:26px;border-radius:6px}
-.arrows{display:flex;gap:10px;align-items:center}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-size:1.3rem;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
-.arrows button:hover{background:rgba(255,255,255,.16)}
-.arrows button:disabled{opacity:.3;cursor:default}
-[dir=rtl] .arrows button{transform:scaleX(-1)}
-.cta{display:inline-flex;align-items:center;gap:.5em;background:var(--green);color:#fff;text-decoration:none;border-radius:999px;padding:.8em 1.3em;font-weight:600;font-size:.9rem;box-shadow:0 10px 26px rgba(20,168,60,.35)}
-.cta svg{width:18px;height:18px}
-.cta:hover{background:#0F8F32}
-.scrim.up{inset:0 0 auto 0;height:120px;background:linear-gradient(rgba(5,11,26,.85),rgba(5,11,26,0))}
+.card{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(7,26,63,.12)}
+.top{position:fixed;top:0;left:0;right:0;height:62px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:6}
+.top img{height:34px;display:block}
+.tr{display:flex;gap:8px}
+.pill{background:#fff;border:1px solid var(--line);color:var(--navy);border-radius:10px;padding:.5em .9em;font-size:.82rem;font-weight:500;text-decoration:none}
+.pill:hover{background:#EEF4FF}
+.place{position:fixed;top:78px;left:24px;z-index:5;display:flex;align-items:center;gap:.6em;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:.75em 1.1em;font-size:.92rem;font-weight:600;box-shadow:0 8px 20px rgba(11,69,200,.28)}
+[dir=rtl] .place{left:auto;right:24px}
+.tools{position:fixed;right:24px;top:78px;z-index:5;display:flex;padding:4px;border-radius:12px}
+[dir=rtl] .tools{right:auto;left:24px}
+.tools button{width:40px;height:38px;border:0;background:none;border-radius:9px;display:grid;place-items:center}
+.tools button:hover,.tools button.on{background:#E6EEFF;color:var(--blue)}
+.tools svg,.place svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap{position:fixed;left:24px;bottom:24px;width:min(430px,calc(100% - 48px));z-index:5;padding:20px 22px}
+[dir=rtl] .cap{left:auto;right:24px}
+.cap h1{font-size:1.45rem;font-weight:700;line-height:1.2;margin-bottom:.4rem}
+.cap p{color:var(--mut);font-size:.9rem;line-height:1.55}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem}
+.specs b{font-weight:600;font-size:.76rem;background:#E7F7EC;color:#0B7A2A;border-radius:8px;padding:.3em .7em}
+.steps{display:flex;gap:6px;margin-bottom:14px}
+.steps button{flex:1;height:22px;border:0;background:none;position:relative}
+.steps button::after{content:"";position:absolute;inset:9px 0;background:#D5DFEE;border-radius:3px}
+.steps button.on::after{background:var(--blue)}
+.row{display:flex;gap:8px;align-items:center;margin-top:16px}
+.row>button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:1.15rem}
+.row>button:hover{background:#EEF4FF}.row>button:disabled{opacity:.35;cursor:default}
+[dir=rtl] .row>button{transform:scaleX(-1)}
+.cta{margin-inline-start:auto;display:inline-flex;align-items:center;gap:.5em;background:var(--green);color:#fff;text-decoration:none;border-radius:12px;height:44px;padding:0 1.1em;font-weight:600;font-size:.88rem}
+.cta svg{width:18px;height:18px}.cta:hover{background:#0F8F32}
 .tags{position:fixed;inset:0;pointer-events:none;z-index:4}
-.tag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .5s}
-.tag.on{opacity:1}
-.tag span{background:rgba(7,26,63,.82);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);border-radius:10px;padding:.35em .7em;font-size:.76rem;white-space:nowrap;font-weight:500}
-.tag span small{display:block;color:var(--sun);font-size:.68rem;font-weight:600}
-.tag.on span{pointer-events:auto;cursor:pointer}
-.tag i{width:1px;height:26px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,0))}
-.tag i::after{content:"";position:absolute;bottom:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--sun);transform:translateX(-50%);box-shadow:0 0 0 4px rgba(255,181,71,.25)}
-.hint{position:fixed;top:78px;left:50%;transform:translateX(-50%);font-size:.75rem;color:#8EA2C8;z-index:5;transition:opacity .6s}
-.load{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:#050B1A;transition:opacity .6s}
+.tag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;border:0;background:none;opacity:0;transition:opacity .4s;pointer-events:none}
+.tag.on{opacity:1;pointer-events:auto}
+.tag span{background:#fff;border:1px solid var(--line);border-radius:9px;padding:.35em .7em;font-size:.76rem;white-space:nowrap;font-weight:600;box-shadow:0 6px 16px rgba(7,26,63,.16);text-align:center}
+.tag small{display:block;color:var(--blue);font-size:.68rem}
+.tag i{width:1.5px;height:24px;background:var(--navy)}
+.tag i::after{content:"";position:absolute;bottom:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid #fff;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;z-index:8;background:rgba(7,26,63,.35);backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.modal>div{width:min(680px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:22px}
+.modal header{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}
+.modal h2{font-size:1.25rem}.modal header p{color:var(--mut);font-size:.88rem}
+.modal header button{border:0;background:#EEF3FA;width:40px;height:40px;border-radius:10px;font-size:1.2rem;flex:none}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opts button{text-align:start;border:2px solid var(--line);background:#fff;border-radius:14px;overflow:hidden;padding:0 0 10px}
+.opts button:hover{border-color:#9DB8F0}.opts button.on{border-color:var(--blue)}
+.opts img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;background:#EDF3FB;margin-bottom:8px}
+.opts b,.opts small{display:block;padding:0 12px;font-size:.88rem}.opts small{color:var(--mut);font-size:.76rem}
+.load{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:#EAF0F8;transition:opacity .5s;text-align:center;padding:24px}
 .load.out{opacity:0;pointer-events:none}
-.load div{width:160px;height:3px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
-.load div::after{content:"";display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--blue),var(--green-l));animation:ld 1s infinite ease-in-out}
+.load div{width:160px;height:4px;background:#D2DDEC;border-radius:3px;overflow:hidden}
+.load div::after{content:"";display:block;height:100%;width:40%;background:var(--blue);animation:ld 1s infinite ease-in-out}
 @keyframes ld{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+button:focus-visible,a:focus-visible{outline:3px solid #7FA6FF;outline-offset:2px}
 @media (max-width:700px){
-  .top{padding:14px 16px}.brand img{height:28px}.brand span{display:none}
-  .cap{left:16px;right:16px;bottom:120px;max-width:none}
-  [dir=rtl] .cap{right:16px}
-  .arrows{margin-inline-start:auto}.cap h1{font-size:1.4rem}.cap p{font-size:.82rem;line-height:1.5}.cap .specs{margin-top:.6rem;gap:6px}.cap .specs b{font-size:.72rem}
-  .scrim:not(.up){height:52vh;background:linear-gradient(to top,rgba(5,11,26,.95),rgba(5,11,26,.8) 55%,rgba(5,11,26,0))}
-  .hint{white-space:nowrap;font-size:.68rem}
-  .nav{left:16px;right:16px;bottom:18px;flex-direction:row-reverse;justify-content:space-between;align-items:center}
-  [dir=rtl] .nav{left:16px;flex-direction:row}
-  .cta{padding:.75em 1.05em;font-size:.82rem}
-  .dots{position:fixed;bottom:84px;left:16px}
-  [dir=rtl] .dots{left:auto;right:16px}
-  .hint{top:64px}
+  .top{height:54px;padding:0 14px}.top img{height:27px}.pill{padding:.45em .7em;font-size:.76rem}
+  .place{top:64px;left:12px;font-size:.82rem;padding:.7em .85em}[dir=rtl] .place{right:12px}
+  .tools{top:64px;right:12px;padding:2px}[dir=rtl] .tools{left:12px}.tools button{width:36px;height:36px}
+  .cap,[dir=rtl] .cap{left:10px;right:10px;width:auto;bottom:10px;padding:10px 16px 14px}
+  .cap h1{font-size:1.15rem;margin-bottom:.25rem}.cap p{font-size:.8rem;line-height:1.5}.steps{margin-bottom:6px}
+  .specs{margin-top:.5rem}.specs b{font-size:.7rem}.row{margin-top:10px}
+  .opts{grid-template-columns:1fr 1fr;gap:10px}
 }
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
 </head>
 <body>
-<div id="bg"></div>
-<canvas id="c" tabindex="0" aria-label="Maquette 3D d'une maison solaire"></canvas>
+<div id="bg"></div><div id="bgn"></div>
+<canvas id="c" tabindex="0" aria-label="Maquette 3D d'une installation solaire"></canvas>
 <div class="tags" id="tags"></div>
-<div class="top">
-  <a class="brand" href="index.html#specialite/installation-photovoltaique"><img src="img/logo-white.png" alt="URBALUX"><span data-t="kicker">Maison solaire 3D</span></a>
-  <div class="tr"><button class="pill" id="lang" type="button">العربية</button><a class="pill" href="index.html" data-t="back">← Retour au site</a></div>
+<div class="top"><a href="index.html"><img src="img/logo.png" alt="URBALUX"></a>
+  <div class="tr"><button class="pill" id="lang" type="button">عربي</button><a class="pill" href="index.html#specialites" data-t="back"></a></div></div>
+<button class="place" id="place" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span id="pname"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="tools card">
+  <button type="button" id="zin" aria-label="Zoom +"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" id="zout" aria-label="Zoom −"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button type="button" id="reset" aria-label="Recentrer"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1-.5 4"/></svg></button>
+  <button type="button" id="moon" aria-label="Jour / nuit"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>
 </div>
-<div class="hint" id="hint" data-t="hint">Faites glisser pour tourner · pincez pour zoomer</div>
-<div class="scrim"></div><div class="scrim up"></div>
-<div class="cap" id="cap"></div>
-<div class="nav">
-  <div class="dots" id="dots"></div>
-  <div class="arrows"><button type="button" id="prev" aria-label="Précédent">←</button><button type="button" id="next" aria-label="Suivant">→</button>
-    <a class="cta" id="cta" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="cta">Étude gratuite</span></a></div>
-</div>
+<div class="cap card"><div class="steps" id="dots"></div><div id="cap" aria-live="polite"></div>
+  <div class="row"><button type="button" id="prev" aria-label="Précédent">←</button><button type="button" id="next" aria-label="Suivant">→</button>
+  <a class="cta" id="cta" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="cta"></span></a></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card"><header><div><h2 data-t="mt"></h2><p data-t="md"></p></div><button type="button" id="mx" aria-label="Fermer">×</button></header><div class="opts" id="opts"></div></div></div>
 <div class="load" id="load"><div></div></div>
-
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 import { RoomEnvironment } from './vendor/three/RoomEnvironment.js';
+import { mergeGeometries } from './vendor/three/BufferGeometryUtils.js';
 
 /* ---------- textes ---------- */
 const WA="213696602460";
 const TXT={
- fr:{kicker:"Maison solaire 3D",back:"← Retour au site",hint:"Faites glisser pour tourner · pincez pour zoomer",cta:"Étude gratuite",
-  wa:"Bonjour URBALUX, j'ai vu la maison solaire en 3D. Je voudrais une étude pour ma maison.",
-  steps:[
-   ["Votre maison solaire","Une maison avec sa cour, équipée par URBALUX : les panneaux dans la cour, l'onduleur et les batteries dans un local technique.",["4,4 kWc","Onduleur hybride 5 kW","Stockage 9,6 kWh"]],
-   ["Les panneaux solaires","8 panneaux monocristallins de 550 W, orientés plein sud et inclinés à 30° pour produire le maximum toute l'année.",["8 × 550 W","Plein sud","Inclinaison 30°"]],
-   ["Sous les panneaux","Une structure en acier galvanisé, fixée sur des plots en béton : rails, pinces et visserie inox. Elle résiste au vent et au sable.",["Acier galvanisé","Plots béton","Câble solaire 6 mm²"]],
-   ["Le local technique","Le câble solaire arrive dans un local aéré et à l'abri du soleil, où se trouvent l'onduleur, les protections et les batteries.",["Protections DC / AC","Local ventilé"]],
-   ["L'onduleur hybride","Il transforme le courant des panneaux en 220 V pour la maison, charge les batteries avec son régulateur MPPT et peut utiliser le réseau en secours.",["5 kW · 48 V","MPPT intégré","Écran de suivi"]],
-   ["Les batteries","4 batteries GEL 12 V 200 Ah en série dans une armoire : 48 V et 9,6 kWh stockés pour la nuit et les coupures.",["4 × 12 V 200 Ah GEL","48 V","9,6 kWh"]],
-   ["La nuit, la maison reste éclairée","Les batteries prennent le relais : éclairage, réfrigérateur, TV et ventilateurs fonctionnent même sans soleil et pendant les coupures.",["Autonomie la nuit","Secours en cas de coupure"]]],
-  tags:{pan:["Panneaux","8 × 550 W"],str:["Structure","acier galvanisé"],inv:["Onduleur","5 kW"],bat:["Batteries","48 V · 9,6 kWh"],box:["Protections","DC / AC"],cab:["Câble solaire","6 mm²"],tank:["Citerne",""]}},
- ar:{kicker:"منزل شمسي ثلاثي الأبعاد",back:"→ العودة إلى الموقع",hint:"اسحب للتدوير · قرّب بإصبعين للتكبير",cta:"دراسة مجانية",
-  wa:"السلام عليكم URBALUX، شاهدت المنزل الشمسي ثلاثي الأبعاد. أريد دراسة لمنزلي.",
-  steps:[
-   ["منزلك الشمسي","منزل بفنائه جهّزته URBALUX: الألواح في الفناء، والمحوّل والبطاريات في غرفة تقنية.",["4,4 kWc","محوّل هجين 5 kW","تخزين 9,6 kWh"]],
-   ["الألواح الشمسية","8 ألواح أحادية التبلور بقدرة 550 W، موجّهة نحو الجنوب ومائلة بـ 30° لأقصى إنتاج طوال السنة.",["8 × 550 W","نحو الجنوب","ميل 30°"]],
-   ["تحت الألواح","هيكل من الحديد المجلفن مثبّت على قواعد خرسانية: سكك، مشابك وبراغي من الإينوكس. يقاوم الرياح والرمال.",["حديد مجلفن","قواعد خرسانية","كابل شمسي 6 مم²"]],
-   ["الغرفة التقنية","يصل الكابل الشمسي إلى غرفة مهوّاة بعيدة عن الشمس، فيها المحوّل والحمايات والبطاريات.",["حمايات DC / AC","غرفة مهوّاة"]],
-   ["المحوّل الهجين","يحوّل كهرباء الألواح إلى 220 V للمنزل، يشحن البطاريات بمنظّم MPPT ويمكنه استعمال الشبكة كاحتياط.",["5 kW · 48 V","MPPT مدمج","شاشة متابعة"]],
-   ["البطاريات","4 بطاريات GEL ‏12 V ‏200 Ah على التسلسل في خزانة: 48 V و9,6 kWh مخزّنة لليل والانقطاعات.",["4 × 12 V 200 Ah GEL","48 V","9,6 kWh"]],
-   ["في الليل، يبقى المنزل مضاءً","البطاريات تتولّى المهمة: الإنارة والثلاجة والتلفاز والمراوح تعمل حتى دون شمس وأثناء الانقطاعات.",["استقلالية في الليل","احتياط عند الانقطاع"]]],
-  tags:{pan:["الألواح","8 × 550 W"],str:["الهيكل","حديد مجلفن"],inv:["المحوّل","5 kW"],bat:["البطاريات","48 V · 9,6 kWh"],box:["الحمايات","DC / AC"],cab:["الكابل الشمسي","6 مم²"],tank:["الخزان",""]}}
+ fr:{back:"← Retour au site",cta:"Étude gratuite",mt:"Lieu de pose",md:"Où voulez-vous installer vos panneaux ?",
+  wa:"Bonjour URBALUX, j'ai vu l'installation solaire en 3D. Je voudrais une étude. Lieu de pose : ",
+  sites:{
+   cour:["Cour de maison","Châssis dans la cour","Les panneaux sont posés dans la cour. L'onduleur et les batteries sont à l'intérieur, dans une pièce de la maison.","Un châssis en acier galvanisé, fixé sur des plots en béton : rails, pinces et contreventements."],
+   terrasse:["Toit-terrasse","Maison ou immeuble","Les panneaux sont sur la terrasse. Le câble descend jusqu'à la pièce technique, à l'intérieur au rez-de-chaussée.","Un châssis en acier galvanisé posé sur la terrasse avec des plots en béton, pour ne pas laisser prise au vent."],
+   tuiles:["Toit en tuiles","Pose parallèle au toit","Les panneaux suivent la pente du toit. L'onduleur et les batteries restent à l'intérieur, à l'abri.","Des crochets fixés à la charpente portent les rails. L'air circule sous les panneaux et les garde plus frais."],
+   agricole:["Terrain agricole","Au sol, entre les cultures","Les panneaux alimentent la ferme et la pompe. L'onduleur et les batteries sont enfermés dans l'abri.","Un châssis au sol en acier galvanisé, sur plots en béton, assez haut pour nettoyer et désherber dessous."],
+   ombriere:["Ombrière solaire","Au-dessus du parking","La structure produit l'électricité et garde les voitures à l'ombre. L'onduleur et les batteries sont à l'intérieur.","Des poteaux et des poutres en acier galvanisé portent les panneaux au-dessus des voitures."]},
+  pan:["Les panneaux solaires","8 panneaux monocristallins de 550 W, orientés vers le sud."],str:"Sous les panneaux",fix:"La fixation sur le toit",
+  south:"Plein sud",tilt:"Inclinaison ",galva:"Acier galvanisé",cable:"Câble solaire 6 mm²",
+  steps:[["La pièce technique","On ouvre le mur : le câble des panneaux arrive dans une pièce fermée, aérée et à l'abri du soleil.",["Pièce fermée","Ventilée"]],
+   ["L'onduleur hybride","Il transforme le courant des panneaux en 220 V, charge les batteries avec son MPPT et peut utiliser le réseau en secours.",["5 kW · 48 V","MPPT intégré"]],
+   ["Les batteries","4 batteries GEL 12 V 200 Ah branchées en série sur un rack, à l'intérieur de la pièce.",["4 × 12 V 200 Ah","48 V","9,6 kWh"]],
+   ["La nuit","Les batteries prennent le relais pour l'éclairage et les appareils essentiels, même pendant une coupure.",["Autonomie la nuit","Secours"]]],
+  tags:{pan:["Panneaux","8 × 550 W"],str:["Structure","acier galvanisé"],inv:["Onduleur","5 kW"],bat:["Batteries GEL","à l'intérieur"],box:["Protections","DC / AC"]}},
+ ar:{back:"العودة إلى الموقع",cta:"دراسة مجانية",mt:"مكان التركيب",md:"أين تريد تركيب الألواح؟",
+  wa:"السلام عليكم URBALUX، شاهدت التركيب الشمسي ثلاثي الأبعاد وأريد دراسة. مكان التركيب: ",
+  sites:{
+   cour:["فناء المنزل","هيكل في الفناء","الألواح مركّبة في الفناء، والمحوّل والبطاريات في الداخل، في غرفة من المنزل.","هيكل من الحديد المجلفن مثبّت على قواعد خرسانية: سكك ومشابك ودعامات."],
+   terrasse:["سطح المنزل","منزل أو عمارة","الألواح فوق السطح، والكابل ينزل إلى الغرفة التقنية في الداخل بالطابق الأرضي.","هيكل من الحديد المجلفن فوق السطح مع قواعد خرسانية ليقاوم الرياح."],
+   tuiles:["سقف قرميد","تركيب موازٍ للسقف","الألواح تتبع ميل السقف، والمحوّل والبطاريات تبقى في الداخل محمية.","خطاطيف مثبّتة في هيكل السقف تحمل السكك. الهواء يمرّ تحت الألواح فتبقى أبرد."],
+   agricole:["أرض فلاحية","على الأرض بين المزروعات","الألواح تغذّي المزرعة والمضخة، والمحوّل والبطاريات مغلق عليها داخل الغرفة.","هيكل أرضي من الحديد المجلفن على قواعد خرسانية، مرتفع بما يكفي للتنظيف تحته."],
+   ombriere:["مظلة سيارات شمسية","فوق موقف السيارات","المظلة تنتج الكهرباء وتحمي السيارات من الشمس، والمحوّل والبطاريات في الداخل.","أعمدة وعوارض من الحديد المجلفن تحمل الألواح فوق السيارات."]},
+  pan:["الألواح الشمسية","8 ألواح أحادية التبلور بقدرة 550 W موجّهة نحو الجنوب."],str:"تحت الألواح",fix:"التثبيت على السقف",
+  south:"نحو الجنوب",tilt:"الميل ",galva:"حديد مجلفن",cable:"كابل شمسي 6 مم²",
+  steps:[["الغرفة التقنية","نفتح الجدار: كابل الألواح يصل إلى غرفة مغلقة ومهوّاة وبعيدة عن الشمس.",["غرفة مغلقة","تهوية"]],
+   ["المحوّل الهجين","يحوّل كهرباء الألواح إلى 220 V، يشحن البطاريات بمنظّم MPPT ويمكنه استعمال الشبكة كاحتياط.",["5 kW · 48 V","MPPT مدمج"]],
+   ["البطاريات","4 بطاريات GEL بقدرة 12 V 200 Ah موصولة على التسلسل فوق رفوف داخل الغرفة.",["4 × 12 V 200 Ah","48 V","9,6 kWh"]],
+   ["في الليل","البطاريات تتولّى الإنارة والأجهزة الأساسية، حتى أثناء انقطاع الكهرباء.",["استقلالية في الليل","احتياط"]]],
+  tags:{pan:["الألواح","8 × 550 W"],str:["الهيكل","حديد مجلفن"],inv:["المحوّل","5 kW"],bat:["بطاريات GEL","في الداخل"],box:["الحمايات","DC / AC"]}}
 };
-let lang=(localStorage.getItem("ux_lang")==="ar")?"ar":"fr";
+const IDS=Object.keys(TXT.fr.sites), $=id=>document.getElementById(id);
+let lang="fr"; try{ if(localStorage.getItem("ux_lang")==="ar") lang="ar"; }catch(e){}
 
 /* ---------- moteur ---------- */
-const canvas=document.getElementById("c");
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.8;
-renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const canvas=$("c"); let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); }
+catch(e){ $("load").innerHTML=lang==="ar"?"هذا الجهاز لا يدعم العرض ثلاثي الأبعاد.":"Cet appareil ne peut pas afficher la 3D."; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.75:2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate=false;
 const scene=new THREE.Scene();
-const pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
-const camera=new THREE.PerspectiveCamera(38,1,0.1,200);
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(34,1,0.1,200);
 const controls=new OrbitControls(camera,canvas);
-controls.enableDamping=true; controls.dampingFactor=.08; controls.enablePan=false;
-controls.minDistance=1.2; controls.maxDistance=48; controls.maxPolarAngle=Math.PI*0.495;
+Object.assign(controls,{enableDamping:true,dampingFactor:.08,enablePan:false,minDistance:1.2,maxDistance:60,maxPolarAngle:Math.PI*.495});
+const hemi=new THREE.HemisphereLight(0xEAF2FF,0x8A8470,1); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xFFF3DF,3); sun.position.set(11,24,17); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048); Object.assign(sun.shadow.camera,{left:-17,right:17,top:17,bottom:-17,near:1,far:70});
+sun.shadow.bias=-.0004; sun.shadow.normalBias=.03; scene.add(sun);
 
-const hemi=new THREE.HemisphereLight(0xdfe9ff,0x3a3125,0.9); scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff1dc,2.6);
-sun.position.set(14,22,16); sun.castShadow=true;
-sun.shadow.mapSize.set(2048,2048); const sc=sun.shadow.camera; sc.left=-16;sc.right=16;sc.top=16;sc.bottom=-16;sc.near=1;sc.far=70;
-sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03; scene.add(sun);
-
-/* ---------- matériaux ---------- */
-const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
-const mWall=M(0xEFE6D6), mWall2=M(0xE6DBC8), mRoof=M(0xD9D2C6,{roughness:.95}), mGround=M(0xCDB894,{roughness:1});
-const mBase=new THREE.MeshStandardMaterial({color:0x0d1730,roughness:.35,metalness:.6});
-const mGalva=M(0xB9C2CC,{metalness:.85,roughness:.38}), mAlu=M(0xC9CED6,{metalness:.9,roughness:.3});
-const mConc=M(0xA9A59D,{roughness:1}), mDark=M(0x1d232c,{roughness:.6}), mWood=M(0x7A4E2D,{roughness:.7});
-const mGlass=new THREE.MeshStandardMaterial({color:0x223a5c,roughness:.08,metalness:.6,emissive:0x000000});
-const mGate=M(0x1F5134,{metalness:.5,roughness:.5}), mCable=M(0x15181c,{roughness:.5}), mTank=M(0x2C6FB5,{roughness:.5});
-const mInv=M(0xF4F6F8,{roughness:.4}), mBat=M(0x22272F,{roughness:.55}), mCab=M(0x6B7480,{metalness:.6,roughness:.45});
-const mLeaf=M(0x5F7F3A,{roughness:.9}), mTrunk=M(0x6B5139);
-// carrelage de la cour
-function tileTex(){const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");
-  g.fillStyle="#d9c7a6";g.fillRect(0,0,256,256);g.strokeStyle="#bfa982";g.lineWidth=3;
-  for(let i=0;i<=256;i+=64){g.beginPath();g.moveTo(i,0);g.lineTo(i,256);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(256,i);g.stroke();}
-  g.fillStyle="rgba(150,110,70,.25)";for(let x=0;x<4;x++)for(let y=0;y<4;y++)if((x+y)%2){g.fillRect(x*64+2,y*64+2,60,60)}
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;}
+/* ---------- matériaux (partagés : les volumes sont fusionnés par matériau) ---------- */
+const cache={};
+function M(c,o={}){const k=c+JSON.stringify(o);return cache[k]||(cache[k]=new THREE.MeshStandardMaterial({color:c,roughness:.85,...o}));}
+const fadeMats=[]; function F(c,o={}){const m=new THREE.MeshStandardMaterial({color:c,roughness:.85,transparent:true,...o});m.userData.fade=1;fadeMats.push(m);return m;}
+const cream=M(0xEFE8DA), white=M(0xF7F6F2), slate=M(0x46546A), wood=M(0x9A5F34), wood2=M(0xB87842), stone=M(0xC9CCD0), pave=M(0xDDD8CC), pave2=M(0xCFC9BB);
+const grass=M(0x8FB85A), soil=M(0x8A5A38), kerb=M(0x3A475E), leaf=M(0x4F8F3C,{flatShading:true}), leaf2=M(0x74AE45,{flatShading:true}), dkleaf=M(0x2F6B4A,{flatShading:true}), trunk=M(0x86603F);
+const mGalva=M(0xAEB8C4,{metalness:.7,roughness:.4}), mAlu=M(0xD5DAE1,{metalness:.7,roughness:.32}), conc=M(0xB5B4B0), dark=M(0x1D2530,{roughness:.6});
+const mBat=M(0x252B34,{roughness:.55}), mCab=M(0x55616F,{metalness:.5,roughness:.45}), red=M(0xD9342B), blk=M(0x111418), grn=M(0x14A83C), blue=M(0x0B45C8,{roughness:.5}), eq=M(0xF1F4F7,{roughness:.4}), cbl=M(0x15181C,{roughness:.5});
+const glass=new THREE.MeshStandardMaterial({color:0x1F4A66,roughness:.12,metalness:.5,emissive:0x000000});
+const fWall=F(0xEFE8DA), fSlate=F(0x46546A), fRoof=F(0xDAD9D3), fWhite=F(0xF7F6F2), fWood=F(0x9A5F34), fGreen=F(0x3F8A5A,{roughness:.6}), fGrey=F(0x8A95A3);
 // cellules du panneau
 function cellTex(){const c=document.createElement("canvas");c.width=256;c.height=512;const g=c.getContext("2d");
-  g.fillStyle="#0a1426";g.fillRect(0,0,256,512);
+  g.fillStyle="#9FB4D6";g.fillRect(0,0,256,512);
   const cw=256/6,ch=512/12;
-  for(let x=0;x<6;x++)for(let y=0;y<12;y++){const gr=g.createLinearGradient(0,y*ch,0,(y+1)*ch);gr.addColorStop(0,"#13254a");gr.addColorStop(1,"#0b1834");g.fillStyle=gr;g.fillRect(x*cw+1.5,y*ch+1.5,cw-3,ch-3);
+  for(let x=0;x<6;x++)for(let y=0;y<12;y++){const gr=g.createLinearGradient(0,y*ch,0,(y+1)*ch);gr.addColorStop(0,"#2352A8");gr.addColorStop(1,"#173C86");g.fillStyle=gr;g.fillRect(x*cw+1.5,y*ch+1.5,cw-3,ch-3);
     g.strokeStyle="rgba(170,190,220,.25)";g.lineWidth=1;for(let k=1;k<4;k++){g.beginPath();g.moveTo(x*cw+k*cw/4,y*ch+2);g.lineTo(x*cw+k*cw/4,(y+1)*ch-2);g.stroke();}}
   g.fillStyle="rgba(200,210,230,.5)";g.fillRect(0,255,256,2);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
-const mPanel=new THREE.MeshStandardMaterial({map:cellTex(),roughness:.18,metalness:.35});
+const mPanel=new THREE.MeshStandardMaterial({map:cellTex(),roughness:.22,metalness:.25});
 // écran de l'onduleur
 function screenTex(){const c=document.createElement("canvas");c.width=256;c.height=160;const g=c.getContext("2d");
   g.fillStyle="#04121f";g.fillRect(0,0,256,160);g.fillStyle="#2DD45E";g.font="bold 34px Poppins,sans-serif";g.fillText("4.2 kW",18,52);
@@ -189,233 +191,230 @@ function screenTex(){const c=document.createElement("canvas");c.width=256;c.heig
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 const mScreen=new THREE.MeshBasicMaterial({map:screenTex()});
 
-const root=new THREE.Group(); scene.add(root);
-function box(w,h,d,mat,x,y,z,parent=root,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m;}
-function cyl(r,h,mat,x,y,z,parent=root,seg=20){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 
-/* ---------- socle et terrain ---------- */
-const base=new THREE.Mesh(new THREE.CylinderGeometry(15.5,15.8,0.5,96),mBase); base.position.y=-0.27; base.receiveShadow=true; root.add(base);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(15.6,0.04,8,160),new THREE.MeshBasicMaterial({color:0x3f6bd6})); ring.rotation.x=Math.PI/2; ring.position.y=-0.02; root.add(ring);
-box(18.6,0.06,17.2,mGround,0,-0.01,0.2,root,false);
-const tt=tileTex(); tt.repeat.set(12/2,11/2);
-const court=new THREE.Mesh(new THREE.PlaneGeometry(12,11),new THREE.MeshStandardMaterial({map:tt,roughness:.8}));
-court.rotation.x=-Math.PI/2; court.position.set(2,0.025,2.5); court.receiveShadow=true; root.add(court);
+function tex(w,h,fn,rx,ry){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+const tileM=new THREE.MeshStandardMaterial({roughness:.8,map:tex(64,64,g=>{const q=g.createLinearGradient(0,0,64,0);q.addColorStop(0,"#A9431F");q.addColorStop(.45,"#E27A45");q.addColorStop(1,"#A9431F");g.fillStyle=q;g.fillRect(0,0,64,64);g.fillStyle="rgba(90,25,8,.45)";g.fillRect(0,58,64,6);},40,16)});
+const paveM=new THREE.MeshStandardMaterial({roughness:.9,map:tex(128,128,g=>{g.fillStyle="#E4DDCF";g.fillRect(0,0,128,128);g.fillStyle="#D8D0BF";g.fillRect(0,0,64,64);g.fillRect(64,64,64,64);g.strokeStyle="#C4BAA6";g.lineWidth=2;g.strokeRect(0,0,64,64);g.strokeRect(64,64,64,64);},1,1)});
 
-/* ---------- maison ---------- */
-const H=3.2;
-const house=new THREE.Group(); root.add(house);
-// bloc principal (nord)
-box(16,H,5,mWall,0,H/2,-5.5,house);
-box(16.2,0.12,5.2,mRoof,0,H+0.06,-5.5,house);
-[[0,-3.0,16.2,0.12],[0,-8.0,16.2,0.12]].forEach(([x,z,w,d])=>box(w,0.45,d,mWall2,x,H+0.34,z,house));
-[[-8.04,-5.5],[8.04,-5.5]].forEach(([x,z])=>box(0.12,0.45,5.2,mWall2,x,H+0.34,z,house));
-// fenêtres et porte du bloc principal (côté cour)
-const winsMain=[];
-[-1.5,1.8,5.2].forEach(x=>{winsMain.push(box(1.3,1.3,0.06,mGlass,x,1.75,-2.98,house,false));box(1.5,0.1,0.18,mWall2,x,1.05,-2.92,house);});
-box(1.1,2.2,0.07,mWood,-4.9,1.1,-2.97,house,false);
-// citerne sur le toit
-const tank=cyl(0.65,1.5,mTank,5.6,H+1.0,-6.4,house); box(1.6,0.25,1.6,mConc,5.6,H+0.13,-6.4,house);
-// aile ouest (local technique au sud)
-const wing=new THREE.Group(); root.add(wing);
-const fadeMats=[];
-function fm(c){const m=M(c);m.transparent=true;fadeMats.push(m);return m;}
-const wWall=fm(0xEFE6D6), wRoof=fm(0xD9D2C6), wPar=fm(0xE6DBC8), wGlass=new THREE.MeshStandardMaterial({color:0x223a5c,roughness:.08,metalness:.6,transparent:true}); fadeMats.push(wGlass);
-const wDoor=fm(0x7A4E2D);
-// murs du local : x -8..-4, z -3..5
-box(0.2,H,8,mWall,-7.9,H/2,1,wing);           // ouest
-box(4,H,0.2,wWall,-6,H/2,4.9,wing);           // sud
-box(0.2,H,8,wWall,-4.1,H/2,1,wing);           // est (côté cour)
-box(3.6,H,0.15,M(0xE9E0CF),-6,H/2,-0.2,wing); // cloison
-box(4.2,0.12,8.2,wRoof,-6,H+0.06,1,wing);
-box(4.2,0.45,0.12,wPar,-6,H+0.34,5.04,wing); box(0.12,0.45,8.2,wPar,-3.96,H+0.34,1,wing);
-box(0.06,2.1,1.0,wDoor,-4.0,1.05,3.4,wing,false);
-const winWing=box(0.06,1.1,1.2,wGlass,-4.0,1.8,1.3,wing,false);
-box(1.0,1.0,0.06,wGlass,-6.2,1.9,5.0,wing,false);
-// sol du local
-box(3.6,0.03,4.9,M(0xBFB6A8,{roughness:.6}),-6,0.03,2.35,root,false);
-// mur de clôture
-const mFence=M(0xE8DDCB);
-box(10.5,2.2,0.22,mFence,2.95,1.1,8.6); box(0.22,2.2,11.6,mFence,8.1,1.1,2.8);
-box(0.22,2.2,3.8,mFence,-7.9,1.1,6.7); box(2.7,2.2,0.22,mFence,-6.65,1.1,8.6);
-box(10.6,0.12,0.34,mWall2,2.95,2.26,8.6); box(2.8,0.12,0.34,mWall2,-6.65,2.26,8.6); box(0.34,0.12,11.8,mWall2,8.1,2.26,2.8);
-// portail
-const gate=new THREE.Group(); root.add(gate); gate.position.set(-3.8,0,8.6);
-box(3,2.0,0.08,mGate,0,1.05,0,gate);
-for(let i=-1.3;i<=1.31;i+=0.26) box(0.04,1.8,0.1,M(0x173f28,{metalness:.5}),i,1.05,0.02,gate);
-// arbre et plantes
-const tree=new THREE.Group(); root.add(tree); tree.position.set(7.1,0,7.6); tree.scale.setScalar(.8);
-cyl(0.14,1.8,mTrunk,0,0.9,0,tree,10);
-[[0,2.3,0,1.1],[0.6,2.0,0.3,0.8],[-0.5,2.1,-0.3,0.85],[0.1,2.8,0.1,0.8]].forEach(([x,y,z,r])=>{const s=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),mLeaf);s.position.set(x,y,z);s.castShadow=true;tree.add(s);});
-[[7.4,-2.2],[-2.9,-2.3],[7.4,0]].forEach(([x,z])=>{cyl(0.28,0.45,M(0xB0643A),x,0.23,z,root,14);const s=new THREE.Mesh(new THREE.IcosahedronGeometry(0.42,1),mLeaf);s.position.set(x,0.75,z);s.castShadow=true;root.add(s);});
+/* ---------- petits outils ---------- */
+let S; // groupe du site en cours
+function put(geo,mat,x,y,z,p=S,cast=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;p.add(m);return m;}
+const box=(w,h,d,mat,x,y,z,p,cast)=>put(new THREE.BoxGeometry(w,h,d),mat,x,y,z,p,cast);
+const cyl=(r,h,mat,x,y,z,p,seg=16,r2=r)=>put(new THREE.CylinderGeometry(r2,r,h,seg),mat,x,y,z,p);
+const ball=(r,mat,x,y,z,p,sy=1)=>{const m=put(new THREE.IcosahedronGeometry(r,1),mat,x,y,z,p);m.scale.y=sy;m.rotation.y=x*3+z;return m;};
+function group(x,y,z,p=S){const g=new THREE.Group();g.position.set(x,y,z);p.add(g);return g;}
+function tube(pts,r,mat){const c=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,"catmullrom",.05);put(new THREE.TubeGeometry(c,Math.max(40,pts.length*14),r,8,false),mat,0,0,0);return c;}
+function flat(w,d,mat,x,y,z){const g=new THREE.PlaneGeometry(w,d);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/1.6,uv.getY(i)*d/1.6);const m=put(g,mat,x,y,z,S,false);m.rotation.x=-Math.PI/2;return m;}
+function tri(w,h,t,mat,x,y,z,p){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(0,h);const m=put(new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false}),mat,x,y,z,p);m.rotation.y=Math.PI/2;return m;}
 
-/* ---------- champ solaire ---------- */
-const array=new THREE.Group(); root.add(array); array.position.set(2.6,0,2.2);
-const PW=1.134,PL=2.279,G=0.02,TILT=THREE.MathUtils.degToRad(30),COLS=4,ROWS=2,FRONT=0.55;
-const slopeLen=ROWS*PL+(ROWS-1)*G, depth=Math.cos(TILT)*slopeLen, rise=Math.sin(TILT)*slopeLen, width=COLS*PW+(COLS-1)*G;
-const tilt=new THREE.Group(); array.add(tilt);
-tilt.position.set(0,FRONT,depth/2); tilt.rotation.x=TILT;  // bord avant au sud (z+), monte vers le nord
-const panels=[];
-for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
-  const x=-width/2+PW/2+c*(PW+G), z=-(PL/2+r*(PL+G));
-  const p=new THREE.Group(); p.position.set(x,0.09,z); tilt.add(p);
-  const glass=new THREE.Mesh(new THREE.BoxGeometry(PW-0.03,0.02,PL-0.03),[mAlu,mAlu,mPanel,mDark,mAlu,mAlu]); glass.castShadow=true; glass.receiveShadow=true; p.add(glass);
-  const fr=[[PW,0.035,0.03,0,0,PL/2-0.015],[PW,0.035,0.03,0,0,-PL/2+0.015],[0.03,0.035,PL,PW/2-0.015,0,0],[0.03,0.035,PL,-PW/2+0.015,0,0]];
-  fr.forEach(([w,h,d,a,b,e])=>box(w,h,d,mAlu,a,b,e,p));
-  box(0.14,0.05,0.1,mDark,0,-0.035,-PL/2+0.25,p,false); // boîte de jonction
-  panels.push(p);
+/* ---------- décor ---------- */
+function ground(mat=grass){box(20.6,.5,19.6,kerb,0,-.32,0);box(20,.14,19,mat,0,-.07,0);}
+function bush(x,z,s=1){ball(.42*s,leaf,x,.32*s,z,S,.8);ball(.34*s,leaf2,x+.42*s,.26*s,z+.1,S,.8);ball(.3*s,leaf,x-.4*s,.22*s,z-.08,S,.8);}
+function hedge(x0,x1,z){for(let x=x0;x<=x1;x+=1.05)bush(x,z,.85+.2*Math.sin(x*5));}
+function tree(x,z,s=1){cyl(.13*s,1.7*s,trunk,x,.85*s,z);ball(1*s,leaf,x,2.4*s,z);ball(.75*s,leaf2,x+.55*s,2.1*s,z+.3*s);ball(.7*s,leaf,x-.5*s,2.2*s,z-.25*s);}
+function cypress(x,z,h=2.6){put(new THREE.ConeGeometry(.5,h,7),dkleaf,x,h/2+.15,z);}
+function palm(x,z,h=3.6){cyl(.17,h,trunk,x,h/2,z,S,9,.11);for(let i=0;i<9;i++){const g=group(x,h,z);g.rotation.y=i*Math.PI*2/9;for(let k=0;k<4;k++){const b=box(.62,.05,.34-.06*k,i%2?leaf:leaf2,.3+.5*k,.12-.13*k*k*.7+.1*k,0,g);b.rotation.z=.25-.3*k;}}}
+/* fenêtre : dir "s" (face +z) ou "w"/"e" (face ±x) */
+function win(x,y,z,w,h,dir="s"){const g=group(x,y,z);g.rotation.y={s:0,e:Math.PI/2,w:-Math.PI/2,n:Math.PI}[dir];
+  box(w,h,.05,glass,0,0,.02,g,false);box(w+.16,.08,.12,white,0,h/2+.04,.04,g);box(w+.24,.09,.2,white,0,-h/2-.04,.06,g);
+  [-w/2-.04,0,w/2+.04].forEach((a,i)=>box(i===1?.05:.08,h,.1,slate,a,0,.05,g));
+  for(let i=0;i<3;i++)box(w+.3,.05,.32-.04*i,wood2,0,h/2+.16+.11*i,.17,g);}
+function door(x,z,dir="s",mat=wood,w=1.05){const g=group(x,0,z);g.rotation.y=dir==="e"?Math.PI/2:0;box(w,2.15,.07,mat,0,1.09,.03,g);for(let i=-2;i<=2;i++)box(.02,2,.02,mat===fWood?fSlate:slate,i*w/5.5,1.09,.075,g,false);cyl(.03,.16,mat===fWood?fGrey:mAlu,w/2-.13,1.05,.12,g);box(w+.3,.08,.5,mat===fWood?fSlate:slate,0,2.32,.24,g);}
+function parapet(x0,x1,z0,z1,y,mat=white,h=.42){const w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;box(w+.24,h,.18,mat,cx,y+h/2,z1);box(w+.24,h,.18,mat,cx,y+h/2,z0);box(.18,h,d,mat,x0,y+h/2,cz);box(.18,h,d,mat,x1,y+h/2,cz);}
+function car(x,z,c){const g=group(x,0,z),m=M(c,{roughness:.3,metalness:.3});box(1.7,.5,4,m,0,.58,0,g);box(1.72,.16,3.7,dark,0,.33,0,g);box(1.5,.5,2,glass,0,1.05,.15,g);box(1.42,.06,1.7,m,0,1.32,.15,g);
+  [[-.78,1.25],[.78,1.25],[-.78,-1.25],[.78,-1.25]].forEach(([a,b])=>{const w=cyl(.33,.22,blk,a,.33,b,g);w.rotation.z=Math.PI/2;const h=cyl(.17,.24,mAlu,a,.33,b,g);h.rotation.z=Math.PI/2;});
+  [-.6,.6].forEach(a=>{box(.32,.12,.05,white,a,.66,2,g,false);box(.32,.1,.05,red,a,.66,-2,g,false);});}
+
+/* ---------- champ de 8 panneaux ---------- */
+const PW=1.134,PL=2.279,G=.02,SL=2*PL+G,WD=4*PW+3*G;
+function array({x,y=0,zf,deg,front,kind}){ // zf : bord avant (sud), monte vers le nord
+  const a=THREE.MathUtils.degToRad(deg),dep=Math.cos(a)*SL,rise=Math.sin(a)*SL,t=group(x,y+front,zf);t.rotation.x=a;
+  for(let r=0;r<2;r++)for(let c=0;c<4;c++){const p=group(-WD/2+PW/2+c*(PW+G),.09,-(PL/2+r*(PL+G)),t);
+    const g=put(new THREE.BoxGeometry(PW-.03,.02,PL-.03),mAlu,0,0,0,p);const top=put(new THREE.PlaneGeometry(PW-.05,PL-.05),mPanel,0,.0115,0,p,false);top.rotation.x=-Math.PI/2;
+    const bot=put(new THREE.PlaneGeometry(PW-.05,PL-.05),dark,0,-.0115,0,p,false);bot.rotation.x=Math.PI/2;
+    [[PW,.04,.03,0,PL/2-.015],[PW,.04,.03,0,-PL/2+.015],[.03,.04,PL,PW/2-.015,0],[.03,.04,PL,-PW/2+.015,0]].forEach(([w,h,d,u,v])=>box(w,h,d,mAlu,u,0,v,p,false));
+    box(.14,.05,.1,blk,0,-.04,-PL/2+.25,p,false);}
+  for(let r=0;r<2;r++)[-.55,.55].forEach(o=>{const z=-(PL/2+r*(PL+G))+o;box(WD+.2,.05,.045,mGalva,0,.04,z,t);
+    for(let c=0;c<=4;c++)box(.06,.04,.07,mAlu,-WD/2+c*(PW+G)-G/2,.115,z,t,false);
+    if(kind==="flush")for(let c=0;c<5;c++)box(.05,.16,.12,mGalva,-WD/2+.2+c*(WD-.4)/4,-.05,z,t);});
+  const zb=zf-dep;
+  if(kind!=="flush"){const big=kind==="carport",s=big?.16:.07,xs=big?[-WD/2+.08,WD/2-.08]:[-WD/2+.45,-WD/6,WD/6,WD/2-.45];
+    (big?[-WD/2+.08,0,WD/2-.08]:xs).forEach(u=>box(big?.1:.06,big?.14:.08,SL+.1,mGalva,u,-.05,-SL/2,t));
+    xs.forEach(u=>{const X=x+u,f=zf-.2,b=zb+.25,hf=front-.02+.2*Math.tan(a)-.06,hb=front+Math.tan(a)*(zf-b)-.08;
+      box(s,hf,s,mGalva,X,y+hf/2,f);box(s,hb,s,mGalva,X,y+hb/2,b);[f,b].forEach(z=>{box(big?.5:.36,.25,big?.5:.36,conc,X,y+.12,z);box(s+.1,.02,s+.1,mAlu,X,y+.255,z);});
+      if(!big){const e=box(.04,.04,Math.hypot(f-b,hb*.62),mGalva,X,y+.35+hb*.31,(f+b)/2);e.rotation.x=Math.atan2(hb*.62,f-b);}});
+    const ym=big?front-.12:.5;box(WD-.2,big?.14:.05,big?.1:.05,mGalva,x,y+ym,zf-.2);box(WD-.2,big?.14:.05,big?.1:.05,mGalva,x,y+(big?front+rise-.2:.6),zb+.25);
+    const B=group(x-WD/2+.3,y+(big?1.4:.85),zb+.1);box(.36,.46,.16,eq,0,0,0,B);box(.28,.12,.02,dark,0,.06,-.085,B,false);}
+  return {c:new THREE.Vector3(x,y+front+rise/2,zf-dep/2),b:new THREE.Vector3(x,y,zf-dep/2),zb,ax:x-WD/2+.3,deg,kind,rise};
 }
-// rails (2 par rangée) et pinces
-for(let r=0;r<ROWS;r++)[-0.55,0.55].forEach(o=>{const z=-(PL/2+r*(PL+G))+o;box(width+0.2,0.05,0.045,mGalva,0,0.04,z,tilt);
-  for(let c=0;c<=COLS;c++){const x=-width/2+c*(PW+G)-G/2;box(0.06,0.04,0.07,mAlu,x,0.115,z,tilt,false);} });
-// chevrons (pannes inclinées)
-const rafX=[-width/2+0.45,-width/6,width/6,width/2-0.45];
-rafX.forEach(x=>box(0.06,0.08,slopeLen+0.1,mGalva,x,-0.03,-slopeLen/2,tilt));
-// poteaux avant/arrière, contreventements, plots béton
-rafX.forEach(x=>{
-  const zf=depth/2-0.15, zb=-depth/2+0.25, hf=FRONT-0.02, hb=FRONT+rise*((depth/2-zb)/depth)-0.05;
-  box(0.07,hf,0.07,mGalva,x,hf/2,zf,array); box(0.07,hb,0.07,mGalva,x,hb/2,zb,array);
-  box(0.36,0.25,0.36,mConc,x,0.12,zf,array); box(0.36,0.25,0.36,mConc,x,0.12,zb,array);
-  const br=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.04,Math.hypot(zf-zb,hb*0.7)),mGalva);
-  br.position.set(x,hb*0.42,(zf+zb)/2); br.rotation.x=Math.atan2(hb*0.7,zf-zb); br.castShadow=true; array.add(br);
-});
-box(width-0.6,0.05,0.05,mGalva,0,0.6,-depth/2+0.25,array); box(width-0.6,0.05,0.05,mGalva,0,0.35,depth/2-0.15,array);
-// boîte de jonction du champ (coffret DC) sous les panneaux
-box(0.4,0.5,0.18,M(0xE8EBEF,{roughness:.4}),-width/2+0.2,0.85,-depth/2+0.33,array);
 
-/* ---------- local technique : équipements ---------- */
-const tech=new THREE.Group(); root.add(tech);
-// onduleur au mur ouest
-const inv=new THREE.Group(); tech.add(inv); inv.position.set(-7.66,1.55,1.75); inv.rotation.y=Math.PI/2;
-box(0.5,0.66,0.2,mInv,0,0,0,inv); box(0.5,0.08,0.21,M(0x0B45C8),0,0.3,0,inv);
-const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.22,0.14),mScreen); scr.position.set(0,0.1,0.101); inv.add(scr);
-[[-.12,-.2],[0,-.2],[.12,-.2]].forEach(([x,y],i)=>{const l=new THREE.Mesh(new THREE.CircleGeometry(.012,12),new THREE.MeshBasicMaterial({color:[0x2DD45E,0xFFB547,0x2DD45E][i]}));l.position.set(x,y,.101);inv.add(l);});
-box(0.5,0.05,0.04,M(0x9aa3ad),0,-0.36,0.04,inv);
-// coffret de protections
-const pbox=new THREE.Group(); tech.add(pbox); pbox.position.set(-7.72,1.6,0.85); pbox.rotation.y=Math.PI/2;
-box(0.42,0.5,0.12,M(0xF2F2F0),0,0,0,pbox); box(0.34,0.12,0.02,M(0x2a3440),0,0.05,0.065,pbox);
-for(let i=0;i<5;i++) box(0.05,0.08,0.03,M(i<2?0xD9342B:0x1E66D0),-0.12+i*0.06,0.05,0.08,pbox,false);
-// armoire à batteries
-const cab=new THREE.Group(); tech.add(cab); cab.position.set(-7.4,0,3.55);
-const cw=0.62,ch=1.25,cd=0.95;
-box(cw,0.04,cd,mCab,0,ch,0,cab); box(cw,0.04,cd,mCab,0,0.06,0,cab); box(cw,0.04,cd,mCab,0,0.66,0,cab);
-[[-cw/2,-cd/2],[cw/2,-cd/2],[-cw/2,cd/2],[cw/2,cd/2]].forEach(([x,z])=>box(0.04,ch,0.04,mCab,x,ch/2,z,cab));
-box(0.02,ch,cd,mCab,-cw/2,ch/2,0,cab);
-const bats=[];
-[[0.08,-0.22],[0.08,0.22],[0.68,-0.22],[0.68,0.22]].forEach(([y,z])=>{
-  const b=new THREE.Group(); b.position.set(0,y+0.13,z); cab.add(b);
-  box(0.5,0.23,0.4,mBat,0,0,0,b); box(0.5,0.02,0.4,M(0x14A83C),0,0.125,0,b,false);
-  const f=y<0.5?-1:1; /* étage du bas inversé : le + rejoint le − de l'étage du haut (série 48 V) */
-  cyl(0.025,0.04,M(0xD9342B),0.12,0.14,-0.12*f,b,10); cyl(0.025,0.04,M(0x111111),0.12,0.14,0.12*f,b,10);
-  bats.push(b);
-});
-// câbles (série) sur les batteries
-[[[0.08,0.10],[0.08,-0.10]],[[0.68,0.10],[0.68,-0.10]]].forEach(([p,q])=>{const y=p[0]+0.29;tube([[-7.28,y,3.55+p[1]*-1],[-7.28,y+0.05,3.55],[-7.28,y,3.55+p[1]]],0.014);});
-tube([[-7.28,0.37,3.89],[-7.12,0.42,3.98],[-7.12,0.9,3.98],[-7.28,0.97,3.89]],0.014);
-// gaines : du champ au local, du local à la maison
-function tube(pts,r=0.035,mat=mCable){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,"catmullrom",0.05);
-  const m=new THREE.Mesh(new THREE.TubeGeometry(curve,120,r,8,false),mat);m.castShadow=true;root.add(m);return curve;}
-const ax=array.position.x-width/2+0.2, az=array.position.z-depth/2+0.33;
-const cPV=tube([[ax,0.6,az],[ax,0.08,az+0.1],[ax-0.6,0.06,az+0.4],[-3.6,0.06,az+0.4],[-4.0,0.3,1.1],[-4.4,0.3,1.1],[-7.5,0.3,1.1],[-7.6,0.9,1.25],[-7.62,1.25,1.6]]);
-const cBAT=tube([[-7.62,1.25,1.9],[-7.62,0.95,2.2],[-7.6,1.02,2.9],[-7.28,1.06,3.1],[-7.28,0.97,3.21]],0.022,M(0xb3261e));
-tube([[-7.62,1.25,1.85],[-7.64,0.85,2.2],[-7.64,0.55,2.9],[-7.28,0.5,3.1],[-7.28,0.37,3.21]],0.022); // négatif
-const cHOUSE=tube([[-7.62,1.85,1.75],[-7.62,2.9,1.5],[-7.5,2.95,0.2],[-7.4,2.95,-0.5],[-6.0,2.95,-2.6]],0.03,M(0x2a2f36));
-// conduit gris visible au sol (protection)
-tube([[ax-0.6,0.06,az+0.4],[-3.6,0.06,az+0.4]],0.06,M(0x8c939c,{roughness:.6}));
+/* ---------- pièce technique : toujours fermée, matériel à l'intérieur (x -8…-4, z -0,2…5) ---------- */
+const H=3.2, curves={};
+function room({gable=false,skin=fWall}={}){
+  box(4,.06,5.2,pave2,-6,.03,2.4,S,false);for(let i=0;i<5;i++)box(3.8,.012,.02,stone,-6,.064,.6+i,S,false);
+  box(.2,H,5.2,cream,-7.9,H/2,2.4);box(4,H,.2,cream,-6,H/2,-.1);
+  box(4,H,.2,skin,-6,H/2,4.9);box(.2,H,5,skin,-4.1,H/2,2.4);
+  door(-5.1,5,"s",fWood);
+  for(let i=0;i<7;i++){box(1.1,.05,.1,fGrey,-6.9,2.1+i*.1,5.03,S,false);box(.1,.05,1.1,fGrey,-8.02,2.1+i*.1,2.6,S,false);}
+  if(gable){const a=.42,L=2.75;[-1,1].forEach(s=>{const g=group(-6,H+.95,2.4);g.rotation.z=-s*a;box(L,.1,6,fGreen,s*L/2,.0,0,g);for(let i=0;i<14;i++)box(L,.05,.06,fGreen,s*L/2,.07,-2.85+i*.44,g,false);});
+    const s=new THREE.Shape();s.moveTo(-2,0);s.lineTo(2,0);s.lineTo(0,.88);[4.8,-.2].forEach(z=>put(new THREE.ExtrudeGeometry(s,{depth:.2,bevelEnabled:false}),skin,-6,H,z));}
+  else{box(4.1,.12,5.3,fRoof,-6,H+.06,2.4);[[4.2,.18,-6,5],[4.2,.18,-6,-.15],[.18,5.2,-7.98,2.4],[.18,5.2,-4.02,2.4]].forEach(([w,d,x,z])=>box(w,.36,d,fWhite,x,H+.3,z));
+    box(1.3,.5,.9,fGrey,-6.6,H+.37,1.6);for(let i=0;i<4;i++)box(1.1,.04,.04,fSlate,-6.6,H+.22+i*.1,2.07,S,false);}
+  // onduleur
+  const v=group(-7.66,1.55,1.75);v.rotation.y=Math.PI/2;box(.52,.7,.18,eq,0,0,0,v);box(.52,.09,.19,blue,0,.31,0,v);box(.3,.2,.02,blk,0,.1,.092,v,false);
+  put(new THREE.PlaneGeometry(.26,.165),mScreen,0,.1,.104,v,false);for(let i=0;i<4;i++)box(.035,.035,.015,slate,-.09+i*.06,-.07,.095,v,false);for(let i=0;i<8;i++)box(.025,.1,.012,dark,-.18+i*.05,-.23,.094,v,false);
+  box(.52,.06,.1,M(0x9AA3AD),0,-.38,.02,v);
+  // coffrets DC / AC
+  [[.85,2],[2.55,0]].forEach(([z,n])=>{const b=group(-7.72,1.6,z);b.rotation.y=Math.PI/2;box(.42,.5,.12,eq,0,0,0,b);box(.34,.14,.02,dark,0,.05,.065,b,false);for(let i=0;i<5;i++)box(.05,.1,.03,i<n?red:white,-.12+i*.06,.05,.08,b,false);box(.2,.04,.01,n?red:blue,0,-.12,.063,b,false);});
+  tube([[-7.7,1.6,1.05],[-7.7,1.6,1.5]],.022,cbl);tube([[-7.7,1.6,2.0],[-7.7,1.6,2.35]],.022,cbl);
+  // rack et batteries (étage du bas inversé : série 48 V)
+  const c=group(-7.4,0,3.55),w=.62,h=1.2,d=1;[.1,.7,h].forEach(y=>box(w,.04,d,mCab,0,y,0,c));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box(.045,h,.045,mCab,a*w/2,h/2,b*d/2,c));
+  [[.12,-.22],[.12,.22],[.72,-.22],[.72,.22]].forEach(([y,z])=>{const b=group(0,y+.13,z,c),f=y<.5?-1:1;box(.5,.23,.4,mBat,0,0,0,b);box(.5,.025,.4,grn,0,.125,0,b,false);box(.012,.13,.26,white,.253,0,0,b,false);box(.014,.035,.2,grn,.254,.03,0,b,false);
+    cyl(.025,.04,red,.12,.15,-.12*f,b,10);cyl(.025,.04,blk,.12,.15,.12*f,b,10);});
+  [.41,1.01].forEach(y=>tube([[-7.28,y,3.45],[-7.28,y+.05,3.55],[-7.28,y,3.65]],.014,cbl));
+  tube([[-7.28,.41,3.89],[-7.1,.45,4],[-7.1,.95,4],[-7.28,1.01,3.89]],.014,cbl);
+  curves.bat=tube([[-7.62,1.2,1.85],[-7.62,.95,2.2],[-7.6,1.08,2.9],[-7.28,1.1,3.1],[-7.28,1.01,3.21]],.02,red);
+  tube([[-7.62,1.2,1.78],[-7.64,.8,2.1],[-7.64,.55,2.9],[-7.28,.52,3.1],[-7.28,.41,3.21]],.02,cbl);
+  // extincteur
+  cyl(.09,.45,red,-7.7,.75,.25);cyl(.04,.1,blk,-7.7,1.02,.25);
+}
+const TAIL=[[-4.4,.3,1.1],[-7.5,.3,1.1],[-7.62,.5,.95],[-7.7,1.35,.85]];
+function wires(pv,out){curves.pv=tube([...pv,...TAIL],.03,cbl);curves.house=tube([[-7.62,1.9,1.75],[-7.62,2.9,1.7],...out],.025,M(0x2A4E8F));}
 
-/* ---------- flux d'énergie ---------- */
-const flows=[];
-function flow(curve,color,n,speed){const g=new THREE.SphereGeometry(0.045,10,10);const mat=new THREE.MeshBasicMaterial({color,transparent:true,opacity:0});
-  for(let i=0;i<n;i++){const s=new THREE.Mesh(g,mat);root.add(s);flows.push({s,curve,t:i/n,speed,mat});}}
-flow(cPV,0xFFC94D,14,0.09); flow(cBAT,0x2DD45E,5,0.2); flow(cHOUSE,0x7fb6ff,7,0.14);
-let flowOn=0;
+/* ---------- maison en L (cour et ombrière) ---------- */
+function houseL(){
+  box(16,H,5,cream,0,H/2,-5.5);box(16,.1,5,stone,0,H+.05,-5.5);parapet(-8,8,-8,-3,H);
+  box(3.8,H,2.9,cream,-6,H/2,-1.6);box(4,.1,2.9,stone,-6,H+.05,-1.6);
+  box(3.1,H,.12,slate,-1.9,H/2,-2.98);for(let i=0;i<9;i++)box(3.1,.02,.03,dark,-1.9,.35+i*.33,-2.91,S,false);
+  door(-1.9,-2.92,"s",wood,1.2);[1.6,4.2,6.6].forEach(x=>win(x,1.65,-2.99,1.5,1.35));win(8.01,1.65,-5.5,1.6,1.3,"e");win(-8.01,1.65,-5.5,1.6,1.3,"w");win(-4.09,1.65,-1.7,1.2,1.2,"e");
+  cyl(.6,1.4,M(0x2C6FB5,{roughness:.5}),6.3,H+.9,-6.4);box(1.5,.12,1.5,conc,6.3,H+.15,-6.4);box(1.2,.55,.9,stone,1.5,H+.36,-6.3);
+}
+const SITES={
+ cour(){ground();flat(12.2,11.6,paveM,2,.012,2.9);room();houseL();
+  const lo=white;box(18.4,.75,.2,cream,0,.37,9.1);box(18.5,.08,.3,lo,0,.78,9.1);box(.2,.75,12.2,cream,9.1,.37,3);box(.3,.08,12.3,lo,9.1,.78,3);
+  palm(-9,8);palm(8.3,-1.7,3);cypress(-9,4.6);cypress(-9,2.6,3);cypress(-9,.6);hedge(-7,-1,8.4);hedge(4,7,8.4);
+  const A=array({x:2.6,zf:4.6,deg:30,front:.55,kind:"legs"});
+  wires([[A.ax,.7,A.zb+.1],[A.ax,.06,A.zb+.2],[-3.6,.06,1.1],[-4,.3,1.1]],[[-7.5,2.95,.3],[-7.4,2.95,-.6],[-6,2.95,-3.4]]);return A;},
+ terrasse(){ground();const Y=6.4;flat(18,3.4,paveM,0,.012,6.6);room();
+  box(12,Y,11,cream,2.2,Y/2,-1.5);box(12,.1,11,stone,2.2,Y+.05,-1.5);parapet(-3.8,8.2,-7,4,Y);box(12.15,.22,11.15,white,2.2,H,-1.5);
+  box(2.6,Y,.12,slate,-1.2,Y/2,4.02);for(let i=0;i<9;i++)box(.1,2.7,.16,wood2,-2.3+i*.27,4.85,4.12);door(-1.2,4.06,"s",wood,1.3);
+  [2.2,5.8].forEach(x=>[1.65,4.8].forEach(y=>win(x,y,4,2,1.45)));[-4.8,-1.5,1.8].forEach(z=>[1.65,4.8].forEach(y=>win(8.2,y,z,1.7,1.4,"e")));[-5,-2.4].forEach(z=>win(-3.8,4.8,z,1.4,1.3,"w"));
+  [2.2,5.8].forEach(x=>{box(2.6,.12,.9,white,x,3.35,4.45);box(2.6,.7,.04,glass,x,3.8,4.88);box(2.6,.05,.07,slate,x,4.17,4.88);});
+  box(2.8,2.2,2.6,cream,6.4,Y+1.15,-5.4);box(3,.12,2.8,white,6.4,Y+2.3,-5.4);box(.8,1.7,.06,wood,6.4,Y+.95,-4.08);cyl(.55,1.3,M(0x2C6FB5,{roughness:.5}),-2.4,Y+.8,-5.6);
+  hedge(1,8,6);cypress(9.1,3,3.4);cypress(9.1,.8,3);palm(-9,7.6);bush(-3,5);tree(-6.5,-4.5,1.15);
+  const A=array({x:2.4,y:Y+.1,zf:2.9,deg:30,front:.5,kind:"legs"}),y=Y+.16;
+  wires([[A.ax,y+.7,A.zb+.1],[A.ax,y,A.zb+.2],[-3.4,y,1.1],[-3.55,y+.5,1.1],[-4,y+.5,1.1],[-4,H+.7,1.1],[-4.25,H-.1,1.1],[-4.25,.4,1.1]],[[-6,2.95,1.7],[-4,2.95,1.7],[-2.5,2.95,1.7]]);return A;},
+ tuiles(){ground();flat(18,3.6,paveM,0,.012,6.9);room();const P=28,a=P*Math.PI/180,hw=5.2,zc=-1.2,L=hw/Math.cos(a)+.55,R=Math.tan(a)*hw;
+  box(12,H,2*hw,cream,2.2,H/2,zc);tri(2*hw,R,.2,cream,-3.8,H,zc);tri(2*hw,R,.2,cream,8,H,zc);
+  [1,-1].forEach(s=>{const g=group(2.2,H+R+.02,zc);g.rotation.x=s*a;box(12.8,.14,L,tileM,0,0,s*L/2,g);box(12.9,.16,.1,white,0,-.05,s*L,g);[-6.42,6.42].forEach(x=>box(.08,.2,L,wood,x,-.02,s*L/2,g));});
+  const rg=cyl(.13,12.8,M(0xB5512A),2.2,H+R+.1,zc);rg.rotation.z=Math.PI/2;
+  door(-1.8,zc+hw,"s",wood,1.2);[1.2,4,6.6].forEach(x=>win(x,1.55,zc+hw,1.6,1.3));win(8.2,1.6,1.4,1.6,1.3,"e");win(8.2,1.6,-3,1.6,1.3,"e");
+  const o=cyl(.45,.1,glass,8.2,H+1.1,zc,S,24);o.rotation.z=Math.PI/2;box(.8,1.5,.8,cream,6.2,H+R-.1,zc-1.6);box(1,.12,1,white,6.2,H+R+.7,zc-1.6);
+  hedge(.5,7.5,5);palm(-9,7.8);cypress(9.2,2.5,3);tree(-6.5,-4.2,1.2);tree(9,-7.5,.9);hedge(-7,8,8.9);
+  const d=.62,A=array({x:1.6,y:0,zf:zc+hw-d*Math.cos(a),deg:P,front:H+d*Math.sin(a)+.24,kind:"flush"}),e=A.c;
+  wires([[1.6-WD/2+.3,e.y-.02,e.z],[-3.9,e.y-.02,e.z],[-4.32,e.y-.06,e.z],[-4.32,H+.6,1.1],[-4.3,H-.1,1.1],[-4.3,.4,1.1]],[[-6,2.95,1.7],[-4,2.95,1.7],[-2.5,2.95,1.7]]);return A;},
+ agricole(){ground();room({gable:true,skin:F(0xD9B98A)});flat(3.6,2.4,paveM,-5.6,.012,6.3);
+  const crops=(x0,x1,z)=>{box(x1-x0,.14,.6,soil,(x0+x1)/2,.06,z);for(let x=x0+.25;x<x1;x+=.42){ball(.17,leaf2,x,.24,z,S,1.1);}};
+  [6.2,7.1,8,8.8].forEach(z=>crops(-2.6,9.4,z));[-7.2,-8.1,-8.9].forEach(z=>crops(-9.4,-1,z));
+  [[-9,-1.5],[-7,-3.6],[-4.4,-3.2],[9,-8],[6.4,-8.6],[9,-3]].forEach(([x,z],i)=>tree(x,z,.95+.12*(i%3)));
+  // forage et bassin
+  box(4.6,.7,3.6,conc,3.6,.35,-6);box(4.2,.05,3.2,M(0x3F9BC4,{roughness:.1,metalness:.2}),3.6,.69,-6,S,false);cyl(.22,.7,blue,.2,.35,-5.2);box(.8,.12,.8,conc,.2,.06,-5.2);tube([[.2,.6,-5.2],[.2,1.15,-5.2],[1.2,1.15,-5.4],[1.75,1.1,-5.5],[1.8,.9,-5.5]],.08,M(0x8C98A5,{metalness:.5,roughness:.4}));
+  const A=array({x:3.2,zf:4.4,deg:30,front:.65,kind:"legs"});
+  wires([[A.ax,.7,A.zb+.1],[A.ax,.06,A.zb+.2],[-3.6,.06,1.1],[-4,.3,1.1]],[[-6,2.95,1.7],[-4.2,2.95,1.7],[-3.95,2.9,1.7],[-3.95,.08,1.7],[-3.6,.06,.2],[-1,.06,-4.6],[0,.3,-5.2]]);return A;},
+ ombriere(){ground();flat(12.2,12,M(0x9AA1AB),2.4,.012,3.2);room();houseL();for(let i=0;i<3;i++)box(.1,.01,4.6,white,.3+i*2.3,.02,3.4,S,false);
+  car(1.45,3.4,0xF4F6F8);car(3.75,3.4,0x2C62B8);palm(-9,8);palm(8.3,-1.6,3);hedge(-7.5,-4.4,8.6);cypress(-9,4.6);cypress(-9,2.6,3);bush(8,3);bush(8,5);
+  const A=array({x:2.6,zf:5.7,deg:10,front:2.55,kind:"carport"});
+  wires([[A.ax,1.3,A.zb+.12],[A.ax,.06,A.zb+.2],[-3.6,.06,1.1],[-4,.3,1.1]],[[-7.5,2.95,.3],[-7.4,2.95,-.6],[-6,2.95,-3.4]]);return A;}
+};
 
-/* ---------- lumières de nuit ---------- */
-const lampL=new THREE.PointLight(0xffc27a,0,9,1.6); lampL.position.set(1.8,2.6,-2.6); root.add(lampL);
-const lampC=new THREE.PointLight(0xffd59a,0,7,1.6); lampC.position.set(7.6,2.3,4); root.add(lampC);
-const roomL=new THREE.PointLight(0xfff0d8,0,6,1.5); roomL.position.set(-6,2.7,2.4); root.add(roomL);
-box(0.18,0.12,0.12,M(0x222222),7.95,2.3,4,root,false); box(0.18,0.12,0.12,M(0x222222),1.8,2.7,-2.92,root,false);
+/* fusion par matériau : très peu d'appels de dessin, fluide sur téléphone */
+function bake(){S.updateMatrixWorld(true);const by=new Map();S.traverse(o=>{if(!o.isMesh)return;const k=o.material.uuid+o.castShadow;if(!by.has(k))by.set(k,{m:o.material,c:o.castShadow,g:[]});
+    let g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);by.get(k).g.push(g);o.geometry.dispose();});
+  const out=new THREE.Group();by.forEach(({m,c,g})=>{const me=new THREE.Mesh(mergeGeometries(g),m);me.castShadow=c;me.receiveShadow=true;me.userData.cast=c;out.add(me);g.forEach(q=>q.dispose());});return out;}
 
-/* ---------- étiquettes ---------- */
-const tagEl=document.getElementById("tags"), tags={};
-const tagPos={pan:[2.6,2.95,0.3],str:[2.6,0.9,3.0],inv:[-7.6,1.9,1.75],bat:[-7.4,1.45,3.55],box:[-7.7,1.87,0.85],cab:[-1.5,0.3,0.8],tank:[5.6,5.0,-6.4]};
-for(const k in tagPos){const d=document.createElement("div");d.className="tag";d.innerHTML="<span></span><i></i>";tagEl.appendChild(d);d.onclick=()=>go({pan:1,str:2,cab:3,box:3,inv:4,bat:5,tank:0}[k]);tags[k]={el:d,p:new THREE.Vector3(...tagPos[k])};}
+/* ---------- lumières locales et flux d'énergie ---------- */
+const lamps=[[0,2.7,-1.8],[7.5,2.4,6.2],[-6,2.8,2.6],[-5.2,2.6,6]].map(p=>{const l=new THREE.PointLight(0xFFC98A,0,10,1.5);l.position.set(...p);scene.add(l);return l;});
+const flows=[];[["pv",0xFFB020,16,.08,.055],["bat",0x2DD45E,5,.2,.032],["house",0x4B8DFF,8,.13,.045]].forEach(([k,c,n,sp,r])=>{const m=new THREE.MeshBasicMaterial({color:c,transparent:true}),g=new THREE.SphereGeometry(r,10,8);
+  for(let i=0;i<n;i++){const s=new THREE.Mesh(g,m);scene.add(s);flows.push({s,k,t:i/n,sp});}});
 
-/* ---------- étapes ---------- */
+/* ---------- site et étapes ---------- */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
-const STEPS=[
- {cam:V(21,15,25),tgt:V(0,0.8,0),tags:["pan","bat"],cut:0,night:0,flow:1,rot:1},
- {cam:V(6.5,5.2,9.5),tgt:V(2.6,1.4,2.0),tags:["pan"],cut:0,night:0,flow:0},
- {cam:V(5.2,0.55,-1.6),tgt:V(2.2,1.0,3.4),tags:["str","cab"],cut:0,night:0,flow:1,sub:1},
- {cam:V(-1.4,7.6,7.4),tgt:V(-6.0,0.9,2.3),tags:["inv","bat"],cut:1,night:0,flow:1},
- {cam:V(-5.6,1.75,1.85),tgt:V(-7.66,1.5,1.75),tags:["inv","box"],cut:1,night:0,flow:1},
- {cam:V(-5.7,1.6,3.0),tgt:V(-7.4,0.6,3.55),tags:["bat"],cut:1,night:0,flow:1},
- {cam:V(-18,11,20),tgt:V(0,0.8,0),tags:[],cut:0,night:1,flow:1,rot:1}
-];
-let cur=-1, tween=null, autoRot=false;
+let site=null,world=null,A=null,STEPS=[],cur=0,tween=null,autoRot=false,manualNight=null;
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const val={cut:0,night:0,flow:0},to={cut:0,night:0,flow:1};
+const tags={},DEST={pan:1,str:2,box:4,inv:4,bat:5};
+for(const k in DEST){const d=document.createElement("button");d.type="button";d.className="tag";d.tabIndex=-1;d.innerHTML="<span></span><i></i>";$("tags").appendChild(d);d.onclick=()=>go(DEST[k]);tags[k]={el:d,p:V(0,0,0)};}
+function setSite(id,step=0,instant=false){
+  if(world){scene.remove(world);world.children.forEach(m=>m.geometry.dispose());}
+  site=id;S=new THREE.Group();A=SITES[id]();world=bake();scene.add(world);
+  const c=A.c,b=A.b,hi=id==="terrasse"?2.6:id==="tuiles"?1.4:.6;
+  const st=A.kind==="flush"?{cam:V(c.x-5.6,c.y+.2,c.z+4.6),tgt:V(c.x-1.7,c.y-.35,c.z+.6)}:A.kind==="carport"?{cam:V(b.x+5.4,1.25,b.z+7.2),tgt:V(b.x-.2,1.9,b.z)}:{cam:V(b.x+3.1,b.y+.75,b.z-4.6),tgt:V(b.x-.5,b.y+1.05,b.z+1.2)};
+  STEPS=[{cam:V(20,15+hi*2,27),tgt:V(0,hi,0),tags:["pan","bat"],rot:1},{cam:V(c.x+4.6,c.y+4.4,c.z+8.4),tgt:c.clone(),tags:["pan"]},{...st,tags:["str"]},
+   {cam:V(-1.6,6.6,9.4),tgt:innerWidth<700?V(-6,1.75,2.2):V(-7.5,1.15,3),tags:["inv","bat"],cut:1},{cam:V(-5.2,1.85,2.1),tgt:V(-7.66,1.5,1.7),tags:["inv","box"],cut:1},{cam:V(-5.3,1.75,2.9),tgt:V(-7.4,.62,3.5),tags:["bat"],cut:1},
+   {cam:V(17,12+hi*2,27),tgt:V(0,hi,0),tags:[],night:1,rot:1}];
+  tags.pan.p.set(c.x,c.y+A.rise/2+.15,A.zb+.1);tags.str.p.set(st.tgt.x,st.tgt.y,st.tgt.z);tags.inv.p.set(-7.6,1.93,1.75);tags.bat.p.set(-7.4,1.24,3.55);tags.box.p.set(-7.7,1.87,.85);
+  go(step,instant);
+}
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let cutVal=0,cutTo=0,nightVal=0,nightTo=0,flowVal=0,flowTo=0;
 function go(i,instant){
-  i=Math.max(0,Math.min(STEPS.length-1,i)); if(i===cur&&!instant) return; cur=i; const s=STEPS[i];
-  const narrow=innerWidth<700, k=narrow?[1.2,1.25,1,1.3,1.45,1.3,1.2][i]:1;
-  const camTo=s.tgt.clone().add(s.cam.clone().sub(s.tgt).multiplyScalar(k));
-  tween={from:camera.position.clone(),to:camTo,tf:controls.target.clone(),tt:s.tgt.clone(),t:instant?1:0,dur:instant?0.001:2.2};
-  if(i>0)document.getElementById("hint").style.opacity=0;
-  autoRot=!!s.rot; cutTo=s.cut; nightTo=s.night; flowTo=s.flow;
-  document.body.classList.toggle("night",!!s.night);
-  if(instant){cutVal=cutTo;nightVal=nightTo;flowVal=flowTo;}
+  cur=Math.max(0,Math.min(STEPS.length-1,i));const s=STEPS[cur],n=innerWidth<700,k=n?[1.55,1.5,1.12,1.25,1.4,1.3,1.55][cur]:1;instant=instant||calm;
+  tween={a:camera.position.clone(),b:s.tgt.clone().add(s.cam.clone().sub(s.tgt).multiplyScalar(k)),c:controls.target.clone(),d:s.tgt.clone(),t:0,dur:instant?.001:2};
+  autoRot=!!s.rot&&!calm;manualNight=null;to.cut=s.cut||0;to.night=s.night||0;
+  if(instant)Object.assign(val,to);
+  world.children.forEach(m=>{if(m.material.userData.fade)m.castShadow=m.userData.cast&&!to.cut;});renderer.shadowMap.needsUpdate=true;
   ui();
 }
-function ui(){
-  const T=TXT[lang], s=T.steps[cur];
-  document.getElementById("cap").innerHTML=`<div class="fade"><div class="num">${String(cur+1).padStart(2,"0")} / ${String(STEPS.length).padStart(2,"0")}</div><h1>${s[0]}</h1><p>${s[1]}</p><div class="specs">${s[2].map(x=>`<b>${x}</b>`).join("")}</div></div>`;
-  document.getElementById("dots").innerHTML=STEPS.map((_,j)=>`<button type="button" data-i="${j}" class="${j===cur?"on":""}" aria-label="${j+1}"></button>`).join("");
-  document.getElementById("prev").disabled=cur===0;
-  document.getElementById("next").textContent=cur===STEPS.length-1?"↺":"→";
-  for(const k in tags){const on=STEPS[cur].tags.includes(k);tags[k].el.classList.toggle("on",on);const v=T.tags[k];tags[k].el.querySelector("span").innerHTML=v[0]+(v[1]?`<small>${v[1]}</small>`:"");}
-}
-function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
-  const T=TXT[l];document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);
-  document.getElementById("lang").textContent=l==="ar"?"Français":"العربية";
-  document.getElementById("cta").href=`https://wa.me/${WA}?text=${encodeURIComponent(T.wa)}`;
-  if(cur>=0) ui();}
-document.getElementById("lang").onclick=()=>{setLang(lang==="ar"?"fr":"ar");localStorage.setItem("ux_lang",lang);};
-document.getElementById("next").onclick=()=>go(cur===STEPS.length-1?0:cur+1);
-document.getElementById("prev").onclick=()=>go(cur-1);
-document.getElementById("dots").onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);};
-addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+(lang==="ar"?-1:1));if(e.key==="ArrowLeft")go(cur+(lang==="ar"?1:-1));});
-controls.addEventListener("start",()=>{tween=null;autoRot=false;document.getElementById("hint").style.opacity=0;});
+function info(){const T=TXT[lang],s=T.sites[site];
+  if(cur===0)return[s[0],s[2],["4,4 kWc",lang==="ar"?"محوّل 5 kW":"Onduleur 5 kW",lang==="ar"?"تخزين 9,6 kWh":"Stockage 9,6 kWh"]];
+  if(cur===1)return[...T.pan,["8 × 550 W",T.south,T.tilt+A.deg+"°"]];
+  if(cur===2)return[A.kind==="flush"?T.fix:T.str,s[3],[T.galva,T.cable]];return T.steps[cur-3];}
+const iso=t=>lang==="ar"?t.replace(/\d[\d,]*(?: × \d+)? (?:kWc|kWh|kW|V|W|Ah)(?: \d+ Ah)?/g,m=>"\u2066"+m+"\u2069"):t; // unités lisibles en arabe
+function ui(){const T=TXT[lang],s=info();
+  $("cap").innerHTML=`<h1>${s[0]}</h1><p>${iso(s[1])}</p><div class="specs">${s[2].map(x=>`<b><bdi>${iso(x)}</bdi></b>`).join("")}</div>`;
+  $("dots").innerHTML=STEPS.map((_,j)=>`<button type="button" data-i="${j}" class="${j<=cur?"on":""}" aria-label="${j+1} / ${STEPS.length}"></button>`).join("");
+  $("prev").disabled=cur===0;$("next").textContent=cur===STEPS.length-1?"↺":"→";
+  const nt=manualNight??!!to.night;document.body.classList.toggle("night",nt);$("moon").classList.toggle("on",nt);
+  $("pname").textContent=T.sites[site][0];$("cta").href=`https://wa.me/${WA}?text=${encodeURIComponent(T.wa+T.sites[site][0])}`;
+  $("opts").innerHTML=IDS.map(k=>`<button type="button" data-s="${k}" class="${k===site?"on":""}"><img src="img/3d/${k}.webp" alt="" width="360" height="240"><b>${T.sites[k][0]}</b><small>${T.sites[k][1]}</small></button>`).join("");
+  for(const k in tags){tags[k].el.classList.toggle("on",STEPS[cur].tags.includes(k));const v=T.tags[k];tags[k].el.firstChild.innerHTML=`${v[0]}<small><bdi>${v[1]}</bdi></small>`;}}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=TXT[l][e.dataset.t]);$("lang").textContent=l==="ar"?"Français":"عربي";if(site)ui();}
+$("lang").onclick=()=>{setLang(lang==="ar"?"fr":"ar");try{localStorage.setItem("ux_lang",lang);}catch(e){}};
+$("next").onclick=()=>go(cur===STEPS.length-1?0:cur+1);$("prev").onclick=()=>go(cur-1);
+$("dots").onclick=e=>{const b=e.target.closest("[data-i]");if(b)go(+b.dataset.i);};
+const modal=o=>{$("modal").classList.toggle("on",o);(o?$("mx"):$("place")).focus();};
+$("place").onclick=()=>modal(true);$("mx").onclick=()=>modal(false);$("modal").onclick=e=>{if(e.target===$("modal"))modal(false);};
+$("opts").onclick=e=>{const b=e.target.closest("[data-s]");if(b){modal(false);setSite(b.dataset.s);}};
+const zoom=f=>{autoRot=false;const t=controls.target.clone(),o=camera.position.clone().sub(t);o.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,o.length()*f)));tween={a:camera.position.clone(),b:t.clone().add(o),c:t,d:t.clone(),t:0,dur:.35};};
+$("zin").onclick=()=>zoom(.7);$("zout").onclick=()=>zoom(1.4);$("reset").onclick=()=>go(cur);
+$("moon").onclick=()=>{manualNight=!(manualNight??!!to.night);to.night=+manualNight;ui();};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("modal").classList.contains("on"))return modal(false);const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d&&!$("modal").classList.contains("on"))go(cur+(lang==="ar"?-d:d));});
+controls.addEventListener("start",()=>{tween=null;autoRot=false;});
 
 /* ---------- boucle ---------- */
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<700?50:38;if(w<700)camera.setViewOffset(w,h,0,h*0.2,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();}
-addEventListener("resize",resize); resize();
-const clock=new THREE.Clock(), tmp=new THREE.Vector3();
-const day={hemi:0.45,sun:2.5,exp:0.8}, nightC={hemi:0.05,sun:0.03,exp:0.95};
+function resize(){const w=innerWidth,h=innerHeight,n=w<700;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=n?46:34;camera.setViewOffset(w,h,n?0:(document.documentElement.dir==="rtl"?w*.07:-w*.07),n?h*.13:h*.02,w,h);camera.updateProjectionMatrix();}
+addEventListener("resize",resize);
+const clock=new THREE.Clock(),tmp=V(0,0,0),UP=V(0,1,0),L=THREE.MathUtils.lerp;
 function frame(){
-  const dt=Math.min(clock.getDelta(),0.1);
-  if(tween){tween.t=Math.min(1,tween.t+dt/tween.dur);const e=ease(tween.t);camera.position.lerpVectors(tween.from,tween.to,e);controls.target.lerpVectors(tween.tf,tween.tt,e);if(tween.t>=1)tween=null;}
-  if(autoRot&&!tween){const o=camera.position.clone().sub(controls.target);o.applyAxisAngle(new THREE.Vector3(0,1,0),dt*0.12);camera.position.copy(controls.target).add(o);}
-  cutVal+=(cutTo-cutVal)*Math.min(1,dt*3); nightVal+=(nightTo-nightVal)*Math.min(1,dt*2); flowVal+=(flowTo-flowVal)*Math.min(1,dt*3);
-  fadeMats.forEach(m=>{m.opacity=1-cutVal*0.9;m.depthWrite=cutVal<0.5;});
-  hemi.intensity=THREE.MathUtils.lerp(day.hemi,nightC.hemi,nightVal); sun.intensity=THREE.MathUtils.lerp(day.sun,nightC.sun,nightVal);
-  renderer.toneMappingExposure=THREE.MathUtils.lerp(day.exp,nightC.exp,nightVal);
-  scene.environmentIntensity=THREE.MathUtils.lerp(0.55,0.07,nightVal);
-  lampL.intensity=nightVal*9; lampC.intensity=nightVal*7; roomL.intensity=Math.max(cutVal*0.0,nightVal*4);
-  mGlass.emissive.setRGB(1,.72,.38).multiplyScalar(nightVal*1.3); wGlass.emissive.setRGB(1,.72,.38).multiplyScalar(nightVal*1.3);
-  flows.forEach(f=>{const isPV=f.curve===cPV;f.t=(f.t+dt*f.speed*(isPV&&nightVal>0.5?0:1))%1;f.curve.getPointAt(f.t,f.s.position);
-    const vis=flowVal*(isPV?(1-nightVal):1);f.mat.opacity=vis*0.95;f.s.visible=vis>0.02;});
-  controls.update(); renderer.render(scene,camera);
-  // étiquettes
-  for(const k in tags){const t=tags[k];if(!t.el.classList.contains("on"))continue;tmp.copy(t.p).project(camera);
-    t.el.style.left=((tmp.x+1)/2*innerWidth)+"px";t.el.style.top=((1-tmp.y)/2*innerHeight)+"px";const ty=(1-tmp.y)/2*innerHeight;t.el.style.visibility=tmp.z<1&&Math.abs(tmp.x)<.92&&ty>125?"visible":"hidden";}
+  const dt=Math.min(clock.getDelta(),.1);
+  if(tween){tween.t=Math.min(1,tween.t+dt/tween.dur);const e=ease(tween.t);camera.position.lerpVectors(tween.a,tween.b,e);controls.target.lerpVectors(tween.c,tween.d,e);if(tween.t>=1)tween=null;}
+  else if(autoRot){const o=camera.position.clone().sub(controls.target).applyAxisAngle(UP,Math.sin(clock.elapsedTime*.15)*dt*.09);camera.position.copy(controls.target).add(o);}
+  for(const k in val)val[k]+=(to[k]-val[k])*Math.min(1,dt*3);
+  const n=val.night;fadeMats.forEach(m=>{m.opacity=1-val.cut*.93;m.depthWrite=val.cut<.5;});
+  hemi.intensity=L(.75,.1,n);sun.intensity=L(2.7,.05,n);scene.environmentIntensity=L(.6,.1,n);renderer.toneMappingExposure=L(1,.95,n);
+  lamps.forEach((l,i)=>l.intensity=n*(i===2?6:12));glass.emissive.setRGB(1,.7,.36).multiplyScalar(n*1.2);
+  flows.forEach(f=>{const on=f.k!=="pv"||n<.5;f.s.visible=on&&!!curves[f.k];if(!on)return;let d=dt*f.sp;if(f.k==="bat"&&n>.5)d=-d;f.t=(f.t+d+1)%1;curves[f.k].getPointAt(f.t,f.s.position);});
+  controls.update();renderer.render(scene,camera);
+  const top=innerWidth<700?162:178;
+  for(const k in tags){const t=tags[k];if(!t.el.classList.contains("on"))continue;tmp.copy(t.p).project(camera);const x=(tmp.x+1)/2*innerWidth,y=(1-tmp.y)/2*innerHeight;
+    t.el.style.left=x+"px";t.el.style.top=y+"px";t.el.style.visibility=tmp.z<1&&x>50&&x<innerWidth-50&&y>top?"visible":"hidden";}
   requestAnimationFrame(frame);
 }
-setLang(lang);
-camera.position.set(32,22,38); controls.target.set(0,0.8,0);
-const start=parseInt((location.hash.match(/\d+/)||[1])[0],10)-1;
-go(isNaN(start)?0:start, location.hash.includes("now"));
-requestAnimationFrame(frame);
-setTimeout(()=>document.getElementById("load").classList.add("out"),350);
-window.__go=go;
+setLang(lang);resize();$("lang").addEventListener("click",resize);
+camera.position.set(30,24,42);
+const hs=location.hash.slice(1).split("-");
+setSite(IDS.includes(hs[0])?hs[0]:"cour",(parseInt(hs[1],10)||1)-1);
+requestAnimationFrame(frame);setTimeout(()=>$("load").classList.add("out"),300);
+window.__m3={go,setSite,renderer};
 </script>
 </body>
 </html>
