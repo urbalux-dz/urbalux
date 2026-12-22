@@ -460,6 +460,11 @@ footer .logo img{height:44px;margin-bottom:1rem}
 .c-add{background:#fff;border:1.5px dashed var(--blue);color:var(--blue);border-radius:999px;padding:.6em 1.2em;font:600 .9rem var(--font);cursor:pointer}
 .c-days{display:flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:600;color:var(--navy)}
 .c-days select{width:auto;padding:.5em .8em}
+.c-eq{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .8rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.c-eq>b{grid-column:1/-1;font-size:.9rem;color:var(--navy)}
+.c-eq label span{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin-bottom:.25rem}
+.c-eq select{padding:.6em .7em;font-size:.86rem;text-overflow:ellipsis}
+.c-eq select:disabled{opacity:.55}
 .c-res{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:1.6rem;position:sticky;top:104px;box-shadow:0 20px 45px rgba(7,26,63,.25)}
 .c-res h3{font-size:1.15rem;margin-bottom:1rem}
 .c-kpis{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:1rem}
@@ -603,6 +608,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .c-actions{flex-direction:column;align-items:stretch}
   .c-add{width:100%}
   .c-days{justify-content:space-between}
+  .c-eq{grid-template-columns:1fr}
   .c-form{grid-template-columns:1fr}
   .c-tabs button{flex:1 1 0;justify-content:center;padding:.7em .8em;font-size:.86rem}
 }
@@ -2108,17 +2114,32 @@ const SOLAR = {
     {w:1000, v:48, integ:false},
     {w:1500, v:24, integ:false},
     {w:2000, v:48, integ:false},
-    {w:3000, v:24, integ:true},
-    {w:5000, v:48, integ:true},
-    {w:8000, v:48, integ:true, vmax:550},
-    {w:10000,v:48, integ:true, vmax:550},
-    {w:12000,v:48, integ:true, vmax:550}
+    {w:3000, v:24, integ:true, vmin:120, pvmax:4000},
+    {w:5000, v:48, integ:true, vmin:120, pvmax:5000},
+    {w:8000, v:48, integ:true, vmax:550, vmin:60, pvmax:16000},
+    {w:10000,v:48, integ:true, vmax:550, vmin:60, pvmax:20000},
+    {w:12000,v:48, integ:true, vmax:550, vmin:60, pvmax:24000}
   ],
-  maxRegA: 60,        // courant max d'un régulateur MPPT
+  maxRegA: 60,        // courant de charge au-delà duquel on préfère monter en tension
   regTol: 1.15,       // un MPPT accepte des panneaux jusqu'à +15 % de son calibre (il limite lui-même son courant)
   maxRegs: 2,         // en 24/48 V : jusqu'à 2 régulateurs avant de monter en tension (en 12 V : 1 seul)
-  regulators: [10,20,30,40,50,60]
+  regulators: [50,60,80,100],   // calibres MPPT de la gamme (choix automatique)
+  // régulateurs proposés au choix (fiches) : voc = tension PV max.
+  regs: [ {k:"pwm30",t:"PWM",a:30,voc:50}, {k:"pwm40",t:"PWM",a:40,voc:50},
+          {k:"m50",t:"MPPT",a:50,voc:150}, {k:"m60",t:"MPPT",a:60,voc:150}, {k:"m80",t:"MPPT",a:80,voc:150}, {k:"m100",t:"MPPT",a:100,voc:150} ],
+  cold: 1.15, hot: 0.87       // Voc par grand froid ; Vmp panneaux chauds (≈ 70 °C)
 };
+/* Chaînes de panneaux : plus petit nombre ≥ need qui respecte les tensions d'entrée du régulateur ou de l'onduleur.
+   div = nombre de régulateurs (les chaînes sont réparties entre eux). */
+function pvLayout(need, p, inv, reg, div=1){
+  const pwm=!inv.integ&&reg&&reg.t==="PWM", V=inv.v;
+  const max=Math.floor((inv.integ?(inv.vmax||450):reg?reg.voc:150)/(p.voc*SOLAR.cold));
+  const min=Math.max(1,Math.ceil(inv.integ ? inv.vmin/SOLAR.hot/p.vmp : pwm ? V*1.15/p.vmp : (V*1.2+2)/SOLAR.hot/p.vmp));
+  if(max<min) return {n:need,s:1,k:need,ok:false};
+  for(let n=Math.max(1,need);;n++) for(let q=pwm?min:max;q>=min;q--) if(n%q===0&&(n/q)%div===0) return {n,s:q,k:n/q,ok:true};
+}
+/* un PWM fait travailler les panneaux à la tension des batteries : part de la production conservée */
+const pwmKeep = (V,p) => Math.min(.97, V*1.13/(p.vmp*.92));
 const APPS = [
   {k:"lamp",  w:10,  h:6,  q:6, ic:"i-bulb"},
   {k:"fridge",w:150, h:10, q:1, ic:"i-plug", m:1},
@@ -2145,7 +2166,15 @@ const CT = {
    res:"Votre installation recommandée", cons:"Consommation / jour", pow:"Puissance totale", panels:"Panneaux solaires", batt:"Batteries", inv:"Onduleur", reg:"Régulateur de charge",
    or:"ou", n_panel:"panneaux", n_batt:"batteries", wired:"branchées", series:"en série", par:"en parallèle", x:"×",
    inv_name:(w,v)=>`Onduleur ${w>=1000?w/1000+" kW":w+" W"} – ${v} V`, inv_integ:"Off Grid, régulateur MPPT intégré",
-   reg_integ:"Inclus dans l'onduleur (MPPT intégré) : pas de régulateur à acheter.", reg_name:(n,a,v)=>`${n>1?n+" × ":""}Régulateur MPPT ${a} A – ${v} V`,
+   reg_integ:"Inclus dans l'onduleur (MPPT intégré) : pas de régulateur à acheter.", reg_name:(n,a,v,t="MPPT")=>`${n>1?n+" × ":""}Régulateur ${t} ${a} A – ${v} V`,
+   ch_t:"Choisir le matériel (facultatif)", ch_auto:"Automatique", hyb:"Hybride", integ_s:"MPPT intégré", vto:"12 à 48 V", pv_str:(s,k)=>`${s} en série × ${k} en parallèle`, pv_w:"Câblage",
+   w_low:n=>`Onduleur trop faible pour ces appareils : il faut au moins ${n}.`,
+   w_par:(n,up)=>`${n} batteries en parallèle, c'est trop (4 au maximum)${up?" : choisissez un onduleur 24 V ou 48 V":" : contactez-nous pour une étude sur mesure"}.`,
+   w_int:"Cet onduleur a déjà un régulateur MPPT intégré : le régulateur choisi n'est pas nécessaire.",
+   w_48:"Ce régulateur PWM fonctionne en 12 / 24 V seulement : choisissez un MPPT pour le 48 V.",
+   w_pwm:p=>`Avec un PWM, les panneaux travaillent à la tension des batteries : ≈ ${p} de production en moins, déjà compensés dans le nombre de panneaux. Un MPPT est conseillé.`,
+   w_regs:n=>`${n} régulateurs nécessaires : un calibre plus grand ou une tension plus haute serait plus simple.`,
+   w_pv:(a,b)=>`Panneaux ${a} : au-dessus du maximum de cet onduleur (${b}). Choisissez un modèle plus puissant.`,
    big:"Votre besoin dépasse 12 kW : contactez-nous pour une étude sur mesure (plusieurs onduleurs ou système triphasé).",
    why24:"Pourquoi 24 V ? Ce choix permet de réduire de moitié le courant de charge par rapport au 12 V et de limiter les pertes électriques. L’onduleur de 1 000 W est le plus petit modèle que nous proposons en 24 V.",
    empty:"Ajoutez au moins un appareil pour voir le résultat.", send:"Envoyer mon étude sur WhatsApp",
@@ -2159,7 +2188,15 @@ const CT = {
    res:"المنظومة الموصى بها", cons:"الاستهلاك / اليوم", pow:"القوة الكلية", panels:"الألواح الشمسية", batt:"البطاريات", inv:"المحوّل (العاكس)", reg:"منظّم الشحن",
    or:"أو", n_panel:"ألواح", n_batt:"بطاريات", wired:"موصولة", series:"على التسلسل", par:"على التوازي", x:"×",
    inv_name:(w,v)=>`محوّل ${ltr((w>=1000?w/1000+" kW":w+" W")+" – "+v+" V")}`, inv_integ:"Off Grid، بمنظّم MPPT مدمج",
-   reg_integ:"مدمج في المحوّل (MPPT مدمج): لا حاجة لشراء منظّم منفصل.", reg_name:(n,a,v)=>`${n>1?ltr(n+" ×")+" ":""}منظّم ${ltr("MPPT "+a+" A – "+v+" V")}`,
+   reg_integ:"مدمج في المحوّل (MPPT مدمج): لا حاجة لشراء منظّم منفصل.", reg_name:(n,a,v,t="MPPT")=>`${n>1?ltr(n+" ×")+" ":""}منظّم ${ltr(t+" "+a+" A – "+v+" V")}`,
+   ch_t:"اختيار العتاد (اختياري)", ch_auto:"تلقائي", hyb:"هجين", integ_s:"MPPT مدمج", vto:"من 12 إلى \u206648 V\u2069", pv_str:(s,k)=>`${s} على التسلسل × ${k} على التوازي`, pv_w:"الربط",
+   w_low:n=>`المحوّل ضعيف على هذه الأجهزة: يلزم ${n} على الأقل.`,
+   w_par:(n,up)=>`عدد البطاريات على التوازي ${n}، وهذا كثير (4 كحدّ أقصى)${up?": اختر محوّل 24 أو 48 فولت":": اتصلوا بنا لدراسة خاصة"}.`,
+   w_int:"هذا المحوّل فيه منظّم MPPT مدمج: لا حاجة للمنظّم الذي اخترته.",
+   w_48:"منظّم PWM هذا يعمل بـ 12 / 24 فولت فقط: اختر MPPT لنظام 48 فولت.",
+   w_pwm:p=>`مع PWM تعمل الألواح بجهد البطاريات: إنتاج أقل بحوالي ${p}، وقد عوّضناه في عدد الألواح. ننصح بمنظّم MPPT.`,
+   w_regs:n=>`يلزم ${n} منظّمات: عيار أكبر أو جهد أعلى يكون أبسط.`,
+   w_pv:(a,b)=>`الألواح ${a}: أكثر من الحد الأقصى لهذا المحوّل (${b}). اختر موديلاً أقوى.`,
    big:"احتياجك يتجاوز 12 كيلوواط: اتصلوا بنا لدراسة خاصة (عدة محوّلات أو تيار ثلاثي الطور).",
    why24:"لماذا اخترنا نظام 24 فولت؟ لأنه يخفّض تيار الشحن إلى النصف مقارنة بنظام 12 فولت، ويقلّل ضياع الطاقة الكهربائية. والعاكس بقدرة 1000 واط هو أصغر طراز نقدّمه بهذا الجهد.",
    empty:"أضف جهازاً واحداً على الأقل لعرض النتيجة.", send:"أرسل دراستي عبر الواتساب",
@@ -2173,8 +2210,14 @@ const ct = k => (CT[lang] && CT[lang][k]) ?? CT.fr[k];
 const ltr = v => lang==="ar" ? "\u2066"+v+"\u2069" : v;   // garde « 1.5 kW – 24 V » dans le bon ordre en arabe
 let calcRows = APPS.map(a=>({...a}));
 let calcDays = 1;
+let calcOpt = {inv:"", reg:""};       // onduleur (rang dans SOLAR.inverters) et régulateur choisis ; "" = automatique
+const calcRun = () => solarCompute(calcRows,calcDays,calcOpt);
+const warnText = ([k,a,b]) => { const f=ct(k); return typeof f!=="function" ? f : k==="w_low" ? f(ltr(nf(a)+"\u00a0W")) : k==="w_pwm" ? f(ltr(a+"\u00a0%")) : k==="w_pv" ? f(ltr(nf(a)+"\u00a0W"),ltr(nf(b)+"\u00a0W")) : f(a,b); };
+const invOpt = x => (x.integ?ct("hyb")+" ":"")+ltr(`${x.w} W – ${x.v} V`)+(x.integ?` (${ct("integ_s")})`:"");
+const regOpt = x => ltr(`${x.t} ${x.a} A`)+" — "+(x.t==="PWM"?ltr("12 / 24 V"):ct("vto"))+(lang==="ar"?"، ":", ")+ltr(`PV ≤ ${x.voc} V`);
 
-function solarCompute(rows, days){
+function solarCompute(rows, days, opt={}){
+  const RG=SOLAR.regs.find(x=>x.k===opt.reg)||null, pwm=!!RG&&RG.t==="PWM";       // choix de l'utilisateur (sinon automatique)
   const used = rows.filter(r=>r.q>0 && r.w>0);
   const P = used.reduce((s,r)=>s+r.q*r.w,0);
   const E = used.reduce((s,r)=>s+r.q*r.w*r.h,0);
@@ -2193,33 +2236,46 @@ function solarCompute(rows, days){
   // l'autonomie ne doit pas grossir l'onduleur : trop de panneaux → 2 régulateurs MPPT ;
   // on ne monte en tension que si les batteries dépassent 4 en parallèle, ou s'il faudrait plus de 2 régulateurs
   // puissance réellement installée (arrondie au nombre de panneaux), comme plus bas
-  const pvAt = v => Math.max(1,Math.ceil(wpAt(v)/SOLAR.panels[0].w))*SOLAR.panels[0].w;
-  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (!x.integ && pvAt(x.v)/x.v>SOLAR.maxRegA*(x.v>12?SOLAR.maxRegs:1)*SOLAR.regTol);
+  const p0 = SOLAR.panels[0], pvAt = x => pvLayout(Math.ceil(wpAt(x.v)/p0.w),p0,x).n*p0.w;
+  const tooBig = x => Math.ceil(ahFor(x.v)/SOLAR.batteries[0].ah)>SOLAR.maxParallel || (x.integ ? pvAt(x)>x.pvmax : pvAt(x)/x.v>SOLAR.maxRegA*(x.v>12?SOLAR.maxRegs:1)*SOLAR.regTol);
   // 1) la tension se choisit d'abord (batteries en parallèle, courant de charge) ;
   // 2) puis le plus petit onduleur ≥ besoin à CETTE tension : passer en 24/48 V ne doit pas gonfler la puissance.
   const fits = big ? SOLAR.inverters.slice(-1) : SOLAR.inverters.filter(x=>x.w>=need);
-  let inv = fits.find(x=>!tooBig(x)) || fits[fits.length-1]; const V = inv.v;
+  // régulateur choisi à la main : on garde un onduleur sans MPPT intégré (PWM : 12 / 24 V seulement) s'il en existe un assez puissant
+  const ext = RG ? fits.filter(x=>!x.integ&&(!pwm||x.v<48)) : [], list = ext.length?ext:fits;
+  let inv = SOLAR.inverters[opt.inv] || list.find(x=>!tooBig(x)) || list[list.length-1]; const V = inv.v;
   const bats = SOLAR.batteries.map(b=>{const s=V/b.v, p=Math.max(1,Math.ceil(ahFor(V)/b.ah)); return {...b,s,p,n:s*p}});
   const bank = bats[0].n*bats[0].ah*12;                 // Wh stockés (option 200Ah)
   const wp = Math.max(wpNeed, bank*SOLAR.chargeC);  // assez de panneaux pour bien recharger les batteries
-  const pans = SOLAR.panels.map(p=>({...p,n:Math.max(1,Math.ceil(wp/p.w))}));
+  const usePwm = pwm&&!inv.integ;
+  const nNeed = p => Math.max(1,Math.ceil(wp/(usePwm?pwmKeep(V,p):1)/p.w));
+  let pans = SOLAR.panels.map(p=>({...p,...pvLayout(nNeed(p),p,inv,RG)}));
   let reg=null;
   if(!inv.integ){
-    const pv = pans[0].n*pans[0].w;   // option principale (400 W), comme le guide et le schéma
     // MPPT : le calibre est le courant de SORTIE (côté batteries) = puissance des panneaux ÷ tension batteries.
-    // Pas de marge × 1,25 : les panneaux donnent rarement 100 % et le MPPT limite lui-même son courant (+10 % toléré).
-    let I = pv/V, n=1;
-    const top = SOLAR.regulators[SOLAR.regulators.length-1];
-    while(I/n > top*SOLAR.regTol) n++;                          // un MPPT accepte un peu plus de panneaux (il limite le courant)
-    reg = {n, a:SOLAR.regulators.find(a=>a>=I/n) ?? top, v:V};
+    // PWM : courant de court-circuit des chaînes en parallèle × 1,25.
+    const cur = n => usePwm ? pans[0].k/n*pans[0].isc*1.25 : pans[0].n*pans[0].w/V/n;
+    const top = RG ? RG.a : SOLAR.regulators[SOLAR.regulators.length-1], tol = usePwm ? 1 : RG ? 1.05 : SOLAR.regTol;
+    let n=1;
+    while(cur(n)>top*tol && n<200){ n++; pans = SOLAR.panels.map(p=>({...p,...pvLayout(nNeed(p),p,inv,RG,n)})); }
+    reg = {n, a: RG ? RG.a : SOLAR.regulators.find(a=>a>=cur(n)) ?? top, v:V, t: RG ? RG.t : "MPPT", I:cur(n)};
   }
   // 2 régulateurs séparés ou plus : on passe à l'onduleur hybride à MPPT intégré de même tension (plus simple et moins cher)
-  if(reg && reg.n>1){ const alt=SOLAR.inverters.find(x=>x.integ && x.v===V && x.w>=inv.w); if(alt){ inv=alt; reg=null; } }
+  if(reg && reg.n>1 && !RG && !SOLAR.inverters[opt.inv]){ const alt=SOLAR.inverters.find(x=>x.integ && x.v===V && x.w>=inv.w);
+    if(alt){ inv=alt; reg=null; pans = SOLAR.panels.map(p=>({...p,...pvLayout(nNeed(p),p,inv)})); } }
   const useful = bats.map(b=>b.n*b.ah*b.v*SOLAR.dod*SOLAR.eff);   // énergie réellement disponible (décharge 50 %, rendement 85 %)
   // passage en 24 V imposé par la charge (un onduleur 12 V aurait suffi en puissance) et plus petit modèle 24 V retenu
   const min24 = Math.min(...SOLAR.inverters.filter(x=>x.v===24&&!x.integ).map(x=>x.w));
   const why24 = V===24 && !inv.integ && inv.w===min24 && SOLAR.inverters.some(x=>x.v===12&&x.w>=need);
-  return {P,E,En,Eb,days,useful,inv,bats,pans,reg,why24,big: big || bats[0].p>SOLAR.maxParallel};
+  const man = !!SOLAR.inverters[opt.inv], pv0 = pans[0].n*pans[0].w, warn=[];
+  if(man && inv.w<need) warn.push(["w_low",Math.ceil(need/10)*10]);
+  if((man||RG) && bats[0].p>SOLAR.maxParallel) warn.push(["w_par",bats[0].p,V<48]);
+  if(RG && inv.integ) warn.push(["w_int"]);
+  if(usePwm && V===48) warn.push(["w_48"]);
+  else if(usePwm) warn.push(["w_pwm",Math.round((1-pwmKeep(V,pans[0]))*100)]);
+  if(reg && reg.n>1) warn.push(["w_regs",reg.n]);
+  if(inv.integ && pv0>inv.pvmax) warn.push(["w_pv",pv0,inv.pvmax]);
+  return {P,E,En,Eb,days,need,useful,inv,bats,pans,reg,warn,man,why24:why24&&!man,big: man ? false : big || (!RG && bats[0].p>SOLAR.maxParallel)};
 }
 
 function renderCalc(){
@@ -2241,6 +2297,10 @@ function renderCalc(){
       <button type="button" class="c-add" id="c-add">${ct("add")}</button>
       <label class="c-days">${ct("days")} <select id="c-days">${[1,2,3].map(d=>`<option value="${d}"${d===calcDays?" selected":""}>${ct("d"+d)}</option>`).join("")}</select></label>
     </div>
+    <div class="c-eq"><b>${ct("ch_t")}</b>
+      <label><span>${ct("inv")}</span><select id="c-inv"><option value="">${ct("ch_auto")}</option>${SOLAR.inverters.map((x,i)=>`<option value="${i}"${calcOpt.inv===i?" selected":""}>${invOpt(x)}</option>`).join("")}</select></label>
+      <label><span>${ct("reg")}</span><select id="c-reg"><option value="">${ct("ch_auto")}</option>${SOLAR.regs.map(x=>`<option value="${x.k}"${calcOpt.reg===x.k?" selected":""}>${regOpt(x)}</option>`).join("")}</select></label>
+    </div>
   </div>
   <div class="c-res" id="c-res"></div>`;
   renderCalcResult();
@@ -2249,11 +2309,12 @@ function renderCalc(){
 function calcResultLines(R){
   const f = n => n.toLocaleString(lang==="ar"?"fr-DZ":"fr-FR");
   return {
-    pan: R.pans.map(p=>ltr(`${p.n} × ${p.w} W`)),
+    pan: R.pans.filter((p,i)=>!i||p.ok).map(p=>ltr(`${p.n} × ${p.w} W`)),
+    panW: ct("pv_str")(R.pans[0].s,R.pans[0].k),
     bat: R.bats.map(b=>ltr(`${b.n} × ${b.ah} Ah ${b.v} V`)),
     batW: R.bats.map(b=>`${ct("wired")} ${b.s} ${ct("series")} ${ct("x")} ${b.p} ${ct("par")}`),
     inv: ct("inv_name")(R.inv.w,R.inv.v)+(R.inv.integ?` (${ct("inv_integ")})`:""),
-    reg: R.reg ? ct("reg_name")(R.reg.n,R.reg.a,R.reg.v) : ct("reg_integ"),
+    reg: R.reg ? ct("reg_name")(R.reg.n,R.reg.a,R.reg.v,R.reg.t) : ct("reg_integ"),
     E: ltr(f(Math.round(R.E))+" Wh"), P: ltr(f(R.P)+" W"),
     need: ct("bat_need")(ltr(f(Math.round(R.En))+"\u00a0Wh"), Math.round(R.En/R.E*100), R.days>1?ct("bat_day")(R.days-1)+" "+ltr("("+f(Math.round(R.E*(R.days-1)))+"\u00a0Wh)"):"", ltr(f(Math.round(R.useful[0]))+"\u00a0Wh"))
   };
@@ -2261,25 +2322,29 @@ function calcResultLines(R){
 
 function renderCalcResult(){
   const box=document.getElementById("c-res"); if(!box) return;
-  const R=solarCompute(calcRows,calcDays);
+  const R=calcRun();
   renderCalcWiring(R);
+  const io=document.querySelector("#c-inv option"), ro=document.querySelector("#c-reg option");
+  if(io) io.textContent=ct("ch_auto")+(R&&!R.big&&calcOpt.inv===""?` (${ltr(R.inv.w+" W – "+R.inv.v+" V")})`:"");
+  if(ro){ ro.textContent=ct("ch_auto")+(R&&!R.big&&calcOpt.reg===""?` (${R.reg?ltr((R.reg.n>1?R.reg.n+" × ":"")+R.reg.t+" "+R.reg.a+" A"):ct("integ_s")})`:"");
+    ro.parentNode.disabled=calcOpt.inv!==""&&SOLAR.inverters[calcOpt.inv].integ; }
   if(!R){box.innerHTML=`<h3>${ct("res")}</h3><p class="c-empty">${ct("empty")}</p>`;return}
   const L2=calcResultLines(R);
   const item=(ic,lab,main,or,sp)=>`<div class="c-item"><i><svg><use href="#${ic}"/></svg></i><div><small>${lab}</small><b>${main}</b>${or?`<span class="or">${or}</span>`:""}${sp?`<span class="sp">${sp}</span>`:""}</div></div>`;
   box.innerHTML = `<h3>${ct("res")}</h3>
     <div class="c-kpis"><div class="c-kpi"><small>${ct("cons")}</small><b>${L2.E}</b></div><div class="c-kpi"><small>${ct("pow")}</small><b>${L2.P}</b></div></div>
-    ${item("i-solar",ct("panels"),L2.pan[0],`${ct("or")} ${L2.pan.slice(1).join(" / ")}`,ltr(R.pans.map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A · Isc ${fx2(p.isc)} A`).join(" — ")))}
+    ${item("i-solar",ct("panels"),L2.pan[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.panW})</span>`,L2.pan.length>1?`${ct("or")} ${L2.pan.slice(1).join(" / ")}`:"",ltr(R.pans.filter((p,i)=>!i||p.ok).map(p=>`${p.w} W : Voc ${fx2(p.voc)} V · Imp ${fx2(p.imp)} A · Isc ${fx2(p.isc)} A`).join(" — ")))}
     ${item("i-battery",ct("batt"),L2.bat[0]+` <span style="font-weight:400;color:#9FB2D3;font-size:.8rem">(${L2.batW[0]})</span>`,`${ct("or")} ${L2.bat[1]} (${L2.batW[1]})`,L2.need)}
     ${item("i-inverter",ct("inv"),ct("inv_name")(R.inv.w,R.inv.v),R.inv.integ?ct("inv_integ"):"")}${R.why24?`<p class="c-why"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor"/></svg><span>${ct("why24")}</span></p>`:""}
-    ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
-    ${R.big?`<div class="c-warn">${ct("big")}</div>`:""}
+    ${item("i-regul",ct("reg"),R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v,R.reg.t):ct("reg_integ").split(":")[0],R.reg?"":ct("reg_integ").split(":").slice(1).join(":").trim())}
+    ${R.warn.map(w=>`<div class="c-warn">${warnText(w)}</div>`).join("")}${R.big?`<div class="c-warn">${ct("big")}</div>`:""}
     <a class="btn btn-green" id="c-send" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>${ct("send")}</a>
     <button type="button" class="btn c-print" id="c-print"><svg><use href="#i-doc"/></svg>${ct("print")}</button>
     <p class="c-note">${ct("note")}</p>`;
   const apps=calcRows.filter(r=>r.q>0&&r.w>0).map(r=>`- ${r.k?ct(r.k):(r.name||ct("custom"))} : ${r.q} × ${r.w} W, ${r.h} h (${ct("t_"+rowT(r))})`);
   const msg=[ct("wa_title"),"",ct("wa_apps"),...apps,`${ct("days")} ${ct("d"+calcDays)}`,"",ct("wa_res"),
-    `${ct("cons")} : ${L2.E}`,`${ct("pow")} : ${L2.P}`,`${ct("panels")} : ${L2.pan[0]} ${ct("or")} ${L2.pan.slice(1).join(" / ")}`,
-    `${ct("batt")} : ${L2.bat[0]} (${L2.batW[0]}) ${ct("or")} ${L2.bat[1]}`,`  ${L2.need}`,`${ct("inv")} : ${L2.inv}`,`${ct("reg")} : ${L2.reg}`].join("\n");
+    `${ct("cons")} : ${L2.E}`,`${ct("pow")} : ${L2.P}`,`${ct("panels")} : ${L2.pan[0]} (${L2.panW})${L2.pan.length>1?` ${ct("or")} ${L2.pan.slice(1).join(" / ")}`:""}`,
+    `${ct("batt")} : ${L2.bat[0]} (${L2.batW[0]}) ${ct("or")} ${L2.bat[1]}`,`  ${L2.need}`,`${ct("inv")} : ${L2.inv}`,`${ct("reg")} : ${L2.reg}`,...R.warn.map(w=>"⚠ "+warnText(w))].join("\n");
   document.getElementById("c-send").href=wa(msg);
 }
 
@@ -2293,6 +2358,8 @@ document.getElementById("calc").addEventListener("input",e=>{
 });
 document.getElementById("calc").addEventListener("change",e=>{
   if(e.target.id==="c-days"){calcDays=+e.target.value;renderCalcResult();}
+  if(e.target.id==="c-inv"){calcOpt.inv=e.target.value===""?"":+e.target.value; if(calcOpt.inv!==""&&SOLAR.inverters[calcOpt.inv].integ){calcOpt.reg="";document.getElementById("c-reg").value="";} renderCalcResult();}
+  if(e.target.id==="c-reg"){calcOpt.reg=e.target.value;renderCalcResult();}
 });
 document.getElementById("calc").addEventListener("click",e=>{
   if(e.target.closest("#c-print")){ printCalc(); return; }
@@ -2516,7 +2583,7 @@ function renderPacks(){
         <li><svg><use href="#i-solar"/></svg>${L.pan[0]}</li>
         <li><svg><use href="#i-battery"/></svg>${L.bat[0]} <em>${ltr(R.bats[0].s+"S × "+R.bats[0].p+"P")}</em></li>
         <li><svg><use href="#i-inverter"/></svg>${ct("inv_name")(R.inv.w,R.inv.v)}</li>
-        <li><svg><use href="#i-regul"/></svg>${R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v):ct("inv_integ")}</li>
+        <li><svg><use href="#i-regul"/></svg>${R.reg?ct("reg_name")(R.reg.n,R.reg.a,R.reg.v,R.reg.t):ct("inv_integ")}</li>
       </ul>
       <small class="pk-h">${c3("pk_apps")}</small>
       <div class="pk-apps">${used.map(r=>`<span>${xn(r.q)} ${ct(r.k)} · ${ltr(nf(r.h,1))} ${c3("hd")}</span>`).join("")}</div>
@@ -2527,7 +2594,7 @@ function renderPacks(){
 }
 document.getElementById("calc4").addEventListener("click",e=>{
   const b=e.target.closest("[data-pk]"); if(!b) return;
-  const p=PACKS[+b.dataset.pk]; calcRows=packRows(p); calcDays=p.days; renderCalc(); calcTab="home"; renderCalcTabs();
+  const p=PACKS[+b.dataset.pk]; calcRows=packRows(p); calcDays=p.days; calcOpt={inv:"",reg:""}; renderCalc(); calcTab="home"; renderCalcTabs();
   document.getElementById("c-tabs").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
@@ -2856,7 +2923,6 @@ qzEl.addEventListener("change",e=>{ if(e.target.id==="qz-wil"){ Q.wil=e.target.v
 /* ===== APPRENDRE : le calcul expliqué pas à pas (mêmes règles que la calculatrice) ===== */
 const LRN = {
   zones: {N:4.5, H:5.0, S:5.8},
-  regSizes: [10,20,30,40,50,60],
   panelW: 400, batAh: 200
 };
 let LS = {rows:[{k:"lamp",q:6,w:10,h:6},{k:"fridge",q:1,w:150,h:10,m:1},{k:"tv",q:1,w:100,h:5},{k:"fan",q:1,w:60,h:6,m:1}], zone:"N", days:1, V:"auto"};
@@ -2875,8 +2941,8 @@ const LT = {
    pw_mppt:"<b>Régulateur MPPT</b> : il transforme la tension élevée des panneaux en tension des batteries, et le courant augmente d'autant. On le choisit avec le courant de sortie : puissance des panneaux ÷ tension des batteries.",
    pw_ex:"Exemple : 4 panneaux de 400 W (Imp 12,9 A · Vmp 31 V) en parallèle, batteries 24 V",
    pw_e1:"Côté panneaux", pw_e2:"Côté batteries",
-   pw_c:"Un MPPT de 50 A plafonnerait à 50 A (≈ 1300 W) : il faut un MPPT de 60 A. En 12 V, les mêmes panneaux donneraient ≈ 133 A ! Avec un MPPT, vérifiez aussi l'entrée du régulateur : panneaux en série × Voc × 1,15 (froid) sous sa tension max, et Isc des panneaux en parallèle sous son courant d'entrée max. On prend toujours les valeurs STC de la fiche ; les valeurs NMOT (plus basses) servent seulement à estimer la production réelle.",
-   s6:"Choisir le régulateur de charge", s6f:"Courant de sortie MPPT (A) = Puissance des panneaux ÷ Tension des batteries", s6t:"Le calibre d'un régulateur MPPT est le courant qu'il envoie aux batteries, pas le courant des panneaux. On tolère 15 % de plus : les panneaux donnent rarement 100 % et le MPPT limite lui-même son courant. Au-delà de 69 A, on prend 2 régulateurs, ou un onduleur avec régulateur MPPT intégré. Un MPPT récupère jusqu'à 30 % d'énergie en plus qu'un PWM.",
+   pw_c:"Un MPPT de 50 A plafonnerait à 50 A (≈ 1300 W) : on prend le calibre au-dessus de 67 A, un MPPT de 80 A. En 12 V, les mêmes panneaux donneraient ≈ 133 A ! Avec un MPPT, vérifiez aussi l'entrée du régulateur : panneaux en série × Voc × 1,15 (froid) sous sa tension max, et Isc des panneaux en parallèle sous son courant d'entrée max. On prend toujours les valeurs STC de la fiche ; les valeurs NMOT (plus basses) servent seulement à estimer la production réelle.",
+   s6:"Choisir le régulateur de charge", s6f:"Courant de sortie MPPT (A) = Puissance des panneaux ÷ Tension des batteries", s6t:"Le calibre d'un régulateur MPPT est le courant qu'il envoie aux batteries, pas le courant des panneaux. On prend le calibre juste au-dessus (50, 60, 80 ou 100 A). Au-delà de 115 A, on prend 2 régulateurs, ou un onduleur avec régulateur MPPT intégré. Un MPPT récupère jusqu'à 30 % d'énergie en plus qu'un PWM.",
    total:"Total", res:"Résultat", inday:"par jour", series:"en série", par:"en parallèle", bats12:"batteries 12 V", or:"soit",
    wiring:"Branchement", legend:"S = batteries en série (pour la tension) · P = rangées en parallèle (pour la capacité) · I = courant de charge.", need_pv:"Pour l'énergie", need_ch:"Pour recharger les batteries", keep:"on retient le plus grand",
    mtitle:"Les erreurs les plus fréquentes",
@@ -2922,8 +2988,8 @@ const LT = {
    pw_mppt:"<b>منظّم MPPT</b>: يحوّل جهد الألواح المرتفع إلى جهد البطاريات، فيرتفع التيار بنفس النسبة. نختاره بتيار الخروج: استطاعة الألواح ÷ جهد البطاريات.",
    pw_ex:"مثال: 4 ألواح 400 واط (Imp ‏12,9 أمبير · Vmp ‏31 فولط) على التوازي، بطاريات 24 فولط",
    pw_e1:"جهة الألواح", pw_e2:"جهة البطاريات",
-   pw_c:"منظّم MPPT بـ 50 أمبير يتوقف عند 50 أمبير (حوالي 1300 واط): نحتاج MPPT بـ 60 أمبير. وعلى 12 فولط تعطي نفس الألواح حوالي 133 أمبير! ومع MPPT تأكّد أيضاً من مدخل المنظّم: عدد الألواح على التسلسل × Voc × 1,15 (البرد) أقل من أقصى جهد له، و Isc للألواح على التوازي أقل من أقصى تيار دخول له. نأخذ دائماً قيم STC من الفيشة، أما قيم NMOT (الأقل) فهي فقط لتقدير الإنتاج الحقيقي.",
-   s6:"اختيار منظّم الشحن", s6f:"تيار خروج MPPT (أمبير) = استطاعة الألواح ÷ جهد البطاريات", s6t:"عيار منظّم MPPT هو التيار الذي يرسله إلى البطاريات، وليس تيار الألواح. نقبل 15% زيادة: الألواح نادراً ما تعطي 100%، ومنظّم MPPT يحدّ تياره بنفسه. فوق 69 أمبير نأخذ منظّمين، أو محوّلاً فيه منظّم MPPT مدمج. منظّم MPPT يستخرج طاقة أكثر بحوالي 30% مقارنة بـ PWM.",
+   pw_c:"منظّم MPPT بـ 50 أمبير يتوقف عند 50 أمبير (حوالي 1300 واط): نأخذ العيار الأعلى من 67 أمبير، أي MPPT بـ 80 أمبير. وعلى 12 فولط تعطي نفس الألواح حوالي 133 أمبير! ومع MPPT تأكّد أيضاً من مدخل المنظّم: عدد الألواح على التسلسل × Voc × 1,15 (البرد) أقل من أقصى جهد له، و Isc للألواح على التوازي أقل من أقصى تيار دخول له. نأخذ دائماً قيم STC من الفيشة، أما قيم NMOT (الأقل) فهي فقط لتقدير الإنتاج الحقيقي.",
+   s6:"اختيار منظّم الشحن", s6f:"تيار خروج MPPT (أمبير) = استطاعة الألواح ÷ جهد البطاريات", s6t:"عيار منظّم MPPT هو التيار الذي يرسله إلى البطاريات، وليس تيار الألواح. نأخذ العيار الأعلى مباشرة (50 أو 60 أو 80 أو 100 أمبير). فوق 115 أمبير نأخذ منظّمين، أو محوّلاً فيه منظّم MPPT مدمج. منظّم MPPT يستخرج طاقة أكثر بحوالي 30% مقارنة بـ PWM.",
    total:"المجموع", res:"النتيجة", inday:"في اليوم", series:"على التسلسل", par:"على التوازي", bats12:"بطاريات 12 فولط", or:"أي",
    wiring:"طريقة الربط", legend:"S = بطاريات على التسلسل (لرفع الجهد) · P = صفوف على التوازي (لزيادة السعة) · I = تيار الشحن.", need_pv:"لتغطية الاستهلاك", need_ch:"لشحن البطاريات", keep:"نأخذ القيمة الأكبر",
    mtitle:"الأخطاء الأكثر شيوعاً",
@@ -2971,12 +3037,12 @@ function learnCompute(){
   const s=V/12, p=Math.max(1,Math.ceil(Ah/LRN.batAh)), nb=s*p;
   const bankWh = p*LRN.batAh*V;
   const wpE = E/(sun*SOLAR.pvLoss), wpC = bankWh*SOLAR.chargeC, wp=Math.max(wpE,wpC);
-  const np=Math.max(1,Math.ceil(wp/LRN.panelW)), pv=np*LRN.panelW;
   const n1=P*1.25, n2=(P+2*Pm)/2, need=Math.max(n1,n2);
   const invO=(LS.V==="auto"&&C)?C.inv:(SOLAR.inverters.find(x=>x.w>=need&&x.v===V)||SOLAR.inverters.find(x=>x.w>=need&&x.v>=V)), inv=invO&&invO.w, integ=invO&&invO.integ;
-  const I=pv/V; let nr=1; while(I/nr>60*SOLAR.regTol) nr++;
-  const reg=LRN.regSizes.find(a=>a>=I/nr)||60;
-  return {rows,E,En,Eb,P,Pm,sun,V,k,Ah,s,p,nb,bankWh,wpE,wpC,wp,np,pv,n1,n2,need,inv,integ,I,nr,reg};
+  const io=invO||SOLAR.inverters[SOLAR.inverters.length-1], top=SOLAR.regulators[SOLAR.regulators.length-1], lay=d=>pvLayout(Math.max(1,Math.ceil(wp/LRN.panelW)),SOLAR.panels[0],io,null,d);
+  let nr=1, L=lay(1); while(!integ && L.n*LRN.panelW/V/nr>top*SOLAR.regTol){ nr++; L=lay(nr); }
+  const np=L.n, ns=L.s, pv=np*LRN.panelW, I=pv/V, regt="MPPT", reg=SOLAR.regulators.find(a=>a>=I/nr)||top;
+  return {rows,E,En,Eb,P,Pm,sun,V,k,Ah,s,p,nb,bankWh,wpE,wpC,wp,np,ns,pv,n1,n2,need,inv,integ,I,nr,reg,regt};
 }
 
 function renderLearnHead(){
@@ -3027,7 +3093,7 @@ function renderLearnSteps(){
            + ln(lt("res"),`${R.nb} × 12 V ${LRN.batAh} Ah`,"lr-r");
   const s4 = ln(lt("need_pv"),`${nf(R.E)} ÷ (${nf(R.sun,1)} × 0,75) = ${nf(R.wpE)} W`)
            + ln(lt("need_ch"),`10 % × ${nf(R.bankWh)} Wh = ${nf(R.wpC)} W`)
-           + ln(lt("keep"),`${nf(R.wp)} W → ${R.np} × ${LRN.panelW} W = ${nf(R.pv)} W`,"lr-r");
+           + ln(lt("keep"),`${nf(R.wp)} W → ${R.np} × ${LRN.panelW} W = ${nf(R.pv)} W (${R.ns}S × ${R.np/R.ns}P)`,"lr-r");
   const s5 = ln("",`${nf(R.P)} × 1,25 = ${nf(R.n1)} W`) + ln("",`(${nf(R.P)} + 2 × ${nf(R.Pm)}) ÷ 2 = ${nf(R.n2)} W`)
            + ln(lt("res"),R.inv?`${nf(R.inv)} W – ${R.V} V`:"> 12 000 W","lr-r");
   const s6 = ln("",`${nf(R.pv)} ÷ ${R.V} = ${nf(R.I,1)} A`)
@@ -3276,10 +3342,7 @@ function wSmall(kind){
 const STD = (v,arr)=>arr.find(a=>a>=v) ?? arr[arr.length-1];
 function wFull(R){
   const integ=!!R.integ, invW=R.inv||12000, V=R.V, PNL=SOLAR.panels[0];
-  const vIn=integ?((SOLAR.inverters.find(x=>x.integ&&x.w===invW&&x.v===V)||{}).vmax||450):150;
-  // chaînes : tension max d'entrée PV ≈ 450 V (hybride, 550 V pour 8–12 kW) ou 150 V (régulateur MPPT)
-  const maxS=Math.max(1,Math.floor(vIn/(PNL.voc*1.15)));
-  let s=1; for(let k=Math.min(R.np,maxS);k>=1;k--) if(R.np%k===0){s=k;break}
+  const s=R.ns;      // panneaux par chaîne (pvLayout)
   const np=R.np, nstr=np/s;
   const ipv=nstr*PNL.isc, vpv=s*PNL.voc;
   const brkPV=STD(ipv*1.25,[10,16,20,25,32,40,50,63,80,100,125]), vPV=STD(vpv*1.15,[250,500,1000]);
@@ -3342,7 +3405,7 @@ function wFull(R){
   } else {
     const rx=PB-35, ry=by+40;
     b+=wire([[PB,by],[PB,ry]],WC.p)+wire([[NB,by],[NB,ry]],WC.n);
-    b+=`<g><rect x="${rx}" y="${ry}" width="110" height="96" rx="12" fill="url(#invg)" stroke="#94A3B8" stroke-width="2"/>${txt(rx+55,ry+26,wt("reg"),{fs:12,fw:800})}${txt(rx+55,ry+46,`${R.nr>1?R.nr+" × ":""}${R.reg} A · ${V} V`,{fs:12,fw:600,c:WC.mute})}
+    b+=`<g><rect x="${rx}" y="${ry}" width="110" height="96" rx="12" fill="url(#invg)" stroke="#94A3B8" stroke-width="2"/>${txt(rx+55,ry+26,wt("reg"),{fs:12,fw:800})}${txt(rx+55,ry+46,`${R.nr>1?R.nr+" × ":""}${R.regt} ${R.reg} A`,{fs:12,fw:600,c:WC.mute})}
       <rect x="${rx+18}" y="${ry+58}" width="74" height="22" rx="4" fill="#0B1F44"/><rect x="${rx+23}" y="${ry+62}" width="64" height="14" rx="3" fill="#38BDF8" opacity=".85"/></g>`;
     const ox=rx+30, oy=ry+96;
     b+=wire([[ox,oy],[ox,bbY-26],[BX,bbY-26]],WC.p,1)+dot(BX,bbY-26,WC.p);
@@ -3413,11 +3476,11 @@ function wFullCard(R,title){
 }
 /* dossier imprimable de la calculatrice détaillée : appareils + installation recommandée + schéma */
 function printCalc(){
-  const C=solarCompute(calcRows,calcDays); if(!C) return;
+  const C=calcRun(); if(!C) return;
   const L2=calcResultLines(C), used=calcRows.filter(r=>r.q>0&&r.w>0), nm=r=>r.k?ct(r.k):((r.name||"").replace(/[<>&"]/g,"")||ct("custom"));
   const d=new Date(), date=ltr(`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`);
   const row=(a,b,c)=>`<tr><th>${a}</th><td><b>${b}</b>${c?`<small>${c}</small>`:""}</td></tr>`;
-  const b=C.bats[0], R={np:C.pans[0].n, integ:C.inv.integ, inv:C.inv.w, V:C.inv.v, s:b.s, p:b.p, nr:C.reg?C.reg.n:1, reg:C.reg?C.reg.a:0};
+  const b=C.bats[0], R={np:C.pans[0].n, ns:C.pans[0].s, integ:C.inv.integ, inv:C.inv.w, V:C.inv.v, s:b.s, p:b.p, nr:C.reg?C.reg.n:1, reg:C.reg?C.reg.a:0, regt:C.reg?C.reg.t:"MPPT"};
   const el=document.getElementById("calc-print");
   el.innerHTML=`<div class="cp-head"><img src="img/logo.png" alt="URBALUX"><div><h1>${ct("pr_t")}</h1><p>${ct("pr_date")} : ${date}</p></div></div>
    <h2>1. ${ct("pr_apps")}</h2>
@@ -3427,9 +3490,10 @@ function printCalc(){
    <p class="cp-aut">${ct("days")} <b>${ct("d"+calcDays)}</b></p>
    <h2>2. ${ct("res")}</h2>
    <table class="cp-r">${row(ct("cons"),L2.E)}${row(ct("pow"),L2.P)}
-     ${row(ct("panels"),L2.pan[0],`${ct("pr_alt")} : ${L2.pan.slice(1).join(" / ")}`)}
+     ${row(ct("panels"),L2.pan[0],`${L2.panW}${L2.pan.length>1?` · ${ct("pr_alt")} : ${L2.pan.slice(1).join(" / ")}`:""}`)}
      ${row(ct("batt"),L2.bat[0],`${L2.batW[0]} · ${ct("pr_alt")} : ${L2.bat[1]} (${L2.batW[1]})<br>${L2.need}`)}
      ${row(ct("inv"),L2.inv)}${row(ct("reg"),L2.reg)}</table>
+   ${C.warn.map(w=>`<p class="cp-aut">⚠ ${warnText(w)}</p>`).join("")}
    <div class="cp-foot"><b>URBALUX</b> · <span dir="ltr">0696 60 24 60</span> · <span dir="ltr">0561 39 12 30</span> · Urbalux.dz@gmail.com · urbalux-dz.com<br>${ct("pr_foot")}</div>
    <h2 class="cp-brk">3. ${ct("pr_sch")}</h2>
    ${wFullCard(R,"")}
@@ -3445,7 +3509,7 @@ function printCalc(){
 function renderCalcWiring(C){
   const el=document.getElementById("c-wire"); if(!el) return;
   if(!C||C.big){el.innerHTML="";return}
-  const b=C.bats[0], R={np:C.pans[0].n, integ:C.inv.integ, inv:C.inv.w, V:C.inv.v, s:b.s, p:b.p, nr:C.reg?C.reg.n:1, reg:C.reg?C.reg.a:0};
+  const b=C.bats[0], R={np:C.pans[0].n, ns:C.pans[0].s, integ:C.inv.integ, inv:C.inv.w, V:C.inv.v, s:b.s, p:b.p, nr:C.reg?C.reg.n:1, reg:C.reg?C.reg.a:0, regt:C.reg?C.reg.t:"MPPT"};
   el.innerHTML=wFullCard(R,wt("full_c"));
 }
 
