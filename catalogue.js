@@ -171,6 +171,7 @@ const CATALOG = [
 {"n": "Câble solaire rouge", "a": "كابل شمسي أحمر", "g": "accessoires", "i": "equipement-24.jpg"},
 {"n": "Câble solaire noir", "a": "كابل شمسي أسود", "g": "accessoires", "i": "equipement-25.jpg"},
 {"n": "Panneau solaire monocristallin PERC 565W", "a": "لوح شمسي أحادي التبلور PERC 565W", "g": "panneaux", "i": "panneaux-01.jpg"},
+{"n": "Panneau solaire bifacial N-type 620W", "a": "لوح شمسي ثنائي الوجه N-type 620W", "g": "panneaux", "i": "panneaux-02.jpg"},
 {"n": "Panneau solaire bifacial N-type 600W", "a": "لوح شمسي ثنائي الوجه N-type 600W", "g": "panneaux", "i": "panneaux-07.jpg"},
 {"n": "Panneau solaire bifacial N-type 460W", "a": "لوح شمسي ثنائي الوجه N-type 460W", "g": "panneaux", "i": "panneaux-08.jpg"},
 {"n": "Panneau solaire monocristallin 420W", "a": "لوح شمسي أحادي التبلور 420W", "g": "panneaux", "i": "panneaux-09.jpg"},

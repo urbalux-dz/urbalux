@@ -622,7 +622,7 @@ SPECS["Variateur de pompe solaire 4KW – 37KW 380V"] = {
      ["#Pompe et forage"],["Entrées niveau d'eau","Flotteur réservoir plein · sonde forage vide (arrêt et redémarrage automatiques)"],["Protections pompe","Marche à sec / sous-charge, surintensité, surtension, sous-tension, manque de phase, surchauffe"],["Faible ensoleillement","Mise en veille et redémarrage automatique"],
      ["#Système"],["Communication","RS485 (Modbus)"],["Indice de protection","IP20 (à installer à l'intérieur, à l'abri du soleil)"],["Température de fonctionnement","−10 à +50 °C (déclassement au-delà de 40 °C)"],["Humidité","≤ 90 % sans condensation"],["Altitude","1 000 m (déclassement de 1 % par 100 m au-delà)"]],
   t:{cap:"Gamme disponible", h:["Puissance pompe","Courant de sortie","Courant DC max.","Panneaux 600 W conseillés"],
-     r:[["4 kW","9,5 A","16,5 A","12 (1 × 12)"],["5,5 kW","14 A","23,9 A","13 (1 × 13)"],["7,5 kW","18,5 A","30,6 A","24 (2 × 12)"],["11 kW","25 A","39,2 A","26 (2 × 13)"],["15 kW","32 A","49 A","36 (3 × 12)"],["18,5 kW","38 A","50 A","39 (3 × 13)"],["22 kW","45 A","60 A","52 (4 × 13)"],["30 kW","60 A","81 A","65 (5 × 13)"],["37 kW","75 A","90 A","78 (6 × 13)"]]},
+     r:[["4 kW","9,5 A","16,5 A","12 (1 × 12)"],["5,5 kW","14 A","23,9 A","13 (1 × 13)"],["7,5 kW","18,5 A","30,6 A","24 (2 × 12)"],["11 kW","25 A","39,2 A","26 (2 × 13)"],["15 kW","32 A","49 A","36 (3 × 12)"],["18,5 kW","38 A","50 A","39 (3 × 13)"],["22 kW","45 A","60 A","52 (4 × 13)"],["30 kW","60 A","81 A","72 (6 × 12)"],["37 kW","75 A","90 A","78 (6 × 13)"]]},
   note:"Panneaux en série : la tension à vide de la chaîne par grand froid doit rester sous 800 V (13 panneaux de 600 W au maximum). Puissance des panneaux ≈ 1,3 à 1,5 × la puissance de la pompe.",
   use:"Forages et puits agricoles, irrigation, alimentation en eau des villages et des élevages." };
 
@@ -670,6 +670,16 @@ SPECS["Panneau solaire bifacial N-type 600W"] = {
      ["#Installation"],["Tension système max.","1 500 V DC"],["Fusible série max.","30 A"],["Normes","IEC 61215, IEC 61730, UL 61215, UL 61730 · brouillard salin, ammoniac, sable et poussière, PID"],["Garantie","12 ans produit · 30 ans puissance (−0,4 %/an, 87,4 % à 30 ans)"],["Conditionnement","36 pièces par palette"]],
   t:{cap:"Gamme disponible (STC)", h:["Puissance","Voc","Vmp","Isc","Imp","Rendement"],
      r:[["580 W","51,65 V","43,64 V","14,10 A","13,33 A","22,45 %"],["585 W","51,79 V","43,89 V","14,14 A","13,37 A","22,65 %"],["590 W","51,93 V","44,14 V","14,18 A","13,41 A","22,84 %"],["595 W","52,07 V","44,34 V","14,22 A","13,44 A","23,03 %"],["600 W","52,21 V","44,57 V","14,26 A","13,47 A","23,23 %"]], hi:4},
+  use:"Centrales au sol, toitures industrielles et agricoles, ombrières, pompage solaire ; idéal sur sol clair ou surélevé pour profiter de la face arrière." };
+
+SPECS["Panneau solaire bifacial N-type 620W"] = {
+  sub:"Module bifacial N-type à 144 demi-cellules, gamme 580 à 620 W : la face arrière capte aussi la lumière réfléchie par le sol et augmente la production.",
+  hl:[["Puissance","620 W"],["Rendement","≈ 24 %"],["Bifacialité","80 % ± 5"],["Tension système","1 500 V DC"]],
+  s:[["#Électrique (STC, 620 W)"],["Puissance max. (Pmax)","620 W"],["Tension à vide (Voc)","49,03 V"],["Tension au point max. (Vmp)","42,22 V"],["Courant de court-circuit (Isc)","15,41 A"],["Courant au point max. (Imp)","14,69 A"],["Rendement du module","≈ 24 %"],["Bifacialité","80 % ± 5 %"],
+     ["#Températures"],["Coeff. de température Pmax","−0,30 %/°C"],["Coeff. de température Voc","−0,25 %/°C"],["Coeff. de température Isc","+0,045 %/°C"],["NOCT","45 ± 2 °C"],["Température de fonctionnement","−40 à +85 °C"],
+     ["#Mécanique et installation"],["Cellules","144 demi-cellules N-type"],["Charge statique max.","5 400 Pa (avant, neige) · 2 400 Pa (arrière, vent)"],["Tension système max.","1 500 V DC (IEC)"],["Fusible série max.","25 A"]],
+  t:{cap:"Gamme disponible (STC)", h:["Puissance","Voc","Vmp","Isc","Imp"],
+     r:[["580 W","52,65 V","44,52 V","13,62 A","13,03 A"],["590 W","49,03 V","42,22 V","14,66 A","13,97 A"],["600 W","49,03 V","42,22 V","14,91 A","14,21 A"],["610 W","49,03 V","42,22 V","15,16 A","14,45 A"],["620 W","49,03 V","42,22 V","15,41 A","14,69 A"]], hi:4},
   use:"Centrales au sol, toitures industrielles et agricoles, ombrières, pompage solaire ; idéal sur sol clair ou surélevé pour profiter de la face arrière." };
 
 SPECS["Panneau solaire bifacial N-type 460W"] = {
