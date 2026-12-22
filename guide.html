@@ -1826,7 +1826,7 @@ document.addEventListener("click",e=>{
    Une page par spécialité (#specialite/<slug>). Photos dans img/specialites/<slug>-N.webp
    (photos d'illustration : remplacez-les par vos photos de chantier en gardant les mêmes noms). */
 const SPECS_PAGES = [
- {s:"installation-photovoltaique", ic:"i-solar", g:"panneaux", img:["pv-1", "pv-2", "pv-3", "pv-4", "pv-7", "pv-8"],
+ {s:"installation-photovoltaique", ic:"i-solar", g:"panneaux", img:["pv-1", "pv-2", "pv-3", "pv-4", "pv-5"],
   fr:{t:"Installation photovoltaïque", tag:"Énergie solaire résidentielle, agricole et industrielle",
    card:"Conception et installation de systèmes solaires sur mesure pour maisons, fermes, commerces et industries.",
    intro:"Une installation photovoltaïque transforme l'énergie du soleil en électricité pour votre maison, votre ferme ou votre entreprise. URBALUX vous accompagne de A à Z : étude de votre consommation, choix des panneaux, onduleurs et batteries, pose et mise en service par notre équipe, puis suivi après l'installation.",
@@ -1845,7 +1845,7 @@ const SPECS_PAGES = [
    faq:[["كم لوحاً يحتاج منزلي؟","يتعلّق ذلك باستهلاكك. قم بدراستنا المجانية في دقيقتين، أو أرسل لنا صورة فاتورة سونلغاز عبر الواتساب."],
         ["كم يدوم التركيب؟","عادةً من يوم إلى 3 أيام للمنزل، وأكثر للمزرعة أو المصنع حسب القدرة."],
         ["ما هو عمر المنظومة؟","الألواح تنتج 25 سنة وأكثر، المحوّل يدوم حوالي 10 سنوات، والبطاريات من 3 إلى 10 سنوات حسب النوع والاستعمال."]]}},
- {s:"pompage-solaire", ic:"i-pump", g:"pompage", img:["pompage-1", "pompage-3", "pompage-5", "pompage-6"],
+ {s:"pompage-solaire", ic:"i-pump", g:"pompage", img:["pompage-1", "pompage-2", "pompage-3", "pompage-4", "pompage-5"],
   fr:{t:"Pompage solaire agricole", tag:"Irrigation et alimentation en eau sans gasoil",
    card:"Pompes immergées et variateurs solaires pour l'irrigation et l'alimentation en eau, sans gasoil ni facture.",
    intro:"Le pompage solaire alimente votre pompe directement avec les panneaux : l'eau sort du forage pendant les heures de soleil, sans groupe électrogène ni gasoil. URBALUX dimensionne la pompe, le variateur et le champ de panneaux selon la profondeur du forage, le débit voulu et vos cultures, puis installe et met en service.",
@@ -1864,7 +1864,7 @@ const SPECS_PAGES = [
    faq:[["ما هي المعلومات اللازمة للدراسة؟","عمق البئر، مستوى الماء، التدفق المطلوب (م³ في اليوم) وقوة المضخة الحالية إن وُجدت."],
         ["هل تعمل المضخة في الليل؟","دون بطاريات لا: تضخ في النهار ويُخزَّن الماء في حوض. يمكن الجمع بين الطاقة الشمسية والشبكة."],
         ["هل أستطيع الاحتفاظ بمضختي الحالية؟","غالباً نعم: يمكن لمغيّر سرعة شمسي تشغيل مضخة ثلاثية الطور موجودة، بعد التحقق منها."]]}},
- {s:"eclairage-public", ic:"i-street", g:"lum-sol", img:["eclairage-1", "eclairage-3", "eclairage-6"], commune:true,
+ {s:"eclairage-public", ic:"i-street", g:"lum-sol", img:["eclairage-1", "eclairage-2", "eclairage-3", "eclairage-4", "eclairage-5"], commune:true,
   fr:{t:"Éclairage public solaire et LED", tag:"Lampadaires pour communes et entreprises",
    card:"Lampadaires solaires autonomes et luminaires LED pour rues, routes, cités, parkings et espaces publics.",
    intro:"Des solutions d'éclairage pour les communes, les entreprises et les promoteurs : lampadaires solaires autonomes sans câble ni facture, luminaires LED routiers SMD et COB, projecteurs pour stades et zones industrielles. Nous fournissons les candélabres, posons les luminaires et réalisons l'étude d'éclairage.",
@@ -1902,7 +1902,7 @@ const SPECS_PAGES = [
    faq:[["ما هي المساحة اللازمة؟","حوالي 5 إلى 6 م² على الأرض لكل kWc، أي 500 إلى 600 م² لـ 100 kWc."],
         ["في كم من الوقت تسترجع المحطة تكلفتها؟","حسب سعر الكهرباء ونوع الاستعمال، عادةً بين 5 و8 سنوات."],
         ["هل تحتاج إلى صيانة؟","تنظيف منتظم للألواح وفحص سنوي. نقترح عقد صيانة."]]}},
- {s:"maintenance", ic:"i-wrench", g:"accessoires", img:["maintenance-1", "maintenance-2", "maintenance-4", "maintenance-6"],
+ {s:"maintenance", ic:"i-wrench", g:"accessoires", img:["maintenance-1", "maintenance-2", "maintenance-3", "maintenance-4"],
   fr:{t:"Maintenance et service après-vente", tag:"Entretien, dépannage et pièces de rechange",
    card:"Entretien, dépannage et contrôle de vos installations solaires et de votre éclairage, avec pièces de rechange.",
    intro:"Une installation bien entretenue produit plus et dure plus longtemps. Notre équipe intervient pour le nettoyage des panneaux, le contrôle des batteries, des onduleurs et des variateurs, le dépannage et le remplacement des pièces, sur les installations URBALUX comme sur les autres.",
@@ -1922,7 +1922,7 @@ const SPECS_PAGES = [
         ["هل تتدخّلون في منظومة ركّبها غيركم؟","نعم، بعد تشخيص المنظومة."],
         ["كيف أطلب تدخّلاً؟","عبر الواتساب، مع صورة للمشكل وولايتك: نرد عليك بسرعة."]]}}
 ];
-const SP_CREDITS = {"centrale-1": "Unsplash", "centrale-2": "Unsplash", "centrale-3": "Unsplash", "centrale-4": "Unsplash", "centrale-5": "Unsplash", "eclairage-3": "Globetrotter19, CC BY-SA 4.0 (Wikimedia Commons)", "eclairage-6": "Staff Sgt. Joseph Swafford (U.S. armed forces), CC BY 2.0 (Wikimedia Commons)", "maintenance-1": "Unsplash", "maintenance-2": "Unsplash", "maintenance-4": "Asurnipal, CC BY-SA 4.0 (Wikimedia Commons)", "maintenance-6": "Unsplash", "pompage-1": "Oertherdb, CC BY-SA 4.0 (Wikimedia Commons)", "pompage-3": "USDA NRCS Montana, Public domain (Wikimedia Commons)", "pompage-5": "USDA NRCS Texas, Public domain (Wikimedia Commons)", "pompage-6": "Prabuddha Raj, CC BY-SA 4.0 (Wikimedia Commons)", "pv-1": "Dawn Waldman / U.S Air Force, Public domain (Wikimedia Commons)", "pv-2": "Lou Hernandez, Public domain (Wikimedia Commons)", "pv-3": "Stephen Yang / The Solutions Project, CC BY 2.0 (Wikimedia Commons)", "pv-4": "Stephen Yang / Solutions Project, Public domain (Wikimedia Commons)", "pv-7": "Unsplash", "pv-8": "Unsplash"};
+const SP_CREDITS = {};
 const SPT = {
  fr:{eyebrow:"Voir toutes nos spécialités", title:"Nos spécialités", lead:"Cinq métiers, de la toiture d'une maison à la centrale photovoltaïque, avec nos propres équipes d'étude, d'installation et de maintenance.",
    more:"En savoir plus", home:"Accueil", specs:"Nos spécialités", quote:"Devis gratuit", contact:"Nous contacter",
