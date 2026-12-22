@@ -1975,7 +1975,7 @@ function renderSpecPage(slug){
     <div class="wrap sp-body">
       <div class="sp-pres"><div><h2>${spt("pres")}</h2><p>${L.intro}</p>
         <div class="sp-links"><a class="btn btn-blue" href="#gamme/${sp.g}">${spt("prods")} <svg><use href="#i-arrow"/></svg></a>
-        ${sp.commune?`<a class="btn btn-ghost-d" href="#etude" data-sp-tab="commune">${spt("commune")}</a>`:`<a class="btn btn-ghost-d" href="#etude">${spt("study")}</a>`}${sp.s==="installation-photovoltaique"?`<a class="btn btn-ghost-d" href="maison-solaire-3d.html">${lang==="ar"?"زيارة 3D":"Visite en 3D"}</a>`:""}</div></div>
+        ${sp.commune?`<a class="btn btn-ghost-d" href="#etude" data-sp-tab="commune">${spt("commune")}</a>`:`<a class="btn btn-ghost-d" href="#etude">${spt("study")}</a>`}${sp.s==="installation-photovoltaique"||sp.s==="pompage-solaire"?`<a class="btn btn-ghost-d" href="maison-solaire-3d.html${sp.s==="pompage-solaire"?"#agricole":""}">${lang==="ar"?"زيارة 3D":"Visite en 3D"}</a>`:""}</div></div>
         <div class="sp-box"><h3>${spt("adv")}</h3><ul class="sp-ok">${li(L.adv)}</ul></div></div>
       <div class="sp-two"><div class="sp-box"><h3>${spt("cas")}</h3><ul class="sp-dot">${li(L.cas)}</ul></div>
         <div class="sp-box"><h3>${spt("sol")}</h3><div class="sp-chips">${L.sol.map(x=>`<span>${x}</span>`).join("")}</div></div></div>

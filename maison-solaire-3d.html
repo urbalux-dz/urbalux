@@ -120,7 +120,7 @@ const TXT={
    cour:["Cour de maison","Châssis dans la cour","Les panneaux sont posés dans la cour. L'onduleur et les batteries sont à l'intérieur, dans une pièce de la maison.","Un châssis en acier galvanisé, fixé sur des plots en béton : rails, pinces et contreventements."],
    terrasse:["Toit-terrasse","Maison ou immeuble","Les panneaux sont sur la terrasse. Le câble descend jusqu'à la pièce technique, à l'intérieur au rez-de-chaussée.","Un châssis en acier galvanisé posé sur la terrasse avec des plots en béton, pour ne pas laisser prise au vent."],
    tuiles:["Toit en tuiles","Pose parallèle au toit","Les panneaux suivent la pente du toit. L'onduleur et les batteries restent à l'intérieur, à l'abri.","Des crochets fixés à la charpente portent les rails. L'air circule sous les panneaux et les garde plus frais."],
-   agricole:["Terrain agricole","Au sol, entre les cultures","Les panneaux alimentent la ferme et la pompe. L'onduleur et les batteries sont enfermés dans l'abri.","Un châssis au sol en acier galvanisé, sur plots en béton, assez haut pour nettoyer et désherber dessous."],
+   agricole:["Terrain agricole","Pompage solaire, sans batterie","Les panneaux font tourner la pompe directement, sans batterie et sans gasoil. L'eau est stockée dans la citerne.","Un châssis au sol en acier galvanisé, sur plots en béton, assez haut pour nettoyer et désherber dessous."],
    ombriere:["Ombrière solaire","Au-dessus du parking","La structure produit l'électricité et garde les voitures à l'ombre. L'onduleur et les batteries sont à l'intérieur.","Des poteaux et des poutres en acier galvanisé portent les panneaux au-dessus des voitures."]},
   pan:["Les panneaux solaires","8 panneaux monocristallins de 550 W, orientés vers le sud."],str:"Sous les panneaux",fix:"La fixation sur le toit",
   south:"Plein sud",tilt:"Inclinaison ",galva:"Acier galvanisé",cable:"Câble solaire 6 mm²",
@@ -128,14 +128,19 @@ const TXT={
    ["L'onduleur hybride","Il transforme le courant des panneaux en 220 V, charge les batteries avec son MPPT et peut utiliser le réseau en secours.",["5 kW · 48 V","MPPT intégré"]],
    ["Les batteries","4 batteries GEL 12 V 200 Ah branchées en série sur un rack, à l'intérieur de la pièce.",["4 × 12 V 200 Ah","48 V","9,6 kWh"]],
    ["La nuit","Les batteries prennent le relais pour l'éclairage et les appareils essentiels, même pendant une coupure.",["Autonomie la nuit","Secours"]]],
-  tags:{pan:["Panneaux","8 × 550 W"],str:["Structure","acier galvanisé"],inv:["Onduleur","5 kW"],bat:["Batteries GEL","à l'intérieur"],box:["Protections","DC / AC"]}},
+  agri:{chips:["3,2 kWc","Pompe 1,5 kW · 2 CV","Sans batterie"],pw:"8 panneaux monocristallins de 400 W, orientés vers le sud.",steps:[
+   ["Le variateur solaire","Dans un coffret étanche, à l'ombre d'un auvent. Il démarre la pompe en douceur et règle sa vitesse selon le soleil.",["1,5 kW · 220 V","MPPT intégré","Arrêt si le forage est à sec"]],
+   ["Le forage et la pompe","On rend le sol transparent : la pompe immergée est sous le niveau de l'eau et la pousse vers la surface. Profondeur non à l'échelle.",["Pompe immergée","1,5 kW · 2 CV"]],
+   ["La citerne","L'eau remplace les batteries : on remplit la citerne quand il y a du soleil et on l'utilise quand on veut.",["Réserve d'eau","Citerne surélevée"]],
+   ["L'irrigation","La citerne est en hauteur : l'eau descend seule vers les cultures, au goutte-à-goutte, même le soir.",["Goutte-à-goutte","Sans gasoil"]]]},
+  tags:{var:["Variateur","1,5 kW"],pump:["Pompe immergée","1,5 kW · 2 CV"],well:["Forage",""],tank:["Citerne","réserve d'eau"],drip:["Irrigation","goutte-à-goutte"],pan:["Panneaux","8 × 550 W"],str:["Structure","acier galvanisé"],inv:["Onduleur","5 kW"],bat:["Batteries GEL","à l'intérieur"],box:["Protections","DC / AC"]}},
  ar:{back:"العودة إلى الموقع",cta:"دراسة مجانية",mt:"مكان التركيب",md:"أين تريد تركيب الألواح؟",
   wa:"السلام عليكم URBALUX، شاهدت التركيب الشمسي ثلاثي الأبعاد وأريد دراسة. مكان التركيب: ",
   sites:{
    cour:["فناء المنزل","هيكل في الفناء","الألواح مركّبة في الفناء، والمحوّل والبطاريات في الداخل، في غرفة من المنزل.","هيكل من الحديد المجلفن مثبّت على قواعد خرسانية: سكك ومشابك ودعامات."],
    terrasse:["سطح المنزل","منزل أو عمارة","الألواح فوق السطح، والكابل ينزل إلى الغرفة التقنية في الداخل بالطابق الأرضي.","هيكل من الحديد المجلفن فوق السطح مع قواعد خرسانية ليقاوم الرياح."],
    tuiles:["سقف قرميد","تركيب موازٍ للسقف","الألواح تتبع ميل السقف، والمحوّل والبطاريات تبقى في الداخل محمية.","خطاطيف مثبّتة في هيكل السقف تحمل السكك. الهواء يمرّ تحت الألواح فتبقى أبرد."],
-   agricole:["أرض فلاحية","على الأرض بين المزروعات","الألواح تغذّي المزرعة والمضخة، والمحوّل والبطاريات مغلق عليها داخل الغرفة.","هيكل أرضي من الحديد المجلفن على قواعد خرسانية، مرتفع بما يكفي للتنظيف تحته."],
+   agricole:["أرض فلاحية","ضخ شمسي دون بطاريات","الألواح تشغّل المضخة مباشرة، دون بطاريات ودون مازوت. الماء يُخزَّن في الخزان.","هيكل أرضي من الحديد المجلفن على قواعد خرسانية، مرتفع بما يكفي للتنظيف تحته."],
    ombriere:["مظلة سيارات شمسية","فوق موقف السيارات","المظلة تنتج الكهرباء وتحمي السيارات من الشمس، والمحوّل والبطاريات في الداخل.","أعمدة وعوارض من الحديد المجلفن تحمل الألواح فوق السيارات."]},
   pan:["الألواح الشمسية","8 ألواح أحادية التبلور بقدرة 550 W موجّهة نحو الجنوب."],str:"تحت الألواح",fix:"التثبيت على السقف",
   south:"نحو الجنوب",tilt:"الميل ",galva:"حديد مجلفن",cable:"كابل شمسي 6 مم²",
@@ -143,7 +148,12 @@ const TXT={
    ["المحوّل الهجين","يحوّل كهرباء الألواح إلى 220 V، يشحن البطاريات بمنظّم MPPT ويمكنه استعمال الشبكة كاحتياط.",["5 kW · 48 V","MPPT مدمج"]],
    ["البطاريات","4 بطاريات GEL بقدرة 12 V 200 Ah موصولة على التسلسل فوق رفوف داخل الغرفة.",["4 × 12 V 200 Ah","48 V","9,6 kWh"]],
    ["في الليل","البطاريات تتولّى الإنارة والأجهزة الأساسية، حتى أثناء انقطاع الكهرباء.",["استقلالية في الليل","احتياط"]]],
-  tags:{pan:["الألواح","8 × 550 W"],str:["الهيكل","حديد مجلفن"],inv:["المحوّل","5 kW"],bat:["بطاريات GEL","في الداخل"],box:["الحمايات","DC / AC"]}}
+  agri:{chips:["3,2 kWc","مضخة 1,5 kW","دون بطاريات"],pw:"8 ألواح أحادية التبلور بقدرة 400 W موجّهة نحو الجنوب.",steps:[
+   ["مغيّر السرعة الشمسي","داخل صندوق محكم وتحت مظلة. يشغّل المضخة بلطف ويضبط سرعتها حسب الشمس.",["1,5 kW · 220 V","MPPT مدمج","توقف عند جفاف البئر"]],
+   ["البئر والمضخة","جعلنا الأرض شفافة: المضخة الغاطسة تحت مستوى الماء وتدفعه إلى السطح. العمق ليس بالمقياس الحقيقي.",["مضخة غاطسة","1,5 kW · 2 حصان"]],
+   ["الخزان","الماء يعوّض البطاريات: نملأ الخزان وقت الشمس ونستعمله متى نريد.",["احتياطي ماء","خزان مرتفع"]],
+   ["الري","الخزان مرتفع، فينزل الماء وحده إلى المزروعات بالتقطير، حتى في المساء.",["ري بالتقطير","دون مازوت"]]]},
+  tags:{var:["مغيّر السرعة","1,5 kW"],pump:["المضخة الغاطسة","1,5 kW · 2 حصان"],well:["البئر",""],tank:["الخزان","احتياطي ماء"],drip:["الري","بالتقطير"],pan:["الألواح","8 × 550 W"],str:["الهيكل","حديد مجلفن"],inv:["المحوّل","5 kW"],bat:["بطاريات GEL","في الداخل"],box:["الحمايات","DC / AC"]}}
 };
 const IDS=Object.keys(TXT.fr.sites), $=id=>document.getElementById(id);
 let lang="fr"; try{ if(localStorage.getItem("ux_lang")==="ar") lang="ar"; }catch(e){}
@@ -175,6 +185,11 @@ const mGalva=M(0xAEB8C4,{metalness:.7,roughness:.4}), mAlu=M(0xD5DAE1,{metalness
 const mBat=M(0x252B34,{roughness:.55}), mCab=M(0x55616F,{metalness:.5,roughness:.45}), red=M(0xD9342B), blk=M(0x111418), grn=M(0x14A83C), blue=M(0x0B45C8,{roughness:.5}), eq=M(0xF1F4F7,{roughness:.4}), cbl=M(0x15181C,{roughness:.5});
 const glass=new THREE.MeshStandardMaterial({color:0x1F4A66,roughness:.12,metalness:.5,emissive:0x000000});
 const fWall=F(0xEFE8DA), fSlate=F(0x46546A), fRoof=F(0xDAD9D3), fWhite=F(0xF7F6F2), fWood=F(0x9A5F34), fGreen=F(0x3F8A5A,{roughness:.6}), fGrey=F(0x8A95A3);
+/* sol qui devient transparent + coupe du sous-sol (terrain agricole) */
+const gGrass=F(0x9DBB62),gKerb=F(0x3A475E),gSand=F(0xDCC79C),gSoil=F(0x8A5A38),gL1=F(0x4F8F3C,{flatShading:true}),gL2=F(0x74AE45,{flatShading:true}),gDrip=F(0x20262E),under=[];
+function U(c,op=1,o={}){const m=new THREE.MeshStandardMaterial({color:c,roughness:.9,transparent:true,opacity:0,...o});m.userData.op=op;under.push(m);return m;}
+const uA=U(0x9A6B42),uB=U(0xC49A66),uC=U(0x8C8478),uD=U(0x6F8FA6),uCase=U(0xDDE6EE,.28,{depthWrite:false}),uWat=U(0x2F9BE0,.5,{depthWrite:false}),uPump=U(0xC9D2DC,1,{metalness:.7,roughness:.3}),uPipe=U(0x1E7F92),uCbl=U(0x15181C),uBlue=U(0x0B45C8);
+const teal=M(0x1E7F92,{roughness:.5}),tankM=M(0x2BA3B8,{roughness:.55}),tankD=M(0x1F8598,{roughness:.55}),drip=M(0x20262E);
 // cellules du panneau
 function cellTex(){const c=document.createElement("canvas");c.width=256;c.height=512;const g=c.getContext("2d");
   g.fillStyle="#9FB4D6";g.fillRect(0,0,256,512);
@@ -189,6 +204,8 @@ function screenTex(){const c=document.createElement("canvas");c.width=256;c.heig
   g.fillStyle="#04121f";g.fillRect(0,0,256,160);g.fillStyle="#2DD45E";g.font="bold 34px Poppins,sans-serif";g.fillText("4.2 kW",18,52);
   g.fillStyle="#7fb6ff";g.font="20px Poppins,sans-serif";g.fillText("BAT 96%  48.6V",18,92);g.fillStyle="#FFB547";g.fillText("PV 330V  MPPT",18,128);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function screen2(){const c=document.createElement("canvas");c.width=256;c.height=160;const g=c.getContext("2d");g.fillStyle="#04121f";g.fillRect(0,0,256,160);g.fillStyle="#2DD45E";g.font="bold 40px Poppins,sans-serif";g.fillText("48.5 Hz",18,58);g.fillStyle="#FFB547";g.font="22px Poppins,sans-serif";g.fillText("PV 250V  MPPT",18,98);g.fillStyle="#7fb6ff";g.fillText("RUN",18,134);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+const mScreen2=new THREE.MeshBasicMaterial({map:screen2()});
 const mScreen=new THREE.MeshBasicMaterial({map:screenTex()});
 
 
@@ -208,7 +225,7 @@ function flat(w,d,mat,x,y,z){const g=new THREE.PlaneGeometry(w,d);const uv=g.att
 function tri(w,h,t,mat,x,y,z,p){const s=new THREE.Shape();s.moveTo(-w/2,0);s.lineTo(w/2,0);s.lineTo(0,h);const m=put(new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false}),mat,x,y,z,p);m.rotation.y=Math.PI/2;return m;}
 
 /* ---------- décor ---------- */
-function ground(mat=grass){box(20.6,.5,19.6,kerb,0,-.32,0);box(20,.14,19,mat,0,-.07,0);}
+function ground(mat=grass,edge=kerb){box(20.6,.5,19.6,edge,0,-.32,0);box(20,.14,19,mat,0,-.07,0);}
 function bush(x,z,s=1){ball(.42*s,leaf,x,.32*s,z,S,.8);ball(.34*s,leaf2,x+.42*s,.26*s,z+.1,S,.8);ball(.3*s,leaf,x-.4*s,.22*s,z-.08,S,.8);}
 function hedge(x0,x1,z){for(let x=x0;x<=x1;x+=1.05)bush(x,z,.85+.2*Math.sin(x*5));}
 function tree(x,z,s=1){cyl(.13*s,1.7*s,trunk,x,.85*s,z);ball(1*s,leaf,x,2.4*s,z);ball(.75*s,leaf2,x+.55*s,2.1*s,z+.3*s);ball(.7*s,leaf,x-.5*s,2.2*s,z-.25*s);}
@@ -313,14 +330,40 @@ const SITES={
   hedge(.5,7.5,5);palm(-9,7.8);cypress(9.2,2.5,3);tree(-6.5,-4.2,1.2);tree(9,-7.5,.9);hedge(-7,8,8.9);
   const d=.62,A=array({x:1.6,y:0,zf:zc+hw-d*Math.cos(a),deg:P,front:H+d*Math.sin(a)+.24,kind:"flush"}),e=A.c;
   wires([[1.6-WD/2+.3,e.y-.02,e.z],[-3.9,e.y-.02,e.z],[-4.32,e.y-.06,e.z],[-4.32,H+.6,1.1],[-4.3,H-.1,1.1],[-4.3,.4,1.1]],[[-6,2.95,1.7],[-4,2.95,1.7],[-2.5,2.95,1.7]]);return A;},
- agricole(){ground();room({gable:true,skin:F(0xD9B98A)});flat(3.6,2.4,paveM,-5.6,.012,6.3);
-  const crops=(x0,x1,z)=>{box(x1-x0,.14,.6,soil,(x0+x1)/2,.06,z);for(let x=x0+.25;x<x1;x+=.42){ball(.17,leaf2,x,.24,z,S,1.1);}};
-  [6.2,7.1,8,8.8].forEach(z=>crops(-2.6,9.4,z));[-7.2,-8.1,-8.9].forEach(z=>crops(-9.4,-1,z));
-  [[-9,-1.5],[-7,-3.6],[-4.4,-3.2],[9,-8],[6.4,-8.6],[9,-3]].forEach(([x,z],i)=>tree(x,z,.95+.12*(i%3)));
-  // forage et bassin
-  box(4.6,.7,3.6,conc,3.6,.35,-6);box(4.2,.05,3.2,M(0x3F9BC4,{roughness:.1,metalness:.2}),3.6,.69,-6,S,false);cyl(.22,.7,blue,.2,.35,-5.2);box(.8,.12,.8,conc,.2,.06,-5.2);tube([[.2,.6,-5.2],[.2,1.15,-5.2],[1.2,1.15,-5.4],[1.75,1.1,-5.5],[1.8,.9,-5.5]],.08,M(0x8C98A5,{metalness:.5,roughness:.4}));
-  const A=array({x:3.2,zf:4.4,deg:30,front:.65,kind:"legs"});
-  wires([[A.ax,.7,A.zb+.1],[A.ax,.06,A.zb+.2],[-3.6,.06,1.1],[-4,.3,1.1]],[[-6,2.95,1.7],[-4.2,2.95,1.7],[-3.95,2.9,1.7],[-3.95,.08,1.7],[-3.6,.06,.2],[-1,.06,-4.6],[0,.3,-5.2]]);return A;},
+ agricole(){ground(gGrass,gKerb);box(13.6,.02,8.6,gSand,1.4,.012,-.6,S,false);
+  const rows=[5.6,6.5,7.4,8.3],soilRow=(x0,x1,z,m=soil,l1=leaf,l2=leaf2)=>{box(x1-x0,.16,.55,m,(x0+x1)/2,.07,z);for(let x=x0+.25,i=0;x<x1;x+=.45,i++){ball(.19,i%2?l2:l1,x,.27,z,S,1.1);}};
+  rows.forEach(z=>soilRow(-9.2,6.8,z,gSoil,gL1,gL2));[-6.6,-7.5,-8.4].forEach(z=>soilRow(-9.2,1,z));
+  [[-9,-2],[-8.8,1],[8.9,-8],[6.2,-8.4],[3.4,-8]].forEach(([x,z],i)=>tree(x,z,.95+.12*(i%3)));bush(8.6,7.4);bush(8.8,3.4);
+  const A=array({x:-3,zf:3.2,deg:30,front:.6,kind:"legs"});A.pw="8 × 400 W";
+  // coffret du variateur, sous auvent
+  const X=1.15,Z=.6;[-.55,.55].forEach(a=>{box(.09,2.5,.09,mGalva,X+a,1.25,Z);box(.36,.2,.36,conc,X+a,.1,Z);});box(1.15,1.45,.05,slate,X,1.45,Z+.06);
+  const ro=box(1.75,.07,1.25,white,X,2.55,Z+.25);ro.rotation.x=.12;
+  const v=group(X+.14,1.5,Z+.2);box(.66,.9,.24,eq,0,0,0,v);box(.66,.09,.25,blue,0,.4,0,v);box(.34,.22,.02,blk,0,.14,.125,v,false);put(new THREE.PlaneGeometry(.3,.19),mScreen2,0,.14,.137,v,false);
+  for(let i=0;i<4;i++)box(.045,.045,.015,i===0?grn:i===3?red:slate,-.12+i*.08,-.06,.125,v,false);for(let i=0;i<9;i++)box(.03,.1,.012,dark,-.2+i*.05,-.28,.124,v,false);
+  const q=group(X-.38,1.6,Z+.16);box(.26,.4,.14,eq,0,0,0,q);box(.2,.13,.02,dark,0,.05,.075,q,false);for(let i=0;i<3;i++)box(.045,.09,.03,i<2?red:white,-.055+i*.055,.05,.09,q,false);
+  tube([[X-.25,1.6,Z+.2],[X-.15,1.6,Z+.2]],.02,cbl);
+  // forage : tête, colonne et pompe immergée
+  const bx=2.9,bz=2.6;cyl(.62,.3,conc,bx,.15,bz,S,24);cyl(.3,.16,blue,bx,.38,bz,S,20);cyl(.36,.05,mGalva,bx,.32,bz,S,20);for(let i=0;i<8;i++){const a=i*Math.PI/4;cyl(.03,.05,blk,bx+.31*Math.cos(a),.37,bz+.31*Math.sin(a),S,6);}
+  const nc=(m)=>{m.castShadow=false;return m;};
+  [[-.6,-1.9,uA],[-1.9,-3.3,uB],[-3.3,-4.6,uC],[-4.6,-6.6,uD]].forEach(([a,b,m])=>box(6.4,a-b,1,m,bx,(a+b)/2,bz-1.05,S,false));
+  nc(cyl(.42,6,uCase,bx,-3.4,bz,S,28));nc(cyl(.4,2.5,uWat,bx,-5.1,bz,S,28));nc(cyl(.2,.95,uPump,bx,-5.25,bz,S,20));nc(cyl(.21,.1,uBlue,bx,-4.75,bz,S,20));nc(cyl(.15,.5,uPump,bx,-5.95,bz,S,20));nc(cyl(.07,4.9,uPipe,bx,-2.3,bz,S,12));nc(cyl(.025,4.9,uCbl,bx+.13,-2.3,bz,S,8));
+  // citerne surélevée
+  const tx=6.3,tz=-2.6,sy=2.1;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{box(.2,sy,.2,conc,tx+a*1.35,sy/2,tz+b*1.35);box(.5,.16,.5,conc,tx+a*1.35,.08,tz+b*1.35);});
+  [[0,1.35,0],[0,-1.35,0],[1.35,0,1],[-1.35,0,1]].forEach(([a,b,r])=>{[1,-1].forEach(k=>{const e=box(3,.07,.07,mGalva,tx+a,sy/2+.05,tz+b);if(r){e.rotation.y=Math.PI/2;e.rotation.order="YXZ";}e.rotation.z=k*.6;});});
+  box(3.5,.2,3.5,conc,tx,sy+.1,tz);cyl(1.5,2.3,tankM,tx,sy+1.35,tz,S,36);for(let i=0;i<5;i++)cyl(1.54,.09,tankD,tx,sy+.45+i*.45,tz,S,36);cyl(1.5,.45,tankM,tx,sy+2.72,tz,S,36,.55);cyl(.42,.14,dark,tx,sy+3,tz,S,20);
+  [-.2,.2].forEach(a=>box(.04,4.6,.04,mGalva,tx+a,2.35,tz+1.72));for(let i=0;i<13;i++)box(.4,.03,.03,mGalva,tx,.3+i*.35,tz+1.72);
+  // tuyaux
+  curves.water=tube([[bx,.45,bz],[bx,.72,bz],[bx+.9,.72,bz],[tx+2,.72,bz-.2],[tx+2,.72,tz],[tx+2,sy+3.15,tz],[tx+.3,sy+3.15,tz],[tx+.15,sy+3.02,tz]],.075,teal);
+  cyl(.13,.1,red,bx+1.3,.95,bz);cyl(.02,.16,mGalva,bx+1.3,.84,bz);box(.5,.24,.24,blue,bx+1.3,.72,bz);
+  curves.up=new THREE.LineCurve3(new THREE.Vector3(bx,-4.7,bz),new THREE.Vector3(bx,.45,bz));
+  curves.drip=tube([[tx-1.2,sy+.35,tz+1],[tx-1.2,sy+.35,tz+1.95],[tx-1.2,.14,tz+1.95],[tx-1.2,.1,4.6],[7.05,.1,4.9],[7.05,.12,8.3]],.055,teal);
+  rows.forEach((z,i)=>{const c=tube([[7.05,.17,z],[-9.1,.17,z]],.028,gDrip);curves["row"+i]=c;});
+  // câbles
+  curves.pv=tube([[A.ax,.7,A.zb+.1],[A.ax,.06,A.zb-.05],[X-.9,.06,A.zb-.05],[X-.75,.06,Z+.2],[X-.38,.1,Z+.2],[X-.38,1.4,Z+.18]],.03,red);
+  curves.bat=tube([[X+.3,1.1,Z+.2],[X+.3,.08,Z+.25],[X+.5,.06,bz-.1],[bx-.62,.06,bz],[bx-.5,.36,bz],[bx-.16,.46,bz]],.03,cbl);
+  A.tags={var:[X+.14,1.98,Z+.3],well:[bx,.5,bz],pump:[bx,-4.7,bz+.2],tank:[tx,sy+3.1,tz],drip:[1,.4,6.5]};
+  A.steps=[{cam:V(X+1.6,2,Z+4),tgt:V(X-.1,1.35,Z),tags:["var"],k:1.35},{cam:V(bx+5,4.2,bz+12.5),tgt:V(bx-1.2,-2.5,bz),tags:["pump"],cut:1,k:1.25},{cam:V(tx+4.6,5.4,tz+14),tgt:V(tx-1.6,2.6,tz),tags:["tank"],k:1.3},{cam:V(9,7.5,17.5),tgt:V(-.6,.3,4.6),tags:["drip","tank"],k:1.35}];
+  return A;},
  ombriere(){ground();flat(12.2,12,M(0x9AA1AB),2.4,.012,3.2);room();houseL();for(let i=0;i<3;i++)box(.1,.01,4.6,white,.3+i*2.3,.02,3.4,S,false);
   car(1.45,3.4,0xF4F6F8);car(3.75,3.4,0x2C62B8);palm(-9,8);palm(8.3,-1.6,3);hedge(-7.5,-4.4,8.6);cypress(-9,4.6);cypress(-9,2.6,3);bush(8,3);bush(8,5);
   const A=array({x:2.6,zf:5.7,deg:10,front:2.55,kind:"carport"});
@@ -334,7 +377,7 @@ function bake(){S.updateMatrixWorld(true);const by=new Map();S.traverse(o=>{if(!
 
 /* ---------- lumières locales et flux d'énergie ---------- */
 const lamps=[[0,2.7,-1.8],[7.5,2.4,6.2],[-6,2.8,2.6],[-5.2,2.6,6]].map(p=>{const l=new THREE.PointLight(0xFFC98A,0,10,1.5);l.position.set(...p);scene.add(l);return l;});
-const flows=[];[["pv",0xFFB020,16,.08,.055],["bat",0x2DD45E,5,.2,.032],["house",0x4B8DFF,8,.13,.045]].forEach(([k,c,n,sp,r])=>{const m=new THREE.MeshBasicMaterial({color:c,transparent:true}),g=new THREE.SphereGeometry(r,10,8);
+const flows=[];[["pv",0xFFB020,16,.08,.055],["bat",0x2DD45E,5,.2,.032],["house",0x4B8DFF,8,.13,.045],["up",0x5CC8FF,7,.16,.1],["water",0x5CC8FF,16,.05,.105],["drip",0x5CC8FF,10,.08,.08],...[0,1,2,3].map(i=>["row"+i,0x5CC8FF,16,.03,.045])].forEach(([k,c,n,sp,r])=>{const m=new THREE.MeshBasicMaterial({color:c,transparent:true}),g=new THREE.SphereGeometry(r,10,8);
   for(let i=0;i<n;i++){const s=new THREE.Mesh(g,m);scene.add(s);flows.push({s,k,t:i/n,sp});}});
 
 /* ---------- site et étapes ---------- */
@@ -342,22 +385,23 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 let site=null,world=null,A=null,STEPS=[],cur=0,tween=null,autoRot=false,manualNight=null;
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const val={cut:0,night:0,flow:0},to={cut:0,night:0,flow:1};
-const tags={},DEST={pan:1,str:2,box:4,inv:4,bat:5};
+const tags={},DEST={pan:1,str:2,box:4,inv:4,bat:5,var:3,well:4,pump:4,tank:5,drip:6};
 for(const k in DEST){const d=document.createElement("button");d.type="button";d.className="tag";d.tabIndex=-1;d.innerHTML="<span></span><i></i>";$("tags").appendChild(d);d.onclick=()=>go(DEST[k]);tags[k]={el:d,p:V(0,0,0)};}
 function setSite(id,step=0,instant=false){
   if(world){scene.remove(world);world.children.forEach(m=>m.geometry.dispose());}
-  site=id;S=new THREE.Group();A=SITES[id]();world=bake();scene.add(world);
+  site=id;for(const k in curves)delete curves[k];S=new THREE.Group();A=SITES[id]();world=bake();scene.add(world);
   const c=A.c,b=A.b,hi=id==="terrasse"?2.6:id==="tuiles"?1.4:.6;
   const st=A.kind==="flush"?{cam:V(c.x-5.6,c.y+.2,c.z+4.6),tgt:V(c.x-1.7,c.y-.35,c.z+.6)}:A.kind==="carport"?{cam:V(b.x+5.4,1.25,b.z+7.2),tgt:V(b.x-.2,1.9,b.z)}:{cam:V(b.x+3.1,b.y+.75,b.z-4.6),tgt:V(b.x-.5,b.y+1.05,b.z+1.2)};
   STEPS=[{cam:V(20,15+hi*2,27),tgt:V(0,hi,0),tags:["pan","bat"],rot:1},{cam:V(c.x+4.6,c.y+4.4,c.z+8.4),tgt:c.clone(),tags:["pan"]},{...st,tags:["str"]},
    {cam:V(-1.6,6.6,9.4),tgt:innerWidth<700?V(-6,1.75,2.2):V(-7.5,1.15,3),tags:["inv","bat"],cut:1},{cam:V(-5.2,1.85,2.1),tgt:V(-7.66,1.5,1.7),tags:["inv","box"],cut:1},{cam:V(-5.3,1.75,2.9),tgt:V(-7.4,.62,3.5),tags:["bat"],cut:1},
    {cam:V(17,12+hi*2,27),tgt:V(0,hi,0),tags:[],night:1,rot:1}];
+  if(A.steps){STEPS=[...STEPS.slice(0,3),...A.steps];STEPS[0].tags=innerWidth<700?["pan","well","tank"]:["pan","var","well","tank"];for(const k in A.tags)tags[k].p.set(...A.tags[k]);}
   tags.pan.p.set(c.x,c.y+A.rise/2+.15,A.zb+.1);tags.str.p.set(st.tgt.x,st.tgt.y,st.tgt.z);tags.inv.p.set(-7.6,1.93,1.75);tags.bat.p.set(-7.4,1.24,3.55);tags.box.p.set(-7.7,1.87,.85);
   go(step,instant);
 }
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function go(i,instant){
-  cur=Math.max(0,Math.min(STEPS.length-1,i));const s=STEPS[cur],n=innerWidth<700,k=n?[1.55,1.5,1.12,1.25,1.4,1.3,1.55][cur]:1;instant=instant||calm;
+  cur=Math.max(0,Math.min(STEPS.length-1,i));const s=STEPS[cur],n=innerWidth<700,k=n?(s.k||[1.55,1.5,1.12,1.25,1.4,1.3,1.55][cur]):1;instant=instant||calm;
   tween={a:camera.position.clone(),b:s.tgt.clone().add(s.cam.clone().sub(s.tgt).multiplyScalar(k)),c:controls.target.clone(),d:s.tgt.clone(),t:0,dur:instant?.001:2};
   autoRot=!!s.rot&&!calm;manualNight=null;to.cut=s.cut||0;to.night=s.night||0;
   if(instant)Object.assign(val,to);
@@ -365,9 +409,10 @@ function go(i,instant){
   ui();
 }
 function info(){const T=TXT[lang],s=T.sites[site];
-  if(cur===0)return[s[0],s[2],["4,4 kWc",lang==="ar"?"محوّل 5 kW":"Onduleur 5 kW",lang==="ar"?"تخزين 9,6 kWh":"Stockage 9,6 kWh"]];
-  if(cur===1)return[...T.pan,["8 × 550 W",T.south,T.tilt+A.deg+"°"]];
-  if(cur===2)return[A.kind==="flush"?T.fix:T.str,s[3],[T.galva,T.cable]];return T.steps[cur-3];}
+  const g=A.steps&&T.agri;
+  if(cur===0)return[s[0],s[2],g?g.chips:["4,4 kWc",lang==="ar"?"محوّل 5 kW":"Onduleur 5 kW",lang==="ar"?"تخزين 9,6 kWh":"Stockage 9,6 kWh"]];
+  if(cur===1)return[T.pan[0],g?g.pw:T.pan[1],[A.pw||"8 × 550 W",T.south,T.tilt+A.deg+"°"]];
+  if(cur===2)return[A.kind==="flush"?T.fix:T.str,s[3],[T.galva,T.cable]];return(g||T).steps[cur-3];}
 const iso=t=>lang==="ar"?t.replace(/\d[\d,]*(?: × \d+)? (?:kWc|kWh|kW|V|W|Ah)(?: \d+ Ah)?/g,m=>"\u2066"+m+"\u2069"):t; // unités lisibles en arabe
 function ui(){const T=TXT[lang],s=info();
   $("cap").innerHTML=`<h1>${s[0]}</h1><p>${iso(s[1])}</p><div class="specs">${s[2].map(x=>`<b><bdi>${iso(x)}</bdi></b>`).join("")}</div>`;
@@ -376,7 +421,7 @@ function ui(){const T=TXT[lang],s=info();
   const nt=manualNight??!!to.night;document.body.classList.toggle("night",nt);$("moon").classList.toggle("on",nt);
   $("pname").textContent=T.sites[site][0];$("cta").href=`https://wa.me/${WA}?text=${encodeURIComponent(T.wa+T.sites[site][0])}`;
   $("opts").innerHTML=IDS.map(k=>`<button type="button" data-s="${k}" class="${k===site?"on":""}"><img src="img/3d/${k}.webp" alt="" width="360" height="240"><b>${T.sites[k][0]}</b><small>${T.sites[k][1]}</small></button>`).join("");
-  for(const k in tags){tags[k].el.classList.toggle("on",STEPS[cur].tags.includes(k));const v=T.tags[k];tags[k].el.firstChild.innerHTML=`${v[0]}<small><bdi>${v[1]}</bdi></small>`;}}
+  for(const k in tags){tags[k].el.classList.toggle("on",STEPS[cur].tags.includes(k));const v=T.tags[k];tags[k].el.firstChild.innerHTML=v[0]+(v[1]?`<small><bdi>${iso(k==="pan"&&A.pw||v[1])}</bdi></small>`:"");}}
 function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=TXT[l][e.dataset.t]);$("lang").textContent=l==="ar"?"Français":"عربي";if(site)ui();}
 $("lang").onclick=()=>{setLang(lang==="ar"?"fr":"ar");try{localStorage.setItem("ux_lang",lang);}catch(e){}};
 $("next").onclick=()=>go(cur===STEPS.length-1?0:cur+1);$("prev").onclick=()=>go(cur-1);
@@ -399,10 +444,10 @@ function frame(){
   if(tween){tween.t=Math.min(1,tween.t+dt/tween.dur);const e=ease(tween.t);camera.position.lerpVectors(tween.a,tween.b,e);controls.target.lerpVectors(tween.c,tween.d,e);if(tween.t>=1)tween=null;}
   else if(autoRot){const o=camera.position.clone().sub(controls.target).applyAxisAngle(UP,Math.sin(clock.elapsedTime*.15)*dt*.09);camera.position.copy(controls.target).add(o);}
   for(const k in val)val[k]+=(to[k]-val[k])*Math.min(1,dt*3);
-  const n=val.night;fadeMats.forEach(m=>{m.opacity=1-val.cut*.93;m.depthWrite=val.cut<.5;});
+  const n=val.night;fadeMats.forEach(m=>{m.opacity=1-val.cut*.93;m.depthWrite=val.cut<.5;});under.forEach(m=>{m.opacity=m.userData.op*val.cut;m.visible=val.cut>.02;});
   hemi.intensity=L(.75,.1,n);sun.intensity=L(2.7,.05,n);scene.environmentIntensity=L(.6,.1,n);renderer.toneMappingExposure=L(1,.95,n);
   lamps.forEach((l,i)=>l.intensity=n*(i===2?6:12));glass.emissive.setRGB(1,.7,.36).multiplyScalar(n*1.2);
-  flows.forEach(f=>{const on=f.k!=="pv"||n<.5;f.s.visible=on&&!!curves[f.k];if(!on)return;let d=dt*f.sp;if(f.k==="bat"&&n>.5)d=-d;f.t=(f.t+d+1)%1;curves[f.k].getPointAt(f.t,f.s.position);});
+  flows.forEach(f=>{const ag=site==="agricole",on=!!curves[f.k]&&(n<.5||(ag?f.k==="drip"||f.k[0]==="r":f.k!=="pv"))&&(f.k!=="up"||val.cut>.4)&&(f.k[0]!=="r"||val.cut<.4);f.s.visible=on;if(!on)return;let d=dt*f.sp;if(f.k==="bat"&&n>.5)d=-d;f.t=(f.t+d+1)%1;curves[f.k].getPointAt(f.t,f.s.position);});
   controls.update();renderer.render(scene,camera);
   const top=innerWidth<700?162:178;
   for(const k in tags){const t=tags[k];if(!t.el.classList.contains("on"))continue;tmp.copy(t.p).project(camera);const x=(tmp.x+1)/2*innerWidth,y=(1-tmp.y)/2*innerHeight;
