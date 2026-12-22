@@ -3346,7 +3346,9 @@ function wFull(R){
   const np=R.np, nstr=np/s;
   const ipv=nstr*PNL.isc, vpv=s*PNL.voc;
   const brkPV=STD(ipv*1.25,[10,16,20,25,32,40,50,63,80,100,125]), vPV=STD(vpv*1.15,[250,500,1000]);
-  const brkB=STD(invW/(V*0.9)*1.25,[32,40,63,80,100,125,160,200,250,300,400]);
+  // batteries : le plus grand des deux courants, décharge (onduleur) ou charge (régulateurs)
+  const ichg=integ?0:Math.min(R.np*PNL.w/V,R.nr*R.reg);
+  const brkB=STD(Math.max(invW/(V*0.9),ichg)*1.25,[32,40,63,80,100,125,160,200,250,300,400]);
   const brkO=STD(invW/230*1.25,[6,10,16,20,25,32,40,50,63,80]), brkI=STD(invW/230*1.6,[10,16,20,25,32,40,50,63,80,100]);
   let b="";
   const label=(x,y,l1,l2,c=WC.p)=>`<g><rect x="${x}" y="${y}" width="190" height="46" rx="10" fill="#fff" stroke="${c}" stroke-width="1.6"/>${txt(x+95,y+19,l1,{fs:12,fw:600,c:WC.mute,dir:lang==="ar"?"rtl":""})}${txt(x+95,y+37,l2,{fs:14,fw:800})}</g>`;
@@ -3405,7 +3407,7 @@ function wFull(R){
   } else {
     const rx=PB-35, ry=by+40;
     b+=wire([[PB,by],[PB,ry]],WC.p)+wire([[NB,by],[NB,ry]],WC.n);
-    b+=`<g><rect x="${rx}" y="${ry}" width="110" height="96" rx="12" fill="url(#invg)" stroke="#94A3B8" stroke-width="2"/>${txt(rx+55,ry+26,wt("reg"),{fs:12,fw:800})}${txt(rx+55,ry+46,`${R.nr>1?R.nr+" × ":""}${R.regt} ${R.reg} A`,{fs:12,fw:600,c:WC.mute})}
+    b+=`<g><rect x="${rx}" y="${ry}" width="110" height="96" rx="12" fill="url(#invg)" stroke="#94A3B8" stroke-width="2"/>${txt(rx+55,ry+26,wt("reg").replace(/\s*MPPT\s*/," ").trim(),{fs:12,fw:800})}${txt(rx+55,ry+46,`${R.nr>1?R.nr+" × ":""}${R.regt} ${R.reg} A`,{fs:12,fw:600,c:WC.mute})}
       <rect x="${rx+18}" y="${ry+58}" width="74" height="22" rx="4" fill="#0B1F44"/><rect x="${rx+23}" y="${ry+62}" width="64" height="14" rx="3" fill="#38BDF8" opacity=".85"/></g>`;
     const ox=rx+30, oy=ry+96;
     b+=wire([[ox,oy],[ox,bbY-26],[BX,bbY-26]],WC.p,1)+dot(BX,bbY-26,WC.p);
