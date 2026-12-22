@@ -243,7 +243,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 /* page gamme */
 #gamme-view{display:none;background:var(--bg);padding:0 0 70px}
 body.in-gamme #gamme-view{display:block}
-body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #guide-cta,body.in-gamme #faq,body.in-gamme #pourquoi{display:none}
+body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #guide-cta,body.in-gamme #faq,body.in-gamme #pourquoi,body.in-gamme #specialites,body.in-gamme #videos{display:none}
 .g-head{background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,#123B91);color:#fff;padding:34px 0 40px}
 .crumbs{font-size:.84rem;color:#AFC0DA;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
 .crumbs a:hover{color:#fff}.crumbs b{color:#fff;font-weight:600}
@@ -835,6 +835,99 @@ body.page-guide #learn-head{display:none}
 .cm-hint{grid-column:1/-1;margin:-.3rem 0 0;color:var(--muted);font-size:.78rem;line-height:1.5}
 .cm-sub{grid-column:1/-1;margin:.4rem 0 -.2rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 #calc6 .c-res .btn{width:100%;justify-content:center;margin-top:.6rem}
+
+/* ===== splash (logo à la première visite) ===== */
+#splash{position:fixed;inset:0;z-index:300;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .5s,visibility .5s;animation:spAuto 0s 3.2s forwards}
+#splash img{width:min(300px,62vw);height:auto;animation:spIn .8s cubic-bezier(.2,.8,.2,1) both}
+#splash i{display:block;width:min(180px,40vw);height:4px;border-radius:4px;background:#E6ECF5;overflow:hidden}
+#splash i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green-l));animation:spBar 1.2s .2s ease-in-out forwards}
+#splash.out{opacity:0;visibility:hidden}
+@keyframes spIn{from{opacity:0;transform:scale(.86) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spBar{to{width:100%}}
+@keyframes spAuto{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+/* ===== nos spécialités ===== */
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.4rem;text-align:start}
+.sp-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:.25s;color:inherit}
+.sp-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(7,26,63,.16)}
+.sp-ph{position:relative;aspect-ratio:16/10;background:#E6ECF5}
+.sp-im{position:absolute;inset:0;overflow:hidden}
+.sp-ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sp-card:hover .sp-ph img{transform:scale(1.05)}
+.sp-ph i{position:absolute;inset-inline-start:14px;bottom:-1px;transform:translateY(50%);width:46px;height:46px;border-radius:14px;background:var(--blue);display:grid;place-items:center;box-shadow:0 8px 18px rgba(11,69,200,.35)}
+.sp-ph i svg{width:22px;height:22px;color:#fff}
+.sp-tx{padding:1.9rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.sp-tx h3{font-size:1.12rem;color:var(--navy);margin:0}
+.sp-tx p{color:var(--muted);font-size:.9rem;margin:0;flex:1}
+.sp-more{display:inline-flex;align-items:center;gap:.35em;color:var(--blue);font-weight:600;font-size:.88rem}
+.sp-more svg{width:15px;height:15px}
+[dir=rtl] .sp-more svg{transform:scaleX(-1)}
+.sp-grid > .sp-card:nth-child(4){grid-column:span 1}
+@media (min-width:981px){.sp-grid:not(.sp-mini) > .sp-card:nth-child(4){grid-column:1/2;margin-inline-start:50%;margin-inline-end:-50%}.sp-grid:not(.sp-mini) > .sp-card:nth-child(5){margin-inline-start:50%;margin-inline-end:-50%}}
+.sp-mini{grid-template-columns:repeat(4,1fr);gap:1rem}
+.sp-mini .sp-tx{padding:1.6rem 1rem 1rem}.sp-mini .sp-tx h3{font-size:.98rem}
+@media (max-width:980px){.sp-grid{grid-template-columns:1fr 1fr}.sp-mini{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.sp-grid:not(.sp-mini){grid-template-columns:1fr}}
+/* page spécialité */
+#spec-view{display:none;padding:0}
+body.in-spec #spec-view{display:block}
+body.in-spec>section:not(#spec-view):not(#contact),body.in-spec .brands{display:none}
+.sp-hero{position:relative;color:#fff;padding:40px 0 64px;background:linear-gradient(100deg,rgba(7,26,63,.94),rgba(12,37,84,.82) 55%,rgba(11,69,200,.45)),var(--bg) center/cover;overflow:hidden}
+.sp-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:#fff;clip-path:ellipse(70% 100% at 50% 100%)}
+.sp-hero h1{font-size:clamp(1.9rem,4.6vw,3rem);line-height:1.12;margin:.5rem 0 .6rem;font-weight:800;max-width:720px}
+.sp-hero p{color:#D5DFEF;max-width:640px;font-size:1.02rem}
+.sp-tag{display:inline-flex;align-items:center;gap:.5em;margin-top:1.2rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.4em .9em;font-size:.82rem;font-weight:600}
+.sp-tag svg{width:16px;height:16px;color:var(--green-l)}
+.sp-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.sp-ghost{border-color:rgba(255,255,255,.45);color:#fff}.sp-ghost:hover{background:rgba(255,255,255,.1)}
+.sp-cta .btn svg,.sp-end .btn svg,.sp-links .btn svg{width:18px;height:18px}
+.sp-body{padding-top:28px;padding-bottom:28px}
+.sp-body h2,.sp-proc h2,.sp-sec h2{font-size:clamp(1.4rem,2.8vw,2rem);color:var(--navy);margin:0 0 .6rem;font-weight:800}
+.sp-pres{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:start}
+.sp-pres p{color:var(--ink);line-height:1.75}
+.sp-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.sp-box{background:#F6F8FC;border:1px solid var(--line);border-radius:18px;padding:1.4rem}
+.sp-box h3{font-size:1.05rem;color:var(--navy);margin:0 0 .8rem}
+.sp-box ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.sp-box li{position:relative;padding-inline-start:1.7em;font-size:.93rem;color:var(--ink)}
+.sp-ok li::before{content:"✓";position:absolute;inset-inline-start:0;top:0;width:1.25em;height:1.25em;border-radius:50%;background:rgba(20,168,60,.14);color:var(--green);font-weight:800;font-size:.8rem;display:grid;place-items:center}
+.sp-dot li::before{content:"";position:absolute;inset-inline-start:.35em;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.sp-two{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:1.3rem}
+.sp-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.sp-chips span{background:#fff;border:1px solid #CFE0FA;color:var(--blue);border-radius:999px;padding:.4em .85em;font-size:.84rem;font-weight:600}
+.sp-sec{margin-top:3rem}
+.sp-gal{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:.8rem;margin-top:1.4rem}
+.sp-gal button{border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:16/10;background:#E6ECF5}
+.sp-gal img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.sp-gal button:hover img{transform:scale(1.06)}
+.sp-cred{font-size:.72rem;color:#8A97A8;margin-top:.8rem}
+.sp-why{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.4rem;text-align:start}
+.sp-why>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.3rem;box-shadow:var(--shadow)}
+.sp-why i{width:42px;height:42px;border-radius:12px;background:rgba(20,168,60,.12);display:grid;place-items:center;margin-bottom:.7rem}
+.sp-why i svg{width:21px;height:21px;color:var(--green)}
+.sp-why h3{font-size:1rem;color:var(--navy);margin:0 0 .35rem}.sp-why p{font-size:.87rem;color:var(--muted);margin:0}
+.sp-proc{background:linear-gradient(140deg,var(--blue-d),var(--blue));color:#fff;padding:56px 0;margin-top:3rem}
+.sp-proc h2{color:#fff}.sp-proc .lead{color:#D6E2FA}
+.sp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.8rem;text-align:start;counter-reset:st}
+.sp-steps>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:1.3rem}
+.sp-steps b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid #FFB547;color:#FFB547;font-size:1rem;margin-bottom:.7rem}
+.sp-steps h3{font-size:1.02rem;margin:0 0 .35rem}.sp-steps p{font-size:.87rem;color:#D6E2FA;margin:0}
+.sp-faq{max-width:820px;margin:1.2rem auto 0;display:grid;gap:.7rem}
+.sp-faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem}
+.sp-faq summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.sp-faq p{margin:.7rem 0 0;color:var(--muted);font-size:.93rem}
+.sp-end{margin-top:3rem;text-align:center;background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;border-radius:24px;padding:2.4rem 1.4rem}
+.sp-end h2{color:#fff}.sp-end p{color:#C9D5EA;max-width:560px;margin:0 auto 1.3rem}
+@media (max-width:860px){.sp-pres,.sp-two{grid-template-columns:1fr}.sp-why{grid-template-columns:1fr 1fr}.sp-steps{grid-template-columns:1fr}.sp-gal{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sp-why{grid-template-columns:1fr}}
+/* visionneuse */
+.splb{position:fixed;inset:0;z-index:120;background:rgba(4,12,30,.92);display:none;align-items:center;justify-content:center;padding:20px}
+.splb.open{display:flex}
+.splb img{max-width:min(1100px,100%);max-height:84vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.splb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.6rem;cursor:pointer;display:grid;place-items:center;font-family:inherit}
+.splb button:hover{background:rgba(255,255,255,.25)}
+.splb .lb-x{top:16px;inset-inline-end:16px}.splb .lb-p{left:16px;top:50%;transform:translateY(-50%)}.splb .lb-nx{right:16px;top:50%;transform:translateY(-50%)}
+.splb .lb-n{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#C9D5EA;font-size:.85rem}
 .cp{display:none}
 .c-print{width:100%;justify-content:center;margin-top:.6rem;background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;font-family:inherit}
 .c-print:hover{border-color:#fff;background:rgba(255,255,255,.08)}
@@ -968,6 +1061,9 @@ body.page-guide #learn-head{display:none}
 </head>
 <!-- FICHIER GÉNÉRÉ par tools/build-guide.js à partir de index.html : ne pas modifier à la main -->
 <body class="page-guide">
+<div id="splash" aria-hidden="true"><img src="img/logo.png" alt="" width="300" height="104"><i></i></div>
+<script>(function(){var s=document.getElementById("splash");try{if(sessionStorage.getItem("ux_sp")||/^#(produit|gamme|recherche|specialite)\//.test(location.hash)){s.remove();return}sessionStorage.setItem("ux_sp","1")}catch(e){}
+var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(function(){s.remove()},600)},1500)};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();s.onclick=function(){s.classList.add("out")}})();</script>
 
 <!-- SVG icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1040,20 +1136,20 @@ body.page-guide #learn-head{display:none}
 
 <header>
   <div class="wrap">
-    <a href="index.html#accueil" class="logo" aria-label="URBALUX"><img src="img/logo.png" alt="URBALUX – Éclairage public"></a>
+    <a href="#accueil" class="logo" aria-label="URBALUX"><img src="img/logo.png" alt="URBALUX – Éclairage public"></a>
     <nav id="nav">
       <ul>
-        <li><a href="index.html#accueil" data-i="nav_home">Accueil</a></li>
-        <li><a href="index.html#produits" data-i="nav_products">Produits</a></li>
-        <li><a href="index.html#services" data-i="nav_services">Services</a></li>
-        <li><a href="index.html#etude" data-i="nav_study">Étude solaire</a></li>
-        <li><a href="guide.html" class="active" aria-current="page" data-i="nav_guide">Guide</a></li>
-        <li><a href="index.html#pourquoi" data-i="nav_about">À propos</a></li>
-        <li><a href="index.html#contact" data-i="nav_contact">Contact</a></li>
+        <li><a href="#accueil" data-i="nav_home">Accueil</a></li>
+        <li><a href="#produits" data-i="nav_products">Produits</a></li>
+        <li><a href="#services" data-i="nav_services">Services</a></li>
+        <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
+        <li><a href="guide.html" data-i="nav_guide">Guide</a></li>
+        <li><a href="#pourquoi" data-i="nav_about">À propos</a></li>
+        <li><a href="#contact" data-i="nav_contact">Contact</a></li>
       </ul>
     </nav>
     <div class="h-cta">
-      <a href="index.html#contact" class="btn btn-blue" data-i="cta_quote">Demander un devis</a>
+      <a href="#contact" class="btn btn-blue" data-i="cta_quote">Demander un devis</a>
       <button class="burger" id="burger" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -1063,11 +1159,11 @@ body.page-guide #learn-head{display:none}
 <section id="gamme-view">
   <div class="g-head">
     <div class="wrap">
-      <div class="crumbs"><a href="index.html#accueil" data-i="nav_home">Accueil</a><span>›</span><a href="index.html#produits" data-i="nav_products">Produits</a><span>›</span><b id="g-crumb"></b></div>
+      <div class="crumbs"><a href="#accueil" data-i="nav_home">Accueil</a><span>›</span><a href="#produits" data-i="nav_products">Produits</a><span>›</span><b id="g-crumb"></b></div>
       <h1 id="g-title"></h1>
       <p id="g-sub"></p>
       <div class="g-tools">
-        <a class="back" href="index.html#produits"><svg><use href="#i-arrow"/></svg><span data-i="all_ranges">Toutes les gammes</span></a>
+        <a class="back" href="#produits"><svg><use href="#i-arrow"/></svg><span data-i="all_ranges">Toutes les gammes</span></a>
         <div class="search"><svg><use href="#i-search"/></svg><input id="gq" type="search" data-ph="search_in" placeholder="Rechercher dans cette gamme…"></div>
       </div>
     </div>
@@ -1087,6 +1183,9 @@ body.page-guide #learn-head{display:none}
 </section>
 
 <!-- HERO -->
+<!-- PAGE SPÉCIALITÉ (#specialite/<slug>) -->
+<section id="spec-view"></section>
+
 <section class="hero" id="accueil">
   <div class="hero-road" aria-hidden="true"></div>
   <div class="hero-sun" aria-hidden="true"></div>
@@ -1099,9 +1198,9 @@ body.page-guide #learn-head{display:none}
       <p class="sub" data-i="hero_sub">URBALUX, spécialiste de l'énergie solaire et de l'éclairage public : panneaux, batteries, onduleurs, pompage, luminaires LED et solaires, projecteurs, de l'étude à l'installation, partout en Algérie.</p>
       <p class="sub sub-m" data-i="hero_sub_m">Énergie solaire et éclairage public, de l'étude à l'installation, partout en Algérie.</p>
       <div class="ctas">
-        <a href="index.html#contact" class="btn btn-green"><span data-i="cta_quote">Demander un devis</span><svg class="flip"><use href="#i-arrow"/></svg></a>
-        <a href="index.html#etude" class="btn btn-ghost btn-calc"><svg><use href="#i-solar"/></svg><span data-i="cta_calc">Étude gratuite en 2 min</span></a>
-        <a href="index.html#produits" class="btn btn-ghost" data-i="cta_catalog">Voir le catalogue</a>
+        <a href="#contact" class="btn btn-green"><span data-i="cta_quote">Demander un devis</span><svg class="flip"><use href="#i-arrow"/></svg></a>
+        <a href="#etude" class="btn btn-ghost btn-calc"><svg><use href="#i-solar"/></svg><span data-i="cta_calc">Étude gratuite en 2 min</span></a>
+        <a href="#produits" class="btn btn-ghost" data-i="cta_catalog">Voir le catalogue</a>
         <button type="button" class="btn btn-vid" data-vid="0"><span class="pl"><svg><use href="#i-play"/></svg></span><span data-i="cta_vid">Découvrir URBALUX en 30 secondes</span></button>
       </div>
       <div class="badges">
@@ -1167,6 +1266,15 @@ body.page-guide #learn-head{display:none}
 </section>
 
 <!-- SERVICES -->
+<section id="specialites">
+  <div class="wrap center">
+    <span class="eyebrow" data-i="sp_eyebrow">Voir toutes nos spécialités</span>
+    <h2 class="title" data-i="sp_title">Nos spécialités</h2>
+    <p class="lead" data-i="sp_lead">Cinq métiers, de la toiture d'une maison à la centrale photovoltaïque, avec nos propres équipes d'étude, d'installation et de maintenance.</p>
+    <div class="sp-grid" id="sp-grid"></div>
+  </div>
+</section>
+
 <section id="services">
   <div class="wrap center">
     <span class="eyebrow" data-i="svc_eyebrow">Nos services</span>
@@ -1313,7 +1421,7 @@ body.page-guide #learn-head{display:none}
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a href="index.html#accueil" class="logo"><img src="img/logo-white.png" alt="URBALUX"></a>
+        <a href="#accueil" class="logo"><img src="img/logo-white.png" alt="URBALUX"></a>
         <p data-i="f_about">URBALUX, votre partenaire en éclairage public et énergie solaire en Algérie.</p>
         <div class="social">
           <a href="#" aria-label="Facebook" id="fbLink"><svg><use href="#i-fb"/></svg></a>
@@ -1325,15 +1433,16 @@ body.page-guide #learn-head{display:none}
       <div>
         <h4 data-i="ft_links">Liens</h4>
         <ul>
-          <li><a href="index.html#produits" data-i="nav_products">Produits</a></li>
-          <li><a href="index.html#services" data-i="nav_services">Services</a></li>
-          <li><a href="index.html#etude" data-i="nav_study">Étude solaire</a></li>
+          <li><a href="#produits" data-i="nav_products">Produits</a></li>
+          <li><a href="#specialites" data-i="sp_title">Nos spécialités</a></li>
+          <li><a href="#services" data-i="nav_services">Services</a></li>
+          <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
           <li><a href="guide.html" data-i="nav_learn">Guide du calcul</a></li>
           <li><a href="catalogue.pdf" download="Catalogue-URBALUX.pdf" data-i="dl_cat_s">Catalogue PDF</a></li>
           <li><a href="offre-de-services-urbalux.pdf" target="_blank" rel="noopener" data-i="of_s">Offre de services (PDF)</a></li>
-          <li><a href="index.html#videos" data-i="vd_eyebrow">Vidéos</a></li>
-          <li><a href="index.html#faq" data-i="nav_faq">Questions fréquentes</a></li>
-          <li><a href="index.html#contact" data-i="nav_contact">Contact</a></li>
+          <li><a href="#videos" data-i="vd_eyebrow">Vidéos</a></li>
+          <li><a href="#faq" data-i="nav_faq">Questions fréquentes</a></li>
+          <li><a href="#contact" data-i="nav_contact">Contact</a></li>
         </ul>
       </div>
       <div>
@@ -1356,6 +1465,7 @@ body.page-guide #learn-head{display:none}
 
 <a class="wa waLink" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <div id="calc-print" class="cp"></div>
+<div class="splb" id="splb" aria-hidden="true" role="dialog" aria-modal="true"><button type="button" class="lb-x" aria-label="Fermer">×</button><button type="button" class="lb-p" aria-label="Précédente">‹</button><img alt=""><button type="button" class="lb-nx" aria-label="Suivante">›</button><span class="lb-n"></span></div>
 <button class="top" id="top" aria-label="Haut de page"><svg><use href="#i-up"/></svg></button>
 <button class="cfab" id="cfab" type="button"><svg><use href="#i-cart"/></svg><span data-i="cr_fab">Ma demande de devis</span><b id="cfab-n">0</b></button>
 <div class="cdr" id="cdr" aria-hidden="true"><div class="cdr-p" role="dialog" aria-modal="true" aria-labelledby="cdr-t">
@@ -1464,7 +1574,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderCommune(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); renderVideos(); renderCart(); route(false); observe();
+  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderCommune(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); renderVideos(); renderCart(); renderSpecCards(); if(document.body.classList.contains("in-spec")) lastRoute=""; route(false); observe();
 }
 
 const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×–\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
@@ -1621,7 +1731,7 @@ const X={fr:{cr_add:"Ajouter au devis",cr_in:"Dans le devis ✓",cr_added:"Ajout
  sh_btn:"مشاركة",sh_txt:"شوف هذا المنتج عند URBALUX: ",sh_ok:"تم نسخ الرابط",
  vids:[["سلسلة الطاقة الشمسية مع URBALUX","ألواح، ضخ المياه، خزائن التحكم، المموّجات، التخزين والإنارة الشمسية."]]}};
 const xt=k=>X[lang][k]??X.fr[k];
-Object.assign(T.ar,{cta_vid:"اكتشف URBALUX في 30 ثانية",of_tag:"PDF · 6 صفحات · 2 ميغا",of_t:"عرض خدماتنا",of_p:"الإنارة العمومية، الإنارة الصناعية، الطاقة الكهروضوئية، الضخ الشمسي والسقي: طريقة عملنا من الدراسة إلى خدمة ما بعد البيع. حمّلوه أو أرسلوه إلى بلديتكم أو مؤسستكم أو مكتب الدراسات. (الوثيقة بالفرنسية)",of_dl:"تحميل العرض (PDF)",of_view:"تصفّح العرض",of_s:"عرض الخدمات (PDF)",cr_fab:"طلب عرض السعر",cr_title:"طلب عرض السعر",vd_eyebrow:"فيديوهات",vd_title:"URBALUX بالفيديو",vd_lead:"اكتشفوا حلولنا بالصور: الطاقة الشمسية، ضخ المياه، التخزين والإنارة العمومية."});
+Object.assign(T.ar,{sp_eyebrow:"اكتشف كل تخصّصاتنا",sp_title:"تخصّصاتنا",sp_lead:"خمسة مجالات، من سطح المنزل إلى المحطة الكهروضوئية، بفرقنا الخاصة للدراسة والتركيب والصيانة.",cta_vid:"اكتشف URBALUX في 30 ثانية",of_tag:"PDF · 6 صفحات · 2 ميغا",of_t:"عرض خدماتنا",of_p:"الإنارة العمومية، الإنارة الصناعية، الطاقة الكهروضوئية، الضخ الشمسي والسقي: طريقة عملنا من الدراسة إلى خدمة ما بعد البيع. حمّلوه أو أرسلوه إلى بلديتكم أو مؤسستكم أو مكتب الدراسات. (الوثيقة بالفرنسية)",of_dl:"تحميل العرض (PDF)",of_view:"تصفّح العرض",of_s:"عرض الخدمات (PDF)",cr_fab:"طلب عرض السعر",cr_title:"طلب عرض السعر",vd_eyebrow:"فيديوهات",vd_title:"URBALUX بالفيديو",vd_lead:"اكتشفوا حلولنا بالصور: الطاقة الشمسية، ضخ المياه، التخزين والإنارة العمومية."});
 
 /* vidéos : pour en ajouter une, mettre le fichier dans video/ et ajouter une ligne ici (+ son titre dans X.fr.vids / X.ar.vids) */
 const VIDEOS=[{src:"video/urbalux-solutions.mp4",poster:"video/urbalux-solutions.jpg"}];
@@ -1711,6 +1821,187 @@ document.addEventListener("click",e=>{
   const a=e.target.closest("[data-add]"); if(a){e.preventDefault();cartAdd(+a.dataset.add);return}
   const sh=e.target.closest("[data-share]"); if(sh){e.preventDefault();shareProduct(+sh.dataset.share)}
 });
+
+/* ===== NOS SPÉCIALITÉS =====
+   Une page par spécialité (#specialite/<slug>). Photos dans img/specialites/<slug>-N.webp
+   (photos d'illustration : remplacez-les par vos photos de chantier en gardant les mêmes noms). */
+const SPECS_PAGES = [
+ {s:"installation-photovoltaique", ic:"i-solar", g:"panneaux", img:["pv-1", "pv-2", "pv-3", "pv-4", "pv-5"],
+  fr:{t:"Installation photovoltaïque", tag:"Énergie solaire résidentielle, agricole et industrielle",
+   card:"Conception et installation de systèmes solaires sur mesure pour maisons, fermes, commerces et industries.",
+   intro:"Une installation photovoltaïque transforme l'énergie du soleil en électricité pour votre maison, votre ferme ou votre entreprise. URBALUX vous accompagne de A à Z : étude de votre consommation, choix des panneaux, onduleurs et batteries, pose et mise en service par notre équipe, puis suivi après l'installation.",
+   adv:["Forte baisse de la facture Sonelgaz","Électricité même pendant les coupures (avec batteries)","Panneaux garantis 25 ans en production","Retour sur investissement rapide","Câblage et protections aux normes","Suivi et service après-vente"],
+   cas:["Maisons et villas","Fermes et exploitations agricoles","Commerces et bureaux","Usines et ateliers","Écoles, mosquées et centres de santé","Sites isolés sans réseau"],
+   sol:["Système autonome (Off-Grid)","Système raccordé (On-Grid)","Système hybride","Batteries de stockage","Onduleurs avec MPPT","Protections DC / AC"],
+   faq:[["Combien de panneaux faut-il pour ma maison ?","Cela dépend de votre consommation. Faites notre étude gratuite en 2 minutes, ou envoyez-nous une photo de votre facture Sonelgaz sur WhatsApp."],
+        ["Combien de temps dure l'installation ?","En général 1 à 3 jours pour une maison, plus pour une ferme ou une usine selon la puissance."],
+        ["Quelle est la durée de vie d'une installation ?","Les panneaux produisent 25 ans et plus, un onduleur dure environ 10 ans, et les batteries de 3 à 10 ans selon la technologie et l'usage."]]},
+  ar:{t:"تركيب الطاقة الشمسية", tag:"طاقة شمسية للمنازل والمزارع والمؤسسات",
+   card:"دراسة وتركيب منظومات شمسية حسب الطلب للمنازل والمزارع والمحلات والمصانع.",
+   intro:"المنظومة الشمسية تحوّل ضوء الشمس إلى كهرباء لمنزلك أو مزرعتك أو مؤسستك. ترافقك URBALUX من البداية إلى النهاية: دراسة استهلاكك، اختيار الألواح والمحوّلات والبطاريات، التركيب والتشغيل من طرف فريقنا، ثم المتابعة بعد التركيب.",
+   adv:["انخفاض كبير في فاتورة سونلغاز","كهرباء حتى أثناء الانقطاعات (مع البطاريات)","ألواح مضمونة الإنتاج 25 سنة","استرجاع سريع لتكلفة الاستثمار","توصيلات وحمايات مطابقة للمعايير","متابعة وخدمة ما بعد البيع"],
+   cas:["المنازل والفيلات","المزارع والمستثمرات الفلاحية","المحلات والمكاتب","المصانع والورشات","المدارس والمساجد والمراكز الصحية","المواقع المعزولة دون شبكة"],
+   sol:["منظومة مستقلة (Off-Grid)","منظومة مربوطة بالشبكة (On-Grid)","منظومة هجينة","بطاريات التخزين","محوّلات مع MPPT","حمايات DC / AC"],
+   faq:[["كم لوحاً يحتاج منزلي؟","يتعلّق ذلك باستهلاكك. قم بدراستنا المجانية في دقيقتين، أو أرسل لنا صورة فاتورة سونلغاز عبر الواتساب."],
+        ["كم يدوم التركيب؟","عادةً من يوم إلى 3 أيام للمنزل، وأكثر للمزرعة أو المصنع حسب القدرة."],
+        ["ما هو عمر المنظومة؟","الألواح تنتج 25 سنة وأكثر، المحوّل يدوم حوالي 10 سنوات، والبطاريات من 3 إلى 10 سنوات حسب النوع والاستعمال."]]}},
+ {s:"pompage-solaire", ic:"i-pump", g:"pompage", img:["pompage-1", "pompage-2", "pompage-3", "pompage-4", "pompage-5"],
+  fr:{t:"Pompage solaire agricole", tag:"Irrigation et alimentation en eau sans gasoil",
+   card:"Pompes immergées et variateurs solaires pour l'irrigation et l'alimentation en eau, sans gasoil ni facture.",
+   intro:"Le pompage solaire alimente votre pompe directement avec les panneaux : l'eau sort du forage pendant les heures de soleil, sans groupe électrogène ni gasoil. URBALUX dimensionne la pompe, le variateur et le champ de panneaux selon la profondeur du forage, le débit voulu et vos cultures, puis installe et met en service.",
+   adv:["Zéro gasoil, zéro facture d'électricité","Pas de batteries : l'eau est stockée dans un bassin","Démarrage progressif qui protège la pompe","Fonctionne loin du réseau électrique","Entretien très réduit","Rentabilisé en quelques saisons"],
+   cas:["Cultures maraîchères","Arboriculture et vergers","Élevage et abreuvement","Remplissage de bassins et réservoirs","Eau potable en zone rurale","Serres"],
+   sol:["Pompes immergées","Pompes de surface","Variateurs de vitesse solaires","Contrôleurs de pompe","Panneaux solaires","Supports et câbles"],
+   faq:[["Quelles informations faut-il pour l'étude ?","La profondeur du forage, le niveau de l'eau, le débit souhaité (m³ par jour) et la puissance de la pompe actuelle si vous en avez une."],
+        ["La pompe fonctionne-t-elle la nuit ?","Sans batteries, non : elle pompe le jour et l'eau est stockée dans un bassin. Un fonctionnement mixte solaire / réseau est possible."],
+        ["Puis-je garder ma pompe actuelle ?","Souvent oui : un variateur solaire peut alimenter une pompe triphasée existante, après vérification."]]},
+  ar:{t:"الضخ الشمسي الفلاحي", tag:"السقي والتزوّد بالماء دون مازوت",
+   card:"مضخات غاطسة ومغيّرات سرعة شمسية للسقي والتزوّد بالماء، دون مازوت ودون فاتورة.",
+   intro:"الضخ الشمسي يشغّل المضخة مباشرة بالألواح: يخرج الماء من البئر طوال ساعات الشمس، دون مولّد ودون مازوت. تقوم URBALUX بتحديد المضخة والمغيّر وعدد الألواح حسب عمق البئر والتدفق المطلوب ونوع الزراعة، ثم التركيب والتشغيل.",
+   adv:["لا مازوت ولا فاتورة كهرباء","دون بطاريات: يُخزَّن الماء في حوض","تشغيل تدريجي يحمي المضخة","يعمل بعيداً عن الشبكة الكهربائية","صيانة قليلة جداً","يسترجع تكلفته في بضعة مواسم"],
+   cas:["الخضروات","الأشجار المثمرة","تربية المواشي وسقيها","ملء الأحواض والخزانات","الماء الصالح للشرب في الأرياف","البيوت البلاستيكية"],
+   sol:["مضخات غاطسة","مضخات سطحية","مغيّرات سرعة شمسية","وحدات تحكّم المضخة","ألواح شمسية","حوامل وكوابل"],
+   faq:[["ما هي المعلومات اللازمة للدراسة؟","عمق البئر، مستوى الماء، التدفق المطلوب (م³ في اليوم) وقوة المضخة الحالية إن وُجدت."],
+        ["هل تعمل المضخة في الليل؟","دون بطاريات لا: تضخ في النهار ويُخزَّن الماء في حوض. يمكن الجمع بين الطاقة الشمسية والشبكة."],
+        ["هل أستطيع الاحتفاظ بمضختي الحالية؟","غالباً نعم: يمكن لمغيّر سرعة شمسي تشغيل مضخة ثلاثية الطور موجودة، بعد التحقق منها."]]}},
+ {s:"eclairage-public", ic:"i-street", g:"lum-sol", img:["eclairage-1", "eclairage-2", "eclairage-3", "eclairage-4", "eclairage-5"], commune:true,
+  fr:{t:"Éclairage public solaire et LED", tag:"Lampadaires pour communes et entreprises",
+   card:"Lampadaires solaires autonomes et luminaires LED pour rues, routes, cités, parkings et espaces publics.",
+   intro:"Des solutions d'éclairage pour les communes, les entreprises et les promoteurs : lampadaires solaires autonomes sans câble ni facture, luminaires LED routiers SMD et COB, projecteurs pour stades et zones industrielles. Nous fournissons les candélabres, posons les luminaires et réalisons l'étude d'éclairage.",
+   adv:["Jusqu'à 70 % d'économie avec la LED, 100 % avec le solaire","Aucun câble ni tranchée pour le solaire","Lumière blanche et uniforme","Abaissement programmable la nuit","Longue durée de vie, peu d'entretien","Étude d'éclairage sur demande"],
+   cas:["Rues et routes","Cités et quartiers","Parkings et zones industrielles","Places, parcs et jardins","Stades et terrains de sport","Zones rurales sans réseau"],
+   sol:["Lampadaires solaires All-in-One","Lampadaires solaires All-in-Two","Luminaires LED SMD et COB","Projecteurs LED","Candélabres et mâts","Minuterie et détecteur de mouvement"],
+   faq:[["Combien de nuits sans soleil tient un lampadaire solaire ?","En général 2 à 3 nuits d'autonomie, selon le modèle et la batterie."],
+        ["Quelle hauteur de mât choisir ?","6 à 8 m pour une rue, 9 à 12 m pour une route ou un grand parking."],
+        ["Une commune peut-elle obtenir un dossier complet ?","Oui : fiches techniques, offre de services, devis détaillé et simulation des économies d'énergie."]]},
+  ar:{t:"الإنارة العمومية الشمسية و LED", tag:"أعمدة إنارة للبلديات والمؤسسات",
+   card:"أعمدة إنارة شمسية مستقلة ومصابيح LED للشوارع والطرقات والأحياء ومواقف السيارات والفضاءات العمومية.",
+   intro:"حلول إنارة للبلديات والمؤسسات والمرقّين: أعمدة إنارة شمسية مستقلة دون كوابل ودون فاتورة، مصابيح LED للطرقات SMD و COB، وكشافات للملاعب والمناطق الصناعية. نوفّر الأعمدة، نركّب المصابيح وننجز دراسة الإنارة.",
+   adv:["توفير حتى 70% مع LED و100% مع الطاقة الشمسية","دون كوابل ودون حفر مع الطاقة الشمسية","ضوء أبيض ومتجانس","تخفيض الإضاءة ليلاً قابل للبرمجة","عمر طويل وصيانة قليلة","دراسة إنارة عند الطلب"],
+   cas:["الشوارع والطرقات","الأحياء السكنية","مواقف السيارات والمناطق الصناعية","الساحات والحدائق","الملاعب والمنشآت الرياضية","المناطق الريفية دون شبكة"],
+   sol:["أعمدة شمسية All-in-One","أعمدة شمسية All-in-Two","مصابيح LED ‏SMD و COB","كشافات LED","أعمدة وصواري","مؤقّت وكاشف حركة"],
+   faq:[["كم ليلة يشتغل العمود الشمسي دون شمس؟","عادةً من ليلتين إلى 3 ليالٍ حسب الطراز والبطارية."],
+        ["ما هو ارتفاع العمود المناسب؟","من 6 إلى 8 م للشارع، ومن 9 إلى 12 م للطريق أو موقف سيارات كبير."],
+        ["هل يمكن للبلدية الحصول على ملف كامل؟","نعم: البطاقات التقنية، عرض الخدمات، عرض سعر مفصّل ومحاكاة توفير الطاقة."]]}},
+ {s:"centrale-solaire", ic:"i-grid", g:"onduleurs", img:["centrale-1", "centrale-2", "centrale-3", "centrale-4", "centrale-5"],
+  fr:{t:"Centrale solaire", tag:"Grandes installations au sol et en toiture",
+   card:"Centrales photovoltaïques au sol ou en toiture pour industries, exploitations et collectivités.",
+   intro:"Pour les gros consommateurs d'énergie : usines, chambres froides, grandes exploitations agricoles et collectivités. URBALUX étudie et réalise des centrales photovoltaïques au sol ou en toiture, avec des structures adaptées au vent et au sable, des onduleurs réseau ou hybrides et des protections complètes.",
+   adv:["Forte baisse des coûts d'énergie","Production prévisible sur 25 ans","Structures galvanisées adaptées au climat","Suivi de la production à distance","Valorise terrains et toitures inutilisés","Image verte pour votre entreprise"],
+   cas:["Usines et unités de production","Chambres froides et entrepôts","Grandes exploitations agricoles","Collectivités et administrations","Hôtels et complexes touristiques","Stations-service"],
+   sol:["Centrale au sol","Centrale en toiture","Onduleurs réseau et hybrides","Stockage par batteries","Suivi de production","Étude de faisabilité"],
+   faq:[["Quelle surface faut-il ?","Comptez environ 5 à 6 m² au sol par kWc, soit 500 à 600 m² pour 100 kWc."],
+        ["En combien de temps une centrale est-elle rentabilisée ?","Selon le tarif de l'électricité et l'usage, en général entre 5 et 8 ans."],
+        ["Faut-il un entretien ?","Un nettoyage régulier des panneaux et un contrôle annuel. Nous proposons un contrat de maintenance."]]},
+  ar:{t:"محطة طاقة شمسية", tag:"منشآت كبيرة على الأرض وعلى الأسطح",
+   card:"محطات كهروضوئية على الأرض أو على الأسطح للمصانع والمستثمرات والجماعات المحلية.",
+   intro:"لكبار مستهلكي الطاقة: المصانع، غرف التبريد، المستثمرات الفلاحية الكبرى والجماعات المحلية. تدرس URBALUX وتنجز محطات كهروضوئية على الأرض أو على الأسطح، بهياكل تقاوم الرياح والرمال، ومحوّلات شبكة أو هجينة وحمايات كاملة.",
+   adv:["انخفاض كبير في تكاليف الطاقة","إنتاج متوقَّع على مدى 25 سنة","هياكل مجلفنة ملائمة للمناخ","متابعة الإنتاج عن بُعد","استغلال الأراضي والأسطح غير المستعملة","صورة خضراء لمؤسستك"],
+   cas:["المصانع ووحدات الإنتاج","غرف التبريد والمستودعات","المستثمرات الفلاحية الكبرى","الجماعات المحلية والإدارات","الفنادق والمركّبات السياحية","محطات الخدمات"],
+   sol:["محطة على الأرض","محطة على السطح","محوّلات شبكة وهجينة","تخزين بالبطاريات","متابعة الإنتاج","دراسة الجدوى"],
+   faq:[["ما هي المساحة اللازمة؟","حوالي 5 إلى 6 م² على الأرض لكل kWc، أي 500 إلى 600 م² لـ 100 kWc."],
+        ["في كم من الوقت تسترجع المحطة تكلفتها؟","حسب سعر الكهرباء ونوع الاستعمال، عادةً بين 5 و8 سنوات."],
+        ["هل تحتاج إلى صيانة؟","تنظيف منتظم للألواح وفحص سنوي. نقترح عقد صيانة."]]}},
+ {s:"maintenance", ic:"i-wrench", g:"accessoires", img:["maintenance-1", "maintenance-2", "maintenance-3", "maintenance-4"],
+  fr:{t:"Maintenance et service après-vente", tag:"Entretien, dépannage et pièces de rechange",
+   card:"Entretien, dépannage et contrôle de vos installations solaires et de votre éclairage, avec pièces de rechange.",
+   intro:"Une installation bien entretenue produit plus et dure plus longtemps. Notre équipe intervient pour le nettoyage des panneaux, le contrôle des batteries, des onduleurs et des variateurs, le dépannage et le remplacement des pièces, sur les installations URBALUX comme sur les autres.",
+   adv:["Production maintenue au maximum","Pannes détectées avant qu'elles coûtent cher","Pièces de rechange en stock","Intervention rapide","Conseils pour bien utiliser votre installation","Contrat de maintenance annuel possible"],
+   cas:["Nettoyage des panneaux (poussière, sable)","Contrôle des batteries","Vérification des onduleurs et variateurs","Contrôle et serrage des câbles","Remplacement de luminaires et drivers","Mise à niveau d'une installation existante"],
+   sol:["Contrat de maintenance annuel","Dépannage sur appel","Pièces de rechange","Diagnostic d'installation","Remplacement de batteries","Formation à l'utilisation"],
+   faq:[["À quelle fréquence faut-il nettoyer les panneaux ?","Une fois par mois en zone poussiéreuse ou dans le Sud, sinon 3 à 4 fois par an."],
+        ["Intervenez-vous sur une installation faite par un autre ?","Oui, après un diagnostic de l'installation."],
+        ["Comment demander une intervention ?","Sur WhatsApp, avec une photo du problème et votre wilaya : nous vous répondons rapidement."]]},
+  ar:{t:"الصيانة وخدمة ما بعد البيع", tag:"صيانة، تصليح وقطع غيار",
+   card:"صيانة وتصليح وفحص منظوماتك الشمسية والإنارة، مع توفير قطع الغيار.",
+   intro:"المنظومة التي تُصان جيداً تنتج أكثر وتدوم أطول. يتدخّل فريقنا لتنظيف الألواح، فحص البطاريات والمحوّلات ومغيّرات السرعة، التصليح واستبدال القطع، سواء في منظومات URBALUX أو غيرها.",
+   adv:["الحفاظ على أقصى إنتاج","اكتشاف الأعطال قبل أن تكلّف غالياً","قطع غيار متوفّرة في المخزن","تدخّل سريع","نصائح لحسن استعمال منظومتك","إمكانية عقد صيانة سنوي"],
+   cas:["تنظيف الألواح (الغبار والرمال)","فحص البطاريات","فحص المحوّلات ومغيّرات السرعة","فحص وشدّ الكوابل","استبدال المصابيح والمغذّيات (drivers)","تحديث منظومة موجودة"],
+   sol:["عقد صيانة سنوي","تصليح عند الطلب","قطع الغيار","تشخيص المنظومة","استبدال البطاريات","تكوين على الاستعمال"],
+   faq:[["كم مرة يجب تنظيف الألواح؟","مرة في الشهر في المناطق المغبرة أو في الجنوب، وإلا من 3 إلى 4 مرات في السنة."],
+        ["هل تتدخّلون في منظومة ركّبها غيركم؟","نعم، بعد تشخيص المنظومة."],
+        ["كيف أطلب تدخّلاً؟","عبر الواتساب، مع صورة للمشكل وولايتك: نرد عليك بسرعة."]]}}
+];
+const SP_CREDITS = {};
+const SPT = {
+ fr:{eyebrow:"Voir toutes nos spécialités", title:"Nos spécialités", lead:"Cinq métiers, de la toiture d'une maison à la centrale photovoltaïque, avec nos propres équipes d'étude, d'installation et de maintenance.",
+   more:"En savoir plus", home:"Accueil", specs:"Nos spécialités", quote:"Devis gratuit", contact:"Nous contacter",
+   pres:"Présentation du service", adv:"Avantages clés", cas:"Cas d'utilisation", sol:"Solutions proposées", gal:"Galerie photos", gal_s:"Cliquez sur une image pour l'agrandir",
+   proc:"Notre processus", proc_s:"De la première prise de contact à la mise en service, nous vous accompagnons à chaque étape.",
+   steps:[["Étude du besoin","Analyse de votre consommation, de votre site et de vos objectifs."],["Visite technique","Inspection de la toiture, du terrain ou du forage : orientation, ombrage, structure."],["Dimensionnement et devis","Calcul de la puissance, choix des équipements et devis détaillé."],["Fourniture","Matériel disponible en stock, livré dans toute l'Algérie."],["Installation","Pose et câblage par nos techniciens, dans le respect des normes."],["Mise en service et suivi","Tests, réglages, formation à l'utilisation et service après-vente."]],
+   why:"Pourquoi choisir URBALUX ?", whys:[["i-award","Expérience terrain","Des installations réalisées pour des particuliers, des agriculteurs et des communes."],["i-study","Étude personnalisée","Chaque projet est unique : nous dimensionnons votre solution sur mesure."],["i-truck","Stock disponible","Panneaux, batteries, luminaires et accessoires disponibles rapidement."],["i-shield","Garantie et SAV","Nous restons à vos côtés après l'installation."]],
+   faq:"Questions fréquentes", cta_t:"Intéressé par ce service ?", cta_p:"Décrivez-nous votre projet sur WhatsApp : notre équipe vous répond avec une étude et un devis gratuits.",
+   wa:"Bonjour URBALUX, je suis intéressé par votre service :", prods:"Voir les produits", study:"Étude gratuite en 2 min", commune:"Simuler les économies de ma commune",
+   others:"Nos autres spécialités", credits:"Photos d'illustration", close:"Fermer", prev:"Précédente", next:"Suivante"},
+ ar:{eyebrow:"اكتشف كل تخصّصاتنا", title:"تخصّصاتنا", lead:"خمسة مجالات، من سطح المنزل إلى المحطة الكهروضوئية، بفرقنا الخاصة للدراسة والتركيب والصيانة.",
+   more:"اعرف أكثر", home:"الرئيسية", specs:"تخصّصاتنا", quote:"عرض سعر مجاني", contact:"اتصل بنا",
+   pres:"تقديم الخدمة", adv:"أهم المزايا", cas:"مجالات الاستعمال", sol:"الحلول المقترحة", gal:"معرض الصور", gal_s:"اضغط على صورة لتكبيرها",
+   proc:"طريقة عملنا", proc_s:"من أول اتصال إلى التشغيل، نرافقك في كل مرحلة.",
+   steps:[["دراسة الاحتياج","تحليل استهلاكك وموقعك وأهدافك."],["الزيارة التقنية","معاينة السطح أو الأرض أو البئر: الاتجاه، الظل، الهيكل."],["التحديد وعرض السعر","حساب القدرة، اختيار التجهيزات وعرض سعر مفصّل."],["التوريد","عتاد متوفّر في المخزن، مع التوصيل لكل ولايات الوطن."],["التركيب","التركيب والتوصيل من طرف تقنيينا وفق المعايير."],["التشغيل والمتابعة","تجارب، ضبط، تكوين على الاستعمال وخدمة ما بعد البيع."]],
+   why:"لماذا تختار URBALUX؟", whys:[["i-award","خبرة ميدانية","منشآت أُنجزت للخواص والفلاحين والبلديات."],["i-study","دراسة حسب الطلب","كل مشروع فريد: نحدّد الحل المناسب لك."],["i-truck","مخزون متوفّر","ألواح، بطاريات، مصابيح ولواحق متوفّرة بسرعة."],["i-shield","ضمان وخدمة ما بعد البيع","نبقى معك بعد التركيب."]],
+   faq:"الأسئلة الشائعة", cta_t:"مهتم بهذه الخدمة؟", cta_p:"صف لنا مشروعك عبر الواتساب: يرد عليك فريقنا بدراسة وعرض سعر مجانيين.",
+   wa:"السلام عليكم URBALUX، أنا مهتم بخدمتكم:", prods:"عرض المنتجات", study:"دراسة مجانية في دقيقتين", commune:"محاكاة توفير بلديتي",
+   others:"تخصّصاتنا الأخرى", credits:"صور توضيحية", close:"إغلاق", prev:"السابقة", next:"التالية"}
+};
+const spt = k => (SPT[lang] && SPT[lang][k]) ?? SPT.fr[k];
+const spL = sp => sp[lang] || sp.fr;
+const spImg = (sp,i,sm) => `img/specialites/${sp.img[i]}${sm?"-s":""}.webp`;
+function renderSpecCards(){
+  const el=document.getElementById("sp-grid"); if(!el) return;
+  el.innerHTML=SPECS_PAGES.map(sp=>{const L=spL(sp);return `<a class="sp-card reveal" href="#specialite/${sp.s}">
+    <div class="sp-ph"><span class="sp-im"><img src="${spImg(sp,0,1)}" alt="${L.t}" loading="lazy" width="640" height="400"></span><i><svg><use href="#${sp.ic}"/></svg></i></div>
+    <div class="sp-tx"><h3>${L.t}</h3><p>${L.card}</p><span class="sp-more">${spt("more")} <svg><use href="#i-arrow"/></svg></span></div></a>`}).join("");
+}
+let spGal=[], spIdx=0;
+function renderSpecPage(slug){
+  const sp=SPECS_PAGES.find(x=>x.s===slug), el=document.getElementById("spec-view"); if(!sp||!el) return false;
+  const L=spL(sp), li=a=>a.map(x=>`<li>${x}</li>`).join("");
+  spGal=sp.img.map((_,i)=>i);
+  const cred=[...new Set(sp.img.map(n=>SP_CREDITS[n]).filter(Boolean))];
+  el.innerHTML=`<div class="sp-hero" style="--bg:url('${spImg(sp,0)}')"><div class="wrap">
+      <div class="crumbs"><a href="#accueil">${spt("home")}</a><span>›</span><a href="#specialites">${spt("specs")}</a><span>›</span><b>${L.t}</b></div>
+      <span class="sp-tag"><svg><use href="#${sp.ic}"/></svg>${L.tag}</span>
+      <h1>${L.t}</h1><p>${L.intro.split(". ")[0]}.</p>
+      <div class="sp-cta"><a class="btn btn-green" target="_blank" rel="noopener" href="${wa(spt("wa")+" "+L.t)}"><svg><use href="#i-wa"/></svg>${spt("quote")}</a>
+        <a class="btn sp-ghost" href="#contact"><svg><use href="#i-phone"/></svg>${spt("contact")}</a></div></div></div>
+    <div class="wrap sp-body">
+      <div class="sp-pres"><div><h2>${spt("pres")}</h2><p>${L.intro}</p>
+        <div class="sp-links"><a class="btn btn-blue" href="#gamme/${sp.g}">${spt("prods")} <svg><use href="#i-arrow"/></svg></a>
+        ${sp.commune?`<a class="btn btn-ghost-d" href="#etude" data-sp-tab="commune">${spt("commune")}</a>`:`<a class="btn btn-ghost-d" href="#etude">${spt("study")}</a>`}</div></div>
+        <div class="sp-box"><h3>${spt("adv")}</h3><ul class="sp-ok">${li(L.adv)}</ul></div></div>
+      <div class="sp-two"><div class="sp-box"><h3>${spt("cas")}</h3><ul class="sp-dot">${li(L.cas)}</ul></div>
+        <div class="sp-box"><h3>${spt("sol")}</h3><div class="sp-chips">${L.sol.map(x=>`<span>${x}</span>`).join("")}</div></div></div>
+      <div class="sp-sec center"><h2>${spt("gal")}</h2><p class="lead">${spt("gal_s")}</p>
+        <div class="sp-gal" style="--n:${sp.img.length===4?4:3}">${sp.img.map((n,i)=>`<button type="button" data-spg="${i}"><img src="${spImg(sp,i,1)}" alt="${L.t} ${i+1}" loading="lazy" width="640" height="400"></button>`).join("")}</div>
+        ${cred.length?`<p class="sp-cred">${spt("credits")} : ${cred.join(" · ")}</p>`:""}</div>
+      <div class="sp-sec center"><h2>${spt("why")}</h2>
+        <div class="sp-why">${spt("whys").map(([ic,t,p])=>`<div><i><svg><use href="#${ic}"/></svg></i><h3>${t}</h3><p>${p}</p></div>`).join("")}</div></div>
+    </div>
+    <div class="sp-proc"><div class="wrap center"><h2>${spt("proc")}</h2><p class="lead">${spt("proc_s")}</p>
+      <div class="sp-steps">${spt("steps").map(([t,p],i)=>`<div><b>${i+1}</b><h3>${t}</h3><p>${p}</p></div>`).join("")}</div></div></div>
+    <div class="wrap sp-body">
+      <div class="sp-sec"><h2 class="center">${spt("faq")}</h2><div class="sp-faq">${L.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div>
+      <div class="sp-end"><h2>${spt("cta_t")}</h2><p>${spt("cta_p")}</p>
+        <a class="btn btn-green" target="_blank" rel="noopener" href="${wa(spt("wa")+" "+L.t)}"><svg><use href="#i-wa"/></svg>${spt("quote")}</a></div>
+      <div class="sp-sec"><h2 class="center">${spt("others")}</h2><div class="sp-grid sp-mini">${SPECS_PAGES.filter(x=>x!==sp).map(x=>`<a class="sp-card" href="#specialite/${x.s}"><div class="sp-ph"><span class="sp-im"><img src="${spImg(x,0,1)}" alt="${spL(x).t}" loading="lazy" width="640" height="400"></span><i><svg><use href="#${x.ic}"/></svg></i></div><div class="sp-tx"><h3>${spL(x).t}</h3><span class="sp-more">${spt("more")} <svg><use href="#i-arrow"/></svg></span></div></a>`).join("")}</div></div>
+    </div>`;
+  el.dataset.s=sp.s;
+  return true;
+}
+function spOpen(i){ const sp=SPECS_PAGES.find(x=>x.s===document.getElementById("spec-view").dataset.s); if(!sp) return;
+  spIdx=(i+sp.img.length)%sp.img.length; const lb=document.getElementById("splb");
+  lb.querySelector("img").src=spImg(sp,spIdx); lb.querySelector("img").alt=spL(sp).t;
+  lb.querySelector(".lb-n").textContent=`${spIdx+1} / ${sp.img.length}`;
+  lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); }
+function spClose(){ const lb=document.getElementById("splb"); lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); }
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-spg]"); if(g){ spOpen(+g.dataset.spg); return; }
+  const lb=e.target.closest("#splb"); if(lb){ if(e.target.closest(".lb-p")) spOpen(spIdx-1); else if(e.target.closest(".lb-nx")) spOpen(spIdx+1); else if(!e.target.closest("img")) spClose(); return; }
+  const t=e.target.closest("[data-sp-tab]"); if(t){ const k=t.dataset.spTab; setTimeout(()=>{ const b=document.querySelector(`#c-tabs [data-tab="${k}"]`); if(b) b.click(); document.getElementById("etude").scrollIntoView(); },60); }
+});
+addEventListener("keydown",e=>{ const lb=document.getElementById("splb"); if(!lb.classList.contains("open")) return;
+  if(e.key==="Escape") spClose(); else if(e.key==="ArrowRight") spOpen(spIdx+(lang==="ar"?-1:1)); else if(e.key==="ArrowLeft") spOpen(spIdx+(lang==="ar"?1:-1)); });
+
 let lastRoute="";
 function route(scroll=true){
   const h=decodeURIComponent(location.hash.slice(1));
@@ -1720,6 +2011,14 @@ function route(scroll=true){
     const idx=CATALOG.findIndex((p,i)=>prodSlug(i)===pr[1]);
     if(idx>=0){ history.replaceState(null,"","#gamme/"+CATALOG[idx].g); route(scroll); openProduct(idx); return; }
   }
+  const sm=h.match(/^specialite\/(.+)$/);
+  if(sm && IS_GUIDE){ location.href="index.html#"+location.hash.slice(1); return; }
+  if(sm && renderSpecPage(sm[1])){
+    document.body.classList.remove("in-gamme"); document.body.classList.add("in-spec");
+    if(scroll && h!==lastRoute) scrollTo({top:0});
+    lastRoute=h; return;
+  }
+  document.body.classList.remove("in-spec");
   const m=h.match(/^(gamme|recherche)\/(.+)$/);
   if(m && IS_GUIDE){ location.href="index.html#"+location.hash.slice(1); return; }   // les gammes s'ouvrent sur l'accueil
   if(m){
