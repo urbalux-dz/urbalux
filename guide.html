@@ -1234,7 +1234,7 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
 <!-- PAGE SPÉCIALITÉ (#specialite/<slug>) -->
 <section id="spec-view"></section>
 
-<!-- INTRO : deux films à la suite, le luminaire All-in-Two puis la pompe solaire se démontent (textes et repères synchronisés par eclDraw) -->
+<!-- INTRO : trois films à la suite, le luminaire All-in-Two, la pompe solaire puis l'onduleur hybride se démontent (textes et repères synchronisés par eclDraw) -->
 <section class="ecl" id="ecl">
   <div class="ecl-box" id="ecl-box"><video id="ecl-v" muted playsinline preload="none" poster="video/all-in-two.jpg" aria-hidden="true" tabindex="-1"></video><div id="ecl-o"></div></div>
   <div class="ecl-m" id="ecl-m"></div>
@@ -3831,7 +3831,7 @@ function slPlay(){
 })();
 function slPause(){ clearTimeout(slTimer); document.getElementById("slides").classList.add("paused"); }
 
-/* ===== INTRO : FILMS ÉCLATÉS (All-in-Two, puis pompe solaire) ===== */
+/* ===== INTRO : FILMS ÉCLATÉS (All-in-Two, pompe solaire, onduleur hybride) ===== */
 const ECL_T={
  fr:{s1:"Luminaire solaire All-in-Two 100 W",t1:"Soleil le jour,<i>lumière la nuit.</i>",
      s2:"À l'intérieur",t2:"Deux éléments,<i>zéro facture.</i>",
@@ -3858,6 +3858,16 @@ const ECL_PT={
      s3:"\u2066500 / 600 W\u2069 · ارتفاع حتى \u206680 m\u2069",t3:"جاهزة لسقي<i>أراضيكم.</i>",b:"شاهد المنتج",pp:"إيقاف / تشغيل",
      n:{stage:["مراحل الضخ","ترفع الماء"],imp:["مراوح","إينوكس SS304"],strain:["مدخل الماء","مصفاة"],rotor:["دوّار Brushless","\u206648 V DC\u2069"],stator:["لفّات نحاس","\u2066500 W / 600 W\u2069"],shell:["جسم المحرّك","أسطوانة إينوكس"],
         disp:["شاشة LED","التوتر والتيار"],gask:["عازل مزدوج","حماية IP65"],pcbm:["بطاقة MPPT","مردود \u2066> 99 %\u2069"],sink:["مشتّت الحرارة","تبريد طبيعي"]}}};
+/* onduleur : positions ‰ tous les 1/4 s à partir de 7 s ; [X, Y] = place du texte (X vide : texte au-dessus de la pièce) */
+const ECL_OA={"disp":[[286,343],[283,344],[280,344],[278,344],[276,344],[274,342],[272,340],[271,336],[269,332],[268,326],[266,321],[264,315],[263,310],[261,305],[258,300],[256,297],[254,294],[251,292],[249,291],[246,291],[244,291],[242,292],[240,292],[238,293]],"ctrl":[[488,429],[487,431],[486,433],[485,435],[484,436],[484,436],[483,436],[482,434],[482,432],[481,430],[480,427],[480,423],[479,420],[478,417],[477,415],[476,414],[475,413],[474,412],[474,413],[473,414],[472,416],[471,417],[470,419],[466,420]],"pcbm":[[576,275],[576,278],[576,280],[576,283],[576,284],[576,286],[576,286],[576,285],[576,284],[576,282],[576,280],[576,277],[576,274],[576,272],[576,270],[576,269],[576,268],[576,268],[575,269],[575,271],[575,272],[575,274],[574,275],[569,276]],"sink":[[680,225],[681,228],[682,231],[683,234],[684,237],[684,239],[685,240],[686,240],[687,239],[688,238],[688,236],[689,234],[690,233],[690,231],[691,230],[692,229],[692,229],[693,229],[693,230],[694,232],[694,234],[695,236],[694,237],[685,237]],"chas":[[732,629],[734,633],[736,638],[737,642],[739,646],[740,650],[741,653],[742,655],[744,657],[745,658],[746,659],[747,659],[748,660],[750,660],[751,661],[752,662],[754,664],[755,666],[756,669],[757,672],[758,675],[759,678],[759,680],[750,678]],"fan0":[[561,853],[560,855],[560,858],[559,860],[559,862],[558,864],[558,864],[558,865],[558,864],[557,863],[557,862],[557,861],[556,860],[556,859],[556,859],[555,860],[555,861],[554,863],[554,866],[553,869],[553,872],[553,876],[552,879],[548,882]]};
+const ECL_OP={disp:[180,250],ctrl:[0,60],pcbm:[0,60],sink:[0,60],chas:[850,640],fan0:[850,880]};
+const ECL_OT={
+ fr:{s1:"Onduleur solaire hybride",t1:"Le soleil devient<i>votre courant.</i>",
+     s3:"Solaire · Batterie · Réseau",t3:"Votre maison,<i>bien alimentée.</i>",b:"Voir le produit",pp:"Pause / lecture",
+     n:{disp:["Écran LCD","Suivi en direct"],ctrl:["Commande","Pilotage"],pcbm:["Puissance","Conversion DC / AC"],sink:["Dissipateur","Évacue la chaleur"],chas:["Châssis","Fixation murale"],fan0:["Ventilateurs","Refroidissement"]}},
+ ar:{s1:"محوّل شمسي هجين",t1:"الشمس تصبح<i>كهرباء لكم.</i>",
+     s3:"شمس · بطارية · شبكة",t3:"جاهز لتغذية<i>منزلكم.</i>",b:"شاهد المنتج",pp:"إيقاف / تشغيل",
+     n:{disp:["شاشة LCD","متابعة مباشرة"],ctrl:["التحكّم","بطاقة التحكّم"],pcbm:["القدرة","تحويل \u2066DC / AC\u2069"],sink:["مشتّت الحرارة","يصرّف الحرارة"],chas:["الهيكل","تثبيت على الجدار"],fan0:["مراوح","تبريد"]}}};
 /* x : [classe, titre, texte, début, fin] ; m : blocs téléphone ; l : repères ; pan : recentrage sur téléphone */
 const ECL_F=[
  {f:"all-in-two",p:"Luminaire solaire All-in-Two 80W / 100W",T:ECL_T,d:14,cut:[0,5,10.6,14],
@@ -3865,7 +3875,10 @@ const ECL_F=[
   l:Object.keys(ECL_P).map((k,i)=>({k,a:6.5+i*.22,b:10.15,s:5.5,A:ECL_A[k],X:ECL_P[k][0],Y:ECL_P[k][1]})), pan:t=>-10*eclX(1.9,3.2,t)+26*eclX(10.4,12,t)},
  {f:"pompe-solaire",p:"Pompe solaire immergée DC 48V 500W / 600W avec contrôleur",T:ECL_PT,d:26,cut:[0,5.4,14,21.4,26],
   x:[[1,"s1","t1",3.3,5.5],[2,"s2","t2",5.8,7.5],[2,"s4","t4",15,17.1],[3,"s3","t3",23,26]], m:[0,["stage","imp","strain","rotor","stator","shell"],["disp","gask","pcbm","sink"],3], mw:[[3.3,5.5],[8.2,14.1],[16.6,20.6],[23,26]],
-  l:Object.keys(ECL_PA).map(k=>({k,a:ECL_PA[k][0],b:ECL_PA[k][1],s:ECL_PA[k][0],A:ECL_PA[k][2],Y:ECL_PP[k]})), pan:t=>-12*(eclX(1.9,3.2,t)-eclX(5.4,7,t))+9*eclX(21.4,23,t)}];
+  l:Object.keys(ECL_PA).map(k=>({k,a:ECL_PA[k][0],b:ECL_PA[k][1],s:ECL_PA[k][0],A:ECL_PA[k][2],Y:ECL_PP[k]})), pan:t=>-12*(eclX(1.9,3.2,t)-eclX(5.4,7,t))+9*eclX(21.4,23,t)},
+ {f:"onduleur-hybride",p:"Onduleur solaire hybride",T:ECL_OT,d:18,cut:[0,4.9,12.6,18],
+  x:[[1,"s1","t1",3.1,5.4],[3,"s3","t3",15,18]], m:[0,Object.keys(ECL_OP),1], mw:[[3.1,5.4],[6.4,12.6],[15,18]],
+  l:Object.keys(ECL_OP).map((k,i)=>({k,a:7+i*.2,b:12.5,s:7,A:ECL_OA[k],X:ECL_OP[k][0],Y:ECL_OP[k][1]})), pan:t=>-14*(eclX(1.9,3.2,t)-eclX(5,7,t))+9*eclX(12.8,15,t)}];
 let eclN=0;
 const eclX=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}, eclW=(a,b,t,d=.5)=>eclX(a,a+d,t)*(1-eclX(b-d*.7,b,t));
 function renderEcl(){
