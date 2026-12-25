@@ -76,7 +76,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 .burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:12px;color:var(--navy)}
 .burger svg{width:28px;height:28px}
 
-/* ===== intro : luminaire qui se démonte (vidéo + textes synchronisés) ===== */
+/* ===== intro : luminaire solaire qui se démonte (vidéo + textes synchronisés) ===== */
 .ecl{background:#040a1a;padding:0;overflow:hidden;position:relative}
 .ecl-box{position:relative;width:min(100%,calc((100vh - 129px)*16/9));width:min(100%,calc((100svh - 129px)*16/9));margin:0 auto;aspect-ratio:16/9;container-type:inline-size;color:#fff}
 .ecl-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
@@ -1232,9 +1232,9 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
 <!-- PAGE SPÉCIALITÉ (#specialite/<slug>) -->
 <section id="spec-view"></section>
 
-<!-- INTRO : le luminaire se démonte (textes et repères synchronisés par eclDraw) -->
+<!-- INTRO : le luminaire solaire All-in-Two se démonte (textes et repères synchronisés par eclDraw) -->
 <section class="ecl" id="ecl">
-  <div class="ecl-box" id="ecl-box"><video id="ecl-v" muted loop playsinline preload="none" poster="video/luminaire-eclate.jpg" aria-hidden="true" tabindex="-1"></video><div id="ecl-o"></div></div>
+  <div class="ecl-box" id="ecl-box"><video id="ecl-v" muted loop playsinline preload="none" poster="video/all-in-two.jpg" aria-hidden="true" tabindex="-1"></video><div id="ecl-o"></div></div>
   <div class="ecl-m" id="ecl-m"></div>
 </section>
 <section class="hero" id="accueil">
@@ -3829,31 +3829,31 @@ function slPlay(){
 })();
 function slPause(){ clearTimeout(slTimer); document.getElementById("slides").classList.add("paused"); }
 
-/* ===== INTRO LUMINAIRE ÉCLATÉ ===== */
+/* ===== INTRO ALL-IN-TWO ÉCLATÉ ===== */
 const ECL_T={
- fr:{s1:"Luminaire LED COB 150 W",t1:"La lumière,<i>pièce par pièce.</i>",
-     s2:"À l'intérieur",t2:"Conçu pour<i>durer dehors.</i>",p2:"Trois modules COB, un corps en aluminium et une protection IP66 : 50\u00a0000\u00a0h de durée de vie.",
-     s3:"14 700 lm · IP66 · 50 000 h",t3:"Prêt à éclairer<i>vos routes.</i>",b:"Voir le produit",pp:"Pause / lecture",
-     n:{lens:["Lentille optique","Faisceau 75° × 150°"],seal:["Joint","Étanchéité IP66"],cob:["LED COB","3 × 50 W · 14 700 lm"],front:["Corps aluminium","720 × 280 × 70 mm"],back:["Dissipateur","Évacue la chaleur"],driver:["Driver","90 – 264 V AC"]}},
- ar:{s1:"مصباح LED COB 150W",t1:"الإنارة،<i>قطعة بقطعة.</i>",
-     s2:"من الداخل",t2:"مصمَّم ليدوم<i>في الخارج.</i>",p2:"ثلاث وحدات COB وهيكل من الألمنيوم وحماية IP66: عمر يصل إلى 50\u00a0000 ساعة.",
-     s3:"\u206614 700 lm · IP66 · 50 000 h\u2069",t3:"جاهز لإنارة<i>طرقاتكم.</i>",b:"شاهد المنتج",pp:"إيقاف / تشغيل",
-     n:{lens:["عدسة بصرية","زاوية \u206675° × 150°\u2069"],seal:["حلقة العزل","حماية IP66"],cob:["LED COB","\u20663 × 50 W · 14 700 lm\u2069"],front:["هيكل ألمنيوم","\u2066720 × 280 × 70 mm\u2069"],back:["مبدّد الحرارة","يصرّف الحرارة"],driver:["Driver","\u206690 – 264 V AC\u2069"]}}};
+ fr:{s1:"Luminaire solaire All-in-Two 100 W",t1:"Soleil le jour,<i>lumière la nuit.</i>",
+     s2:"À l'intérieur",t2:"Deux éléments,<i>zéro facture.</i>",
+     s3:"17 000 lm · IP66 · Garantie 3 ans",t3:"Prêt à éclairer<i>vos routes.</i>",b:"Voir le produit",pp:"Pause / lecture",
+     n:{glass:["Verre de protection","Face avant du panneau"],cell:["Cellules mono","Panneau 130 W · 18 V"],lens:["Lentilles","Diffusion 140°"],led:["LED Bridgelux","170 lm/W · 100 000 h"],batt:["Batterie LiFePO4","45 Ah · 12,8 V"],body:["Corps aluminium","Étanche IP66"]}},
+ ar:{s1:"مصباح شمسي \u2066All-in-Two 100 W\u2069",t1:"شمس في النهار،<i>ضوء في الليل.</i>",
+     s2:"من الداخل",t2:"قطعتان،<i>بلا فاتورة.</i>",
+     s3:"\u206617 000 lm · IP66\u2069 · ضمان 3 سنوات",t3:"جاهز لإنارة<i>طرقاتكم.</i>",b:"شاهد المنتج",pp:"إيقاف / تشغيل",
+     n:{glass:["زجاج واقٍ","الوجه الأمامي للوح"],cell:["خلايا أحادية","لوح \u2066130 W · 18 V\u2069"],lens:["عدسات","انتشار \u2066140°\u2069"],led:["LED Bridgelux","\u2066170 lm/W · 100 000 h\u2069"],batt:["بطارية LiFePO4","\u206645 Ah · 12,8 V\u2069"],body:["هيكل ألمنيوم","حماية IP66"]}}};
 /* position des pièces à l'écran (‰), relevée tous les 1/4 s entre 5,5 et 11,25 s */
-const ECL_A={"lens":[[795,387],[766,336],[740,322],[724,322],[721,322],[722,322],[723,324],[725,327],[728,330],[731,334],[735,337],[738,340],[742,343],[746,344],[750,345],[754,346],[758,345],[761,344],[763,341],[746,331],[712,340],[668,391],[620,446],[581,465]],"seal":[[789,494],[761,446],[735,430],[719,426],[716,425],[717,425],[718,426],[720,429],[723,431],[726,434],[730,437],[734,439],[738,440],[742,441],[746,441],[750,440],[754,438],[758,436],[759,433],[742,425],[709,437],[664,471],[618,498],[581,494]],"cob":[[795,552],[768,516],[743,503],[727,499],[724,497],[725,497],[726,498],[728,500],[731,502],[734,503],[737,505],[741,505],[744,505],[748,504],[752,503],[755,500],[759,498],[762,494],[763,490],[745,483],[710,490],[665,505],[619,507],[582,488]],"front":[[833,678],[794,692],[761,700],[740,703],[737,703],[738,703],[740,703],[743,703],[747,703],[752,702],[757,701],[763,700],[769,698],[775,696],[781,693],[787,690],[792,686],[797,681],[800,675],[786,660],[756,635],[718,603],[677,568],[644,535]],"back":[[803,854],[766,906],[736,929],[717,936],[714,938],[715,938],[717,936],[720,934],[724,930],[728,927],[733,922],[738,918],[744,913],[749,908],[755,903],[760,898],[765,892],[770,886],[773,878],[758,859],[728,815],[691,742],[653,664],[621,608]],"driver":[[480,382],[491,362],[500,363],[505,370],[506,370],[506,370],[504,371],[502,372],[500,374],[497,376],[494,378],[490,380],[486,382],[482,384],[478,386],[474,388],[470,390],[467,392],[460,394],[432,395],[387,414],[334,450],[282,484],[240,500]]};
-const ECL_P={lens:[845,200],seal:[845,335],cob:[845,470],front:[845,640],back:[845,815],driver:[180,610]}, ECL_K=Object.keys(ECL_P), ECL_CUT=[0,5,10.6,14];
+const ECL_A={"lens":[[878,399],[847,367],[818,358],[799,359],[795,361],[795,363],[796,364],[797,365],[798,366],[799,365],[801,364],[802,362],[803,359],[804,356],[806,354],[806,351],[807,349],[807,347],[806,345],[789,345],[755,398],[712,509],[667,560],[628,440]],"led":[[868,499],[839,478],[811,471],[793,471],[789,471],[789,473],[790,474],[791,474],[792,474],[793,472],[794,470],[795,466],[797,463],[798,459],[799,455],[800,451],[800,448],[800,446],[799,444],[782,454],[750,503],[709,566],[665,574],[624,448]],"batt":[[795,687],[760,634],[728,599],[708,582],[704,581],[705,583],[707,586],[709,590],[712,592],[716,594],[720,596],[725,596],[730,597],[734,597],[739,596],[743,596],[748,595],[752,595],[753,592],[740,589],[712,615],[675,652],[636,656],[599,615]],"body":[[811,833],[774,859],[744,867],[725,867],[721,869],[722,872],[723,873],[725,874],[728,873],[731,871],[735,869],[738,865],[742,861],[746,856],[750,852],[754,848],[758,844],[761,841],[762,839],[750,833],[726,796],[692,736],[654,694],[610,635]],"glass":[[399,197],[402,206],[404,229],[403,248],[403,252],[402,251],[401,249],[398,247],[395,245],[392,243],[388,241],[383,241],[379,242],[374,244],[370,247],[366,251],[362,256],[358,261],[354,267],[337,283],[310,340],[274,453],[228,522],[192,504]],"cell":[[351,354],[354,355],[354,367],[354,379],[354,381],[353,380],[352,380],[350,378],[347,378],[345,377],[342,377],[338,379],[335,381],[332,385],[329,390],[326,395],[323,402],[321,408],[317,414],[302,429],[275,473],[239,540],[206,571],[211,546]]};
+const ECL_P={glass:[180,440],cell:[180,585],lens:[862,235],led:[862,400],batt:[862,575],body:[862,790]}, ECL_K=Object.keys(ECL_P), ECL_CUT=[0,5,10.6,14];
 const eclX=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}, eclW=(a,b,t,d=.5)=>eclX(a,a+d,t)*(1-eclX(b-d*.7,b,t));
 function renderEcl(){
-  const o=document.getElementById("ecl-o"); if(!o) return; const L=ECL_T[lang]||ECL_T.fr, i=CATALOG.findIndex(p=>p.n==="Luminaire LED COB 150W"), a=`<a class="btn btn-green" href="#produit/${i<0?"":prodSlug(i)}">${L.b}</a>`;
-  o.innerHTML=`<div class="ecl-t ecl-1"><small>${L.s1}</small><b>${L.t1}</b></div><div class="ecl-t ecl-2"><small>${L.s2}</small><b>${L.t2}</b><p>${L.p2}</p></div><div class="ecl-t ecl-3"><small>${L.s3}</small><b>${L.t3}</b>${a}</div>
+  const o=document.getElementById("ecl-o"); if(!o) return; const L=ECL_T[lang]||ECL_T.fr, i=CATALOG.findIndex(p=>p.n==="Luminaire solaire All-in-Two 80W / 100W"), a=`<a class="btn btn-green" href="#produit/${i<0?"":prodSlug(i)}">${L.b}</a>`;
+  o.innerHTML=`<div class="ecl-t ecl-1"><small>${L.s1}</small><b>${L.t1}</b></div><div class="ecl-t ecl-2"><small>${L.s2}</small><b>${L.t2}</b></div><div class="ecl-t ecl-3"><small>${L.s3}</small><b>${L.t3}</b>${a}</div>
    <svg class="ecl-l" viewBox="0 0 1600 900" aria-hidden="true">${ECL_K.map(()=>`<g><path pathLength="1" stroke-dasharray="1"/><circle r="4"/></g>`).join("")}</svg>
-   ${ECL_K.map(k=>`<div class="ecl-n" style="top:${ECL_P[k][1]/10}%;${k==="driver"?`right:${100-ECL_P[k][0]/10+.6}%;text-align:right`:`left:${ECL_P[k][0]/10+.6}%`}"><b>${L.n[k][0]}</b>${L.n[k][1]}</div>`).join("")}
+   ${ECL_K.map(k=>`<div class="ecl-n" style="top:${ECL_P[k][1]/10}%;${ECL_P[k][0]<500?`right:${100-ECL_P[k][0]/10+.6}%;text-align:right`:`left:${ECL_P[k][0]/10+.6}%`}"><b>${L.n[k][0]}</b>${L.n[k][1]}</div>`).join("")}
    <div class="ecl-bar">${[0,1,2].map(()=>"<span><i></i></span>").join("")}<button type="button" class="ecl-pp" id="ecl-pp" aria-label="${L.pp}">❚❚</button></div>`;
   document.getElementById("ecl-m").innerHTML=`<div><small>${L.s1}</small><b>${L.t1}</b></div><div><ul>${ECL_K.map(k=>`<li><strong>${L.n[k][0]}</strong>${L.n[k][1]}</li>`).join("")}</ul></div><div><small>${L.s3}</small><b>${L.t3}</b>${a}</div>`;
   eclDraw(document.getElementById("ecl-v").currentTime);
 }
 function eclDraw(t){
-  const $=s=>document.querySelectorAll("#ecl "+s), w=[eclW(2.2,5.1,t),eclW(5.9,10.5,t),eclX(11.6,12.2,t)*(1-eclX(13.7,14,t))];
+  const $=s=>document.querySelectorAll("#ecl "+s), w=[eclW(2.2,5.1,t),eclW(5.9,10.5,t),eclX(12,12.6,t)*(1-eclX(13.7,14,t))];
   const st=(e,v,y)=>{e.style.opacity=v;e.style.transform=y;e.style.pointerEvents=v>.5?"":"none";};
   $(".ecl-t").forEach((e,i)=>st(e,w[i],`translateY(${(1-w[i])*14}px)`)); $(".ecl-m>div").forEach((e,i)=>st(e,w[i],`translateY(${(1-w[i])*10}px)`));
   const lab=i=>eclX(6.5+i*.22,7+i*.22,t)*(1-eclX(9.8,10.15,t)), f=Math.min(23,Math.max(0,(t-5.5)*4)), q=Math.min(22,Math.floor(f));
@@ -3861,7 +3861,7 @@ function eclDraw(t){
   $(".ecl-l g").forEach((g,i)=>{const k=ECL_K[i],A=ECL_A[k],n=q+1<A.length?q+1:q,m=c=>A[q][c]+(A[n][c]-A[q][c])*(f-q), x=m(0)*1.6,y=m(1)*.9,X=ECL_P[k][0]*1.6,Y=ECL_P[k][1]*.9,s=X>x?1:-1,v=lab(i);
     g.style.opacity=v>0?1:0; g.firstChild.setAttribute("d",`M${x} ${y}L${X-s*Math.min(60,Math.abs(X-x)*.5)} ${Y}L${X} ${Y}`); g.firstChild.setAttribute("stroke-dashoffset",1-v); g.lastChild.setAttribute("cx",x); g.lastChild.setAttribute("cy",y);});
   /* sur téléphone, l'image suit le produit pour le garder au centre */
-  document.getElementById("ecl-v").style.transform=innerWidth<861?`translateX(${(-9*eclX(1.9,3.2,t)+24*eclX(10.2,11.7,t))*(1-eclX(13.85,14,t))}%)`:"";
+  document.getElementById("ecl-v").style.transform=innerWidth<861?`translateX(${(-10*eclX(1.9,3.2,t)+26*eclX(10.4,12,t))*(1-eclX(13.85,14,t))}%)`:"";
   $(".ecl-bar i").forEach((e,i)=>e.style.width=Math.min(1,Math.max(0,(t-ECL_CUT[i])/(ECL_CUT[i+1]-ECL_CUT[i])))*100+"%");
 }
 (function(){
@@ -3871,7 +3871,7 @@ function eclDraw(t){
   const icon=()=>{const b=document.getElementById("ecl-pp"); if(b) b.textContent=v.paused?"▶":"❚❚";};
   v.addEventListener("play",()=>{icon(); if(!raf) raf=requestAnimationFrame(tick);}); v.addEventListener("pause",icon); v.addEventListener("seeked",()=>eclDraw(v.currentTime));
   document.addEventListener("click",e=>{ if(!e.target.closest("#ecl-pp")) return; if(v.paused){off=false;load();v.play().catch(()=>{});}else{off=true;v.pause();} });
-  function load(){ if(!v.getAttribute("src")) v.src=innerWidth<861?"video/luminaire-eclate-m.mp4":"video/luminaire-eclate.mp4"; }
+  function load(){ if(!v.getAttribute("src")) v.src=innerWidth<861?"video/all-in-two-m.mp4":"video/all-in-two.mp4"; }
   /* la vidéo n'est chargée et lue que lorsque l'intro est visible */
   new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen&&!off&&!still){load(); v.play().catch(()=>{});} else v.pause(); },{threshold:.25}).observe(box);
   document.addEventListener("visibilitychange",()=>{ if(document.hidden) v.pause(); else if(seen&&!off&&!still&&v.getAttribute("src")) v.play().catch(()=>{}); });
