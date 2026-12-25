@@ -79,7 +79,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 /* ===== intro : luminaire qui se démonte (vidéo + textes synchronisés) ===== */
 .ecl{background:#040a1a;padding:0;overflow:hidden;position:relative}
 .ecl-box{position:relative;width:min(100%,calc((100vh - 129px)*16/9));width:min(100%,calc((100svh - 129px)*16/9));margin:0 auto;aspect-ratio:16/9;container-type:inline-size;color:#fff}
-.ecl-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ecl-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .ecl-t{position:absolute;opacity:0;z-index:2}
 .ecl-t small{display:block;font-size:max(1.02cqw,10px);font-weight:600;letter-spacing:.06em;color:#4BE07C;margin-bottom:.9cqw}
 .ecl-t b{display:block;font-size:3.7cqw;line-height:1.16;font-weight:700;color:#fff}
@@ -100,6 +100,7 @@ nav a:hover::after,nav a.active::after{width:100%}
   .ecl{padding:18px 0 24px}
   .ecl-box{width:122%;margin-inline:-11%;direction:ltr}
   .ecl-t,.ecl-l,.ecl-n,.ecl-bar{display:none}
+  .ecl-box video{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
   .ecl-m{display:block;position:relative;height:138px;margin:4px 20px 0;color:#fff;text-align:center}
   .ecl-m>div{position:absolute;inset:0;opacity:0}
   .ecl-m small{display:block;font-size:.72rem;font-weight:600;color:#4BE07C;margin-bottom:.3rem}
