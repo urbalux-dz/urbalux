@@ -76,42 +76,6 @@ nav a:hover::after,nav a.active::after{width:100%}
 .burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;border-radius:12px;color:var(--navy)}
 .burger svg{width:28px;height:28px}
 
-/* ===== intro : luminaire solaire qui se démonte (vidéo + textes synchronisés) ===== */
-.ecl{background:#040a1a;padding:0;overflow:hidden;position:relative}
-.ecl-box{position:relative;width:min(100%,calc((100vh - 129px)*16/9));width:min(100%,calc((100svh - 129px)*16/9));margin:0 auto;aspect-ratio:16/9;container-type:inline-size;color:#fff}
-.ecl-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.ecl-t{position:absolute;opacity:0;z-index:2}
-.ecl-t small{display:block;font-size:max(1.02cqw,10px);font-weight:600;letter-spacing:.06em;color:#4BE07C;margin-bottom:.9cqw}
-.ecl-t b{display:block;font-size:3.7cqw;line-height:1.16;font-weight:700;color:#fff}
-.ecl-t b i{font-style:normal;font-weight:400;color:#93A3BF;display:block}
-.ecl-t p{font-size:max(1.12cqw,11px);line-height:1.6;color:#AEBBD2;margin:1.2cqw 0 0;max-width:23cqw}
-.ecl-t .btn{margin-top:1.8cqw}
-.ecl-1{left:6%;top:9%}.ecl-2{left:6%;top:10%}.ecl-3{left:67%;top:26%;width:29%}
-[dir=rtl] .ecl-t{text-align:right}
-.ecl-n.v{transform:translate(-50%,-50%);text-align:center}
-.ecl-box svg.ecl-l{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.ecl-l path{fill:none;stroke:#4BE07C;stroke-width:1.3;opacity:.85}.ecl-l circle{fill:#4BE07C}
-.ecl-n{position:absolute;opacity:0;z-index:2;font-size:max(1cqw,9px);line-height:1.4;color:#93A3BF;transform:translateY(-50%);text-align:left;white-space:nowrap}
-.ecl-n b{display:block;color:#fff;font-size:1.28cqw;font-weight:600}
-.ecl-bar{position:absolute;left:6%;bottom:6%;display:flex;align-items:center;gap:.9cqw;z-index:3;direction:ltr}
-.ecl-bar span{height:2px;width:3.2cqw;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}.ecl-bar span i{display:block;height:100%;width:0;background:#4BE07C}
-.ecl-pp{margin-inline-start:.4cqw;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:.7rem;line-height:1;display:grid;place-items:center}
-.ecl-m{display:none}
-@media (max-width:860px){
-  .ecl{padding:18px 0 24px}
-  .ecl-box{width:122%;margin-inline:-11%;direction:ltr}
-  .ecl-t,.ecl-l,.ecl-n,.ecl-bar{display:none}
-  .ecl-box video{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-  .ecl-m{display:block;position:relative;height:138px;margin:4px 20px 0;color:#fff;text-align:center}
-  .ecl-m>div{position:absolute;inset:0;opacity:0}
-  .ecl-m small{display:block;font-size:.72rem;font-weight:600;color:#4BE07C;margin-bottom:.3rem}
-  .ecl-m b{font-size:1.4rem;line-height:1.25;font-weight:700;display:block}.ecl-m b i{font-style:normal;font-weight:400;color:#93A3BF;display:block}
-  .ecl-m ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem .8rem;margin:0;padding:0;text-align:start}
-  .ecl-m li{font-size:.72rem;color:#93A3BF;line-height:1.35;border-inline-start:2px solid #4BE07C;padding-inline-start:.5rem;opacity:0}
-  .ecl-m li strong{display:block;color:#fff;font-size:.8rem;font-weight:600}
-  .ecl-m .btn{margin-top:.8rem}
-}
-
 /* hero */
 .hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:110px 0 150px;min-height:600px}
 /* route éclairée de nuit (gauche) + énergie solaire (bande diagonale à droite) */
@@ -279,7 +243,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 /* page gamme */
 #gamme-view{display:none;background:var(--bg);padding:0 0 70px}
 body.in-gamme #gamme-view{display:block}
-body.in-gamme .hero,body.in-gamme .ecl,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #guide-cta,body.in-gamme #faq,body.in-gamme #pourquoi,body.in-gamme #specialites,body.in-gamme #videos{display:none}
+body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #guide-cta,body.in-gamme #faq,body.in-gamme #pourquoi,body.in-gamme #specialites,body.in-gamme #videos{display:none}
 .g-head{background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,#123B91);color:#fff;padding:34px 0 40px}
 .crumbs{font-size:.84rem;color:#AFC0DA;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
 .crumbs a:hover{color:#fff}.crumbs b{color:#fff;font-weight:600}
@@ -1234,11 +1198,6 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
 <!-- PAGE SPÉCIALITÉ (#specialite/<slug>) -->
 <section id="spec-view"></section>
 
-<!-- INTRO : trois films à la suite, le luminaire All-in-Two, la pompe solaire puis l'onduleur hybride se démontent (textes et repères synchronisés par eclDraw) -->
-<section class="ecl" id="ecl">
-  <div class="ecl-box" id="ecl-box"><video id="ecl-v" muted playsinline preload="none" poster="video/all-in-two.jpg" aria-hidden="true" tabindex="-1"></video><div id="ecl-o"></div></div>
-  <div class="ecl-m" id="ecl-m"></div>
-</section>
 <section class="hero" id="accueil">
   <div class="hero-road" aria-hidden="true"></div>
   <div class="hero-sun" aria-hidden="true"></div>
@@ -1629,7 +1588,7 @@ function render(){
   [["fbLink","facebook"],["igLink","instagram"],["ttLink","tiktok"]].forEach(([id,k])=>{
     const a=document.getElementById(id); if(CONFIG[k]){a.href=CONFIG[k];a.target="_blank";a.rel="noopener"} else a.style.display="none";
   });
-  renderGroups(); renderEcl(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderCommune(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); renderVideos(); renderCart(); renderSpecCards(); if(document.body.classList.contains("in-spec")) lastRoute=""; route(false); observe();
+  renderGroups(); renderSlides(); renderCalc(); renderStreet(); renderPacks(); renderPump(); renderCommune(); renderQuiz(); renderSavings(); renderLearn(); renderFaq(); renderGuidePage(); renderCalcTabs(); renderVideos(); renderCart(); renderSpecCards(); if(document.body.classList.contains("in-spec")) lastRoute=""; route(false); observe();
 }
 
 const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×–\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
@@ -3830,97 +3789,6 @@ function slPlay(){
   addEventListener("hashchange",()=>setTimeout(()=>slPlay(),50));
 })();
 function slPause(){ clearTimeout(slTimer); document.getElementById("slides").classList.add("paused"); }
-
-/* ===== INTRO : FILMS ÉCLATÉS (All-in-Two, pompe solaire, onduleur hybride) ===== */
-const ECL_T={
- fr:{s1:"Luminaire solaire All-in-Two 100 W",t1:"Soleil le jour,<i>lumière la nuit.</i>",
-     s2:"À l'intérieur",t2:"Deux éléments,<i>zéro facture.</i>",
-     s3:"17 000 lm · IP66 · Garantie 3 ans",t3:"Prêt à éclairer<i>vos routes.</i>",b:"Voir le produit",pp:"Pause / lecture",
-     n:{glass:["Verre de protection","Face avant du panneau"],cell:["Cellules mono","Panneau 130 W · 18 V"],lens:["Lentilles","Diffusion 140°"],led:["LED Bridgelux","170 lm/W · 100 000 h"],batt:["Batterie LiFePO4","45 Ah · 12,8 V"],body:["Corps aluminium","Étanche IP66"]}},
- ar:{s1:"مصباح شمسي \u2066All-in-Two 100 W\u2069",t1:"شمس في النهار،<i>ضوء في الليل.</i>",
-     s2:"من الداخل",t2:"قطعتان،<i>بلا فاتورة.</i>",
-     s3:"\u206617 000 lm · IP66\u2069 · ضمان 3 سنوات",t3:"جاهز لإنارة<i>طرقاتكم.</i>",b:"شاهد المنتج",pp:"إيقاف / تشغيل",
-     n:{glass:["زجاج واقٍ","الوجه الأمامي للوح"],cell:["خلايا أحادية","لوح \u2066130 W · 18 V\u2069"],lens:["عدسات","انتشار \u2066140°\u2069"],led:["LED Bridgelux","\u2066170 lm/W · 100 000 h\u2069"],batt:["بطارية LiFePO4","\u206645 Ah · 12,8 V\u2069"],body:["هيكل ألمنيوم","حماية IP66"]}}};
-/* position des pièces à l'écran (‰), relevée tous les 1/4 s entre 5,5 et 11,25 s */
-const ECL_A={"lens":[[878,399],[847,367],[818,358],[799,359],[795,361],[795,363],[796,364],[797,365],[798,366],[799,365],[801,364],[802,362],[803,359],[804,356],[806,354],[806,351],[807,349],[807,347],[806,345],[789,345],[755,398],[712,509],[667,560],[628,440]],"led":[[868,499],[839,478],[811,471],[793,471],[789,471],[789,473],[790,474],[791,474],[792,474],[793,472],[794,470],[795,466],[797,463],[798,459],[799,455],[800,451],[800,448],[800,446],[799,444],[782,454],[750,503],[709,566],[665,574],[624,448]],"batt":[[795,687],[760,634],[728,599],[708,582],[704,581],[705,583],[707,586],[709,590],[712,592],[716,594],[720,596],[725,596],[730,597],[734,597],[739,596],[743,596],[748,595],[752,595],[753,592],[740,589],[712,615],[675,652],[636,656],[599,615]],"body":[[811,833],[774,859],[744,867],[725,867],[721,869],[722,872],[723,873],[725,874],[728,873],[731,871],[735,869],[738,865],[742,861],[746,856],[750,852],[754,848],[758,844],[761,841],[762,839],[750,833],[726,796],[692,736],[654,694],[610,635]],"glass":[[399,197],[402,206],[404,229],[403,248],[403,252],[402,251],[401,249],[398,247],[395,245],[392,243],[388,241],[383,241],[379,242],[374,244],[370,247],[366,251],[362,256],[358,261],[354,267],[337,283],[310,340],[274,453],[228,522],[192,504]],"cell":[[351,354],[354,355],[354,367],[354,379],[354,381],[353,380],[352,380],[350,378],[347,378],[345,377],[342,377],[338,379],[335,381],[332,385],[329,390],[326,395],[323,402],[321,408],[317,414],[302,429],[275,473],[239,540],[206,571],[211,546]]};
-const ECL_P={glass:[180,440],cell:[180,585],lens:[862,235],led:[862,400],batt:[862,575],body:[862,790]};
-/* pompe : [début, fin, positions ‰ tous les 1/4 s], le repère suit la pièce ; valeur de ECL_PP = hauteur du texte (‰) */
-const ECL_PA={"stage":[8.6,10.1,[[423,500],[466,518],[523,538],[594,559],[677,579],[768,594],[860,604],[948,608]]],"imp":[8.9,10.3,[[384,485],[436,506],[501,527],[577,548],[661,564],[747,576],[830,582]]],"strain":[9.8,12.5,[[237,452],[296,474],[359,492],[419,506],[478,516],[546,524],[618,526],[690,521],[757,509],[815,491],[861,470],[894,448]]],"rotor":[10.9,13.7,[[186,480],[246,498],[315,512],[388,520],[462,521],[530,516],[589,505],[637,492],[672,479],[696,468],[710,461],[714,459],[697,468]]],"stator":[11.9,13.7,[[227,534],[300,539],[368,538],[425,532],[471,524],[504,517],[523,511],[529,510],[506,514]]],"shell":[12.5,13.9,[[133,581],[194,582],[242,580],[275,577],[292,575],[284,574],[244,567],[301,533]]],"disp":[17.0,20.3,[[244,464],[229,468],[217,470],[206,470],[196,467],[188,463],[179,458],[171,453],[164,448],[158,443],[152,437],[148,431],[145,424],[144,417],[145,410]]],"gask":[17.2,20.3,[[344,310],[344,302],[344,296],[345,291],[346,289],[346,288],[347,288],[348,288],[349,289],[350,291],[351,292],[352,293],[353,294],[353,294]]],"pcbm":[17.4,20.3,[[619,315],[622,312],[623,311],[623,311],[623,313],[623,315],[623,318],[622,321],[622,324],[621,326],[621,327],[621,327],[620,326]]],"sink":[17.6,20.3,[[821,531],[831,532],[839,536],[846,542],[853,550],[860,560],[866,569],[871,578],[876,587],[880,595],[882,601],[884,605]]]};
-const ECL_PP={stage:190,imp:850,strain:190,rotor:800,stator:190,shell:190,disp:130,gask:130,pcbm:910,sink:910};
-const ECL_PT={
- fr:{s1:"Pompage solaire 48 V DC",t1:"L'eau monte<i>avec le soleil.</i>",
-     s2:"La pompe",t2:"Tout en inox,<i>moteur brushless.</i>",s4:"Le contrôleur",t4:"MPPT intégré,<i>sans batterie.</i>",
-     s3:"500 / 600 W · jusqu'à 80 m de hauteur",t3:"Prêt à irriguer<i>vos terres.</i>",b:"Voir le produit",pp:"Pause / lecture",
-     n:{stage:["Étages de pompage","Font monter l'eau"],imp:["Roues","Inox SS304"],strain:["Aspiration","Crépine de filtration"],rotor:["Rotor brushless","48 V DC"],stator:["Bobinage cuivre","500 W / 600 W"],shell:["Corps moteur","Cylindre inox"],
-        disp:["Afficheur LED","Tension, courant"],gask:["Double joint","Étanche IP65"],pcbm:["Carte MPPT","Rendement > 99 %"],sink:["Dissipateur","Refroidissement naturel"]}},
- ar:{s1:"ضخ شمسي \u206648 V DC\u2069",t1:"الماء يصعد<i>مع الشمس.</i>",
-     s2:"المضخة",t2:"كلها إينوكس،<i>بمحرّك Brushless.</i>",s4:"وحدة التحكّم",t4:"MPPT مدمج،<i>بلا بطارية.</i>",
-     s3:"\u2066500 / 600 W\u2069 · ارتفاع حتى \u206680 m\u2069",t3:"جاهزة لسقي<i>أراضيكم.</i>",b:"شاهد المنتج",pp:"إيقاف / تشغيل",
-     n:{stage:["مراحل الضخ","ترفع الماء"],imp:["مراوح","إينوكس SS304"],strain:["مدخل الماء","مصفاة"],rotor:["دوّار Brushless","\u206648 V DC\u2069"],stator:["لفّات نحاس","\u2066500 W / 600 W\u2069"],shell:["جسم المحرّك","أسطوانة إينوكس"],
-        disp:["شاشة LED","التوتر والتيار"],gask:["عازل مزدوج","حماية IP65"],pcbm:["بطاقة MPPT","مردود \u2066> 99 %\u2069"],sink:["مشتّت الحرارة","تبريد طبيعي"]}}};
-/* onduleur : positions ‰ tous les 1/4 s à partir de 7 s ; [X, Y] = place du texte (X vide : texte au-dessus de la pièce) */
-const ECL_OA={"disp":[[286,343],[283,344],[280,344],[278,344],[276,344],[274,342],[272,340],[271,336],[269,332],[268,326],[266,321],[264,315],[263,310],[261,305],[258,300],[256,297],[254,294],[251,292],[249,291],[246,291],[244,291],[242,292],[240,292],[238,293]],"ctrl":[[488,429],[487,431],[486,433],[485,435],[484,436],[484,436],[483,436],[482,434],[482,432],[481,430],[480,427],[480,423],[479,420],[478,417],[477,415],[476,414],[475,413],[474,412],[474,413],[473,414],[472,416],[471,417],[470,419],[466,420]],"pcbm":[[576,275],[576,278],[576,280],[576,283],[576,284],[576,286],[576,286],[576,285],[576,284],[576,282],[576,280],[576,277],[576,274],[576,272],[576,270],[576,269],[576,268],[576,268],[575,269],[575,271],[575,272],[575,274],[574,275],[569,276]],"sink":[[680,225],[681,228],[682,231],[683,234],[684,237],[684,239],[685,240],[686,240],[687,239],[688,238],[688,236],[689,234],[690,233],[690,231],[691,230],[692,229],[692,229],[693,229],[693,230],[694,232],[694,234],[695,236],[694,237],[685,237]],"chas":[[732,629],[734,633],[736,638],[737,642],[739,646],[740,650],[741,653],[742,655],[744,657],[745,658],[746,659],[747,659],[748,660],[750,660],[751,661],[752,662],[754,664],[755,666],[756,669],[757,672],[758,675],[759,678],[759,680],[750,678]],"fan0":[[561,853],[560,855],[560,858],[559,860],[559,862],[558,864],[558,864],[558,865],[558,864],[557,863],[557,862],[557,861],[556,860],[556,859],[556,859],[555,860],[555,861],[554,863],[554,866],[553,869],[553,872],[553,876],[552,879],[548,882]]};
-const ECL_OP={disp:[180,250],ctrl:[0,60],pcbm:[0,60],sink:[0,60],chas:[850,640],fan0:[850,880]};
-const ECL_OT={
- fr:{s1:"Onduleur solaire hybride",t1:"Le soleil devient<i>votre courant.</i>",
-     s3:"Solaire · Batterie · Réseau",t3:"Votre maison,<i>bien alimentée.</i>",b:"Voir le produit",pp:"Pause / lecture",
-     n:{disp:["Écran LCD","Suivi en direct"],ctrl:["Commande","Pilotage"],pcbm:["Puissance","Conversion DC / AC"],sink:["Dissipateur","Évacue la chaleur"],chas:["Châssis","Fixation murale"],fan0:["Ventilateurs","Refroidissement"]}},
- ar:{s1:"محوّل شمسي هجين",t1:"الشمس تصبح<i>كهرباء لكم.</i>",
-     s3:"شمس · بطارية · شبكة",t3:"جاهز لتغذية<i>منزلكم.</i>",b:"شاهد المنتج",pp:"إيقاف / تشغيل",
-     n:{disp:["شاشة LCD","متابعة مباشرة"],ctrl:["التحكّم","بطاقة التحكّم"],pcbm:["القدرة","تحويل \u2066DC / AC\u2069"],sink:["مشتّت الحرارة","يصرّف الحرارة"],chas:["الهيكل","تثبيت على الجدار"],fan0:["مراوح","تبريد"]}}};
-/* x : [classe, titre, texte, début, fin] ; m : blocs téléphone ; l : repères ; pan : recentrage sur téléphone */
-const ECL_F=[
- {f:"all-in-two",p:"Luminaire solaire All-in-Two 80W / 100W",T:ECL_T,d:14,cut:[0,5,10.6,14],
-  x:[[1,"s1","t1",3.1,5.4],[2,"s2","t2",5.9,10.5],[3,"s3","t3",12,14]], m:[0,["glass","cell","lens","led","batt","body"],2], mw:[[3.1,5.4],[5.9,10.5],[12,14]],
-  l:Object.keys(ECL_P).map((k,i)=>({k,a:6.5+i*.22,b:10.15,s:5.5,A:ECL_A[k],X:ECL_P[k][0],Y:ECL_P[k][1]})), pan:t=>-10*eclX(1.9,3.2,t)+26*eclX(10.4,12,t)},
- {f:"pompe-solaire",p:"Pompe solaire immergée DC 48V 500W / 600W avec contrôleur",T:ECL_PT,d:26,cut:[0,5.4,14,21.4,26],
-  x:[[1,"s1","t1",3.3,5.5],[2,"s2","t2",5.8,7.5],[2,"s4","t4",15,17.1],[3,"s3","t3",23,26]], m:[0,["stage","imp","strain","rotor","stator","shell"],["disp","gask","pcbm","sink"],3], mw:[[3.3,5.5],[8.2,14.1],[16.6,20.6],[23,26]],
-  l:Object.keys(ECL_PA).map(k=>({k,a:ECL_PA[k][0],b:ECL_PA[k][1],s:ECL_PA[k][0],A:ECL_PA[k][2],Y:ECL_PP[k]})), pan:t=>-12*(eclX(1.9,3.2,t)-eclX(5.4,7,t))+9*eclX(21.4,23,t)},
- {f:"onduleur-hybride",p:"Onduleur solaire hybride",T:ECL_OT,d:18,cut:[0,4.9,12.6,18],
-  x:[[1,"s1","t1",3.1,5.4],[3,"s3","t3",15,18]], m:[0,Object.keys(ECL_OP),1], mw:[[3.1,5.4],[6.4,12.6],[15,18]],
-  l:Object.keys(ECL_OP).map((k,i)=>({k,a:7+i*.2,b:12.5,s:7,A:ECL_OA[k],X:ECL_OP[k][0],Y:ECL_OP[k][1]})), pan:t=>-14*(eclX(1.9,3.2,t)-eclX(5,7,t))+9*eclX(12.8,15,t)}];
-let eclN=0;
-const eclX=(a,b,t)=>{const x=Math.min(1,Math.max(0,(t-a)/(b-a)));return x*x*(3-2*x)}, eclW=(a,b,t,d=.5)=>eclX(a,a+d,t)*(1-eclX(b-d*.7,b,t));
-function renderEcl(){
-  const o=document.getElementById("ecl-o"); if(!o) return; const F=ECL_F[eclN], L=F.T[lang]||F.T.fr, i=CATALOG.findIndex(p=>p.n===F.p), a=`<a class="btn btn-green" href="#produit/${i<0?"":prodSlug(i)}">${L.b}</a>`, tx=x=>`<small>${L[x[1]]}</small><b>${L[x[2]]}</b>${x[0]===3?a:""}`;
-  o.innerHTML=F.x.map(x=>`<div class="ecl-t ecl-${x[0]}">${tx(x)}</div>`).join("")+`
-   <svg class="ecl-l" viewBox="0 0 1600 900" aria-hidden="true">${F.l.map(()=>`<g><path pathLength="1" stroke-dasharray="1"/><circle r="4"/></g>`).join("")}</svg>
-   ${F.l.map(({k,X,Y})=>`<div class="ecl-n${X?"":" v"}" style="top:${Y/10}%;${!X?"":X<500?`right:${100-X/10+.6}%;text-align:right`:`left:${X/10+.6}%`}"><b>${L.n[k][0]}</b>${L.n[k][1]}</div>`).join("")}
-   <div class="ecl-bar">${F.cut.slice(1).map(()=>"<span><i></i></span>").join("")}<button type="button" class="ecl-pp" id="ecl-pp" aria-label="${L.pp}">❚❚</button></div>`;
-  document.getElementById("ecl-m").innerHTML=F.m.map(m=>`<div>${Array.isArray(m)?`<ul>${m.map(k=>`<li><strong>${L.n[k][0]}</strong>${L.n[k][1]}</li>`).join("")}</ul>`:tx(F.x[m])}</div>`).join("");
-  const v=document.getElementById("ecl-v"); document.getElementById("ecl-pp").textContent=v.paused?"▶":"❚❚"; eclDraw(v.currentTime);
-}
-function eclDraw(t){
-  const F=ECL_F[eclN], $=s=>document.querySelectorAll("#ecl "+s), win=(a,b)=>b===F.d?eclX(a,a+.6,t)*(1-eclX(b-.3,b,t)):eclW(a,b,t), at=k=>F.l.find(l=>l.k===k);
-  const st=(e,v,y)=>{e.style.opacity=v;e.style.transform=y;e.style.pointerEvents=v>.5?"":"none";};
-  $(".ecl-t").forEach((e,i)=>{const w=win(F.x[i][3],F.x[i][4]);st(e,w,`translateY(${(1-w)*14}px)`);}); $(".ecl-m>div").forEach((e,i)=>{const w=win(...F.mw[i]);st(e,w,`translateY(${(1-w)*10}px)`);});
-  const lab=l=>eclX(l.a,l.a+.5,t)*(1-eclX(l.b-.35,l.b,t)), N=$(".ecl-n"), Q=$(".ecl-m li"), G=$(".ecl-l g"); let c=0;
-  /* sur téléphone, les pièces déjà passées restent dans la liste */
-  F.m.forEach(m=>Array.isArray(m)&&m.forEach(k=>{const l=at(k),e=Q[c++];if(e) e.style.opacity=l.X?lab(l):eclX(l.a-.3,l.a+.2,t);}));
-  F.l.forEach((l,i)=>{const v=lab(l), A=l.A, f=Math.min(A.length-1,Math.max(0,(t-l.s)*4)), q=Math.min(A.length-2,Math.floor(f)), m=c=>A[q][c]+(A[q+1][c]-A[q][c])*(f-q), x=m(0)*1.6, y=m(1)*.9, g=G[i], Y=l.Y*.9;
-    N[i].style.opacity=v; g.style.opacity=v>0?1:0; if(!(v>0)) return;
-    if(l.X){const X=l.X*1.6, s=X>x?1:-1; g.firstChild.setAttribute("d",`M${x} ${y}L${X-s*Math.min(60,Math.abs(X-x)*.5)} ${Y}L${X} ${Y}`);}
-    else{N[i].style.left=x/16+"%"; g.firstChild.setAttribute("d",`M${x} ${y}L${x} ${Y+(Y<y?32:-32)}`);}
-    g.firstChild.setAttribute("stroke-dashoffset",1-v); g.lastChild.setAttribute("cx",x); g.lastChild.setAttribute("cy",y);});
-  /* sur téléphone, l'image suit le produit pour le garder au centre */
-  document.getElementById("ecl-v").style.transform=innerWidth<861?`translateX(${F.pan(t)*(1-eclX(F.d-.15,F.d,t))}%)`:"";
-  $(".ecl-bar i").forEach((e,i)=>e.style.width=Math.min(1,Math.max(0,(t-F.cut[i])/(F.cut[i+1]-F.cut[i])))*100+"%");
-}
-(function(){
-  const v=document.getElementById("ecl-v"), box=document.getElementById("ecl"); let raf=0, off=false, seen=false;
-  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const tick=()=>{eclDraw(v.currentTime); raf=v.paused?0:requestAnimationFrame(tick);};
-  const icon=()=>{const b=document.getElementById("ecl-pp"); if(b) b.textContent=v.paused?"▶":"❚❚";};
-  v.addEventListener("play",()=>{icon(); if(!raf) raf=requestAnimationFrame(tick);}); v.addEventListener("pause",icon); v.addEventListener("seeked",()=>eclDraw(v.currentTime));
-  document.addEventListener("click",e=>{ if(!e.target.closest("#ecl-pp")) return; if(v.paused){off=false;load();v.play().catch(()=>{});}else{off=true;v.pause();} });
-  function load(){ if(!v.getAttribute("src")) v.src=`video/${ECL_F[eclN].f}${innerWidth<861?"-m":""}.mp4`; }
-  /* à la fin d'un film, on enchaîne sur le suivant */
-  v.addEventListener("ended",()=>{ eclN=(eclN+1)%ECL_F.length; v.poster=`video/${ECL_F[eclN].f}.jpg`; v.removeAttribute("src"); load(); renderEcl(); if(seen&&!off) v.play().catch(()=>{}); });
-  /* la vidéo n'est chargée et lue que lorsque l'intro est visible */
-  new IntersectionObserver(es=>{ seen=es[0].isIntersecting; if(seen&&!off&&!still){load(); v.play().catch(()=>{});} else v.pause(); },{threshold:.25}).observe(box);
-  document.addEventListener("visibilitychange",()=>{ if(document.hidden) v.pause(); else if(seen&&!off&&!still&&v.getAttribute("src")) v.play().catch(()=>{}); });
-  if(still) eclDraw(13);
-})();
 
 /* ===== PAGE GUIDE + CARTE D'ACCÈS ===== */
 function renderGuidePage(){
