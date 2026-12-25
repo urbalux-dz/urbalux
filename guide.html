@@ -3854,7 +3854,7 @@ function renderEcl(){
   eclDraw(document.getElementById("ecl-v").currentTime);
 }
 function eclDraw(t){
-  const $=s=>document.querySelectorAll("#ecl "+s), w=[eclW(2.2,5.1,t),eclW(5.9,10.5,t),eclX(12,12.6,t)*(1-eclX(13.7,14,t))];
+  const $=s=>document.querySelectorAll("#ecl "+s), w=[eclW(3.1,5.4,t),eclW(5.9,10.5,t),eclX(12,12.6,t)*(1-eclX(13.7,14,t))];
   const st=(e,v,y)=>{e.style.opacity=v;e.style.transform=y;e.style.pointerEvents=v>.5?"":"none";};
   $(".ecl-t").forEach((e,i)=>st(e,w[i],`translateY(${(1-w[i])*14}px)`)); $(".ecl-m>div").forEach((e,i)=>st(e,w[i],`translateY(${(1-w[i])*10}px)`));
   const lab=i=>eclX(6.5+i*.22,7+i*.22,t)*(1-eclX(9.8,10.15,t)), f=Math.min(23,Math.max(0,(t-5.5)*4)), q=Math.min(22,Math.floor(f));
