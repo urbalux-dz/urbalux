@@ -1639,7 +1639,8 @@ function render(){
 
 const PN=p=>lang==="ar"&&p.a?p.a.replace(/[A-Za-z0-9][A-Za-z0-9 /.,+×–\-]*[A-Za-z0-9]|[A-Za-z0-9]/g,"\u2066$&\u2069"):p.n;
 const GN = g => lang==="ar" ? g.ar : g.fr;
-const IMG = f => "img/catalogue/"+f;
+const IMGV = "?v=2"; // à augmenter quand des photos existantes sont remplacées
+const IMG = f => "img/catalogue/"+f+IMGV;
 const countOf = id => CATALOG.filter(p=>p.g===id).length;
 let curDom="all", curPw="";
 /* Cartes de gammes : 1 grande photo + 2 petites, et un résumé de ce qu'il y a dedans */
@@ -3814,7 +3815,7 @@ function renderSlides(){
         <div class="ctas"><a class="btn btn-green" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+sl.fr[1])}"><svg><use href="#i-wa"/></svg>${t("ask")}</a>
         <a class="btn btn-ghost" href="#gamme/${sl.g}">${t("sl_range")}</a></div>
       </div>
-      <div class="sl-img${sl.img.length>1?" two":""}">${sl.img.map((m,j)=>`<img ${i<1?"src":"data-src"}="img/slides/${m}.webp" alt="${name}"${j?' class="s2"':""} decoding="async">`).join("")}</div>
+      <div class="sl-img${sl.img.length>1?" two":""}">${sl.img.map((m,j)=>`<img ${i<1?"src":"data-src"}="img/slides/${m}.webp${IMGV}" alt="${name}"${j?' class="s2"':""} decoding="async">`).join("")}</div>
     </div>`}).join(""));
   document.getElementById("sl-dots").innerHTML = slEls().length ? [...slEls()].map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join("") : "";
   slGo(slIdx,false);
