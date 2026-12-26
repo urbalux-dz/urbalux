@@ -679,28 +679,15 @@ body.pm-open{overflow:hidden}
   .spec{font-size:.84rem}.spec th,.spec td{padding:.55rem .6rem}
   .spec tr:not(.sec) td:first-child{width:44%}
 }
-/* fiche interactive : le produit flotte au survol, la fenêtre montre l'essentiel (écran seulement, l'impression garde la fiche complète) */
+/* fiche interactive : la fenêtre montre l'essentiel (écran seulement, l'impression garde la fiche complète) */
 .pm-q,.pm-more{display:none}
-@keyframes flo{0%,100%{translate:0 0;rotate:0deg}25%{rotate:-1.3deg}50%{translate:0 -9px}75%{rotate:1.3deg}}
-@keyframes floS{0%,100%{transform:scaleX(1);opacity:.5}50%{transform:scaleX(.78);opacity:.26}}
 @media screen{
-  .item{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
-  .item .im{overflow:hidden}
-  .item .im::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#CFE0FF,#E9F3FF 38%,#F2FBF5 72%);opacity:0;transition:opacity .4s}
-  .item .im::after{content:"";position:absolute;left:26%;right:26%;bottom:6%;height:9px;border-radius:50%;background:rgba(7,26,63,.55);filter:blur(7px);opacity:0;transition:opacity .4s}
-  .item .im img{position:relative;mix-blend-mode:multiply;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
-  .item .ft{z-index:2}
-  .item.live{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,69,200,.2);border-color:#9DBCF7}
-  .item.live .im{--sc:1.07}
-  .item.live .im::before{opacity:1}
-  .item.live .im::after{opacity:.5;animation:floS 3.2s ease-in-out infinite}
-  .item.live .im img,.grp.live .cv .m{animation:flo 3.2s ease-in-out infinite}
-  .item:active{transform:translateY(-2px) scale(.985)}
+  .item .im img{mix-blend-mode:multiply}
   .pm-box{width:min(1000px,100%);margin-block:auto;animation:pmUp2 .5s cubic-bezier(.2,.9,.25,1)}
   .pm-head{border:0;background:radial-gradient(circle at 85% 0%,#123F9E 0,transparent 55%),linear-gradient(150deg,var(--navy-2),var(--navy));color:#fff;min-height:430px}
-  .pm-img{position:relative;border:0;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fff,#E6EFFF 62%,#D3E3FF);perspective:900px}
-  .pm-img::after{content:"";position:absolute;left:28%;right:28%;bottom:9%;height:14px;border-radius:50%;background:rgba(7,26,63,.6);filter:blur(11px);animation:floS 4s ease-in-out infinite}
-  .pm-img>img{position:relative;z-index:1;mix-blend-mode:multiply;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;animation:pmPic .7s cubic-bezier(.2,.9,.25,1) both,flo 4s .7s ease-in-out infinite}
+  .pm-img{position:relative;border:0;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fff,#E6EFFF 62%,#D3E3FF)}
+  .pm-img::after{content:"";position:absolute;left:28%;right:28%;bottom:9%;height:14px;border-radius:50%;background:rgba(7,26,63,.6);filter:blur(11px);opacity:.45}
+  .pm-img>img{position:relative;z-index:1;mix-blend-mode:multiply;animation:pmPic .5s ease both}
   .pm-top>*{animation:pmRow .5s cubic-bezier(.2,.8,.2,1) both}
   .pm-top>:nth-child(2){animation-delay:.06s}.pm-top>:nth-child(3){animation-delay:.12s}.pm-top>:nth-child(n+4){animation-delay:.18s}
   .pm-top .pm-grp{color:var(--green-l)}.pm-top h2{color:#fff}.pm-top .pm-ref,.pm-top .pm-sub{color:#B9C7E0}
@@ -725,7 +712,7 @@ body.pm-open{overflow:hidden}
   .pm-body{animation:pmRow .4s ease both}
 }
 @keyframes pmUp2{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes pmPic{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
+@keyframes pmPic{from{opacity:0}to{opacity:1}}
 @keyframes pmRow{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes pmBar{from{width:0}to{width:var(--w)}}
 @media screen and (max-width:860px){
@@ -737,7 +724,7 @@ body.pm-open{overflow:hidden}
   .pm-acts .btn:first-child{flex:1 1 45%;white-space:nowrap}
   .pm-body{padding-bottom:2rem}
 }
-@media (prefers-reduced-motion:reduce){.item .im *,.item .im::after,.grp .cv .m,.pm-box,.pm-box *,.pm-box *::after,.pm-img::after{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.pm-box,.pm-box *,.pm-box *::after{animation:none !important}}
 /* apprendre */
 #apprendre{background:var(--bg)}
 /* page guide séparée (guide.html) + carte d'accès sur l'accueil */
@@ -1807,23 +1794,6 @@ document.getElementById("g-items").addEventListener("click",e=>{
   const o=e.target.closest("[data-open]"); if(!o) return;
   openProduct(+o.closest(".item").dataset.p);
 });
-/* le produit bouge tout seul : sous la souris sur PC, au milieu de l'écran sur téléphone */
-{ const CARD=".item,.grp", box=[document.getElementById("g-items"),document.getElementById("groups")];
-  const tilt=(el,e)=>{ const r=el.getBoundingClientRect(); el.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*22+"deg"); el.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*16+"deg"); };
-  const flat=el=>{ el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); };
-  if(matchMedia("(hover:hover)").matches){
-    box.forEach(b=>{
-      b.addEventListener("pointerover",e=>{ const c=e.target.closest(CARD); if(c) c.classList.add("live"); });
-      b.addEventListener("pointerout",e=>{ const c=e.target.closest(CARD); if(c&&!c.contains(e.relatedTarget)){ c.classList.remove("live"); const i=c.querySelector(".im"); if(i) flat(i); } });
-      b.addEventListener("pointermove",e=>{ const i=e.target.closest(".im"); if(i) tilt(i,e); });
-    });
-    const pm=document.getElementById("pm");
-    pm.addEventListener("pointermove",e=>{ const i=pm.querySelector(".pm-img"); if(i&&e.target.closest(".pm-head")) tilt(i,e); else if(i) flat(i); });
-  } else if("IntersectionObserver" in window){
-    const io=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle("live",x.isIntersecting)),{rootMargin:"-46% 0px -46% 0px"});
-    box.forEach(b=>{ const w=()=>{ io.disconnect(); box.forEach(o=>o.querySelectorAll(CARD).forEach(c=>io.observe(c))); }; new MutationObserver(w).observe(b,{childList:true}); w(); });
-  }
-}
 /* identifiant stable d'un produit : son nom sans accents (+ -2, -3 si le nom existe déjà) */
 function prodSlug(i){
   const sl=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
