@@ -679,6 +679,65 @@ body.pm-open{overflow:hidden}
   .spec{font-size:.84rem}.spec th,.spec td{padding:.55rem .6rem}
   .spec tr:not(.sec) td:first-child{width:44%}
 }
+/* fiche interactive : le produit flotte au survol, la fenêtre montre l'essentiel (écran seulement, l'impression garde la fiche complète) */
+.pm-q,.pm-more{display:none}
+@keyframes flo{0%,100%{translate:0 0;rotate:0deg}25%{rotate:-1.3deg}50%{translate:0 -9px}75%{rotate:1.3deg}}
+@keyframes floS{0%,100%{transform:scaleX(1);opacity:.5}50%{transform:scaleX(.78);opacity:.26}}
+@media screen{
+  .item{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+  .item .im{overflow:hidden}
+  .item .im::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#CFE0FF,#E9F3FF 38%,#F2FBF5 72%);opacity:0;transition:opacity .4s}
+  .item .im::after{content:"";position:absolute;left:26%;right:26%;bottom:6%;height:9px;border-radius:50%;background:rgba(7,26,63,.55);filter:blur(7px);opacity:0;transition:opacity .4s}
+  .item .im img{position:relative;mix-blend-mode:multiply;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1))}
+  .item .ft{z-index:2}
+  .item.live{transform:translateY(-6px);box-shadow:0 22px 44px rgba(11,69,200,.2);border-color:#9DBCF7}
+  .item.live .im{--sc:1.07}
+  .item.live .im::before{opacity:1}
+  .item.live .im::after{opacity:.5;animation:floS 3.2s ease-in-out infinite}
+  .item.live .im img,.grp.live .cv .m{animation:flo 3.2s ease-in-out infinite}
+  .item:active{transform:translateY(-2px) scale(.985)}
+  .pm-box{width:min(1000px,100%);margin-block:auto;animation:pmUp2 .5s cubic-bezier(.2,.9,.25,1)}
+  .pm-head{border:0;background:radial-gradient(circle at 85% 0%,#123F9E 0,transparent 55%),linear-gradient(150deg,var(--navy-2),var(--navy));color:#fff;min-height:430px}
+  .pm-img{position:relative;border:0;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fff,#E6EFFF 62%,#D3E3FF);perspective:900px}
+  .pm-img::after{content:"";position:absolute;left:28%;right:28%;bottom:9%;height:14px;border-radius:50%;background:rgba(7,26,63,.6);filter:blur(11px);animation:floS 4s ease-in-out infinite}
+  .pm-img>img{position:relative;z-index:1;mix-blend-mode:multiply;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease-out;animation:pmPic .7s cubic-bezier(.2,.9,.25,1) both,flo 4s .7s ease-in-out infinite}
+  .pm-top>*{animation:pmRow .5s cubic-bezier(.2,.8,.2,1) both}
+  .pm-top>:nth-child(2){animation-delay:.06s}.pm-top>:nth-child(3){animation-delay:.12s}.pm-top>:nth-child(n+4){animation-delay:.18s}
+  .pm-top .pm-grp{color:var(--green-l)}.pm-top h2{color:#fff}.pm-top .pm-ref,.pm-top .pm-sub{color:#B9C7E0}
+  .pm-top .pm-hl{display:none}
+  .pm-q{display:grid;gap:.8rem;margin:.35rem 0 .2rem;padding:0;list-style:none}
+  .pm-q li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:.6rem}
+  .pm-q li.b{border:0;padding:0}
+  .pm-q span{color:#B9C7E0;font-size:.86rem}
+  .pm-q b{color:#fff;font-size:1.05rem;unicode-bidi:isolate;text-align:end}
+  .pm-q i{grid-column:1/-1;height:7px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:.3rem}
+  .pm-q i::after{content:"";display:block;height:100%;width:var(--w);border-radius:7px;background:linear-gradient(90deg,var(--green),var(--green-l));animation:pmBar 1s .3s cubic-bezier(.2,.8,.2,1) both}
+  [dir=rtl] .pm-q i::after{background:linear-gradient(270deg,var(--green),var(--green-l))}
+  .pm-qn{color:#8EA2C6;font-size:.74rem;margin-top:-.2rem}
+  .pm-top .pm-none{background:rgba(255,255,255,.07);color:#C9D5EA;padding:.9rem 1rem;font-size:.88rem}
+  .pm-top .btn-ghost-d{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
+  .pm-top .btn-ghost-d:hover{background:rgba(255,255,255,.18);border-color:#fff;color:#fff}
+  .pm-more{display:flex;width:100%;justify-content:center;align-items:center;gap:.6em;border:0;background:#F2F6FD;color:var(--blue);font:700 .95rem var(--font);padding:1rem;cursor:pointer}
+  .pm-more:hover{background:#E4EDFD}
+  .pm-more::after{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-25%) rotate(45deg);transition:.3s}
+  .pm-more[aria-expanded=true]::after{transform:translateY(25%) rotate(225deg)}
+  .pm-more[aria-expanded=false]+.pm-body{display:none}
+  .pm-body{animation:pmRow .4s ease both}
+}
+@keyframes pmUp2{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pmPic{from{opacity:0;scale:.8}to{opacity:1;scale:1}}
+@keyframes pmRow{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes pmBar{from{width:0}to{width:var(--w)}}
+@media screen and (max-width:860px){
+  .pm{padding:5vh 0 0}
+  .pm-box{min-height:0;margin-block:auto 0;border-radius:24px 24px 0 0;overflow:clip}
+  .pm-head{min-height:0}.pm-img{padding:1.1rem 1rem 1.4rem}.pm-img>img{max-height:min(210px,23vh)}
+  .pm-top{gap:.6rem;padding-bottom:.6rem}.pm-q{gap:.6rem}
+  .pm-acts{background:var(--navy);margin-inline:-1.1rem;padding:.7rem 1.1rem;z-index:2;animation:none !important}
+  .pm-acts .btn:first-child{flex:1 1 45%;white-space:nowrap}
+  .pm-body{padding-bottom:2rem}
+}
+@media (prefers-reduced-motion:reduce){.item .im *,.item .im::after,.grp .cv .m,.pm-box,.pm-box *,.pm-box *::after,.pm-img::after{animation:none !important}}
 /* apprendre */
 #apprendre{background:var(--bg)}
 /* page guide séparée (guide.html) + carte d'accès sur l'accueil */
@@ -1663,6 +1722,23 @@ function renderGamme(gid, query){
 }
 
 /* ---------- fiche produit (fenêtre) ---------- */
+/* l'essentiel : chiffres clés, avec une barre quand la valeur se compare au reste de la gamme */
+const QK={"Puissance":"القوة","Flux lumineux":"التدفّق الضوئي","Efficacité":"الكفاءة الضوئية","Étanchéité":"الحماية من الماء والغبار","Durée de vie":"العمر الافتراضي","Rendement":"المردود","Rendement max.":"أقصى مردود","Rendement MPPT":"مردود MPPT","Capacité":"السعة","Tension":"الجهد","Tension système":"جهد النظام","Tension PV max.":"أقصى جهد للألواح","Tension Vmp":"جهد Vmp","Garantie":"الضمان","Autonomie":"الاستقلالية","Batterie":"البطارية","Réseau":"الشبكة","Charge solaire":"الشحن الشمسي","Charge max.":"أقصى شحن","Entrée":"الدخل","Entrées":"المداخل","Sortie":"الخرج","Sortie USB":"خرج USB","Pointe":"قدرة الذروة","Courant":"التيار","Courant max.":"أقصى تيار","Courant de charge":"تيار الشحن","Écran":"الشاشة","Plage de travail":"حرارة العمل","Hauteur max.":"أقصى ارتفاع","Débit max.":"أقصى تدفّق","Contrôleur":"وحدة التحكّم","Puissance pompe":"قوة المضخة","Plage PV conseillée":"مجال الألواح المنصوح به","Versions":"النسخ","Démarrage PV":"جهد الانطلاق","Fréquence":"التردّد","Classe":"الفئة","Cycles à 100 % DOD":"دورات بتفريغ 100 %","Dimensions":"الأبعاد","Poids":"الوزن","Stockage":"التخزين","Précision":"الدقّة","Bifacialité":"ثنائية الوجه","Système":"النظام","Cadre":"الإطار","Ballon":"خزّان الماء","Capteur":"اللاقط","Appoint électrique":"التسخين الكهربائي","Pression max.":"أقصى ضغط","Câble":"الكابل","Dérivations":"التفرّعات","Calibre":"العيار","Calibres":"العيارات","Pouvoir de coupure":"قدرة القطع","Format":"المقاس","Fusibles":"الصمامات","Montage":"التركيب","Type":"النوع","Pôles":"الأقطاب","Courbe":"المنحنى","Norme":"المعيار","Normes":"المعايير","Verrouillage":"القفل","Hauteurs":"الارتفاعات","Hauteur":"الارتفاع","Acier":"الفولاذ","Galvanisation":"الغلفنة","Crosse":"الذراع","Crosses":"الأذرع","Support":"الحامل","Zone éclairée":"المساحة المضاءة","Panneau":"اللوح","Puissance audio":"قوة الصوت","Radio":"الراديو","Communication":"الاتصال","Activation":"حرارة التفعيل","Volume protégé":"الحجم المحمي"};
+const qNum=v=>{ const m=String(v).replace(/[\u00a0\u202f]/g," ").match(/^[≈>≥]?\s*(\d[\d ]*(?:[.,]\d+)?)\s?(lm\/W|lm|kW|KW|W|kVA|VA|Ah|%)(?![\w/])/); if(!m) return null;
+  const k=/^k/i.test(m[2]); return {n:parseFloat(m[1].replace(/ /g,"").replace(",","."))*(k?1000:1),u:k?m[2].slice(1):m[2]}; };
+const qRows=p=>{ const f=SPECS[p.n]; if(f) return f.hl; const w=powerOf(p.n); return w?[[/Ah$/.test(w)?"Capacité":"Puissance",w.replace(/(Ah|KW|W)$/,(_,u)=>" "+(u==="KW"?"kW":u))]]:[]; };
+const Q_BAR=["Puissance","Flux lumineux","Efficacité","Rendement","Capacité"];
+function qBar(p,k,v){
+  const x=Q_BAR.includes(k)&&qNum(v); if(!x) return 0;
+  const all=new Set(CATALOG.filter(o=>o.g===p.g).flatMap(o=>qRows(o)).filter(r=>r[0]===k).map(r=>qNum(r[1])).filter(o=>o&&o.u===x.u).map(o=>o.n));
+  return all.size<3 ? 0 : Math.max(4,Math.round(x.n/Math.max(...all)*100));
+}
+function quickSpecs(p){
+  let bars=false;
+  const li=qRows(p).map(([k,v])=>{ const w=qBar(p,k,v); if(w) bars=true;
+    return `<li${w?' class="b"':""}><span>${escH(lang==="ar"&&QK[k]||k)}</span><b dir="ltr">${escH(v)}</b>${w?`<i style="--w:${w}%"></i>`:""}</li>`; }).join("");
+  return li?`<ul class="pm-q">${li}</ul>${bars?`<p class="pm-q pm-qn">${xt("q_bar")}</p>`:""}`:"";
+}
 const escH = v => String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function specRows(f){
   const nv = f.v ? f.v.length : 0;
@@ -1675,7 +1751,7 @@ function specRows(f){
   }).join("")+"</tbody>";
   return `<div class="tblw"><table class="spec">${h}</table></div>`;
 }
-function openProduct(idx, push=true){
+function openProduct(idx, push=true, full=false){
   const p=CATALOG[idx]; if(!p) return;
   const g=GROUPS.find(x=>x.id===p.g), f=SPECS[p.n];
   const ask=wa(t("wa_hello")+t("wa_price")+p.n), req=wa(t("wa_hello")+t("ft_wa")+p.n);
@@ -1685,13 +1761,13 @@ function openProduct(idx, push=true){
   let html=`<div class="pm-ph"><img src="img/logo.png" alt="URBALUX"><div><b>Éclairage public &amp; énergie solaire</b><span>Tél. 0696 60 24 60 · 0561 39 12 30</span><span>Urbalux.dz@gmail.com · urbalux-dz.com</span><span>Cité les Rosiers, Grp B N°47, El Hamiz, Dar El Beïda, Alger</span></div></div>
   <div class="pm-head"><div class="pm-img"><img src="${IMG(p.i)}" alt="${escH(PN(p))}">${tall?`<span class="pm-vw"><img class="pm-v" src="${IMG("v/"+p.i)}" alt=""><span class="pm-h"><b>H</b></span></span>`:""}</div>
     <div class="pm-top"><span class="pm-grp">${g?GN(g):""}</span><h2 id="pm-t">${escH(PN(p))}</h2>${lang==="ar"&&p.a?`<p class="pm-ref" dir="ltr" lang="fr">${escH(p.n)}</p>`:""}
-    ${f?`<p class="pm-sub"${fr}>${escH(f.sub)}</p><div class="pm-hl"${fr}>${f.hl.map(([k,v])=>`<div><small>${escH(k)}</small><b>${escH(v)}</b></div>`).join("")}</div>`:`<p class="pm-none">${t("ft_none")}</p>`}
+    ${f?`<p class="pm-sub"${fr}>${escH(f.sub)}</p><div class="pm-hl"${fr}>${f.hl.map(([k,v])=>`<div><small>${escH(k)}</small><b>${escH(v)}</b></div>`).join("")}</div>${quickSpecs(p)}`:`${quickSpecs(p)}<p class="pm-none">${t("ft_none")}</p>`}
     <div class="pm-acts"><a class="btn btn-green" target="_blank" rel="noopener" href="${ask}">${icon("i-wa")}${t("ask")}</a>
     ${f?`<button class="btn btn-ghost-d" id="pm-print">${t("ft_print")}</button>`:`<a class="btn btn-ghost-d" target="_blank" rel="noopener" href="${req}">${t("ft_req")}</a>`}
     <button type="button" class="btn btn-ghost-d${cartHas(idx)?" in":""}" data-add="${idx}">${icon("i-cart")}<span>${cartHas(idx)?xt("cr_in"):xt("cr_add")}</span></button>
     <button type="button" class="btn btn-ghost-d" data-share="${idx}">${icon("i-share")}${xt("sh_btn")}</button></div></div></div>`;
   if(f){
-    html+=`<div class="pm-body"><div><h3>${t("ft_specs")}</h3>${t("ft_lang")?`<p class="pm-note" style="margin:.2rem 0 .7rem">${t("ft_lang")}</p>`:""}<div${fr}>${specRows(f)}</div></div>`;
+    html+=`<button type="button" class="pm-more" aria-expanded="${full}">${xt(full?"q_less":"q_more")}</button><div class="pm-body"><div><h3>${t("ft_specs")}</h3>${t("ft_lang")?`<p class="pm-note" style="margin:.2rem 0 .7rem">${t("ft_lang")}</p>`:""}<div${fr}>${specRows(f)}</div></div>`;
     if(f.t) html+=`<div${fr}><h3>${escH(f.t.cap)}</h3><div class="tblw"><table class="spec rng"><thead><tr>${f.t.h.map(x=>`<th>${escH(x)}</th>`).join("")}</tr></thead><tbody>${f.t.r.map((r,i)=>`<tr class="${i===f.t.hi?"hi":""}">${r.map(c=>`<td>${escH(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
     if(f.use) html+=`<div class="pm-use"><b>${t("ft_use")}</b><span${fr}>${escH(f.use)}</span></div>`;
     html+=`<div class="pm-note">${f.note?`<span${fr}>* ${escH(f.note)}</span>`:""}<span>${t("ft_src")}</span></div></div>`;
@@ -1725,11 +1801,29 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeProduct(); })
 document.getElementById("pm").addEventListener("click",e=>{
   if(e.target.id==="pm"||e.target.closest("#pm-x")) return closeProduct();
   if(e.target.closest("#pm-print")) printFiche();
+  const mo=e.target.closest(".pm-more"); if(mo){ const o=mo.getAttribute("aria-expanded")!=="true"; mo.setAttribute("aria-expanded",o); mo.textContent=xt(o?"q_less":"q_more"); if(o) mo.scrollIntoView({behavior:"smooth",block:"start"}); }
 });
 document.getElementById("g-items").addEventListener("click",e=>{
   const o=e.target.closest("[data-open]"); if(!o) return;
   openProduct(+o.closest(".item").dataset.p);
 });
+/* le produit bouge tout seul : sous la souris sur PC, au milieu de l'écran sur téléphone */
+{ const CARD=".item,.grp", box=[document.getElementById("g-items"),document.getElementById("groups")];
+  const tilt=(el,e)=>{ const r=el.getBoundingClientRect(); el.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*22+"deg"); el.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*16+"deg"); };
+  const flat=el=>{ el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); };
+  if(matchMedia("(hover:hover)").matches){
+    box.forEach(b=>{
+      b.addEventListener("pointerover",e=>{ const c=e.target.closest(CARD); if(c) c.classList.add("live"); });
+      b.addEventListener("pointerout",e=>{ const c=e.target.closest(CARD); if(c&&!c.contains(e.relatedTarget)){ c.classList.remove("live"); const i=c.querySelector(".im"); if(i) flat(i); } });
+      b.addEventListener("pointermove",e=>{ const i=e.target.closest(".im"); if(i) tilt(i,e); });
+    });
+    const pm=document.getElementById("pm");
+    pm.addEventListener("pointermove",e=>{ const i=pm.querySelector(".pm-img"); if(i&&e.target.closest(".pm-head")) tilt(i,e); else if(i) flat(i); });
+  } else if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle("live",x.isIntersecting)),{rootMargin:"-46% 0px -46% 0px"});
+    box.forEach(b=>{ const w=()=>{ io.disconnect(); box.forEach(o=>o.querySelectorAll(CARD).forEach(c=>io.observe(c))); }; new MutationObserver(w).observe(b,{childList:true}); w(); });
+  }
+}
 /* identifiant stable d'un produit : son nom sans accents (+ -2, -3 si le nom existe déjà) */
 function prodSlug(i){
   const sl=n=>n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -1739,10 +1833,10 @@ function prodSlug(i){
 
 /* ===== Demande de devis (panier), partage d'une fiche, vidéos ===== */
 const X={fr:{cr_add:"Ajouter au devis",cr_in:"Dans le devis ✓",cr_added:"Ajouté à votre demande de devis",cr_empty:"Votre demande est vide.<br>Ajoutez des produits avec le bouton « Ajouter au devis ».",cr_rm:"Retirer",cr_name:"Nom / Société",cr_phone:"Téléphone",cr_wil:"Wilaya",cr_note:"Précisions (lieu, délai, installation…)",cr_send:"Envoyer la demande sur WhatsApp",cr_clear:"Vider la liste",cr_clear_q:"Vider toute la liste ?",cr_wa:"Bonjour URBALUX, je voudrais un devis pour :",cr_wa_cli:"Client",cr_cnt:n=>n+(n>1?" produits":" produit"),
- sh_btn:"Partager",sh_txt:"Voici ce produit chez URBALUX : ",sh_ok:"Lien copié",
+ sh_btn:"Partager",q_more:"Voir toutes les caractéristiques",q_less:"Masquer les caractéristiques",q_bar:"Barre : par rapport à la valeur la plus élevée de la gamme",sh_txt:"Voici ce produit chez URBALUX : ",sh_ok:"Lien copié",
  vids:[["La chaîne solaire URBALUX","Panneaux, pompage, armoires, onduleurs, stockage et luminaires solaires."]]},
  ar:{cr_add:"أضف إلى طلب السعر",cr_in:"في الطلب ✓",cr_added:"أُضيف إلى طلب عرض السعر",cr_empty:"طلبكم فارغ.<br>أضيفوا منتجات بزر « أضف إلى طلب السعر ».",cr_rm:"حذف",cr_name:"الاسم / الشركة",cr_phone:"الهاتف",cr_wil:"الولاية",cr_note:"تفاصيل (المكان، الأجل، التركيب…)",cr_send:"إرسال الطلب عبر الواتساب",cr_clear:"إفراغ القائمة",cr_clear_q:"إفراغ القائمة كاملة؟",cr_wa:"السلام عليكم URBALUX، أرغب في عرض سعر لـ:",cr_wa_cli:"الزبون",cr_cnt:n=>n+" منتج",
- sh_btn:"مشاركة",sh_txt:"شوف هذا المنتج عند URBALUX: ",sh_ok:"تم نسخ الرابط",
+ sh_btn:"مشاركة",q_more:"عرض كل الخصائص التقنية",q_less:"إخفاء الخصائص التقنية",q_bar:"الشريط: مقارنةً بأعلى قيمة في نفس المجموعة",sh_txt:"شوف هذا المنتج عند URBALUX: ",sh_ok:"تم نسخ الرابط",
  vids:[["سلسلة الطاقة الشمسية مع URBALUX","ألواح، ضخ المياه، خزائن التحكم، المموّجات، التخزين والإنارة الشمسية."]]}};
 const xt=k=>X[lang][k]??X.fr[k];
 Object.assign(T.ar,{m3_t:"زُر تركيبًا شمسيًا ثلاثي الأبعاد",m3_d:"فناء، سطح، سقف قرميد، أرض فلاحية أو موقف سيارات: دُر حوله وادخل لترى المحوّل والبطاريات.",m3_b:"افتح الزيارة 3D"});
@@ -2024,7 +2118,7 @@ function route(scroll=true){
   if(pr && IS_GUIDE){ location.href="index.html#"+location.hash.slice(1); return; }
   if(pr){   // lien direct vers la fiche d'un produit (codes QR du catalogue PDF)
     const idx=CATALOG.findIndex((p,i)=>prodSlug(i)===pr[1]);
-    if(idx>=0){ history.replaceState(null,"","#gamme/"+CATALOG[idx].g); route(scroll); openProduct(idx); return; }
+    if(idx>=0){ history.replaceState(null,"","#gamme/"+CATALOG[idx].g); route(scroll); openProduct(idx,true,true); return; }
   }
   const sm=h.match(/^specialite\/(.+)$/);
   if(sm && IS_GUIDE){ location.href="index.html#"+location.hash.slice(1); return; }
