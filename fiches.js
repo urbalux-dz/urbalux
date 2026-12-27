@@ -92,6 +92,15 @@ SPECS["Luminaire solaire All-in-One 120W (20 LED)"] = {
      ["#Installation"],["Hauteur de montage","8 à 10 m"],["Espacement","20 à 40 m"],["Diamètre du mât","76 mm"],["Dimensions","1 666 × 426 × 42 mm"],["Indice de protection","IP65"],["Température de fonctionnement","−20 à +60 °C (charge au-dessus de 0 °C)"],["Conception","Modulaire : batterie et LED remplaçables, sans câblage"]],
   use:"Routes, avenues, voies communales, parkings, zones industrielles, cités et lotissements." };
 
+SPECS["Luminaire solaire All-in-One 120W modulaire"] = {
+  sub:"Luminaire solaire tout-en-un de 120 W à 6 modules LED : panneau monocristallin intégré, batterie LiFePO4 et contrôleur MPPT dans un corps en aluminium avec revêtement anticorrosion.",
+  hl:[["Flux lumineux","20 400 lm"],["Batterie","LiFePO4 512 Wh"],["Panneau solaire","158 Wc"],["Protection","IP65 · IK08"]],
+  s:[["#Optique"],["Puissance LED","120 W"],["Source lumineuse","216 LED · 6 modules"],["Flux lumineux","20 400 lm"],["Efficacité lumineuse","170 lm/W"],["Température de couleur","2 200 à 6 000 K (au choix)"],["Indice de rendu des couleurs","Ra ≥ 70"],["Lentilles","PMMA anti-UV et anti-jaunissement, utilisation de la lumière ≥ 93 %"],["Durée de vie des LED","> 100 000 h"],
+     ["#Alimentation solaire"],["Panneau solaire","158 Wc monocristallin intégré (± 5 %)"],["Rendement des cellules","21,5 %"],["Tension maximale","36 V"],["Verre","Trempé haute résistance"],["Durée de vie du panneau","> 20 ans"],["Batterie","LiFePO4 3,2 V / 512 Wh"],["Cycles de la batterie","4 000 cycles (décharge à 50 %)"],
+     ["#Commande"],["Contrôleur","MPPT, rendement de suivi 98 %"],["Courant de charge","15 A"],["Puissance de sortie maximale","200 W"],["Détecteur de présence","PIR ou micro-ondes (option)"],
+     ["#Installation"],["Dimensions","1 500 × 380 × 320 mm"],["Diamètre du mât","76 mm"],["Matériau","Alliage d'aluminium, peinture poudre anticorrosion"],["Couleur","Gris"],["Indice de protection","IP65 · IK08"],["Température de la batterie","0 à +60 °C"],["Température du panneau","−40 à +85 °C"],["Conformité","CE, RoHS"],["Carton","1 640 × 420 × 250 mm"]],
+  use:"Routes, avenues, voies communales, parkings, zones industrielles, cités et lotissements." };
+
 SPECS["Luminaire solaire All-in-One 150W"] = {
   sub:"Luminaire solaire tout-en-un à 3 modules LED, panneau solaire au dos, batterie lithium LiFePO4, sans câblage.",
   hl:[["Flux lumineux","≈ 15 000 lm"],["Autonomie","20 à 24 h"],["Étanchéité","IP65"],["Garantie","2 ans"]],

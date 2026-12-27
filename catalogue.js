@@ -217,6 +217,7 @@ const CATALOG = [
 {"n": "Luminaire solaire All-in-One 150W", "a": "مصباح شمسي All-in-One 150W", "g": "lum-sol", "i": "lum-sol-07.jpg"},
 {"n": "Luminaire solaire All-in-One 200W", "a": "مصباح شمسي All-in-One 200W", "g": "lum-sol", "i": "lum-sol-08.jpg"},
 {"n": "Luminaire solaire All-in-One 120W (20 LED)", "a": "مصباح شمسي All-in-One 120W (20 LED)", "g": "lum-sol", "i": "lum-sol-24.jpg"},
+{"n": "Luminaire solaire All-in-One 120W modulaire", "a": "مصباح شمسي All-in-One 120W بوحدات LED (Modulaire)", "g": "lum-sol", "i": "lum-sol-25.jpg"},
 {"n": "Luminaire solaire All-in-One 16 LED", "a": "مصباح شمسي All-in-One 16 LED", "g": "lum-sol", "i": "lum-sol-09.jpg"},
 {"n": "Luminaire solaire intégré 80W", "a": "مصباح شمسي مدمج 80W", "g": "lum-sol", "i": "lum-sol-10.jpg"},
 {"n": "Luminaire solaire 8 modules 80W", "a": "مصباح شمسي 8 وحدات 80W", "g": "lum-sol", "i": "lum-sol-11.jpg"},
