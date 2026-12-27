@@ -91,6 +91,10 @@ nav a:hover::after,nav a.active::after{width:100%}
 [dir=rtl] .hero-sun::after{clip-path:polygon(0 0,calc(78% - 7px) 0,calc(100% - 7px) 100%,0 100%)}
 .hero-dim{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 45%,rgba(20,80,200,.35),transparent 60%),linear-gradient(90deg,rgba(7,26,63,.97),rgba(7,26,63,.9));opacity:0;transition:opacity .8s;pointer-events:none}
 .hero.sl-prod .hero-dim{opacity:1}
+.hero-sc{position:absolute;top:0;inset-inline-end:0;width:58%;max-width:1200px;aspect-ratio:1080/905;background:center top/cover no-repeat;opacity:0;transition:opacity .8s;pointer-events:none;--sc:90deg;-webkit-mask-image:linear-gradient(var(--sc),transparent 1%,#000 20%),linear-gradient(#000 70%,transparent 98%);-webkit-mask-composite:source-in;mask-image:linear-gradient(var(--sc),transparent 1%,#000 20%),linear-gradient(#000 70%,transparent 98%);mask-composite:intersect}
+[dir=rtl] .hero-sc{--sc:270deg}
+.hero.sl-scene .hero-sc{opacity:1}
+.slide-sc .sl-img{visibility:hidden}
 .slides{display:grid}
 .slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s linear .6s}
 .slide.on{opacity:1;visibility:visible;transition:opacity .6s}
@@ -424,6 +428,7 @@ footer .logo img{height:44px;margin-bottom:1rem}
   .pillars{margin-top:-30px}
   .hero,[dir=rtl] .hero{background:linear-gradient(180deg,rgba(7,26,63,.55) 0%,rgba(7,26,63,.85) 45%,rgba(7,26,63,.97) 100%),url(img/hero-route.jpg) 30% center/cover no-repeat,var(--navy);min-height:0}
   .hero-road{display:none}
+  .hero-sc{width:100%;height:330px;aspect-ratio:auto;background-position:50% 8%;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
   .hero-sun{width:44%;bottom:auto;height:340px;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent);opacity:.75}
   .cats,.products{grid-template-columns:repeat(2,1fr)}
   section{padding:64px 0}
@@ -1247,6 +1252,7 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
   <div class="hero-road" aria-hidden="true"></div>
   <div class="hero-sun" aria-hidden="true"></div>
   <div class="hero-dim" aria-hidden="true"></div>
+  <div class="hero-sc" id="hero-sc" aria-hidden="true"></div>
   <div class="wrap">
     <div class="slides" id="slides" aria-roledescription="carousel">
     <div class="slide slide-intro on">
@@ -3759,6 +3765,10 @@ svEl.addEventListener("input",e=>{const k=e.target.dataset.v; if(!k) return; SV[
    Pour ajouter une diapo : copiez une ligne et changez les textes. */
 const SLIDE_TIME = 4000;
 const SLIDES = [
+ // bg : photo de fond pleine hauteur à la place du produit détouré
+ {img:[], bg:"route-120w", g:"lum-sol", d:"eclairage",
+  fr:["Nouveau · Luminaire solaire","All-in-One <em>120W</em> modulaire","20 400 lm, batterie LiFePO4 512 Wh et panneau 158 Wc intégré. Pour routes, avenues et parkings."],
+  ar:["جديد · مصباح شمسي","All-in-One <em>120W</em> Modulaire","20400 لومن، بطارية LiFePO4 512 Wh ولوح 158 Wc مدمج. للطرقات والشوارع ومواقف السيارات."]},
  {img:["allintwo"], g:"lum-sol", d:"eclairage",
   fr:["Luminaire solaire","All-in-Two","Le panneau et le luminaire séparés : plus de puissance, orienté plein soleil. 80 W et 100 W."],
   ar:["مصباح شمسي","All-in-Two","اللوح منفصل عن المصباح: قدرة أكبر، ويمكن توجيه اللوح نحو الشمس. 80 W و100 W."]},
@@ -3806,12 +3816,12 @@ function renderSlides(){
   const box=document.getElementById("slides"); if(!box||IS_GUIDE) return;
   box.querySelectorAll(".slide-p").forEach(e=>e.remove());
   box.insertAdjacentHTML("beforeend", SLIDES.map((sl,i)=>{const [kk,tt,pp]=L(sl); const name=tt;
-    return `<div class="slide slide-p" aria-hidden="true">
+    return `<div class="slide slide-p${sl.bg?" slide-sc":""}" aria-hidden="true">
       <div class="sl-txt">
         <span class="eyebrow">${kk}</span>
         <h2>${tt}</h2>
         <p>${pp}</p>
-        <div class="ctas"><a class="btn btn-green" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+sl.fr[1])}"><svg><use href="#i-wa"/></svg>${t("ask")}</a>
+        <div class="ctas"><a class="btn btn-green" target="_blank" rel="noopener" href="${wa(t("wa_hello")+t("wa_price")+sl.fr[1].replace(/<[^>]+>/g,""))}"><svg><use href="#i-wa"/></svg>${t("ask")}</a>
         <a class="btn btn-ghost" href="#gamme/${sl.g}">${t("sl_range")}</a></div>
       </div>
       <div class="sl-img${sl.img.length>1?" two":""}">${sl.img.map((m,j)=>`<img ${i<1?"src":"data-src"}="img/slides/${m}.webp${IMGV}" alt="${name}"${j?' class="s2"':""} decoding="async">`).join("")}</div>
@@ -3826,6 +3836,9 @@ function slGo(n, user){
   [slIdx,(slIdx+1)%els.length].forEach(k=>els[k].querySelectorAll("img[data-src]").forEach(im=>{im.src=im.dataset.src;im.removeAttribute("data-src");}));
   els.forEach((e,i)=>{e.classList.toggle("on",i===slIdx); e.setAttribute("aria-hidden",i===slIdx?"false":"true"); e.inert = i!==slIdx;});
   document.querySelector(".hero").classList.toggle("sl-prod", slIdx>0);
+  const bg=k=>k>0&&SLIDES[k-1].bg, sc=document.getElementById("hero-sc"), near=bg(slIdx)||bg((slIdx+1)%els.length);
+  if(near) sc.style.backgroundImage=`url(img/slides/${near}.webp${IMGV})`;
+  document.querySelector(".hero").classList.toggle("sl-scene", !!bg(slIdx));
   document.querySelectorAll("#sl-dots button").forEach((b,i)=>{b.classList.remove("on"); if(i===slIdx){void b.offsetWidth; b.classList.add("on");}});
   slPlay();
 }
