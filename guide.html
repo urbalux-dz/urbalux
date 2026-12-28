@@ -68,7 +68,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 nav ul{display:flex;gap:1.7rem;list-style:none}
 nav a{font-weight:500;font-size:.95rem;color:var(--ink);position:relative;padding:.3em 0;white-space:nowrap}
 .h-cta .btn{white-space:nowrap}
-@media (max-width:1180px) and (min-width:861px){nav ul{gap:1.1rem}nav a{font-size:.88rem}.logo img{height:54px}}
+@media (max-width:1180px) and (min-width:861px){nav ul{gap:.95rem}nav a{font-size:.86rem}.logo img{height:54px}}
 @media (max-width:1020px) and (min-width:861px){.h-cta .btn{display:none}}
 nav a::after{content:"";position:absolute;inset-inline-start:0;bottom:-2px;height:2px;width:0;background:var(--green);transition:.25s}
 nav a:hover::after,nav a.active::after{width:100%}
@@ -247,7 +247,7 @@ nav a:hover::after,nav a.active::after{width:100%}
 /* page gamme */
 #gamme-view{display:none;background:var(--bg);padding:0 0 70px}
 body.in-gamme #gamme-view{display:block}
-body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #guide-cta,body.in-gamme #faq,body.in-gamme #pourquoi,body.in-gamme #specialites,body.in-gamme #videos{display:none}
+body.in-gamme .hero,body.in-gamme #metiers,body.in-gamme #produits,body.in-gamme #services,body.in-gamme #etude,body.in-gamme #apprendre,body.in-gamme #guide-cta,body.in-gamme #application,body.in-gamme #faq,body.in-gamme #pourquoi,body.in-gamme #specialites,body.in-gamme #videos{display:none}
 .g-head{background:linear-gradient(120deg,var(--navy),var(--navy-2) 60%,#123B91);color:#fff;padding:34px 0 40px}
 .crumbs{font-size:.84rem;color:#AFC0DA;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
 .crumbs a:hover{color:#fff}.crumbs b{color:#fff;font-weight:600}
@@ -763,6 +763,40 @@ body.page-guide #learn-head{display:none}
 .gt-vis{display:block;background:#fff;border-radius:18px;padding:.6rem;transform:rotate(-1.5deg);box-shadow:0 18px 40px rgba(0,0,0,.3);transition:transform .3s}
 .gt-vis:hover{transform:rotate(0) scale(1.02)}
 .gt-vis svg{display:block;width:100%;height:auto}
+/* application URBALUX Learn : téléchargement direct */
+.ap{padding:0 0 84px}
+.ap-card{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;background:radial-gradient(circle at 85% 20%,#D5E4FF,transparent 55%),linear-gradient(135deg,#F3F7FF,#E6EFFF);border:1px solid #D6E3FB;border-radius:26px;padding:2.6rem 2.6rem 0;overflow:hidden}
+.ap-tx{padding-bottom:2.6rem}
+.ap-id{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem}
+.ap-id img{width:74px;height:74px;border-radius:18px;box-shadow:0 12px 26px rgba(11,69,200,.32)}
+.ap-id b{display:block;font-size:1.25rem;line-height:1.3;color:var(--navy)}
+.ap-id small{color:var(--muted);font-weight:600;font-size:.86rem}
+.ap h2{font-size:clamp(1.45rem,2.7vw,2.1rem);line-height:1.3;color:var(--navy);margin-bottom:.6rem}
+.ap-tx>p{color:var(--muted);max-width:540px}
+.ap-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1.2rem;margin:1.2rem 0 1.5rem;max-width:560px}
+.ap-list li{font-weight:600;color:var(--navy);font-size:.94rem;padding-inline-start:1.7rem;position:relative}
+.ap-list li::before{content:"✓";position:absolute;inset-inline-start:0;top:.1em;width:1.25rem;height:1.25rem;border-radius:50%;background:var(--green);color:#fff;font-size:.72rem;display:grid;place-items:center}
+.ap-act{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.ap-dl{display:inline-flex;align-items:center;gap:.9rem;background:var(--navy);color:#fff;border-radius:16px;padding:.75rem 1.5rem .75rem 1.1rem;box-shadow:0 14px 30px rgba(7,26,63,.28);transition:.2s}
+[dir=rtl] .ap-dl{padding:.75rem 1.1rem .75rem 1.5rem}
+.ap-dl:hover{background:var(--blue);transform:translateY(-2px)}
+.ap-dl svg{width:36px;height:36px;flex:none;color:#3DDC84}
+.ap-dl b{display:block;font-size:1.12rem;line-height:1.35}.ap-dl small{display:block;font-size:.8rem;color:#C8D6EE}
+.ap-web{font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:5px;padding:.6rem 0}
+.ap-how{margin-top:1.3rem;max-width:560px}
+.ap-how summary{cursor:pointer;font-weight:700;color:var(--navy);padding:.4rem 0}
+.ap-how ol{padding-inline-start:1.3rem;color:var(--muted);font-size:.93rem;line-height:1.8}
+.ap-vis{position:relative;height:466px;align-self:end}
+.ap-ph{position:absolute;width:236px;border:9px solid #0A1430;border-bottom:0;border-radius:36px 36px 0 0;background:#0A1430;overflow:hidden;box-shadow:0 26px 50px rgba(7,26,63,.3)}
+.ap-ph img{width:100%;height:auto;border-radius:26px 26px 0 0}
+.ap-ph.a{inset-inline-start:4%;top:0;height:466px;z-index:2}
+.ap-ph.b{inset-inline-end:2%;top:60px;height:406px}
+.ap-qr{display:flex;align-items:center;gap:.8rem;margin-inline-start:auto}
+.ap-qr{margin-top:1.4rem;font-size:.85rem;color:var(--muted);font-weight:600}
+.ap-qr img{width:84px;height:84px;border-radius:12px;border:1px solid var(--line);background:#fff;flex:none;padding:5px}
+@media (max-width:980px){.ap-card{grid-template-columns:minmax(0,1fr);padding:1.6rem 1.4rem 0}.ap-tx{padding-bottom:.4rem}.ap-qr{display:none}.ap-vis{height:390px;width:min(100%,430px);margin-inline:auto}.ap-ph.a{height:390px}.ap-ph.b{height:326px}}
+@media (max-width:560px){.ap-list{grid-template-columns:1fr}.ap-dl{width:100%;justify-content:center}.ap-act{gap:.3rem}.ap-dl{padding-inline:1rem !important}.ap-dl b{font-size:1rem;white-space:nowrap}.ap-dl small{font-size:.74rem}.ap-web{margin-inline:auto;text-align:center;font-size:.92rem}.ap-vis{height:290px}.ap-ph{width:54%;border-width:7px;border-radius:28px 28px 0 0}.ap-ph img{border-radius:21px 21px 0 0}.ap-ph.a{inset-inline-start:0;height:290px}.ap-ph.b{inset-inline-end:0;height:244px;top:46px}}
+@media (max-width:800px){.gt{padding-bottom:40px}}
 .gh{padding:40px 0 34px;background:linear-gradient(180deg,#EEF4FF,#fff)}
 .gh .crumbs{font-size:.85rem;color:var(--muted);display:flex;gap:.5rem;margin-bottom:1rem}
 .gh .crumbs a{color:var(--blue);font-weight:600}.gh .crumbs b{color:var(--navy)}
@@ -1162,6 +1196,7 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
     <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L7 22M12 2l5 20M8.5 14h7M9.8 9h4.4"/><path d="M4 6h16"/></symbol>
     <symbol id="i-converter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h4M6 13h4"/><path d="M14 12c1-2 2-2 3 0s2 2 3 0"/></symbol>
     <symbol id="i-cable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4v4z"/><path d="M5 5V3M7 5V3"/><path d="M6 9v4a5 5 0 0 0 10 0V9"/><path d="M15 9h3V5h-3z"/><path d="M16.5 5V3"/></symbol>
+    <symbol id="i-android" viewBox="3 5 18 15" fill="currentColor"><path d="M4 17.5a8 8 0 0 1 3.3-6.1L5.7 8.6a.5.5 0 0 1 .87-.5l1.640 2.830a9.2 9.2 0 0 1 7.580 0l1.640-2.830a.5.5 0 0 1 .87.5l-1.6 2.8A8 8 0 0 1 20 17.5zM8.3 15.2a.95.95 0 1 0 0-1.9.95.95 0 0 0 0 1.9m7.4 0a.95.95 0 1 0 0-1.9.95.95 0 0 0 0 1.9"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
@@ -1207,6 +1242,7 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
         <li><a href="#services" data-i="nav_services">Services</a></li>
         <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
         <li><a href="guide.html" data-i="nav_guide">Guide</a></li>
+        <li><a href="#application" data-i="nav_app">Application</a></li>
         <li><a href="#pourquoi" data-i="nav_about">À propos</a></li>
         <li><a href="#contact" data-i="nav_contact">Contact</a></li>
       </ul>
@@ -1390,6 +1426,9 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
 <!-- ACCÈS AU GUIDE (accueil) -->
 <section class="gt" id="guide-cta"><div class="wrap" id="gt-box"></div></section>
 
+<!-- APPLICATION URBALUX LEARN (Android + version navigateur) -->
+<section class="ap" id="application"><div class="wrap" id="ap-box"></div></section>
+
 <!-- EN-TÊTE DE LA PAGE GUIDE (visible seulement sur guide.html) -->
 <section class="gh" id="guide-top"><div class="wrap" id="gh-box"><div class="sk sk-h" aria-hidden="true"><i></i><i></i><i></i></div></div></section>
 
@@ -1504,6 +1543,7 @@ var go=function(){setTimeout(function(){s.classList.add("out");setTimeout(functi
           <li><a href="#services" data-i="nav_services">Services</a></li>
           <li><a href="#etude" data-i="nav_study">Étude solaire</a></li>
           <li><a href="guide.html" data-i="nav_learn">Guide du calcul</a></li>
+          <li><a href="#application" data-i="ap_f">Application Android</a></li>
           <li><a href="catalogue.pdf" download="Catalogue-URBALUX.pdf" data-i="dl_cat_s">Catalogue PDF</a></li>
           <li><a href="offre-de-services-urbalux.pdf" target="_blank" rel="noopener" data-i="of_s">Offre de services (PDF)</a></li>
           <li><a href="#videos" data-i="vd_eyebrow">Vidéos</a></li>
@@ -1572,7 +1612,7 @@ const T = {
   cta_quote:"اطلب عرض سعر", cta_catalog:"تصفّح الكتالوج",
   hero_title:"أنِر مدينتك،<br><em>دون فاتورة كهرباء.</em>",
   hero_sub:"URBALUX متخصصة في الطاقة الشمسية والإنارة العمومية: أعمدة إنارة شمسية وLED، كشافات، ألواح، أطقم شمسية وضخ المياه، من الدراسة إلى التركيب، عبر كامل التراب الوطني.",
-  nav_study:"الدراسة الشمسية", nav_learn:"دليل الحساب", nav_guide:"الدليل", nav_faq:"أسئلة شائعة", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب منظومتك الشمسية", et_lead:"أجب عن بضعة أسئلة: نقدّر لك المنظومة المناسبة (منزل، مزرعة، مؤسسة أو إنارة عمومية) ويصلك عرض السعر عبر الواتساب.",
+  nav_study:"الدراسة الشمسية", nav_learn:"دليل الحساب", nav_guide:"الدليل", nav_app:"التطبيق", ap_f:"تطبيق أندرويد", nav_faq:"أسئلة شائعة", et_eyebrow:"دراسة شمسية مجانية", et_title:"احسب منظومتك الشمسية", et_lead:"أجب عن بضعة أسئلة: نقدّر لك المنظومة المناسبة (منزل، مزرعة، مؤسسة أو إنارة عمومية) ويصلك عرض السعر عبر الواتساب.",
   cta_calc:"دراسة مجانية في دقيقتين", st1:"عمود إنارة تم تركيبه", st2:"ولاية أنجزنا فيها مشاريع",
   hero_sub_m:"الطاقة الشمسية والإنارة العمومية، من الدراسة إلى التركيب، عبر كامل الجزائر.",
   b1:"طاقة شمسية 100%", b2:"توصيل إلى 58 ولاية", b3:"استشارة وخدمة ما بعد البيع",
@@ -3040,6 +3080,9 @@ const LT = {
    sv_res:"Vos économies estimées", sv_now:"Facture actuelle / an", sv_new:"Nouvelle facture / an", sv_y:"Économie par an", sv_10:"Économie sur 10 ans", sv_25:"Économie sur 25 ans", sv_pb:"Retour sur investissement", sv_years:"ans", sv_co2:"CO₂ évité / an", sv_kg:"kg", sv_da:"DA",
    sv_send:"Recevoir une étude sur WhatsApp", sv_note:"Estimation à partir d'un tarif Sonelgaz moyen par tranches. Le remplacement éventuel des batteries (tous les 3 à 6 ans en GEL) n'est pas déduit.",
    sv_wa:"Calcul d'économies – site URBALUX",
+   ap_n:"URBALUX Learn", ap_s:"Gratuit · Android · 0,2 Mo · français et arabe", ap_t:"Apprenez le solaire sur votre téléphone", ap_p:"L'application gratuite d'URBALUX pour comprendre et estimer une installation solaire, étape par étape. Elle fonctionne sans connexion.",
+   ap_l:["18 leçons avec quiz","Exercices toujours nouveaux","Estimation maison, pompage, réseau","Examen de 20 questions"], ap_b:"Télécharger l'application", ap_bs:"Fichier APK · téléchargement direct", ap_w:"iPhone ou ordinateur : ouvrir dans le navigateur",
+   ap_h:"Comment l'installer ?", ap_o:["Touchez « Télécharger l'application », puis ouvrez le fichier URBALUX-Learn.apk.","Si Android le demande, autorisez l'installation depuis votre navigateur, car l'application ne vient pas du Play Store.","Touchez « Installer », puis ouvrez l'application."], ap_q:"Scannez pour ouvrir cette page sur votre téléphone.", ap_i1:"Accueil de l'application URBALUX Learn", ap_i2:"Résultat d'une estimation solaire dans l'application",
    gt_e:"Guide gratuit", gt_t:"Apprenez à calculer votre installation solaire", gt_p:"Un guide simple, pas à pas : consommation, panneaux, batteries, onduleur, avec des schémas de branchement clairs.",
    gt_l:["Calcul pas à pas","Schémas série / parallèle","Schéma complet","Erreurs à éviter"], gt_b:"Ouvrir le guide",
    gh_t:"Guide : calculer et brancher une installation solaire", gh_l:"Comprenez chaque étape avant d'acheter : combien de panneaux, de batteries, quel onduleur et comment tout brancher.",
@@ -3087,6 +3130,9 @@ const LT = {
    sv_res:"التوفير المتوقع", sv_now:"الفاتورة الحالية / سنة", sv_new:"الفاتورة الجديدة / سنة", sv_y:"التوفير في السنة", sv_10:"التوفير في 10 سنوات", sv_25:"التوفير في 25 سنة", sv_pb:"استرجاع رأس المال", sv_years:"سنوات", sv_co2:"CO₂ الذي تتجنّبه / سنة", sv_kg:"كغ", sv_da:"دج",
    sv_send:"اطلب دراسة على الواتساب", sv_note:"تقدير على أساس متوسط تسعيرة سونلغاز بالشرائح. لم نخصم تكلفة تغيير البطاريات (كل 3 إلى 6 سنوات بالنسبة لـ GEL).",
    sv_wa:"حساب التوفير – موقع URBALUX",
+   ap_n:"URBALUX Learn", ap_s:"مجاني · Android · <bdi dir=\"ltr\">0,2 Mo</bdi> · عربي وفرنسي", ap_t:"تعلّم الطاقة الشمسية من هاتفك", ap_p:"تطبيق URBALUX المجاني لفهم المنظومة الشمسية وتقديرها خطوة بخطوة. يعمل بلا إنترنت.",
+   ap_l:["18 درسًا مع أسئلة","تمارين تتجدد دائمًا","تقدير للمنزل والضخ والشبكة","امتحان من 20 سؤالًا"], ap_b:"حمّل التطبيق", ap_bs:"تحميل مباشر (APK أندرويد)", ap_w:"آيفون أو حاسوب: افتحه في المتصفح",
+   ap_h:"كيف أثبّته؟", ap_o:["اضغط «حمّل التطبيق»، ثم افتح الملف URBALUX-Learn.apk.","إذا طلب أندرويد ذلك، اسمح بالتثبيت من المتصفح، لأن التطبيق ليس من متجر Play.","اضغط «تثبيت»، ثم افتح التطبيق."], ap_q:"امسح الرمز لفتح هذه الصفحة على هاتفك.", ap_i1:"واجهة تطبيق URBALUX Learn", ap_i2:"نتيجة تقدير شمسي داخل التطبيق",
    gt_e:"دليل مجاني", gt_t:"تعلّم كيف تحسب منظومتك الشمسية", gt_p:"دليل بسيط خطوة بخطوة: الاستهلاك، الألواح، البطاريات، المحوّل، مع مخططات ربط واضحة.",
    gt_l:["الحساب خطوة بخطوة","مخططات التسلسل والتوازي","المخطط الكامل","أخطاء يجب تجنّبها"], gt_b:"افتح الدليل",
    gh_t:"الدليل: كيف تحسب وتربط منظومة شمسية", gh_l:"افهم كل خطوة قبل الشراء: كم لوحاً، كم بطارية، أي محوّل، وكيف تربط كل شيء.",
@@ -3875,6 +3921,13 @@ function renderGuidePage(){
     <ul class="gt-list">${lt("gt_l").map(x=>`<li>✓ ${x}</li>`).join("")}</ul>
     <a class="btn btn-green" href="guide.html">${lt("gt_b")} <svg class="flip"><use href="#i-arrow"/></svg></a></div>
     <a class="gt-vis" href="guide.html#lr-wire" aria-label="${lt("gt_b")}">${wSmall("b_sp")}</a></div>`;
+  const a=document.getElementById("ap-box"), al=lang==="ar"?"ar":"fr";
+  if(a) a.innerHTML=`<div class="ap-card"><div class="ap-tx"><div class="ap-id"><img src="img/app/icone.png" alt="" width="74" height="74" loading="lazy"><span><b><bdi dir="ltr">${lt("ap_n")}</bdi></b><small>${lt("ap_s")}</small></span></div>
+    <h2>${lt("ap_t")}</h2><p>${lt("ap_p")}</p><ul class="ap-list">${lt("ap_l").map(x=>`<li>${x}</li>`).join("")}</ul>
+    <div class="ap-act"><a class="ap-dl" href="app/URBALUX-Learn.apk?v=1.0.1" download="URBALUX-Learn.apk"><svg aria-hidden="true"><use href="#i-android"/></svg><span><b>${lt("ap_b")}</b><small>${lt("ap_bs")}</small></span></a><a class="ap-web" href="app/" target="_blank" rel="noopener">${lt("ap_w")}</a></div>
+    <details class="ap-how"><summary>${lt("ap_h")}</summary><ol>${lt("ap_o").map(x=>`<li>${x}</li>`).join("")}</ol></details>
+    <div class="ap-qr"><img src="img/app/qr.svg" alt="QR" width="84" height="84" loading="lazy"><span>${lt("ap_q")}</span></div></div>
+    <div class="ap-vis"><div class="ap-ph a"><img src="img/app/accueil-${al}.webp" alt="${lt("ap_i1")}" width="560" height="1189" loading="lazy"></div><div class="ap-ph b"><img src="img/app/etude-${al}.webp" alt="${lt("ap_i2")}" width="560" height="1189" loading="lazy"></div></div></div>`;
   const h=document.getElementById("gh-box");
   if(h) h.innerHTML=`<div class="crumbs"><a href="index.html">${lt("gh_home")}</a><span>›</span><b>${lt("gh_nav")}</b></div>
     <span class="eyebrow">${lt("gt_e")}</span><h1>${lt("gh_t")}</h1><p class="lead">${lt("gh_l")}</p>
