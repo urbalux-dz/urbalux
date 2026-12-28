@@ -127,7 +127,7 @@ const CATALOG = [
 {"n": "Onduleur hybride 3KW / 5.2KW MPPT 450V", "a": "محوّل هجين 3KW / 5.2KW MPPT 450V", "g": "onduleurs", "i": "equipement-26.jpg"},
 {"n": "Onduleur hybride 3KVA 24V / 5KVA 48V MPPT 500V", "a": "محوّل هجين 3KVA 24V / 5KVA 48V MPPT 500V", "g": "onduleurs", "i": "equipement-37.jpg"},
 {"n": "Onduleur hybride monophasé 8KW – 12KW", "a": "محوّل هجين أحادي الطور 8KW – 12KW", "g": "onduleurs", "i": "equipement-34.jpg"},
-{"n": "Onduleur off-grid 3.5KW / 5.5KW MPPT 500V", "a": "محوّل منفصل عن الشبكة (Off-Grid) 3.5KW / 5.5KW MPPT 500V", "g": "onduleurs", "i": "equipement-33.jpg"},
+{"n": "Onduleur off-grid 3.5KW / 5.5KW MPPT 500V", "a": "محوّل منفصل عن الشبكة (Off-Grid) 3.5KW / 5.5KW MPPT 500V", "g": "onduleurs", "i": "equipement-33b.jpg"},
 {"n": "Onduleur réseau (On-Grid) triphasé 4KW – 6KW", "a": "محوّل مربوط بالشبكة (On-Grid) ثلاثي الطور 4KW – 6KW", "g": "onduleurs", "i": "equipement-35.jpg"},
 {"n": "Convertisseur DC/AC", "a": "محوّل DC/AC", "g": "onduleurs", "i": "equipement-03.jpg"},
 {"n": "Convertisseur pur sinus 300W – 8000W", "a": "محوّل بموجة جيبية نقية 300W – 8000W", "g": "onduleurs", "i": "equipement-32.jpg"},
