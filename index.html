@@ -3079,7 +3079,7 @@ const LT = {
    sv_res:"Vos économies estimées", sv_now:"Facture actuelle / an", sv_new:"Nouvelle facture / an", sv_y:"Économie par an", sv_10:"Économie sur 10 ans", sv_25:"Économie sur 25 ans", sv_pb:"Retour sur investissement", sv_years:"ans", sv_co2:"CO₂ évité / an", sv_kg:"kg", sv_da:"DA",
    sv_send:"Recevoir une étude sur WhatsApp", sv_note:"Estimation à partir d'un tarif Sonelgaz moyen par tranches. Le remplacement éventuel des batteries (tous les 3 à 6 ans en GEL) n'est pas déduit.",
    sv_wa:"Calcul d'économies – site URBALUX",
-   ap_n:"URBALUX Learn", ap_s:"Gratuit · Android · 0,2 Mo · français et arabe", ap_t:"Apprenez le solaire sur votre téléphone", ap_p:"L'application gratuite d'URBALUX pour comprendre et estimer une installation solaire, étape par étape. Elle fonctionne sans connexion.",
+   ap_n:"URBALUX Learn", ap_s:"Gratuit · Android · 0,3 Mo · français et arabe", ap_t:"Apprenez le solaire sur votre téléphone", ap_p:"L'application gratuite d'URBALUX pour comprendre et estimer une installation solaire, étape par étape. Elle fonctionne sans connexion.",
    ap_l:["18 leçons avec quiz","Exercices toujours nouveaux","Estimation maison, pompage, réseau","Examen de 20 questions"], ap_b:"Télécharger l'application", ap_bs:"Fichier APK · téléchargement direct", ap_w:"iPhone ou ordinateur : ouvrir dans le navigateur",
    ap_h:"Comment l'installer ?", ap_o:["Touchez « Télécharger l'application », puis ouvrez le fichier URBALUX-Learn.apk.","Si Android le demande, autorisez l'installation depuis votre navigateur, car l'application ne vient pas du Play Store.","Touchez « Installer », puis ouvrez l'application."], ap_q:"Scannez pour ouvrir cette page sur votre téléphone.", ap_i1:"Accueil de l'application URBALUX Learn", ap_i2:"Résultat d'une estimation solaire dans l'application",
    gt_e:"Guide gratuit", gt_t:"Apprenez à calculer votre installation solaire", gt_p:"Un guide simple, pas à pas : consommation, panneaux, batteries, onduleur, avec des schémas de branchement clairs.",
@@ -3129,7 +3129,7 @@ const LT = {
    sv_res:"التوفير المتوقع", sv_now:"الفاتورة الحالية / سنة", sv_new:"الفاتورة الجديدة / سنة", sv_y:"التوفير في السنة", sv_10:"التوفير في 10 سنوات", sv_25:"التوفير في 25 سنة", sv_pb:"استرجاع رأس المال", sv_years:"سنوات", sv_co2:"CO₂ الذي تتجنّبه / سنة", sv_kg:"كغ", sv_da:"دج",
    sv_send:"اطلب دراسة على الواتساب", sv_note:"تقدير على أساس متوسط تسعيرة سونلغاز بالشرائح. لم نخصم تكلفة تغيير البطاريات (كل 3 إلى 6 سنوات بالنسبة لـ GEL).",
    sv_wa:"حساب التوفير – موقع URBALUX",
-   ap_n:"URBALUX Learn", ap_s:"مجاني · Android · <bdi dir=\"ltr\">0,2 Mo</bdi> · عربي وفرنسي", ap_t:"تعلّم الطاقة الشمسية من هاتفك", ap_p:"تطبيق URBALUX المجاني لفهم المنظومة الشمسية وتقديرها خطوة بخطوة. يعمل بلا إنترنت.",
+   ap_n:"URBALUX Learn", ap_s:"مجاني · Android · <bdi dir=\"ltr\">0,3 Mo</bdi> · عربي وفرنسي", ap_t:"تعلّم الطاقة الشمسية من هاتفك", ap_p:"تطبيق URBALUX المجاني لفهم المنظومة الشمسية وتقديرها خطوة بخطوة. يعمل بلا إنترنت.",
    ap_l:["18 درسًا مع أسئلة","تمارين تتجدد دائمًا","تقدير للمنزل والضخ والشبكة","امتحان من 20 سؤالًا"], ap_b:"حمّل التطبيق", ap_bs:"تحميل مباشر (APK أندرويد)", ap_w:"آيفون أو حاسوب: افتحه في المتصفح",
    ap_h:"كيف أثبّته؟", ap_o:["اضغط «حمّل التطبيق»، ثم افتح الملف URBALUX-Learn.apk.","إذا طلب أندرويد ذلك، اسمح بالتثبيت من المتصفح، لأن التطبيق ليس من متجر Play.","اضغط «تثبيت»، ثم افتح التطبيق."], ap_q:"امسح الرمز لفتح هذه الصفحة على هاتفك.", ap_i1:"واجهة تطبيق URBALUX Learn", ap_i2:"نتيجة تقدير شمسي داخل التطبيق",
    gt_e:"دليل مجاني", gt_t:"تعلّم كيف تحسب منظومتك الشمسية", gt_p:"دليل بسيط خطوة بخطوة: الاستهلاك، الألواح، البطاريات، المحوّل، مع مخططات ربط واضحة.",
@@ -3923,10 +3923,10 @@ function renderGuidePage(){
   const a=document.getElementById("ap-box"), al=lang==="ar"?"ar":"fr";
   if(a) a.innerHTML=`<div class="ap-card"><div class="ap-tx"><div class="ap-id"><img src="img/app/icone.png" alt="" width="74" height="74" loading="lazy"><span><b><bdi dir="ltr">${lt("ap_n")}</bdi></b><small>${lt("ap_s")}</small></span></div>
     <h2>${lt("ap_t")}</h2><p>${lt("ap_p")}</p><ul class="ap-list">${lt("ap_l").map(x=>`<li>${x}</li>`).join("")}</ul>
-    <div class="ap-act"><a class="ap-dl" href="app/URBALUX-Learn.apk?v=1.0.1" download="URBALUX-Learn.apk"><svg aria-hidden="true"><use href="#i-android"/></svg><span><b>${lt("ap_b")}</b><small>${lt("ap_bs")}</small></span></a><a class="ap-web" href="app/" target="_blank" rel="noopener">${lt("ap_w")}</a></div>
+    <div class="ap-act"><a class="ap-dl" href="app/URBALUX-Learn.apk?v=1.1" download="URBALUX-Learn.apk"><svg aria-hidden="true"><use href="#i-android"/></svg><span><b>${lt("ap_b")}</b><small>${lt("ap_bs")}</small></span></a><a class="ap-web" href="app/" target="_blank" rel="noopener">${lt("ap_w")}</a></div>
     <details class="ap-how"><summary>${lt("ap_h")}</summary><ol>${lt("ap_o").map(x=>`<li>${x}</li>`).join("")}</ol></details>
     <div class="ap-qr"><img src="img/app/qr.svg" alt="QR" width="84" height="84" loading="lazy"><span>${lt("ap_q")}</span></div></div>
-    <div class="ap-vis"><div class="ap-ph a"><img src="img/app/accueil-${al}.webp" alt="${lt("ap_i1")}" width="560" height="1189" loading="lazy"></div><div class="ap-ph b"><img src="img/app/etude-${al}.webp" alt="${lt("ap_i2")}" width="560" height="1189" loading="lazy"></div></div></div>`;
+    <div class="ap-vis"><div class="ap-ph a"><img src="img/app/accueil-${al}.webp?v=2" alt="${lt("ap_i1")}" width="560" height="1189" loading="lazy"></div><div class="ap-ph b"><img src="img/app/etude-${al}.webp" alt="${lt("ap_i2")}" width="560" height="1189" loading="lazy"></div></div></div>`;
   const h=document.getElementById("gh-box");
   if(h) h.innerHTML=`<div class="crumbs"><a href="index.html">${lt("gh_home")}</a><span>›</span><b>${lt("gh_nav")}</b></div>
     <span class="eyebrow">${lt("gt_e")}</span><h1>${lt("gh_t")}</h1><p class="lead">${lt("gh_l")}</p>
