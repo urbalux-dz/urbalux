@@ -3924,10 +3924,10 @@ function renderGuidePage(){
   const a=document.getElementById("ap-box"), al=lang==="ar"?"ar":"fr";
   if(a) a.innerHTML=`<div class="ap-card"><div class="ap-tx"><div class="ap-id"><img src="img/app/icone.png" alt="" width="74" height="74" loading="lazy"><span><b><bdi dir="ltr">${lt("ap_n")}</bdi></b><small>${lt("ap_s")}</small></span></div>
     <h2>${lt("ap_t")}</h2><p>${lt("ap_p")}</p><ul class="ap-list">${lt("ap_l").map(x=>`<li>${x}</li>`).join("")}</ul>
-    <div class="ap-act"><a class="ap-dl" href="app/URBALUX-Learn.apk?v=1.1" download="URBALUX-Learn.apk"><svg aria-hidden="true"><use href="#i-android"/></svg><span><b>${lt("ap_b")}</b><small>${lt("ap_bs")}</small></span></a><a class="ap-web" href="app/" target="_blank" rel="noopener">${lt("ap_w")}</a></div>
+    <div class="ap-act"><a class="ap-dl" href="app/URBALUX-Learn.apk?v=1.1-2" download="URBALUX-Learn.apk"><svg aria-hidden="true"><use href="#i-android"/></svg><span><b>${lt("ap_b")}</b><small>${lt("ap_bs")}</small></span></a><a class="ap-web" href="app/" target="_blank" rel="noopener">${lt("ap_w")}</a></div>
     <details class="ap-how"><summary>${lt("ap_h")}</summary><ol>${lt("ap_o").map(x=>`<li>${x}</li>`).join("")}</ol></details>
     <div class="ap-qr"><img src="img/app/qr.svg" alt="QR" width="84" height="84" loading="lazy"><span>${lt("ap_q")}</span></div></div>
-    <div class="ap-vis"><div class="ap-ph a"><img src="img/app/accueil-${al}.webp?v=2" alt="${lt("ap_i1")}" width="560" height="1189" loading="lazy"></div><div class="ap-ph b"><img src="img/app/etude-${al}.webp" alt="${lt("ap_i2")}" width="560" height="1189" loading="lazy"></div></div></div>`;
+    <div class="ap-vis"><div class="ap-ph a"><img src="img/app/accueil-${al}.webp?v=3" alt="${lt("ap_i1")}" width="560" height="1189" loading="lazy"></div><div class="ap-ph b"><img src="img/app/etude-${al}.webp" alt="${lt("ap_i2")}" width="560" height="1189" loading="lazy"></div></div></div>`;
   const h=document.getElementById("gh-box");
   if(h) h.innerHTML=`<div class="crumbs"><a href="index.html">${lt("gh_home")}</a><span>›</span><b>${lt("gh_nav")}</b></div>
     <span class="eyebrow">${lt("gt_e")}</span><h1>${lt("gh_t")}</h1><p class="lead">${lt("gh_l")}</p>
